@@ -477,34 +477,71 @@
       const edge = tx < ty ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'B' : 'T');
       return { q, sx, sy, tw, px, py, edge, dx };
     });
-    // spread labels along each edge so none overlap
-    ['L', 'R'].forEach(e => {
-      const list = items.filter(i => i.edge === e).sort((a, b) => a.py - b.py);
-      // side labels stay between the top and bottom label bands, so the edges never meet
-      const lo = F.y0 + 20, hi = F.y1 - 16, g = list.length > 1 ? Math.min(gapY, (hi - lo) / (list.length - 1)) : gapY;
-      list.forEach((it, k) => { it.uy = Math.max(it.py, k ? list[k - 1].uy + g : lo); });
-      for (let k = list.length - 1; k >= 0; k--) list[k].uy = Math.min(list[k].uy, k < list.length - 1 ? list[k + 1].uy - g : hi);
-      list.forEach((it, k) => { if (k) it.uy = Math.max(it.uy, list[k - 1].uy + g); });
-      list.forEach(it => { it.ux0 = e === 'L' ? F.x0 : F.x1 - it.tw; it.ux1 = it.ux0 + it.tw; });
-    });
-    ['T', 'B'].forEach(e => {
-      const list = items.filter(i => i.edge === e).sort((a, b) => a.px - b.px);
-      list.forEach((it, k) => { it.ux0 = Math.max(it.px - it.tw / 2, k ? list[k - 1].ux1 + gapX : F.x0); it.ux1 = it.ux0 + it.tw; });
-      for (let k = list.length - 1; k >= 0; k--) { const lim = k < list.length - 1 ? list[k + 1].ux0 - gapX : F.x1; if (list[k].ux1 > lim) { list[k].ux1 = lim; list[k].ux0 = lim - list[k].tw; } }
-      // if a row is too full to fit, alternate labels drop to a second row
-      const over = list.some((it, k) => it.ux0 < F.x0 - 0.5 || (k && it.ux0 < list[k - 1].ux1 + gapX - 0.5));
-      list.forEach((it, k) => { it.uy = e === 'T' ? F.y0 + (over && k % 2 ? 11 : 0) : F.y1 - (over && k % 2 ? 11 : 0); });
-      if (over) list.forEach((it, k) => { if (k % 2 === 0) return; it.ux0 = Math.max(F.x0, Math.min(F.x1 - it.tw, it.px - it.tw / 2)); it.ux1 = it.ux0 + it.tw; });
+    // Place labels one by one. Each tries positions along its edge, nearest its ideal spot
+    // first, and takes the first where: its leader is at least MINA off horizontal and
+    // vertical; its text (and underline) overlaps no placed label; no placed leader runs
+    // through its text; and its own leader runs through no placed text. The leader always
+    // meets the underline at the end facing the sphere, so it never crosses its own text.
+    const MINA = 10 * Math.PI / 180, tanA = Math.tan(MINA);
+    const angled = (x1, y1, x2, y2) => { const ax = Math.abs(x2 - x1), ay = Math.abs(y2 - y1); return ay >= ax * tanA && ax >= ay * tanA; };
+    const boxOf = (x0, x1, uy) => ({ x0: x0 - 1.5, x1: x1 + 1.5, y0: uy - 8.5, y1: uy + 1.5 });
+    const hit = (A, B) => A.x0 < B.x1 && B.x0 < A.x1 && A.y0 < B.y1 && B.y0 < A.y1;
+    const segHits = (x1, y1, x2, y2, R) => { // segment against rectangle (Liang-Barsky)
+      let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+      for (const [p, q] of [[-dx, x1 - R.x0], [dx, R.x1 - x1], [-dy, y1 - R.y0], [dy, R.y1 - y1]]) {
+        if (p === 0) { if (q < 0) return false; } else { const t = q / p; if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; } }
+      }
+      return true;
+    };
+    const lo = F.y0 + 20, hi = F.y1 - 16; // side labels stay clear of the top and bottom rows
+    const cands = it => {
+      const out = [];
+      if (it.edge === 'L' || it.edge === 'R') {
+        const ux0 = it.edge === 'L' ? F.x0 : F.x1 - it.tw, ex = it.edge === 'L' ? ux0 + it.tw : ux0;
+        for (let k = 0; k < 400; k++) {
+          const d = (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 1.5, uy = it.py + d;
+          if (uy < lo || uy > hi) continue;
+          out.push({ ux0, ux1: ux0 + it.tw, uy, ex });
+        }
+      } else {
+        const right = it.dx >= 0; // text extends away from the centre line
+        [0, 11].forEach(row => {
+          const uy = it.edge === 'T' ? F.y0 + row : F.y1 - row;
+          for (let k = 0; k < 500; k++) {
+            const d = (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 1.5, ex = it.px + d;
+            const ux0 = right ? ex : ex - it.tw;
+            if (ux0 < F.x0 || ux0 + it.tw > F.x1) continue;
+            out.push({ ux0, ux1: ux0 + it.tw, uy, ex });
+          }
+        });
+      }
+      return out;
+    };
+    const placed = [];
+    const order = items.slice().sort((a, b) => (a.edge === 'T' || a.edge === 'B') - (b.edge === 'T' || b.edge === 'B'));
+    order.forEach(it => {
+      const list = cands(it);
+      const ok = (c, strict) => {
+        if (!angled(it.sx, it.sy, c.ex, c.uy)) return false;
+        const B = boxOf(c.ux0, c.ux1, c.uy);
+        if (placed.some(p => hit(B, p.box))) return false;
+        if (!strict) return true;
+        if (placed.some(p => segHits(p.sx, p.sy, p.ex, p.uy, B))) return false;
+        if (placed.some(p => segHits(it.sx, it.sy, c.ex, c.uy, p.box))) return false;
+        return true;
+      };
+      const c = list.find(c => ok(c, true)) || list.find(c => ok(c, false)) || list[0] || { ux0: F.x0, ux1: F.x0 + it.tw, uy: lo, ex: F.x0 + it.tw };
+      Object.assign(it, c, { box: boxOf(c.ux0, c.ux1, c.uy) });
+      placed.push(it);
     });
     ctx.lineWidth = 0.4; ctx.strokeStyle = ink; ctx.fillStyle = lab; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     items.forEach(it => {
       // the leader meets the underline at its end nearest the sphere
-      const ex = it.edge === 'L' ? it.ux1 : it.edge === 'R' ? it.ux0 : Math.max(it.ux0, Math.min(it.ux1, it.sx));
-      ctx.beginPath(); ctx.moveTo(it.sx, it.sy); ctx.lineTo(ex, it.uy); ctx.lineTo(it.edge === 'L' ? it.ux0 : it.edge === 'R' ? it.ux1 : ex, it.uy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(it.sx, it.sy); ctx.lineTo(it.ex, it.uy); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(it.ux0, it.uy); ctx.lineTo(it.ux1, it.uy); ctx.stroke();
       ctx.fillText(it.q.name, it.ux0, it.uy - 2.4);
     });
-    NS._labelBoxes = items.map(it => ({ n: it.q.name, x0: it.ux0, x1: it.ux1, y0: it.uy - 8, y1: it.uy + 1 }));
+    NS._labelBoxes = items.map(it => ({ n: it.q.name, x0: it.ux0, x1: it.ux1, y0: it.uy - 8, y1: it.uy + 1, sx: it.sx, sy: it.sy, ex: it.ex, uy: it.uy }));
     // corner strokes just outside the frame
     const o = 8, L = 16, X0 = F.x0 - o, X1 = F.x1 + o, Y0 = F.y0 - 18, Y1 = F.y1 + o;
     ctx.lineWidth = 0.6; ctx.strokeStyle = ink;
