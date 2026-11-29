@@ -369,7 +369,8 @@
       const a = q.a + S.rot0, dx = Math.sin(a), dy = -Math.cos(a), v = S.vals[j];
       return { q, j, dx, dy, v };
     });
-    at.forEach(({ q, dx, dy, v }) => {
+    if (opts.safe && opts.leaders) { drawLeaders(ctx, at, S, cx, cy, Rmax, opts); }
+    else at.forEach(({ q, dx, dy, v }) => {
       ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 0.4;
       // spokes stop just beyond the shape's furthest point, so the chart stays compact
       const label = q.name, tw = ctx.measureText(label).width, th = 7;
@@ -455,6 +456,54 @@
     ctx.shadowColor = 'rgba(25,35,70,0.14)'; ctx.shadowBlur = 3.5 * s; ctx.shadowOffsetX = 0.8 * s; ctx.shadowOffsetY = 1.6 * s;
     ctx.drawImage(fin, 0, 0);
     ctx.restore();
+  }
+
+  // Leaders: instead of spokes from the centre, a line from each facet's sphere out to its
+  // label. Labels sit on a frame (opts.safe, held to opts.margin at the sides): each where
+  // its spoke direction meets the frame, nudged apart along the edge so none overlap. The
+  // leader ends at the near end of a hairline underline beneath the name. Four corner
+  // strokes mark the frame.
+  function drawLeaders(ctx, at, S, cx, cy, Rmax, opts) {
+    const PW = I().W, mg = opts.margin != null ? opts.margin : 28;
+    const F = { x0: mg, x1: PW - mg, y0: opts.safe.y0 + 6, y1: opts.safe.y1 - 4 };
+    const ink = '#9aa3ad', lab = '#6b7380', gapX = 8, gapY = 13;
+    const items = at.map(({ q, dx, dy, v }) => {
+      const r = Rmax * (0.22 + 0.78 * v), sx = cx + dx * r, sy = cy + dy * r;
+      const tw = ctx.measureText(q.name).width;
+      // where the direction from the centre meets the frame
+      const tx = dx > 0 ? (F.x1 - cx) / dx : dx < 0 ? (F.x0 - cx) / dx : Infinity;
+      const ty = dy > 0 ? (F.y1 - cy) / dy : dy < 0 ? (F.y0 - cy) / dy : Infinity;
+      const t = Math.min(tx, ty), px = cx + dx * t, py = cy + dy * t;
+      const edge = tx < ty ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'B' : 'T');
+      return { q, sx, sy, tw, px, py, edge, dx };
+    });
+    // spread labels along each edge so none overlap
+    ['L', 'R'].forEach(e => {
+      const list = items.filter(i => i.edge === e).sort((a, b) => a.py - b.py);
+      list.forEach((it, k) => { it.uy = Math.max(it.py, k ? list[k - 1].uy + gapY : F.y0 + gapY); });
+      for (let k = list.length - 1; k >= 0; k--) list[k].uy = Math.min(list[k].uy, k < list.length - 1 ? list[k + 1].uy - gapY : F.y1 - 4);
+      list.forEach(it => { it.ux0 = e === 'L' ? F.x0 : F.x1 - it.tw; it.ux1 = it.ux0 + it.tw; });
+    });
+    ['T', 'B'].forEach(e => {
+      const list = items.filter(i => i.edge === e).sort((a, b) => a.px - b.px);
+      list.forEach((it, k) => { it.ux0 = Math.max(it.px - it.tw / 2, k ? list[k - 1].ux1 + gapX : F.x0 + 40); it.ux1 = it.ux0 + it.tw; });
+      for (let k = list.length - 1; k >= 0; k--) { const lim = k < list.length - 1 ? list[k + 1].ux0 - gapX : F.x1 - 40; if (list[k].ux1 > lim) { list[k].ux1 = lim; list[k].ux0 = lim - list[k].tw; } }
+      list.forEach(it => { it.uy = e === 'T' ? F.y0 : F.y1; });
+    });
+    ctx.lineWidth = 0.45; ctx.strokeStyle = ink; ctx.fillStyle = lab; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    items.forEach(it => {
+      // the leader meets the underline at its end nearest the sphere
+      const ex = it.edge === 'L' ? it.ux1 : it.edge === 'R' ? it.ux0 : Math.max(it.ux0, Math.min(it.ux1, it.sx));
+      ctx.beginPath(); ctx.moveTo(it.sx, it.sy); ctx.lineTo(ex, it.uy); ctx.lineTo(it.edge === 'L' ? it.ux0 : it.edge === 'R' ? it.ux1 : ex, it.uy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(it.ux0, it.uy); ctx.lineTo(it.ux1, it.uy); ctx.stroke();
+      ctx.fillText(it.q.name, it.ux0, it.uy - 2.4);
+    });
+    // corner strokes just outside the frame
+    const o = 8, L = 16, X0 = F.x0 - o, X1 = F.x1 + o, Y0 = F.y0 - 18, Y1 = F.y1 + o;
+    ctx.lineWidth = 0.7; ctx.strokeStyle = ink;
+    [[X0, Y0, 1, 1], [X1, Y0, -1, 1], [X0, Y1, 1, -1], [X1, Y1, -1, -1]].forEach(([x, y, a, b]) => {
+      ctx.beginPath(); ctx.moveTo(x + a * L, y); ctx.lineTo(x, y); ctx.lineTo(x, y + b * L); ctx.stroke();
+    });
   }
 
   NS.paintRadial = function (ctx, data, opts, s) {

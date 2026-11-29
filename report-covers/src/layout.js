@@ -142,7 +142,7 @@
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.save(); ctx.scale(s, s); if (L.under) L.under(ctx, data, T); ctx.restore();
     const art = document.createElement('canvas');
-    NS.renderIllustration(art, data, Object.assign({}, opts, L.art, { avoid: L.avoid || [], safe: L.safe, bleedX: true }, { scale: s }));
+    NS.renderIllustration(art, data, Object.assign({}, opts, L.art, { avoid: L.avoid || [], safe: L.safe, leaders: true }, { scale: s }));
     ctx.drawImage(art, 0, 0);
     ctx.save(); ctx.scale(s, s); L.draw(ctx, data, T); ctx.restore();
   };
