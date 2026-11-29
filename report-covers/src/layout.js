@@ -78,10 +78,10 @@
   // and all legal lines together at the foot. No black rules.
   const SAFE = { x0: 70, y0: 214, x1: W - 70, y1: 700 };   // the side spokes run past x0/x1 to a 28pt page margin   // free area for the diagram and its labels
   const ART = { centreY: (SAFE.y0 + SAFE.y1) / 2 / H, fit: 0.58 };
-  function header(ctx, d, T) {
-    drawLogo(ctx, W / 2, 34, 300, 'center');
-    // one line: wordmark • report title • form, separated by small blue gradient circles
-    const px = 24, gap = 13, r = 4, y = 170;
+  function header(ctx, d, T) { drawLogo(ctx, W / 2, 34, 300, 'center'); titleLine(ctx, d, T, 170); }
+  // one line: wordmark and report title as one phrase, then a blue gradient circle and the form
+  function titleLine(ctx, d, T, y) {
+    const px = 24, gap = 13, r = 4;
     const parts = [{ wm: true }, { t: titleOf(d), w: 700 }].concat(d.subtitle ? [{ t: d.subtitle, w: 400 }] : []);
     parts.forEach(p => {
       if (p.wm) { p.width = T.wordmark.reduce((a, q) => { ctx.font = MANROPE(700, q === '™' ? px * 0.5 : px); return a + ctx.measureText(q).width; }, 0); }
@@ -101,24 +101,40 @@
       x += p.width;
     });
   }
+  // name and date in the design system's blue gradient pill, centred
+  function pillAt(ctx, d, py) {
+    const name = d.name || '', date = d.date || '';
+    const nf = fit(ctx, name, f => MANROPE(400, f), 16, 380, 10);
+    ctx.font = MANROPE(400, nf); const nw = ctx.measureText(name).width, dw = ctx.measureText(date).width;
+    const ph = 40, pw = nw + dw + 74, px = W / 2 - pw / 2;
+    const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2');
+    ctx.save(); ctx.shadowColor = 'rgba(37,157,213,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.restore();
+    text(ctx, name, px + 22, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 22 + nw + 14, py + ph / 2, 3.2, 0, Math.PI * 2); ctx.fill();
+    text(ctx, date, px + 22 + nw + 28, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
+  }
+  // logo alone at the top; report title and the name pill together at the foot
+  const SAFE_B = { x0: 70, y0: 150, x1: W - 70, y1: 668 };
+  const ART_B = { centreY: (SAFE_B.y0 + SAFE_B.y1) / 2 / H, fit: 0.58 };
   function legal(ctx, d) {
     text(ctx, COPYRIGHT(yearOf(d)) + '   ·   ' + PRODUCT, W / 2, 820, INTER(300, 8), MUTED, 'center');
   }
   const LAYOUTS = {
+    bottom: {
+      art: ART_B, safe: SAFE_B,
+      draw(ctx, d, T) {
+        drawLogo(ctx, W / 2, 34, 300, 'center');
+        titleLine(ctx, d, T, 716);
+        pillAt(ctx, d, 734);
+        legal(ctx, d);
+      },
+    },
     pill: {
       art: ART, safe: SAFE,
       draw(ctx, d, T) {
         header(ctx, d, T); legal(ctx, d);
-        const name = d.name || '', date = d.date || '';
-        const nf = fit(ctx, name, f => MANROPE(400, f), 16, 380, 10);
-        ctx.font = MANROPE(400, nf); const nw = ctx.measureText(name).width, dw = ctx.measureText(date).width;
-        const ph = 40, pw = nw + dw + 74, px = W / 2 - pw / 2, py = 742;
-        const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2');
-        ctx.save(); ctx.shadowColor = 'rgba(37,157,213,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
-        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.restore();
-        text(ctx, name, px + 22, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 22 + nw + 14, py + ph / 2, 3.2, 0, Math.PI * 2); ctx.fill();
-        text(ctx, date, px + 22 + nw + 28, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
+        pillAt(ctx, d, 742);
       },
     },
     plain: {
