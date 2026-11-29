@@ -44,6 +44,13 @@ main{display:flex;flex-direction:column;gap:24px}
 .sheet{background:#fff;aspect-ratio:595/842;width:100%;box-shadow:0 1px 6px rgba(0,0,0,.12),0 4px 20px rgba(0,0,0,.18);position:relative}
 .sheet canvas{position:absolute;inset:0;width:100%;height:100%}
 .why h2,.ex h2{font-size:16px;margin:0 0 8px}
+.why summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.why summary::-webkit-details-marker{display:none}
+.why summary h2{margin:0}
+.why .info{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font:700 12px Manrope,sans-serif;flex:none}
+.why[open] .info{background:var(--blue);color:#fff}
+.why[open] summary{margin-bottom:8px}
+.why:not([open]){align-self:start}
 .why table{width:100%;border-collapse:collapse;font-size:13px}
 .why td{padding:7px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
 .why td:first-child{width:38%;font-weight:500}
@@ -60,10 +67,10 @@ main{display:flex;flex-direction:column;gap:24px}
 <div class="wrap">
   <aside class="panel">
     <div><h1>Cover illustration generator</h1><p class="sub">Report cover artwork drawn from scores. A4 portrait. All people are made up.</p></div>
-    <div><span class="lab">Cover</span><div class="seg" id="layout"><button data-v="none">Art only</button><button data-v="pill">Name in pill</button><button data-v="plain">Name as text</button><button data-v="bottom" class="on">Title at foot</button></div></div>
+    <div><span class="lab">Cover</span><div class="seg" id="layout"><button data-v="none">Art only</button><button data-v="pill" class="on">Name in pill</button></div></div>
     <div class="row plain" style="grid-template-columns:52px minmax(0,1fr)"><span>Name</span><input id="nameIn" type="text" style="font:inherit;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:inherit"></div>
     <div class="row plain" style="grid-template-columns:52px minmax(0,1fr)"><span>Date</span><input id="dateIn" type="text" style="font:inherit;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:inherit"></div>
-    <div><span class="lab">Shape</span><div class="seg" id="shape"><button data-v="contours" class="on">Contours</button><button data-v="blob">Blob</button><button data-v="petals">Petals</button><button data-v="ribbon">Ribbon</button></div></div>
+    <div hidden><span class="lab">Shape</span><div class="seg" id="shape"><button data-v="contours" class="on">Contours</button><button data-v="blob">Blob</button><button data-v="petals">Petals</button><button data-v="ribbon">Ribbon</button></div></div>
     <div id="styleBox"><span class="lab">Contour style</span><div class="seg" id="contourStyle"><button data-v="filled" class="on">Blended</button><button data-v="lines">Lines</button></div></div>
     <div><span class="lab">Theory</span><div class="seg" id="theory"><button data-v="teique" class="on">TEIQue</button><button data-v="tsique">TSIQue</button><button data-v="scanin">Scan-In</button></div></div>
     <div><span class="lab">Report</span><div class="seg" id="type"><button data-v="individual" class="on">Individual</button><button data-v="group">Group</button></div></div>
@@ -91,7 +98,7 @@ main{display:flex;flex-direction:column;gap:24px}
   <main>
     <div class="stage">
       <div class="sheet"><canvas id="main"></canvas></div>
-      <div class="why panel"><h2>How this one was made</h2><table id="why"></table></div>
+      <details class="why panel" id="whyBox"><summary><h2>How this one was made</h2><span class="info" aria-label="Show details">i</span></summary><table id="why"></table></details>
     </div>
     <section class="ex panel">
       <h2>More examples</h2>
@@ -106,7 +113,7 @@ main{display:flex;flex-direction:column;gap:24px}
 {
 const L = window.LPLCovers;
 const $ = id => document.getElementById(id);
-const state = { layout: 'bottom', contourStyle: 'filled', shape: 'contours', theory: 'teique', type: 'individual', members: 6, colorMode: 'pair', seed: 1, data: null, original: null };
+const state = { layout: 'pill', contourStyle: 'filled', shape: 'contours', theory: 'teique', type: 'individual', members: 6, colorMode: 'pair', seed: 1, data: null, original: null };
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const opts = () => ({ softness: $('softness').value / 100, grain: $('grain').value / 100, pastel: $('pastel').value / 100, variation: +$('variation').value, colorMode: state.colorMode, shape: state.shape, detail: $('detail').value / 100, guide: $('guide').checked && state.shape === 'contours', contourStyle: state.contourStyle, lines: $('lines').value / 100, blueCore: $('blueCore').value / 100, shading: $('shading').value / 100, vibrance: $('vibrance').value / 100, fit: $('fit').value / 100 });
