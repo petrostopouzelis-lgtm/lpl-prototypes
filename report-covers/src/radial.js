@@ -466,7 +466,7 @@
   function drawLeaders(ctx, at, S, cx, cy, Rmax, opts) {
     const PW = I().W, mg = opts.margin != null ? opts.margin : 28;
     const F = { x0: mg, x1: PW - mg, y0: opts.safe.y0 + 6, y1: opts.safe.y1 - 4 };
-    const ink = '#9aa3ad', lab = '#6b7380', gapX = 8, gapY = 13;
+    const ink = '#c9ced5', lab = '#6b7380', gapX = 8, gapY = 13;
     const items = at.map(({ q, dx, dy, v }) => {
       const r = Rmax * (0.22 + 0.78 * v), sx = cx + dx * r, sy = cy + dy * r;
       const tw = ctx.measureText(q.name).width;
@@ -480,17 +480,23 @@
     // spread labels along each edge so none overlap
     ['L', 'R'].forEach(e => {
       const list = items.filter(i => i.edge === e).sort((a, b) => a.py - b.py);
-      list.forEach((it, k) => { it.uy = Math.max(it.py, k ? list[k - 1].uy + gapY : F.y0 + gapY); });
-      for (let k = list.length - 1; k >= 0; k--) list[k].uy = Math.min(list[k].uy, k < list.length - 1 ? list[k + 1].uy - gapY : F.y1 - 4);
+      // side labels stay between the top and bottom label bands, so the edges never meet
+      const lo = F.y0 + 20, hi = F.y1 - 16, g = list.length > 1 ? Math.min(gapY, (hi - lo) / (list.length - 1)) : gapY;
+      list.forEach((it, k) => { it.uy = Math.max(it.py, k ? list[k - 1].uy + g : lo); });
+      for (let k = list.length - 1; k >= 0; k--) list[k].uy = Math.min(list[k].uy, k < list.length - 1 ? list[k + 1].uy - g : hi);
+      list.forEach((it, k) => { if (k) it.uy = Math.max(it.uy, list[k - 1].uy + g); });
       list.forEach(it => { it.ux0 = e === 'L' ? F.x0 : F.x1 - it.tw; it.ux1 = it.ux0 + it.tw; });
     });
     ['T', 'B'].forEach(e => {
       const list = items.filter(i => i.edge === e).sort((a, b) => a.px - b.px);
-      list.forEach((it, k) => { it.ux0 = Math.max(it.px - it.tw / 2, k ? list[k - 1].ux1 + gapX : F.x0 + 40); it.ux1 = it.ux0 + it.tw; });
-      for (let k = list.length - 1; k >= 0; k--) { const lim = k < list.length - 1 ? list[k + 1].ux0 - gapX : F.x1 - 40; if (list[k].ux1 > lim) { list[k].ux1 = lim; list[k].ux0 = lim - list[k].tw; } }
-      list.forEach(it => { it.uy = e === 'T' ? F.y0 : F.y1; });
+      list.forEach((it, k) => { it.ux0 = Math.max(it.px - it.tw / 2, k ? list[k - 1].ux1 + gapX : F.x0); it.ux1 = it.ux0 + it.tw; });
+      for (let k = list.length - 1; k >= 0; k--) { const lim = k < list.length - 1 ? list[k + 1].ux0 - gapX : F.x1; if (list[k].ux1 > lim) { list[k].ux1 = lim; list[k].ux0 = lim - list[k].tw; } }
+      // if a row is too full to fit, alternate labels drop to a second row
+      const over = list.some((it, k) => it.ux0 < F.x0 - 0.5 || (k && it.ux0 < list[k - 1].ux1 + gapX - 0.5));
+      list.forEach((it, k) => { it.uy = e === 'T' ? F.y0 + (over && k % 2 ? 11 : 0) : F.y1 - (over && k % 2 ? 11 : 0); });
+      if (over) list.forEach((it, k) => { if (k % 2 === 0) return; it.ux0 = Math.max(F.x0, Math.min(F.x1 - it.tw, it.px - it.tw / 2)); it.ux1 = it.ux0 + it.tw; });
     });
-    ctx.lineWidth = 0.45; ctx.strokeStyle = ink; ctx.fillStyle = lab; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.lineWidth = 0.4; ctx.strokeStyle = ink; ctx.fillStyle = lab; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     items.forEach(it => {
       // the leader meets the underline at its end nearest the sphere
       const ex = it.edge === 'L' ? it.ux1 : it.edge === 'R' ? it.ux0 : Math.max(it.ux0, Math.min(it.ux1, it.sx));
@@ -498,9 +504,10 @@
       ctx.beginPath(); ctx.moveTo(it.ux0, it.uy); ctx.lineTo(it.ux1, it.uy); ctx.stroke();
       ctx.fillText(it.q.name, it.ux0, it.uy - 2.4);
     });
+    NS._labelBoxes = items.map(it => ({ n: it.q.name, x0: it.ux0, x1: it.ux1, y0: it.uy - 8, y1: it.uy + 1 }));
     // corner strokes just outside the frame
     const o = 8, L = 16, X0 = F.x0 - o, X1 = F.x1 + o, Y0 = F.y0 - 18, Y1 = F.y1 + o;
-    ctx.lineWidth = 0.7; ctx.strokeStyle = ink;
+    ctx.lineWidth = 0.6; ctx.strokeStyle = ink;
     [[X0, Y0, 1, 1], [X1, Y0, -1, 1], [X0, Y1, 1, -1], [X1, Y1, -1, -1]].forEach(([x, y, a, b]) => {
       ctx.beginPath(); ctx.moveTo(x + a * L, y); ctx.lineTo(x, y); ctx.lineTo(x, y + b * L); ctx.stroke();
     });
