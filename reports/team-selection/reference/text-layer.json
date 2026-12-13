@@ -1,0 +1,283 @@
+{
+ "source": "TraitEI - Team Selection Report[SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "Admin Test",
+     "top": 462.6,
+     "x": 262.1,
+     "font": "Inter-ThinBETA",
+     "size": 12.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "2",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Introduction to Your Team Selection Report",
+     "top": 696.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Thank you for choosing an LPL Ltd. product. This Team-Selection report is designed to identify the single most emotionally coherent subgroup from a larger pool of participants. If your goal is to allocate a pool of participants into smaller groups for optimal emotional compatibility, we recommend the TEIQue Group-Sort report.",
+     "top": 633.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "The TEIQue Team-Selection report utilizes the “Potential for Emotional Conflict” index from our standard Team Trait EI reports. This index is expressed as a percentage ranging from 1% to 100%, with higher percentages indicating an increased likelihood of emotional conflicts.",
+     "top": 575.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "For this application, we calculate the index across all possible combinations of participants to identify the most suitable group of the desired size based on your specifications and optimized for emotional harmony. We also provide two additional, near-optimal groupings for further flexibility.",
+     "top": 528.7,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Example areas of application for this TEIQue report include:",
+     "top": 471.0,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "• Assessment • Brainstorming • Development • Innovation • Networking • Performance • Team-building • Training",
+     "top": 441.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Thank you again for your trust in LPL Ltd. We look forward to supporting your organization`s growth and success.",
+     "top": 326.2,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Sincerely,",
+     "top": 267.3,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Konstantinos V. Petrides",
+     "top": 243.9,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "3",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "Ideal Team Overview",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "4",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "Alternative 1 Overview",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "5",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "Alternative 2 Overview",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "6",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "Alternative 3 Overview",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "7",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  }
+ ]
+}

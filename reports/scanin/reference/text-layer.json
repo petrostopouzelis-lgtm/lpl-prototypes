@@ -1,0 +1,1363 @@
+{
+ "source": "Scan-InΓäó Report [SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "Scan- In™",
+     "top": 513.6,
+     "x": 205.9,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Report",
+     "top": 513.6,
+     "x": 307.7,
+     "font": "Inter-ExtraLightBETA",
+     "size": 20.8
+    },
+    {
+     "text": "Vlad Țepeș",
+     "top": 490.2,
+     "x": 262.5,
+     "font": "Inter-ThinBETA",
+     "size": 12.8
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "2",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Normed scores",
+     "top": 714.9,
+     "x": 218.5,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "The table below shows the belief and importance percentile scores for each domain you rated. For example, your belief score in the life domain of financial independence was 482, indicating you scored higher than 95% of people in our norms. The higher your belief percentile score, the greater your confidence in the concerned domain relative to other people.",
+     "top": 682.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Similarly, your total importance score in the life domain of financial independence was 19, indicating you scored higher than 1% of people in our norms. The higher your importance percentile score, the greater the significance you assign to the concerned domain relative to other people.",
+     "top": 630.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Overall, your total belief score across all life domains you rated was 295, meaning you ranked above 42% of people in our norms. Your respective total importance score was 244, indicating you scored higher than 9% of people in our norms.",
+     "top": 578.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Belief Domain Importance",
+     "top": 519.6,
+     "x": 88.2,
+     "font": "Inter-Bold",
+     "size": 9.6
+    },
+    {
+     "text": "95%Financial independence 1%Family 99%Health 18%Leisure 81%Appearance 20%Friends 83%Work 17%Parenting 13%Age 85%Spirituality 44%Relationships 98%Legacy 2%Happiness 23%Motivation 8%Habits 55%Socializing 92%Success",
+     "top": 501.6,
+     "x": 171.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "42%Total Scan-In™ score",
+     "top": 222.8,
+     "x": 171.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "3",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    },
+    {
+     "text": "1% 2% 99% 31% 26% 2% 76% 13% 86% 24% 3% 97% 4% 14% 16% 80% 81% 9%",
+     "top": -0.0,
+     "x": 0.0,
+     "font": "Inter-LightBETA",
+     "size": 16.0
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "Feedback counts and position on Master Scan-In™ Plane",
+     "top": 714.9,
+     "x": 124.9,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Your scores have been classified a total of 7 times (41%) in the Apathy quadrant of the Scan-In™ plane, 4 times (24%) in the Hubris quadrant, 1 times (6%) in the Depression quadrant, and 5 times (29%) in the Motivation quadrant. The stability of these classifications may well vary over time, which is why regular testing (every 12-24 months) is recommended.",
+     "top": 657.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "If you currently have a predominance of Apathy classifications, then you may exhibit a tendency towards passivity or indifference. Alternatively, this might indicate that your life is focused on a few specific domains, which could be justified by your current circumstances",
+     "top": 605.6,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "If you have a predominance of Hubris classifications, this may suggest a tendency towards complacency or self-satisfaction. It’s also possible that success in certain life domains may have helped instil in you a sense of overconfidence.",
+     "top": 564.7,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "With a predominance of Depression classifications, there might be tendencies towards negative thinking and self-doubt. It is important to identify the causes of any such tendencies, if you haven’t already, and work to overcome them. A significant advantage of D quadrant predominance is its potential to act as a catalyst for resilience and psychological growth.",
+     "top": 524.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "If Motivation classifications predominate, it suggests general adaptability and adjustment. However, it's important to be vigilant for any pockets of severe maladaptation. Ditto for any tendencies towards relentless achievement-chasing or unwarranted optimism, especially if life has so far been relatively challenge-free.",
+     "top": 472.2,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "4",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "Feedback counts and position on Master Scan-In™ Plane",
+     "top": 714.9,
+     "x": 124.9,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Financial",
+     "top": 637.4,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "500",
+     "top": 635.0,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "H",
+     "top": 634.8,
+     "x": 415.8,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "Le",
+     "top": 633.8,
+     "x": 412.0,
+     "font": "Inter-LightBETA",
+     "size": 6.6
+    },
+    {
+     "text": "FI",
+     "top": 633.2,
+     "x": 432.0,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "independence (D) A W",
+     "top": 628.4,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "F",
+     "top": 612.2,
+     "x": 433.2,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Family (A) S",
+     "top": 612.2,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "H",
+     "top": 594.7,
+     "x": 432.7,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Health (M)",
+     "top": 594.7,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "L",
+     "top": 577.3,
+     "x": 433.3,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Leisure (H)",
+     "top": 577.3,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "A",
+     "top": 559.9,
+     "x": 432.8,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Appearance (D)",
+     "top": 559.9,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "H M",
+     "top": 556.7,
+     "x": 177.5,
+     "font": "Inter-SemiBold",
+     "size": 19.2
+    },
+    {
+     "text": "L",
+     "top": 542.7,
+     "x": 241.5,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "F",
+     "top": 542.5,
+     "x": 433.2,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Friends (D) S",
+     "top": 541.9,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "W",
+     "top": 525.1,
+     "x": 431.8,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Work (M)",
+     "top": 524.5,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "P",
+     "top": 507.6,
+     "x": 433.0,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Parenting (A)",
+     "top": 507.0,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "A",
+     "top": 489.6,
+     "x": 432.8,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Age (H) M",
+     "top": 489.6,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "250",
+     "top": 479.7,
+     "x": 81.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "T H",
+     "top": 477.7,
+     "x": 290.3,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "Sp",
+     "top": 472.2,
+     "x": 430.7,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Spirituality (D)",
+     "top": 472.2,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "Importance",
+     "top": 461.5,
+     "x": 69.3,
+     "font": "Inter-LightBETA",
+     "size": 12.0
+    },
+    {
+     "text": "R",
+     "top": 454.8,
+     "x": 433.0,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Relationships (D) A",
+     "top": 454.8,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "Le",
+     "top": 437.3,
+     "x": 431.1,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Legacy (M)",
+     "top": 437.3,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "H",
+     "top": 419.9,
+     "x": 432.7,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Happiness (A) H",
+     "top": 419.9,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "M",
+     "top": 402.5,
+     "x": 432.2,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Motivation (M)",
+     "top": 402.5,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "Α D",
+     "top": 396.0,
+     "x": 177.7,
+     "font": "Inter-SemiBold",
+     "size": 19.2
+    },
+    {
+     "text": "R",
+     "top": 384.9,
+     "x": 333.3,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "H",
+     "top": 385.1,
+     "x": 432.7,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Habits (A)",
+     "top": 384.5,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "S",
+     "top": 367.6,
+     "x": 433.0,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Socializing (M)",
+     "top": 367.0,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "Sp",
+     "top": 360.5,
+     "x": 342.3,
+     "font": "Inter-LightBETA",
+     "size": 6.6
+    },
+    {
+     "text": "F",
+     "top": 354.2,
+     "x": 109.4,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "S",
+     "top": 350.2,
+     "x": 433.0,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "Success (M) F P",
+     "top": 349.6,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "FI",
+     "top": 339.7,
+     "x": 404.4,
+     "font": "Inter-LightBETA",
+     "size": 6.6
+    },
+    {
+     "text": "Total Scan-In",
+     "top": 333.4,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "T",
+     "top": 329.2,
+     "x": 433.0,
+     "font": "Inter-SemiBold",
+     "size": 6.6
+    },
+    {
+     "text": "0",
+     "top": 325.0,
+     "x": 93.9,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "score (D)",
+     "top": 324.4,
+     "x": 444.9,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "0 250 500",
+     "top": 309.4,
+     "x": 104.5,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Belief",
+     "top": 275.7,
+     "x": 254.1,
+     "font": "Inter-LightBETA",
+     "size": 7.2
+    },
+    {
+     "text": "Note: Letters in parentheses indicate your standing in the relevant domain.",
+     "top": 241.5,
+     "x": 103.8,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "H=Hubris, A=Apathy, D=Depression, M=Motivation",
+     "top": 218.0,
+     "x": 170.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "5",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    },
+    {
+     "text": "Line of Convergence",
+     "top": -0.0,
+     "x": 0.0,
+     "font": "Inter-LightBETA",
+     "size": 12.0
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "Master Scan-In™ Plane",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-MODERATE-MIDDLE",
+     "top": 398.3,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "6",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "Financial independence",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-LARGE-LEFT",
+     "top": 404.3,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "7",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "Family",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-MODERATE-LEFT",
+     "top": 433.1,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "8",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": [
+    {
+     "text": "Health",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "On the Axis of Symmetry RIGHT",
+     "top": 430.1,
+     "x": 404.4,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "9",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "blocks": [
+    {
+     "text": "Leisure",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-LARGE-MIDDLE",
+     "top": 369.4,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "10",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "blocks": [
+    {
+     "text": "Appearance",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-LARGE-MIDDLE",
+     "top": 415.7,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 280.1,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "11",
+     "top": 28.8,
+     "x": 280.1,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "blocks": [
+    {
+     "text": "Friends",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-LARGE-LEFT",
+     "top": 415.7,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "12",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "blocks": [
+    {
+     "text": "Work",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-SMALL-RIGHT",
+     "top": 432.5,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "13",
+     "top": 28.8,
+     "x": 279.3,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "blocks": [
+    {
+     "text": "Parenting",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-LARGE-LEFT",
+     "top": 415.7,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "14",
+     "top": 28.8,
+     "x": 279.3,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "blocks": [
+    {
+     "text": "Age",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-LARGE-RIGHT",
+     "top": 358.0,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "15",
+     "top": 28.8,
+     "x": 279.5,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "blocks": [
+    {
+     "text": "Spirituality",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-LARGE-LEFT",
+     "top": 415.7,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "16",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "blocks": [
+    {
+     "text": "Relationships",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-LARGE-LEFT",
+     "top": 415.7,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "17",
+     "top": 28.8,
+     "x": 279.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "blocks": [
+    {
+     "text": "Legacy",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-SMALL-RIGHT",
+     "top": 432.5,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "18",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "blocks": [
+    {
+     "text": "Happiness",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-MODERATE-MIDDLE",
+     "top": 415.7,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "19",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "blocks": [
+    {
+     "text": "Motivation",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "On the Axis of Symmetry MIDDLE",
+     "top": 441.5,
+     "x": 404.4,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 278.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "20",
+     "top": 28.8,
+     "x": 278.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "blocks": [
+    {
+     "text": "Habits",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-LARGE-MIDDLE",
+     "top": 369.4,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "21",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "blocks": [
+    {
+     "text": "Socializing",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "POSITIVE-MODERATE-MIDDLE",
+     "top": 415.7,
+     "x": 414.0,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 278.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "22",
+     "top": 28.8,
+     "x": 278.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "blocks": [
+    {
+     "text": "Success",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "NEGATIVE-SMALL-RIGHT",
+     "top": 415.7,
+     "x": 412.2,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 278.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "23",
+     "top": 28.8,
+     "x": 278.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "blocks": []
+  }
+ ]
+}

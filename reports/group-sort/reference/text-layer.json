@@ -1,0 +1,323 @@
+{
+ "source": "TraitEI - Group Sort Report[SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "Admin Test",
+     "top": 462.6,
+     "x": 262.1,
+     "font": "Inter-ThinBETA",
+     "size": 12.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "2",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Introduction to Your Group Sort Report",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Thank you for choosing an LPL Ltd. product. This Group-Sort report is designed optimally to allocate a large pool of participants into smaller groups. If your goal is to select the single best subgroup from a larger pool of participants, we recommend the TEIQue Team-Selection report.",
+     "top": 640.4,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "The Group-Sort report utilizes the “Potential for Emotional Conflict” index from our standard Team Trait EI reports. This index is expressed as a percentage ranging from 1% to 100%, with higher percentages indicating an increased likelihood of emotional conflicts.",
+     "top": 594.1,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "For this application, we calculate the index across all possible team combinations (“n choose k”) based on your specifications. Our process minimizes the sum of the index values, ensuring the best possible combination of group compositions for overall emotional harmony.",
+     "top": 547.3,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Example areas of application for this TEIQue report include:",
+     "top": 501.0,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "• Assessment • Brainstorming • Development • Innovation • Networking • Performance • Team-building • Training",
+     "top": 471.6,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Thank you again for your trust in LPL Ltd. We look forward to supporting your organization’s growth and success.",
+     "top": 356.2,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Sincerely, Konstantinos V. Petrides",
+     "top": 320.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "3",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "Dataset Overview",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "This section provides an overview of the key statistics derived from the optimal group allocations, highlighting the effectiveness of the allocation process.",
+     "top": 455.4,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "4",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "Optimal Group Compositions",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "This section presents the optimal allocation of 7 participants into 3 groups to minimize the Potential for Emotional Conflict index. The table below shows the group assignments along with their respective index values",
+     "top": 688.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "5",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "Team 1 Overview",
+     "top": 667.4,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "6",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "Team 2 Overview",
+     "top": 667.4,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "7",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "Team 3 Overview",
+     "top": 667.4,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "8",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": [
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  }
+ ]
+}

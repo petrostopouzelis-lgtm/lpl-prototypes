@@ -1,0 +1,420 @@
+{
+ "source": "TraitEI - Team Report[SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "Admin Test",
+     "top": 523.3,
+     "x": 262.1,
+     "font": "Inter-ThinBETA",
+     "size": 12.8
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "2",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Introduction to Your Trait Emotional Intelligence Team Report™",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Thank you for choosing an LPL Ltd. product. Our team trait emotional intelligence (team trait EI) reports leverage research in group dynamics to enhance team processes and outcomes. Currently available for teams ranging from 3 to 20 members, these reports present four distinct indices detailing a team’s emotional cohesiveness. Each index is thoroughly explained in its respective section.",
+     "top": 651.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Cohesiveness is key for optimal team performance, functionality, and effectiveness. The emotional attributes and diversity of team members fundamentally influence these aspects. Those who have observed issues such as team conflicts or lacklustre performance understand the profound influence of emotions, whether it’s erecting motivational barriers or inciting personality clashes.",
+     "top": 582.1,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Certainly, the cohesiveness of a team is influenced by a multitude of factors beyond the emotional makeup of its members. From resources available to organizational culture, innumerable factors can undermine or promote team function. It is also the case that greater cohesiveness does not automatically equate to better performance. Nevertheless, emotional compatibility remains a pivotal factor that organizations can influence more readily than others. It would be prudent, therefore, for organizations to start focusing on one of the few parameters that they have control over. While we anticipate most users will apply these reports in business environments, they’re versatile enough for any team context, such as kitchen brigades, film crews, or surgical teams. Use them in any setting to refine team selection, placement strategies, and to boost team cohesion, efficiency, and performance.",
+     "top": 512.4,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Thank you again for your trust in LPL Ltd., and we look forward to contributing to your team’s growth and success.",
+     "top": 385.1,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Sincerely,",
+     "top": 326.2,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Konstantinos V. Petrides",
+     "top": 302.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "3",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "Team Emotional Elevation 0%",
+     "top": 202.4,
+     "x": 114.2,
+     "font": "Inter-LightBETA",
+     "size": 12.0
+    },
+    {
+     "text": "Top 5%ers 96%",
+     "top": 176.0,
+     "x": 206.2,
+     "font": "Inter-LightBETA",
+     "size": 12.0
+    },
+    {
+     "text": "Team Emotional Heterogeneity 100%",
+     "top": 149.5,
+     "x": 77.5,
+     "font": "Inter-LightBETA",
+     "size": 12.0
+    },
+    {
+     "text": "Potential for Emotional Conflict 100%",
+     "top": 123.1,
+     "x": 74.4,
+     "font": "Inter-LightBETA",
+     "size": 12.0
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "4",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "Team Emotional Elevation",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Low",
+     "top": 671.7,
+     "x": 224.9,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "High",
+     "top": 653.3,
+     "x": 98.0,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "0%",
+     "top": 594.1,
+     "x": 147.1,
+     "font": "Inter-SemiBold",
+     "size": 30.3
+    },
+    {
+     "text": "Average",
+     "top": 503.3,
+     "x": 146.5,
+     "font": "Inter-LightBETA",
+     "size": 11.5
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "5",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "Top 5%ers",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Low",
+     "top": 671.7,
+     "x": 224.9,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "High",
+     "top": 653.3,
+     "x": 98.0,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "96%",
+     "top": 594.1,
+     "x": 137.2,
+     "font": "Inter-SemiBold",
+     "size": 30.3
+    },
+    {
+     "text": "Average",
+     "top": 503.3,
+     "x": 146.5,
+     "font": "Inter-LightBETA",
+     "size": 11.5
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "6",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "Team Emotional Heterogeneity",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Low",
+     "top": 671.7,
+     "x": 462.8,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "High",
+     "top": 653.3,
+     "x": 336.0,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "100%",
+     "top": 594.1,
+     "x": 367.0,
+     "font": "Inter-SemiBold",
+     "size": 30.3
+    },
+    {
+     "text": "Average",
+     "top": 503.3,
+     "x": 384.4,
+     "font": "Inter-LightBETA",
+     "size": 11.5
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "7",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "Potential for Emotional Conflict",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Low",
+     "top": 671.7,
+     "x": 462.8,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "High",
+     "top": 653.3,
+     "x": 336.0,
+     "font": "Inter-LightBETA",
+     "size": 8.2
+    },
+    {
+     "text": "100%",
+     "top": 594.1,
+     "x": 367.0,
+     "font": "Inter-SemiBold",
+     "size": 30.3
+    },
+    {
+     "text": "Average",
+     "top": 503.3,
+     "x": 384.4,
+     "font": "Inter-LightBETA",
+     "size": 11.5
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "8",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 6.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": []
+  }
+ ]
+}
