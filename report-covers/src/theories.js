@@ -6,8 +6,8 @@
 // independent facets magenta, global red.
 //
 // Scan-In domain colours come from the LPL - Reports Figma file (see below).
-// TSIQue has NO colour mapping yet: its choices are proposals from the same palette,
-// marked `proposed: true`.
+// TSIQue: structure and colours from LPL's 2025 TSIQue sample report (its summary graph and wheel): Social acting
+// yellow, Social cognizing orange, Social relating blue (2026-12-13; before, proposals in purple, orange and green).
 // Change them here only; everything else reads from this file.
 (function (root) {
   const C = {
@@ -37,14 +37,14 @@
       independent: { name: 'Independent facets', color: C.magenta, facets: ['Adaptability', 'Self-motivation'] },
     },
     tsique: {
-      id: 'tsique', label: 'TSIQue', wordmark: ['TSIQ', 'ue'], proposed: true,
+      id: 'tsique', label: 'TSIQue', wordmark: ['TSIQ', 'ue'],
       global: { name: 'Global trait SI', color: C.red },
       factors: [
-        { id: 'social_cognizing', name: 'Social cognizing', color: C.purple,
+        { id: 'social_acting', name: 'Social acting', color: C.yellow,
+          facets: ['Communicative confidence', 'Networking', 'Negotiating', 'Social confidence', 'Managing others'] },
+        { id: 'social_cognizing', name: 'Social cognizing', color: C.orange,
           facets: ['Understanding others', 'Social prediction', 'Perspective taking', 'Social attention'] },
-        { id: 'social_acting', name: 'Social acting', color: C.orange,
-          facets: ['Social confidence', 'Communicative confidence', 'Managing others', 'Networking'] },
-        { id: 'social_relating', name: 'Social relating', color: C.green,
+        { id: 'social_relating', name: 'Social relating', color: C.blue,
           facets: ['Teamwork', 'Social adaptability', 'Social interest', 'Social relationships'] },
       ],
     },

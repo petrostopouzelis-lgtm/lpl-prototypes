@@ -23,7 +23,7 @@
     return out.join('');
   };
   // "TEIQue" is set with an orange "ue" wherever it appears in a title (Figma)
-  const brand = t => esc(t).replace(/TEIQue/g, 'TEIQ<i>ue</i>');
+  const brand = t => esc(t).replace(/T([ES])IQue/g, 'T$1IQ<i>ue</i>');   // TEIQue and TSIQue
   const FILLER = 'This paragraph stands in for text that has not been written yet, so that the page shows a realistic amount of copy and the layout can be judged. It will be replaced by the approved wording for this score.';
 
   // The structure diagram: the 15-4-1 tree (sample page 4, Figma 238:1481).
@@ -59,10 +59,12 @@
   // lib.versions[version]; the page design is the same.
   // A Short Form data file has five scores only (global and the factors), so it cannot fill a Full Form version:
   // it is then made as its own version.
+  // Likewise a version is only made from a data file that has all its scores (a TSIQue file makes the TSIQue).
+  F.needs = V => { const M = T.MODELS[V.model || 'teique'], ids = ['global'].concat(M.GROUPS.filter(g => g.scored).map(g => g.id));
+    return V.template === 'short' ? ids : ids.concat(M.GROUPS.flatMap(g => g.facets)); };
   F.versionOf = (data, lib, want) => {
-    const hasFacets = !!(data && data.self && data.self.happiness != null);
-    const fits = x => x && lib.versions[x] && (hasFacets || lib.versions[x].template === 'short');
-    return [want, data && data.report && data.report.version].find(fits) || (hasFacets ? 'personal' : 'sf_personal');
+    const self = (data && data.self) || {}, fits = x => x && lib.versions[x] && F.needs(lib.versions[x]).every(id => self[id] != null);
+    return [want, data && data.report && data.report.version].concat(Object.keys(lib.versions)).find(fits) || 'personal';
   };
   // opt.assets: where the 360's back cover and logo images are, seen from the page (the Report Hub sits next
   // to them); opt.covers: where the design system's report covers are; opt.fill and opt.watermark as in the 360
@@ -88,10 +90,14 @@
       <div class="cv-cr" style="left:${r.cx}pt;top:${f(crTop)}pt;font-size:${crSize}pt;color:${r.color}">${esc(copyright)}</div>`;
   };
   // the cover generator's title line for a version: "TEIQue Personal Report • Full Form"
-  F.coverTitles = (data, lib, version) => { const V = lib.versions[F.versionOf(data, lib, version)]; return { reportTitle: V.cover, subtitle: V.form || 'Full Form' }; };
+  // (it also sets the charts' structure, T.useModel, for the cover generator's facet names)
+  F.coverTitles = (data, lib, version) => { const V = lib.versions[F.versionOf(data, lib, version)]; T.useModel(V.model || 'teique');
+    // the generator sets the instrument's name itself ("TEIQue" / "TSIQue"), so a title that starts with it loses it
+    return { reportTitle: V.cover.replace(/^T[ES]IQue\s+/, ''), subtitle: V.form || 'Full Form', theory: V.model || 'teique' }; };
   F.build = (data, lib, opt = {}) => {
     const ASSETS = opt.assets || '../teique-360/assets/', COVERS = opt.covers || F.covers;
     const ver = F.versionOf(data, lib, opt.version), V = lib.versions[ver], pg = V.pages, SC = V.scales, heads = lib.card_headings || [];
+    T.useModel(V.model || 'teique');   // TEIQue, or another instrument's structure (TSIQue)
     const fill = opt.fill || 'typical', st = data.settings || {};
     const year = String(data.report.date || '').slice(0, 4) || new Date().getFullYear();
     // the charts read a "view" of the scores; the Full Form has one score per scale, the person's own
@@ -162,7 +168,7 @@
     }
     T.GROUPS.forEach(g => {
       if (g.scored) {
-        add(g.id, SC[g.id].title, g.text, scalePage(g.id));
+        add(g.id, SC[g.id].title, g.text, scalePage(g.id), ct.factors ? { tocTitle: ct.factors[g.id] } : {});
         g.facets.forEach(f => add(f, SC[f].title, g.text, scalePage(f), { parent: g.id }));
       } else {
         // the independent facets have no factor page: their first facet opens the entry
@@ -183,7 +189,7 @@
       return {
       sections,
       version: ver,
-      meta: { product: `TEIQ<i>ue</i> ${esc(V.header)}`, name: data.subject.name, date: data.report.date, copyright: fmt(lib.footer.copyright, { year }),
+      meta: { product: `${brand(V.brand || 'TEIQue')} ${esc(V.header)}`, name: data.subject.name, date: data.report.date, copyright: fmt(lib.footer.copyright, { year }),
         logo: ASSETS + 'logo-monogram.png', tocSubNumbers: false,
         watermark: !!st.watermark || opt.watermark, watermarkText: 'London Psychometric Laboratory Sample' }
       };

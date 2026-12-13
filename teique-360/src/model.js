@@ -38,6 +38,47 @@
     self_motivation: { name: 'Self-Motivation', lines: ['Self-', 'Motivation'] }
   };
   T.FACET_ORDER = T.GROUPS.flatMap(g => g.facets);
+
+  // Other instruments drawn by the same charts. T.useModel(id) swaps the structure the charts read (T.GLOBAL,
+  // T.GROUPS, T.FACETS, T.FACET_ORDER) for the next report; a page shows one report at a time.
+  // TSIQue: structure and names from the 2025 TSIQue-FF sample (factor pages and facet titles); colours from its
+  // summary graph and wheel (Social acting yellow, Social cognizing orange, Social relating blue).
+  T.MODELS = {
+    teique: { GLOBAL: T.GLOBAL, GROUPS: T.GROUPS, FACETS: T.FACETS },
+    tsique: {
+      GLOBAL: { id: 'global', name: 'Global Score', fill: '#EC1C24', light: '#F26065', text: '#EC1C24' },
+      GROUPS: [
+        { id: 'social_acting', name: 'Social Acting', scored: true, fill: '#EBBB3D', light: '#F1CF77', text: '#EBBB3D',
+          facets: ['communicative_confidence', 'networking', 'negotiating', 'social_confidence', 'managing_others'] },
+        { id: 'social_cognizing', name: 'Social Cognizing', scored: true, fill: '#F3792A', light: '#EBA97C', text: '#E47C2D',
+          facets: ['understanding_others', 'social_prediction', 'perspective_taking', 'social_attention'] },
+        { id: 'social_relating', name: 'Social Relating', scored: true, fill: '#259DD5', light: '#66BAE2', text: '#259DD5',
+          facets: ['teamwork', 'social_adaptability', 'social_interest', 'social_relationships'] },
+      ],
+      FACETS: {
+        communicative_confidence: { name: 'Communicative Confidence', lines: ['Communicative', 'Confidence'] },
+        networking: { name: 'Networking' },
+        negotiating: { name: 'Negotiating' },
+        social_confidence: { name: 'Social Confidence', lines: ['Social', 'Confidence'] },
+        managing_others: { name: 'Managing Others', lines: ['Managing', 'Others'] },
+        understanding_others: { name: 'Understanding Others', lines: ['Understanding', 'Others'] },
+        social_prediction: { name: 'Social Prediction', lines: ['Social', 'Prediction'] },
+        perspective_taking: { name: 'Perspective Taking', lines: ['Perspective', 'Taking'] },
+        social_attention: { name: 'Social Attention', lines: ['Social', 'Attention'] },
+        teamwork: { name: 'Teamwork' },
+        social_adaptability: { name: 'Social Adaptability', lines: ['Social', 'Adaptability'] },
+        social_interest: { name: 'Social Interest', lines: ['Social', 'Interest'] },
+        social_relationships: { name: 'Social Relationships', lines: ['Social', 'Relationships'] },
+      },
+    },
+  };
+  T.model = 'teique';
+  T.useModel = id => {
+    const M = T.MODELS[id] || T.MODELS.teique;
+    T.model = T.MODELS[id] ? id : 'teique';
+    T.GLOBAL = M.GLOBAL; T.GROUPS = M.GROUPS; T.FACETS = M.FACETS; T.FACET_ORDER = M.GROUPS.flatMap(g => g.facets);
+    return T;
+  };
   T.groupOf = id => T.GROUPS.find(g => g.id === id || g.facets.includes(id)) || T.GLOBAL;
   T.nameOf = id => (T.FACETS[id] || T.GROUPS.find(g => g.id === id) || T.GLOBAL).name;
 

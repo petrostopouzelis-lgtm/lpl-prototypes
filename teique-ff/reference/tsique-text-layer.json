@@ -1,0 +1,1334 @@
+{
+ "source": "TSIQue-FF Personal_Counselling Report [SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "TSIQue",
+     "top": 344.5,
+     "x": 226.0,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "Report",
+     "top": 344.5,
+     "x": 305.6,
+     "font": "Inter-ExtraLightBETA",
+     "size": 19.8
+    },
+    {
+     "text": "Lin Mei",
+     "top": 327.9,
+     "x": 275.5,
+     "font": "Inter-ThinBETA",
+     "size": 12.2
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "2",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Introduction to Your TSIQue Report",
+     "top": 721.3,
+     "x": 123.2,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "This is your report on the Trait Social Intelligence Questionnaire (TSIQue – pronounced TSQ), which can be used as a guide to optimizing your social skills and interpersonal relationships. The report covers essential pointers concerning interpretation, followed by a detailed analysis of your scores. The TSIQue is based on the theory of trait social intelligence developed by Professor K. V. Petrides.",
+     "top": 684.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Trait social intelligence theory, and the TSIQue as its assessment tool, provide comprehensive coverage of the interpersonal aspects of personality – how we relate to other people, how we stand out as individuals amongst them, and how we function in the myriad of social contexts we encounter in daily life. The reports cover the gamut of these aspects with an emphasis on work settings.",
+     "top": 607.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "While trait emotional intelligence covers mainly the intrapersonal aspects of personality (relationship with own self; intra- meaning within), trait social intelligence covers mainly its interpersonal aspects (relationships with others; inter- meaning between). Ultimately, the intrapersonal and interpersonal aspects of intelligence are intertwined and inseparable, yet differentially manifested in our everyday experience hence the need for two different constructs (trait EI and trait SI) with dedicated assessment inventories (TEIQue and TSIQue) to do full justice to them.",
+     "top": 530.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "The collection of interpersonal traits encompassed by the TSIQue has been shown to affect all aspects of personal and social relationships, from the rather basic like Understanding and Communicating, to the rather complex like Negotiating and Networking, and the rather intuitive like Perspective taking and Social prediction. These detailed reports can only go a limited way towards highlighting the multifaceted influence of trait social intelligence in our life. Their main aim is to help you build the awareness that is required in order to recognize and manage the strengths, limitations, opportunities and challenges that accompany your personality profile as it currently stands.",
+     "top": 441.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Scores on the TSIQue are relatively stable over time, however life and work events can have an impact on them. As with most psychometric assessments, scores can fluctuate and should be interpreted within the context of events and stresses in your life at the time of completing the assessment. Analysis and interpretation of this report should be done in collaboration with an established practitioner who has a thorough understanding of trait social intelligence theory. Attempting to understand and interpret this report on your own may minimize its potential benefits.",
+     "top": 342.8,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "3",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "Structure of the TSIQue",
+     "top": 721.3,
+     "x": 179.9,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "Figure below shows the hierarchical structure of the TSIQue, comprising 13 specific facets at the bottom, three broader factors at the intermediate level, and Global Trait SI at the apex. The TSIQue yields scores on all 17 of these domains (13 facets + 3 factors + Global Trait SI).",
+     "top": 684.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Scores",
+     "top": 407.9,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "4",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "Uses of the TSIQue report",
+     "top": 721.3,
+     "x": 168.0,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The TSIQue report can be used in all life domains in which emotions are relevant. Our research has demonstrated that this includes most areas of life experience. Examples are provided below, but it should be borne in mind that the list is indicative, rather than exhaustive:",
+     "top": 684.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "5",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "“Your perceptions create your reality and your self-perceptions create yourself.”",
+     "top": 177.2,
+     "x": 88.6,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "Konstantinos V. Petrides",
+     "top": 142.4,
+     "x": 234.2,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "6",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "7",
+     "top": 69.3,
+     "x": 282.7,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "Global Score",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The global trait social intelligence score provides a snapshot of your general social functioning.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "It reflects the common core of your perceptions in the areas of Social Acting, Social Cognizing, and Social Relating. According to trait social intelligence theory, these perceptions are vital because they have a creative influence in our life, in the specific sense that they contribute directly to the reality we are experiencing. Changing our perceptions directly contributes to changing our reality.",
+     "top": 655.6,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "8",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": [
+    {
+     "text": "Social acting Factor",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social Acting factor of the TSIQue comprises the most facets (five): Communicative anxiety, Networking, Negotiating, Social confidence, and Managing others. The common core between these facets concerns socially intelligent action.",
+     "top": 701.9,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "9",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "blocks": [
+    {
+     "text": "Communicative confidence",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Communicative confidence facet in the TSIQue concerns sharing ideas, influencing, and persuading others across different contexts and through a range of media.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Outstanding communicators, likely solid persuaders, social influencers.",
+     "top": 631.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Builds trust, helps express self and ideas, convey vision and motivate.",
+     "top": 587.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May talk too much, could give away sensitive information, domineering or pompous style.",
+     "top": 542.6,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 497.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "10",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "blocks": [
+    {
+     "text": "Networking",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Networking facet in the TSIQue concerns instrumental and purposeful socializing; connecting with others in a variety of contexts and through a diversity of means.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Excellent social skills, instrumental socialising, large networks.",
+     "top": 631.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Accelerates business and expands markets, creates and sustains support groups, brings information and opportunities.",
+     "top": 587.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: Can harm productivity, if it becomes an end in itself, compromise allegiances, veer into gossip or idle socialisation.",
+     "top": 531.2,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 475.8,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 281.0,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "11",
+     "top": 69.3,
+     "x": 281.0,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "blocks": [
+    {
+     "text": "Negotating",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Negotiating facet in the TSIQue concerns making deals, bargaining with others, settling disputes and haggling not only in the specific context of work, but in everyday life, more generally.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Good at negotiating, making deals, bargaining with others, settling disputes.",
+     "top": 631.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Can contribute to business success, potential to contribute to better and more lasting associations, helps conflict resolution.",
+     "top": 587.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: Seeing deals where none are there, entering into bad deals, potential time-wasting, emphasis on transactional relationships.",
+     "top": 531.2,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 475.8,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "12",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "blocks": [
+    {
+     "text": "Social confidence",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social confidence facet in the TSIQue lies very much at the heart of trait social intelligence concerning, as it does, our perceptions about our social skills.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Great social skills, able to connect with people from all walks of life, good at adapting to different social contexts.",
+     "top": 631.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: In good position to influence, conducive to networking and meeting new people, social confidence breeds self-confidence (and vice-versa – virtuous cycle).",
+     "top": 576.3,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May have difficulty working in isolation, seen as a self-promoter, excessive extraversion.",
+     "top": 520.3,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 475.8,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "13",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "blocks": [
+    {
+     "text": "Managing others",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Managing others facet in the TSIQue is about our willingness to get actively involved in the lives of others whether superficially or personally.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Good at influencing and persuading others, willing to get involved with them and their challenges.",
+     "top": 643.6,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Leadership and management, motivating others, conflict resolution.",
+     "top": 599.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May veer into manipulation, can appear overbearing, nosy, or controlling.",
+     "top": 554.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 509.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "14",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "blocks": [
+    {
+     "text": "Social cognizing",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social Cognizing factor of the TSIQue comprises four facets: Understanding others, Social prediction, Perspective-taking, and Social attention. The common core between these facets concerns socially intelligent thinking.",
+     "top": 701.9,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "15",
+     "top": 69.3,
+     "x": 280.4,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "blocks": [
+    {
+     "text": "Understanding others",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Understanding others facet in the TSIQue is about feeling able to “read” other people, which is perfected in the understanding of the self.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Able to \"\"read\"\" other people, good (perhaps intuitive) understanding of body language, able to \"\"read\"\" situations.",
+     "top": 643.6,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Aids communication, helps to connect with others, excellent for investigative work, opens new perspectives in you (\"\"vicarious learning\"\").",
+     "top": 599.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May lead to presumptions, can cause misunderstandings, may lead to actions based on wrong information",
+     "top": 555.2,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 499.2,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "16",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "blocks": [
+    {
+     "text": "Social prediction",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social prediction facet in the TSIQue is about feeling able to predict and anticipate other people’s actions and reactions to events.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Can predict other people's actions, anticipate their moods, expect their reactions.",
+     "top": 643.6,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Helpful in leadership, good for avoiding arguments and maintaining relationships, useful in driving and delivering change.",
+     "top": 610.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: Can lead to presumptions and, in turn, to blunders and embarrassments, may veer into Machiavellianism and manipulation of others.",
+     "top": 566.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "17",
+     "top": 69.3,
+     "x": 280.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "blocks": [
+    {
+     "text": "Perspective taking",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Perspective taking facet in the TSIQue concerns the willingness to see things from someone else’s perspective, to appreciate their feelings, and to adopt an inclusive understanding of situations and problems.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Can see things from another person’s viewpoint, has more inclusive understanding of situations and problems, can judge and appreciate other people’s feelings and moods.",
+     "top": 619.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Useful in negotiations, mediation and conflict resolution as well as in sales and marketing, advantage for giving feedback.",
+     "top": 564.9,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May lead to preoccupation with others’ feelings and perspectives, interfere with leadership, distort self-perceptions (by filtering them through others’ perceptions of us).",
+     "top": 520.3,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "18",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "blocks": [
+    {
+     "text": "Social Attention",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social attention facet in the TSIQue is ultimately about our willingness to take notice of other people and their circumstances.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Excellent listening skills, focused and patient, good memory for social details and information.",
+     "top": 643.6,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Communicates respect, boosts likeability, discovers useful information.",
+     "top": 610.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May become engrossed in other people's actions, social attention may come at the expense of inner attention and self-awareness.",
+     "top": 576.8,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "19",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "blocks": [
+    {
+     "text": "Social relating",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social Relating factor of the TSIQue comprises four facets: Teamwork, Social adaptability, Social interest, and Social relationships. The common core between these facets concerns connecting and co-existing with others.",
+     "top": 701.9,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "20",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "blocks": [
+    {
+     "text": "Teamwork/cooperation",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Teamwork facet in the TSIQue concerns the tendency to cooperate with others; a preference for collaboration over competition.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Prefer working in teams, outstanding collaborators, dislike competition and conflict.",
+     "top": 643.6,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Shared workloads, can get work done faster, limits risky, eccentric, or deviant decision-making.",
+     "top": 610.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: Possibly dependent on others, low initiative or appetite for leadership, conformity.",
+     "top": 576.8,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 543.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "21",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "blocks": [
+    {
+     "text": "Social adaptability",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social adaptability facet in the TSIQue concerns the willingness to be flexible in our social relationships, to understand the commonalities of human nature and partake in different cultures and value systems.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Able to blend in, socially flexible, perceives the commonalities of human nature, interested in different traditions and value systems.",
+     "top": 619.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Major advantage for cross-cultural work and collaborations, able to work internationally, ideal for management positions in multinational corporations",
+     "top": 575.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May be seen by others as a slick outsider, may be seen as \"\"floating\"\", unattached or uncommitted, may try too hard to connect with others",
+     "top": 531.2,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 487.2,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "22",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "blocks": [
+    {
+     "text": "Social interest",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social interest facet in the TSIQue is about the extent to which we are interested and concerned about others, individually, but also as communities and a society as a whole.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Are sympathetic to other people, interested in – perhaps even committed to – social causes, tender-hearted and compassionate.",
+     "top": 631.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Major help to others, contributes to the improvement of society, likeable.",
+     "top": 587.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May become too preoccupied with other people's problems and predicaments, could find it hard to take tough decisions, may become lost in intractable social issues.",
+     "top": 554.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 499.2,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "23",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "blocks": [
+    {
+     "text": "Social relationships",
+     "top": 732.7,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Social relationships facet in the TSIQue is quite broad, spanning the range from personal to professional relationships and from acquaintances to friendships.",
+     "top": 701.3,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "High scores: Able to build lasting relationships, likely empathetic and sympathetic, trusting",
+     "top": 631.7,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Advantages: Good for teamwork and making connections, may be first to come to new information, solid support networks.",
+     "top": 598.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Caveats: May prioritise relationships and friendships over objectives, may be too easy-going, could turn into agony aunt.",
+     "top": 554.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Low scores: The opposite.",
+     "top": 510.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "24",
+     "top": 69.3,
+     "x": 279.6,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 279.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "25",
+     "top": 69.3,
+     "x": 279.7,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  }
+ ]
+}

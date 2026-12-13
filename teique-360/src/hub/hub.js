@@ -83,10 +83,10 @@
     const errors = [], warnings = [];
     if (!d || typeof d !== 'object' || Array.isArray(d)) return { errors: ['The file does not hold a report: expected an object with <b>subject</b>, <b>report</b> and <b>self</b>.'], warnings };
     const rep = checkCommon(d, errors, warnings), FFLIB = window.TEIQ_FF_TEXT || { versions: {} };
-    const short = rep.form === 'TEIQue-SF';   // five scores: made as a short form version
-    if (rep.form && rep.form !== 'TEIQue-FF' && !short) warnings.push(`<b>report.form</b> is "${esc(String(rep.form))}"; this report is the full form (TEIQue-FF) or the short form (TEIQue-SF).`);
+    const short = rep.form === 'TEIQue-SF', tsique = rep.form === 'TSIQue';   // five TEIQue scores, or the TSIQue's 17
+    if (rep.form && !['TEIQue-FF', 'TEIQue-SF', 'TSIQue'].includes(rep.form)) warnings.push(`<b>report.form</b> is "${esc(String(rep.form))}"; this report makes the TEIQue full form (TEIQue-FF), short form (TEIQue-SF) and the TSIQue.`);
     if (!FFLIB.versions[rep.version]) warnings.push(`<b>report.version</b> is ${rep.version ? `"${esc(String(rep.version))}"` : 'missing'}; built so far: ${Object.keys(FFLIB.versions).join(', ')}. The version picked under Report is made.`);
-    scoresCheck(errors, warnings, short ? SHORT_SCALES : ALL_SCALES)(d.self, 'self');
+    scoresCheck(errors, warnings, tsique ? T.ff.needs(FFLIB.versions.tsique) : short ? SHORT_SCALES : ALL_SCALES)(d.self, 'self');
     if (d.others || d.groups) warnings.push('This file has rater scores (<b>others</b>, <b>groups</b>); the Full Form report uses the person\'s own scores only.');
     return { errors, warnings };
   }

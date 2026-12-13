@@ -40,8 +40,8 @@
   })().catch(e => { loading = null; throw e; }));
 
   // the generator names facets in sentence case ("Self-esteem"); ours are ids ("self_esteem")
-  const facetsOf = scores => {
-    const L = root.LPLCovers.THEORIES.teique, out = {};
+  const facetsOf = (scores, theory) => {
+    const L = root.LPLCovers.THEORIES[theory] || root.LPLCovers.THEORIES.teique, out = {};
     const all = L.factors.flatMap(f => f.facets).concat(L.independent ? L.independent.facets : []);
     T.FACET_ORDER.forEach(id => {
       const name = all.find(n => n.toLowerCase() === T.nameOf(id).toLowerCase());
@@ -59,8 +59,9 @@
     const L = root.LPLCovers;
     await L.ready();
     const scores = opt.scores || data.self;
-    const d = { theory: 'teique', type: 'individual', name: data.subject.name, date: dmy(data.report.date),
-      reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [{ name: data.subject.name, facets: facetsOf(scores), factors: factorsOf(scores) }] };
+    const theory = opt.theory || 'teique';   // tsique: the cover generator's TSIQue structure
+    const d = { theory, type: 'individual', name: data.subject.name, date: dmy(data.report.date),
+      reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [{ name: data.subject.name, facets: facetsOf(scores, theory), factors: factorsOf(scores) }] };
     const o = { shape: 'contours', guide: true, layout: opt.layout || 'pill', scale: opt.scale || 300 / 72 };
     const key = JSON.stringify([d, o]);
     if (cache.has(key)) return cache.get(key);

@@ -2,3 +2,4 @@
 out/*
 !out/sample-ff*.pdf
 !out/sample-sf*.pdf
+!out/sample-tsique.pdf

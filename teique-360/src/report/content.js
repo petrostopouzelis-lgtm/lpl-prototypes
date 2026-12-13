@@ -17,6 +17,8 @@
   const FILLER = 'This paragraph stands in for text that has not been written yet, so that the page shows a realistic amount of copy and the layout can be judged. It will be replaced by the approved wording for this score.';
 
   R.build = (data, lib, opt = {}) => {
+
+    T.useModel && T.useModel('teique');   // the 360 is TEIQue (a page may have drawn another instrument before)
     // opt.chartWidths { summary, gap (or wide for both), strip }: wider drawings of the bar charts for a wide screen (web view); the PDF uses the defaults
     const cw = opt.chartWidths || {};
     const v = T.view(data, opt.view), pg = lib.pages, fill = opt.fill || 'typical', st = data.settings || {};

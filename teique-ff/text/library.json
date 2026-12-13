@@ -2524,6 +2524,280 @@
           "source": "sample page 12; interpretation for a score of 12 (low band)"
         }
       }
+    },
+    "tsique": {
+      "name": "TSIQue",
+      "cover": "TSIQue Report",
+      "header": "Report",
+      "cover_image": "personal.png",
+      "source": "TSIQue-FF Personal_Counselling Report [SAMPLE].pdf",
+      "form": "Full Form",
+      "model": "tsique",
+      "brand": "TSIQue",
+      "pages": {
+        "intro": {
+          "title": "Introduction to Your TSIQue Report",
+          "paragraphs": [
+            "This is your report on the Trait Social Intelligence Questionnaire (TSIQue – pronounced TSQ), which can be used as a guide to optimizing your social skills and interpersonal relationships. The report covers essential pointers concerning interpretation, followed by a detailed analysis of your scores. The TSIQue is based on the theory of trait social intelligence developed by Professor K. V. Petrides.",
+            "Trait social intelligence theory, and the TSIQue as its assessment tool, provide comprehensive coverage of the interpersonal aspects of personality – how we relate to other people, how we stand out as individuals amongst them, and how we function in the myriad of social contexts we encounter in daily life. The reports cover the gamut of these aspects with an emphasis on work settings.",
+            "While trait emotional intelligence covers mainly the intrapersonal aspects of personality (relationship with own self; intra- meaning within), trait social intelligence covers mainly its interpersonal aspects (relationships with others; inter- meaning between). Ultimately, the intrapersonal and interpersonal aspects of intelligence are intertwined and inseparable, yet differentially manifested in our everyday experience hence the need for two different constructs (trait EI and trait SI) with dedicated assessment inventories (TEIQue and TSIQue) to do full justice to them.",
+            "The collection of interpersonal traits encompassed by the TSIQue has been shown to affect all aspects of personal and social relationships, from the rather basic like Understanding and Communicating, to the rather complex like Negotiating and Networking, and the rather intuitive like Perspective taking and Social prediction. These detailed reports can only go a limited way towards highlighting the multifaceted influence of trait social intelligence in our life. Their main aim is to help you build the awareness that is required in order to recognize and manage the strengths, limitations, opportunities and challenges that accompany your personality profile as it currently stands.",
+            "Scores on the TSIQue are relatively stable over time, however life and work events can have an impact on them. As with most psychometric assessments, scores can fluctuate and should be interpreted within the context of events and stresses in your life at the time of completing the assessment. Analysis and interpretation of this report should be done in collaboration with an established practitioner who has a thorough understanding of trait social intelligence theory. Attempting to understand and interpret this report on your own may minimize its potential benefits."
+          ]
+        },
+        "structure": {
+          "title": "Structure of the TSIQue",
+          "paragraph": "Figure below shows the hierarchical structure of the TSIQue, comprising 13 specific facets at the bottom, three broader factors at the intermediate level, and Global Trait SI at the apex. The TSIQue yields scores on all 17 of these domains (13 facets + 3 factors + Global Trait SI).",
+          "diagram_top": "Trait Social Intelligence",
+          "scores_title": "Scores",
+          "scores": [
+            "Your scores are presented as percentiles, showing your position with reference to other people in the comparison norms. A particular score is indicative of how you responded. In comparison to others, who also completed the questionnaire. Percentile scores are banded in three tiers for ease of interpretation:",
+            "The use of the terms “Below Average”, “Average” and “Above Average” does not imply that high scores are good or desirable and low scores are bad or undesirable. On a related note, there are no right or wrong answers in the TSIQue. Below average, average and above average scores all have positive as well as negative implications. If, as Jean Paul Sartre opined, hell is other people, then so is heaven and it would be needlessly difficult, without access to, understanding of, and action based on your TSIQue profile to move consciously out of the former and into the latter. The Trait Social Intelligence Questionnaire was developed by K.V. Petrides, PhD at the London Psychometric Laboratory. For more information and scientific outputs, visit www.psychometriclab.com and the related Social Media.",
+            "Sincerely,",
+            "Konstantinos V. Petrides"
+          ]
+        },
+        "uses": {
+          "title": "Uses of the TSIQue report",
+          "paragraph": "The TSIQue report can be used in all life domains in which emotions are relevant. Our research has demonstrated that this includes most areas of life experience. Examples are provided below, but it should be borne in mind that the list is indicative, rather than exhaustive:",
+          "items": [
+            "Selection and Recruitment",
+            "Academic Counselling and Performance",
+            "Career Counselling and Development",
+            "Communication skills",
+            "Teamwork",
+            "Life Coaching",
+            "Benchmarking",
+            "Decision Making",
+            "Self Development",
+            "Relationship Counselling",
+            "Work Engagement and Productivity",
+            "Mental Health and Resilience",
+            "Performance Appraisals",
+            "Leadership and Management",
+            "Subconscious Reprogramming"
+          ]
+        },
+        "wheel": {
+          "title": "Your TSIQue Wheel Chart",
+          "quote": "“Your perceptions create your reality and your self-perceptions create yourself.”",
+          "quote_by": "Konstantinos V. Petrides",
+          "title_source": "Figma TEIQue title with \"TSIQue\" (the sample page has no title)"
+        },
+        "summary": {
+          "title": "Your TSIQue Summary Graph",
+          "title_source": "Figma TEIQue title with \"TSIQue\" (the sample page has no title)"
+        },
+        "contents": {
+          "title": "Contents",
+          "intro": "Introduction",
+          "wheel": "Wheel Chart",
+          "summary": "Summary Graphs",
+          "global": "Global Score",
+          "factors": {
+            "social_acting": "Social acting",
+            "social_cognizing": "Social cognizing",
+            "social_relating": "Social relating"
+          }
+        },
+        "scale": {
+          "your_score": "Your Score",
+          "source": "Figma global and factor pages (the sample has no heading above the card)"
+        }
+      },
+      "scales": {
+        "global": {
+          "title": "Global Score",
+          "lead": "The global trait social intelligence score provides a snapshot of your general social functioning.",
+          "definition": "It reflects the common core of your perceptions in the areas of Social Acting, Social Cognizing, and Social Relating. According to trait social intelligence theory, these perceptions are vital because they have a creative influence in our life, in the specific sense that they contribute directly to the reality we are experiencing. Changing our perceptions directly contributes to changing our reality.",
+          "interpretation": {
+            "low": "Your Global Trait SI score suggests that you may be less satisfied than most people with your interpersonal functioning and its outcomes. Accordingly, you are more likely than most to experience challenges in social contexts and interpersonal interactions. It is important to remember that a low Global Trait SI score has its own advantages. These are significant and include modesty, openness to feedback, greater willingness to engage in inner development work as well as a reduced likelihood of experiencing a whole range of potential pitfalls linked to high trait SI scores, especially a possible sense of complacency or even superiority characterizing the interpersonal world. Your TSIQue report presents the detailed profile that yields your particular score on Global Trait SI and this should be carefully considered for a complete understanding.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 8; interpretation for a score of 16 (low band)"
+        },
+        "social_acting": {
+          "title": "Social acting Factor",
+          "lead": "",
+          "definition": "The Social Acting factor of the TSIQue comprises the most facets (five): Communicative anxiety, Networking, Negotiating, Social confidence, and Managing others. The common core between these facets concerns socially intelligent action.",
+          "interpretation": {
+            "low": "Your TSIQue score on Social Acting suggests that you are not satisfied with yourself in this area. The main drawback of a below average score on this factor is that you may feel inhibited or apprehensive in your social behavior with all the consequences this entails, which in extreme cases, can affect mental and even physical health. On the other hand, potential advantages of the low score mainly revolve around avoiding a range of pitfalls associated with high scores, such as self-promotion, idle over-socialization, and manipulation of others. Changing your Social Acting profile is certainly possible, although managing its consequences is both easier and, in fact, the first step towards deeper and more lasting change.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 9; interpretation for a score of 26 (low band)",
+          "flag": "The sample's definition names the facet \"Communicative anxiety\" (its page is \"Communicative confidence\"), and so does its contents. Copied as printed."
+        },
+        "communicative_confidence": {
+          "title": "Communicative confidence",
+          "lead": "The Communicative confidence facet in the TSIQue concerns sharing ideas, influencing, and persuading others across different contexts and through a range of media.",
+          "definition": "High scores: Outstanding communicators, likely solid persuaders, social influencers.\n\nAdvantages: Builds trust, helps express self and ideas, convey vision and motivate.\n\nCaveats: May talk too much, could give away sensitive information, domineering or pompous style.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "Your responses on Communicative confidence suggest that you may tend to avoid unnecessary interactions with others and to experience some level of communicative anxiety. You do not openly share ideas or express yourself fully, preferring to keep information to yourself. Likewise, you prefer to avoid giving feedback and motivating or criticising others.\n\nAdvantages of a below average score include that you are unlikely to appear overbearing and your reticence may work to your advantage in certain contexts (e.g., in situations where the right course of action is not immediately clear).",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 10; interpretation for a score of 20 (low band)"
+        },
+        "networking": {
+          "title": "Networking",
+          "lead": "The Networking facet in the TSIQue concerns instrumental and purposeful socializing; connecting with others in a variety of contexts and through a diversity of means.",
+          "definition": "High scores: Excellent social skills, instrumental socialising, large networks.\n\nAdvantages: Accelerates business and expands markets, creates and sustains support groups, brings information and opportunities.\n\nCaveats: Can harm productivity, if it becomes an end in itself, compromise allegiances, veer into gossip or idle socialisation.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "Your responses on this facet suggest that you may have weak networking skills and tend to rely on a smaller number of favourite associations. You may come across as aloof or unenthusiastic to more extroverted people. This can cause colleagues to avoid interaction with you, which is perhaps unlikely to concern you because you prefer working mainly on your own.\n\nThe advantages of a below average score on Networking are that you are not easily distracted and do not waste time on idle socialisation or gossip. You are likely dedicated to your purpose and inclined to deliver your objectives independently.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 11; interpretation for a score of 30 (low band)"
+        },
+        "negotiating": {
+          "title": "Negotating",
+          "lead": "The Negotiating facet in the TSIQue concerns making deals, bargaining with others, settling disputes and haggling not only in the specific context of work, but in everyday life, more generally.",
+          "definition": "High scores: Good at negotiating, making deals, bargaining with others, settling disputes.\n\nAdvantages: Can contribute to business success, potential to contribute to better and more lasting associations, helps conflict resolution.\n\nCaveats: Seeing deals where none are there, entering into bad deals, potential time-wasting, emphasis on transactional relationships.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "",
+            "average": "Your score falls within the average range of the Negotiating facet. This suggests that you usually feel confident bargaining with others, making deals, and possibly even settling disputes.\n\nAt other times, however, you may see haggling as a drudge and shun it, preferring to leave it to others or to wrap things up without much effort (e.g., by giving the other side what they ask for or walking away without exploring all possibilities).",
+            "high": ""
+          },
+          "source": "sample page 12; interpretation for a score of 58 (average band)",
+          "flag": "The sample's title is \"Negotating\" (and the contents too). Copied as printed."
+        },
+        "social_confidence": {
+          "title": "Social confidence",
+          "lead": "The Social confidence facet in the TSIQue lies very much at the heart of trait social intelligence concerning, as it does, our perceptions about our social skills.",
+          "definition": "High scores: Great social skills, able to connect with people from all walks of life, good at adapting to different social contexts.\n\nAdvantages: In good position to influence, conducive to networking and meeting new people, social confidence breeds self-confidence (and vice-versa – virtuous cycle).\n\nCaveats: May have difficulty working in isolation, seen as a self-promoter, excessive extraversion.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "Your responses on this facet suggest that you have low Social confidence and do not enjoy interacting with others and strangers in particular. At times, lack of confidence can lead to you shunning social situations almost completely. You may be influenced by the opinions of others, especially views that pertain to you personally, potentially leading to over-sensitivity and social withdrawal.\n\nPotential advantages of this low score are that you are unlikely to exhibit extreme extraversion or ostentatious self-promotion and you are well-placed to function in roles that require some degree of isolation.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 13; interpretation for a score of 25 (low band)"
+        },
+        "managing_others": {
+          "title": "Managing others",
+          "lead": "The Managing others facet in the TSIQue is about our willingness to get actively involved in the lives of others whether superficially or personally.",
+          "definition": "High scores: Good at influencing and persuading others, willing to get involved with them and their challenges.\n\nAdvantages: Leadership and management, motivating others, conflict resolution.\n\nCaveats: May veer into manipulation, can appear overbearing, nosy, or controlling.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "Your responses on this facet suggest that you feel weak at Managing others and might shun leadership or management roles, preferring to work on your own or as a team member. Equally, you may desire a position of authority without fully realizing the responsibilities that come along with it. Even in that case, however, you are unlikely to become controlling, overbearing, or manipulative, which is one of the main advantages of a low score on Managing others.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 14; interpretation for a score of 5 (low band)"
+        },
+        "social_cognizing": {
+          "title": "Social cognizing",
+          "lead": "",
+          "definition": "The Social Cognizing factor of the TSIQue comprises four facets: Understanding others, Social prediction, Perspective-taking, and Social attention. The common core between these facets concerns socially intelligent thinking.",
+          "interpretation": {
+            "low": "Your TSIQue score on Social Cognizing suggests that you are not satisfied with yourself in this area. Social cognizing is at its most refined and effective when it operates intuitively, and a low score on this factor suggests that this intuition, which is always available to all, may currently be blocked in you. The potential advantages of the low score mainly revolve around avoiding a range of pitfalls associated with high scores, such as overemphasizing the importance of others versus self, taking other people for granted, or making presumptions as regards their motives. Changing your Social Cognizing profile is certainly possible, although managing its consequences is both easier and, in fact, the first step towards deeper and more lasting change.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 15; interpretation for a score of 7 (low band)"
+        },
+        "understanding_others": {
+          "title": "Understanding others",
+          "lead": "The Understanding others facet in the TSIQue is about feeling able to “read” other people, which is perfected in the understanding of the self.",
+          "definition": "High scores: Able to \"\"read\"\" other people, good (perhaps intuitive) understanding of body language, able to \"\"read\"\" situations.\n\nAdvantages: Aids communication, helps to connect with others, excellent for investigative work, opens new perspectives in you (\"\"vicarious learning\"\").\n\nCaveats: May lead to presumptions, can cause misunderstandings, may lead to actions based on wrong information\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "",
+            "average": "Your score falls within the average range of Understanding others, suggesting that with the right kind of effort, you are capable of fathoming other people. At least to some degree, you can read into their desires, intentions and needs, occasionally relying on underappreciated sources of information, such as body language.\n\nThere are also occasions, however, where you avoid making people the focus of your intention and engagement with them is more of a means to an end, rather than an attempt to understand them. As a result, you may or may not connect well with others, contingent on the situation and circumstances.",
+            "high": ""
+          },
+          "source": "sample page 16; interpretation for a score of 31 (average band)"
+        },
+        "social_prediction": {
+          "title": "Social prediction",
+          "lead": "The Social prediction facet in the TSIQue is about feeling able to predict and anticipate other people’s actions and reactions to events.",
+          "definition": "High scores: Can predict other people's actions, anticipate their moods, expect their reactions.\n\nAdvantages: Helpful in leadership, good for avoiding arguments and maintaining relationships, useful in driving and delivering change.\n\nCaveats: Can lead to presumptions and, in turn, to blunders and embarrassments, may veer into Machiavellianism and manipulation of others.",
+          "interpretation": {
+            "low": "Your responses in this facet suggest that you are not confident in your ability to read other people and situations. It is not a case of getting it wrong, but rather of the notion not occurring to you with any serious intensity.\n\nData and proven facts are far more critical to your decision-making process than making assumptions. This can be especially advantageous in areas like science and technology. While you might take an active interest in people, you prefer an evidence-driven environment based on confirmed realities. As a result, you can become uncooperative if surrounded by people who mainly rely on Social prediction.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 17; interpretation for a score of 4 (low band)",
+          "flag": "The sample's contents calls this facet \"Social Forecasting\". The page title is used."
+        },
+        "perspective_taking": {
+          "title": "Perspective taking",
+          "lead": "The Perspective taking facet in the TSIQue concerns the willingness to see things from someone else’s perspective, to appreciate their feelings, and to adopt an inclusive understanding of situations and problems.",
+          "definition": "High scores: Can see things from another person’s viewpoint, has more inclusive understanding of situations and problems, can judge and appreciate other people’s feelings and moods.\n\nAdvantages: Useful in negotiations, mediation and conflict resolution as well as in sales and marketing, advantage for giving feedback.\n\nCaveats: May lead to preoccupation with others’ feelings and perspectives, interfere with leadership, distort self-perceptions (by filtering them through others’ perceptions of us).",
+          "interpretation": {
+            "low": "Your responses on this facet suggest weakness in Perspective-taking and barriers to recognising the feelings and opinions of others. You may be inclined to focus on only one view to the exclusion of other possibilities. This may prevent you from building associations with others and could also lead to conflicts and disharmony.\n\nAdvantages of a below average score include that you will be unlikely to become emotionally drawn into petty disputes or disputes that do not concern you, which can protect relationships and also benefit productivity in a work environment.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 18; interpretation for a score of 1 (low band)",
+          "flag": "The sample prints a score of 0% here (percentiles run from 1 to 99); the sample data uses 1."
+        },
+        "social_attention": {
+          "title": "Social Attention",
+          "lead": "The Social attention facet in the TSIQue is ultimately about our willingness to take notice of other people and their circumstances.",
+          "definition": "High scores: Excellent listening skills, focused and patient, good memory for social details and information.\n\nAdvantages: Communicates respect, boosts likeability, discovers useful information.\n\nCaveats: May become engrossed in other people's actions, social attention may come at the expense of inner attention and self-awareness.",
+          "interpretation": {
+            "low": "Your responses on this facet suggest that you have weak Social attention, as a result of which, many of your interactions with others may be kept at a superficial level. There could be an inclination to assume you know or to discount what others have to say and you might even talk over them, which can come across as disrespectful. Such tendencies might lead you to miss useful cues or prevent others from divulging such in the first place.\n\nPotential advantages of this low score include that you are unlikely to become an “agony aunt” for others and that you are in a prime position to prioritize self-awareness and inner attention in your life.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 19; interpretation for a score of 21 (low band)"
+        },
+        "social_relating": {
+          "title": "Social relating",
+          "lead": "",
+          "definition": "The Social Relating factor of the TSIQue comprises four facets: Teamwork, Social adaptability, Social interest, and Social relationships. The common core between these facets concerns connecting and co-existing with others.",
+          "interpretation": {
+            "low": "",
+            "average": "You have scored within the average range on the Social Relating factor, which suggests that you are generally satisfied with yourself in this area. You are usually content with the quality of your interactions with others whether on the personal or professional front. Nevertheless, there are periods and occasions when these interactions seem to require significant effort and maintenance input from you, to the point where they might feel unrewarding or even a burden. Both conditions (i.e., content and discontent with social interactions) are potentially associated with benefits and detriments, many of which are discussed under the relevant facet entries in this report. Your task as an average scorer on this factor is to remain mindful of these benefits and detriments.",
+            "high": ""
+          },
+          "source": "sample page 20; interpretation for a score of 32 (average band)"
+        },
+        "teamwork": {
+          "title": "Teamwork/cooperation",
+          "lead": "The Teamwork facet in the TSIQue concerns the tendency to cooperate with others; a preference for collaboration over competition.",
+          "definition": "High scores: Prefer working in teams, outstanding collaborators, dislike competition and conflict.\n\nAdvantages: Shared workloads, can get work done faster, limits risky, eccentric, or deviant decision-making.\n\nCaveats: Possibly dependent on others, low initiative or appetite for leadership, conformity.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "Your responses on this facet suggest that you may have weak Teamwork and cooperation skills and find team situations stifling unless you are the team leader. When working on projects, you may be outspoken and have distinct ideas of how things should proceed. Your ideas might be eccentric and viewed as out-of-the-box by more conventional colleagues. You may also be especially goal-focused with little interest in the people dynamics of successful teams.\n\nPotential advantages of this low score include that you are unlikely to become dependent on others or to be dissuaded from competition and the pursuit of leadership positions due to a desire to avoid team friction.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 21; interpretation for a score of 28 (low band)"
+        },
+        "social_adaptability": {
+          "title": "Social adaptability",
+          "lead": "The Social adaptability facet in the TSIQue concerns the willingness to be flexible in our social relationships, to understand the commonalities of human nature and partake in different cultures and value systems.",
+          "definition": "High scores: Able to blend in, socially flexible, perceives the commonalities of human nature, interested in different traditions and value systems.\n\nAdvantages: Major advantage for cross-cultural work and collaborations, able to work internationally, ideal for management positions in multinational corporations\n\nCaveats: May be seen by others as a slick outsider, may be seen as \"\"floating\"\", unattached or uncommitted, may try too hard to connect with others\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "Your responses on this facet suggest that you have low Social adaptability and limited interest in exploring the commonalities of human nature. Diverse traditions and value systems may have little meaning to you, and it is unlikely that you will attempt to understand them. You may be tolerant of other cultures and customs, but not accept them, or you might even be inwardly judgmental.\n\nOne advantage of a low score on Social adaptability is that you have little interest in “blending in” and therefore unlikely either to try to fake it (thus potentially appearing insincere) or to find yourself in contexts that demand such attempts from you.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 22; interpretation for a score of 23 (low band)"
+        },
+        "social_interest": {
+          "title": "Social interest",
+          "lead": "The Social interest facet in the TSIQue is about the extent to which we are interested and concerned about others, individually, but also as communities and a society as a whole.",
+          "definition": "High scores: Are sympathetic to other people, interested in – perhaps even committed to – social causes, tender-hearted and compassionate.\n\nAdvantages: Major help to others, contributes to the improvement of society, likeable.\n\nCaveats: May become too preoccupied with other people's problems and predicaments, could find it hard to take tough decisions, may become lost in intractable social issues.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "",
+            "average": "Your score falls within the average range of this facet, suggesting that you have a healthy level of interest in others. You want to help where you can, but are selective about where you place your support. You do not feel obligated to help others or to support social causes, and are more likely to become involved with issues that are closer to home. Knowing what is happening with your contributions and that they have a positive impact is more important to you than the act of giving alone. Occasionally, however, your skepticism gets the better of you.",
+            "high": ""
+          },
+          "source": "sample page 23; interpretation for a score of 32 (average band)"
+        },
+        "social_relationships": {
+          "title": "Social relationships",
+          "lead": "The Social relationships facet in the TSIQue is quite broad, spanning the range from personal to professional relationships and from acquaintances to friendships.",
+          "definition": "High scores: Able to build lasting relationships, likely empathetic and sympathetic, trusting\n\nAdvantages: Good for teamwork and making connections, may be first to come to new information, solid support networks.\n\nCaveats: May prioritise relationships and friendships over objectives, may be too easy-going, could turn into agony aunt.\n\nLow scores: The opposite.",
+          "interpretation": {
+            "low": "",
+            "average": "Your score falls within the average range of Social relationships. This suggests you can forge and maintain satisfactory connections with others under normal circumstances. You are willing to share information when appropriate and to bring people together, but only within areas of mutual interest or investment.\n\nYou probably make a clear distinction between different social networks, keeping business and personal associations separate. When under pressure or focused on a specific outcome, you are likely to find unrelated contacts and networking taxing. You may further intentionally ignore people, if you think their needs are excessive.",
+            "high": ""
+          },
+          "source": "sample page 24; interpretation for a score of 53 (average band)"
+        }
+      }
     }
   }
 }

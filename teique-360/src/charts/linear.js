@@ -134,7 +134,9 @@
       const g = colour(r.id), Y = T.youStyle(opt.you, g), head = r.level < 2, h = single ? (head ? 15 : 10) : head ? 13 : 9, gO = `url(#${uid}-o-${g.id})`, gY = `url(#${uid}-y-${g.id})`;
       if (r.level === 1) y += 10;
       const cyR = y + h / 2;
-      out += S.text(lx, cyR + 3.6, T.nameOf(r.id), { 'font-size': head ? 11.5 : 11, 'font-weight': head ? 700 : 400, fill: g.text });
+      // a long name (TSIQue's "Communicative Confidence") is set smaller to stay clear of the bars
+      const fs = Math.min(head ? 11.5 : 11, (x0 - lx - 8) / (T.nameOf(r.id).length * 0.56));
+      out += S.text(lx, cyR + 3.6, T.nameOf(r.id), { 'font-size': +fs.toFixed(2), 'font-weight': head ? 700 : 400, fill: g.text });
       if (single && r.scored !== false) {
         out += S.tracks(x0, y, w, h, gap) + S.trackFill(v.self[r.id], x0, y, w, h, gap, gO);
         out += S.el('rect', { x: x0, y, width: w, height: h, fill: 'transparent' }, S.title(`${T.nameOf(r.id)}: ${v.self[r.id]}`));

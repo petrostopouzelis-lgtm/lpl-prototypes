@@ -56,6 +56,23 @@ SF_VERSIONS = {
 # the Short Form's contents (sample page 2): one entry per factor, without "Factor"
 SF_CONTENTS = {'wellbeing': 'Well-Being', 'self_control': 'Self-Control', 'emotionality': 'Emotionality', 'sociability': 'Sociability'}
 
+# TSIQue (Trait Social Intelligence Questionnaire), sample "TSIQue-FF Personal_Counselling Report": the Personal pages
+# for its own structure (T.MODELS.tsique in ../teique-360/src/model.js): Global, three factors, 13 facets.
+TS_PAGES = {8: 'global', 9: 'social_acting', 10: 'communicative_confidence', 11: 'networking', 12: 'negotiating',
+            13: 'social_confidence', 14: 'managing_others', 15: 'social_cognizing', 16: 'understanding_others',
+            17: 'social_prediction', 18: 'perspective_taking', 19: 'social_attention', 20: 'social_relating',
+            21: 'teamwork', 22: 'social_adaptability', 23: 'social_interest', 24: 'social_relationships'}
+TS_VERSIONS = {
+    'tsique': {'name': 'TSIQue', 'cover': 'TSIQue Report', 'header': 'Report', 'brand': 'TSIQue', 'model': 'tsique', 'sample': 'sample-tsique.json',
+               # no TSIQue cover in the design system yet: the Personal cover stands in (only when the generated cover is off)
+               'cover_image': 'personal.png', 'pdf': 'TSIQue-FF Personal_Counselling Report [SAMPLE].pdf', 'pages_map': TS_PAGES,
+               'diagram_top': 'Trait Social Intelligence', 'scores_from': 0,
+               # the contents (sample page 2, a picture) names the factors without "Factor"
+               'contents_factors': {'social_acting': 'Social acting', 'social_cognizing': 'Social cognizing', 'social_relating': 'Social relating'},
+               # OCR reads the brand and "SI" in this typeface wrongly, every time
+               'generic': [(r'\bT[Ss]iQue\b', 'TSIQue'), (r'\b([Tt]rait) Sl\b', r'\1 SI')]},
+}
+
 # Headings inside a card (Leadership: each interpretation in two parts). Shown as headings, not paragraphs.
 CARD_HEADINGS = ['Possible Positive', 'Possible Negative']
 
@@ -105,6 +122,15 @@ FIXES = {
         (22, 'ldentify which', 'Identify which'),
         (27, 'rewards tokeep', 'rewards to keep'),
     ],
+    'tsique': [
+        (4, 'interpretation: The use of the terms “Below Average" “Average" and “Above Average" does', 'The use of the terms "Below Average", "Average" and "Above Average" does'),
+        (4, 'Sincerely，', 'Sincerely,'),
+        (4, 'KonstantinosV.Petrides', 'Konstantinos V. Petrides'),
+        (11, 'mainly onyour own', 'mainly on your own'),
+        (14, 'low score onManaging', 'low score on Managing'),
+        (19, 'attention inyourlife', 'attention in your life'),
+        (22, '“blending in"', '"blending in"'),
+    ],
     'sf_personal': [
         (11, 'spill over - to various degrees - into', 'spill over – to various degrees – into'),
     ],
@@ -147,6 +173,9 @@ SCORES_OPENING = {
     'corporate': [
         'Simply put, the purpose of this report is to provide insights into your emotional perceptions and support your evolution to a higher level of self-awareness that will boost your personal and professional development. It will be up to you whether you choose to act on the information provided, igniting a process that can unlock the astonishing potential that lies dormant in you (as in every human being) or ignore it and continue as before.',
     ],
+    'tsique': [   # the card is one paragraph wrapped round the example wheels; this is its part beside them
+        'Your scores are presented as percentiles, showing your position with reference to other people in the comparison norms. A particular score is indicative of how you responded. In comparison to others, who also completed the questionnaire. Percentile scores are banded in three tiers for ease of interpretation:',
+    ],
     'leadership': [
         'Your score is presented as a percentile, showing your position with reference to other people in the comparison norms. Percentile scores are banded in three tiers for ease of interpretation:',
         'It must be understood and born in mind that higher scores are not necessarily good or desirable and lower scores are not necessarily bad or undesirable. Low, average, and high scores all have potentially positive as well as potentially negative implications.',
@@ -161,6 +190,12 @@ USES = ['Selection and Recruitment', 'Academic Counselling and Performance', 'Ca
 
 # Known oddities in the samples, kept word for word and listed for LPL to check.
 FLAGS = {
+    'tsique': {
+        'perspective_taking': 'The sample prints a score of 0% here (percentiles run from 1 to 99); the sample data uses 1.',
+        'negotiating': 'The sample\'s title is "Negotating" (and the contents too). Copied as printed.',
+        'social_acting': 'The sample\'s definition names the facet "Communicative anxiety" (its page is "Communicative confidence"), and so does its contents. Copied as printed.',
+        'social_prediction': 'The sample\'s contents calls this facet "Social Forecasting". The page title is used.',
+    },
     'sf_personal': {
         'self_control': 'The sample has no full stop in "misaligned with some of your facet scores For example". Copied as printed.',
     },
@@ -198,7 +233,7 @@ def build_version(vid, spec):
                 assert wrong in raw, (vid, page, wrong)
                 raw = raw.replace(wrong, right)
                 used.add((pg, wrong))
-        for a, b in GENERIC:
+        for a, b in GENERIC + spec.get('generic', []):
             raw = re.sub(a, b, raw)
         return [typo(p) for p in raw.split('\n\n')]
 
@@ -208,21 +243,25 @@ def build_version(vid, spec):
     if short:
         v['template'] = 'short'
         v['cover_accent'] = spec['cover_accent']   # words of the cover title in the accent colour ("SF Personal Report")
+    for k in ('model', 'brand'):   # another instrument's structure (T.MODELS) and name ("TSIQue")
+        if k in spec:
+            v[k] = spec[k]
     pages = v['pages'] = {}
     p3 = titled(3)[0]
     pages['intro'] = {'title': p3['title'], 'paragraphs': p3['paragraphs']}
     p4 = titled(4)
-    pages['structure'] = {'title': p4[0]['title'], 'paragraph': p4[0]['paragraphs'][0], 'diagram_top': 'Trait Emotional Intelligence'}
+    pages['structure'] = {'title': p4[0]['title'], 'paragraph': p4[0]['paragraphs'][0], 'diagram_top': spec.get('diagram_top', 'Trait Emotional Intelligence')}
     if len(p4) > 1:   # the Short Form Corporate has no score explanation on this page
-        pages['structure'].update({'scores_title': p4[1]['title'], 'scores': SCORES_OPENING[spec.get('like', vid)] + card_paras(4)[1:]})
+        pages['structure'].update({'scores_title': p4[1]['title'], 'scores': SCORES_OPENING[spec.get('like', vid)] + card_paras(4)[spec.get('scores_from', 1):]})
     p5 = titled(5)
     if len(p5) > 1:   # Corporate: "Factor and Facets" above the uses
         pages['factors'] = {'title': p5[0]['title'], 'paragraphs': p5[0]['paragraphs']}
     pages['uses'] = {'title': p5[-1]['title'], 'paragraph': ' '.join(p5[-1]['paragraphs']), 'items': USES}
     quote = [b['text'] for b in blocks(6) if 'Medium' in b['font'] and b['size'] > 9]
-    pages['wheel'] = {'title': 'Your TEIQue Wheel Chart', 'quote': quote[0], 'quote_by': quote[1],
+    brand = spec.get('brand', 'TEIQue')
+    pages['wheel'] = {'title': f'Your {brand} Wheel Chart', 'quote': quote[0], 'quote_by': quote[1],
                       'title_source': 'Figma (the sample page has no title); contents entry: Wheel Chart'}
-    pages['summary'] = {'title': 'Your TEIQue Summary Graph', 'title_source': 'Figma (the sample page has no title); contents entry: Summary Graphs'}
+    pages['summary'] = {'title': f'Your {brand} Summary Graph', 'title_source': 'Figma (the sample page has no title); contents entry: Summary Graphs'}
     pages['contents'] = {'title': 'Contents', 'intro': 'Introduction', 'wheel': 'Wheel Chart', 'summary': 'Summary Graphs',
                          'global': 'Global Score', 'independent': 'Independent Facets'}
     pages['scale'] = {'your_score': 'Your Score', 'source': 'Figma global and factor pages (the sample has no heading above the card)'}
@@ -230,9 +269,15 @@ def build_version(vid, spec):
         pages['contents']['factors'] = SF_CONTENTS
         pages['wheel']['title_source'] = 'Figma Full Form (the Short Form sample page has no title); contents entry: Wheel Chart'
         pages['summary']['title_source'] = 'Figma Full Form (the Short Form sample page has no title); contents entry: Summary Graphs'
+    if 'contents_factors' in spec:
+        pages['contents']['factors'] = spec['contents_factors']
+        del pages['contents']['independent']
+    if brand != 'TEIQue':
+        for k in ('wheel', 'summary'):
+            pages[k]['title_source'] = f'Figma TEIQue title with "{brand}" (the sample page has no title)'
 
     scales = v['scales'] = {}
-    for page, sid in (SF_PAGES if short else PAGES).items():
+    for page, sid in (SF_PAGES if short else spec.get('pages_map', PAGES)).items():
         bl = blocks(page)
         title = bl[0]['text']
         lead = ' '.join(b['text'] for b in bl[1:] if 'Medium' in b['font'])
@@ -503,6 +548,7 @@ lib = {
 lib['versions']['developmental'] = build_developmental()
 lib['versions']['recruitment'] = build_recruitment()
 lib['versions'].update({vid: build_version(vid, spec) for vid, spec in SF_VERSIONS.items()})
+lib['versions'].update({vid: build_version(vid, spec) for vid, spec in TS_VERSIONS.items()})
 
 out = os.path.join(ROOT, 'text/library.json')
 json.dump(lib, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

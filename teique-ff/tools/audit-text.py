@@ -18,7 +18,7 @@ from pypdf import PdfReader
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLES = {'personal': 'sample-ff', 'corporate': 'sample-ff-corporate', 'leadership': 'sample-ff-leadership',
            'developmental': 'sample-ff-developmental', 'recruitment': 'sample-ff-recruitment',
-           'sf_personal': 'sample-sf', 'sf_corporate': 'sample-sf-corporate'}
+           'sf_personal': 'sample-sf', 'sf_corporate': 'sample-sf-corporate', 'tsique': 'sample-tsique'}
 args = sys.argv[1:]
 ver = args[0] if args and args[0] in SAMPLES else 'personal'
 pdf = next((a for a in args if a.endswith('.pdf')), os.path.join(ROOT, 'out', SAMPLES[ver] + '.pdf'))
@@ -80,15 +80,18 @@ rest = built
 for t in sorted([t for _, t in sample_blocks] + [p for _, _, t in cards for p in t.split('\n\n')], key=len, reverse=True):
     rest = rest.replace(key(t), ' ')
 # words from the Figma frames and the cover template (listed in text/library.json with their source)
-FIGMA = ['TEIQue ' + V['header'], 'Auxiliary Facets', 'YourScore', 'YourTEIQueWheelChart', 'YourTEIQueSummaryGraph', 'Contents', V['cover'], 'FullForm', 'ShortForm',
+FIGMA = [V.get('brand', 'TEIQue') + ' ' + V['header'], V['pages'].get('wheel', {}).get('title', ''), V['pages'].get('summary', {}).get('title', ''), 'TraitSocialIntelligence', 'Auxiliary Facets', 'YourScore', 'YourTEIQueWheelChart', 'YourTEIQueSummaryGraph', 'Contents', V['cover'], 'FullForm', 'ShortForm',
          'WellBeingFactor', 'SelfControlFactor', 'EmotionalityFactor', 'SociabilityFactor', 'TraitEmotionalIntelligence']
 # labels that are not sample sentences: running header and footer, scale names, band names, numbers
 names = ['Global Score', 'Well-Being', 'Self-Control', 'Emotionality', 'Sociability', 'Independent Facets'] + [s['title'] for s in V['scales'].values() if 'title' in s]
 names += [s['title'] for s in lib['versions']['personal']['scales'].values()]   # the charts' labels use the plain scale names
+names += ['Social Acting', 'Social Cognizing', 'Social Relating', 'Negotiating']   # TSIQue chart labels (T.MODELS.tsique)
 ct = V['pages']['contents']   # the sample's contents page is a picture: its entries are copied in the library
 labels = FIGMA + names + flat(ct) + [f"TEIQue {V['cover']} {V.get('form', 'Full Form')}"]
 labels += lib['footer']['copyright'].split('{year}') + [lib['footer']['legal'], 'Low', 'Average', 'High', 'page']
 labels += [json.load(open(os.path.join(ROOT, 'data', d), encoding='utf-8'))['subject']['name'] for d in os.listdir(os.path.join(ROOT, 'data')) if d.endswith('.json')]
+# chart labels set with ligatures ("fi", "tt") come out of the PDF without those letters ("Social Condence")
+labels += [re.sub('fi|tt|ff|fl', '', x) for x in names]
 rest = re.sub(r'\d+', ' ', rest)
 for t in sorted({key(x) for x in labels}, key=len, reverse=True):
     rest = rest.replace(t, ' ')

@@ -1,0 +1,37 @@
+{
+  "schema": "teique-ff/1",
+  "report": {
+    "form": "TSIQue",
+    "version": "tsique",
+    "language": "en",
+    "norm": "UK",
+    "date": "2025-11-21",
+    "id": "SAMPLE-TSIQUE",
+    "sample": true
+  },
+  "subject": {
+    "name": "Lin Mei"
+  },
+  "settings": {
+    "watermark": false
+  },
+  "self": {
+    "global": 16,
+    "social_acting": 26,
+    "communicative_confidence": 20,
+    "networking": 30,
+    "negotiating": 58,
+    "social_confidence": 25,
+    "managing_others": 5,
+    "social_cognizing": 7,
+    "understanding_others": 31,
+    "social_prediction": 4,
+    "perspective_taking": 1,
+    "social_attention": 21,
+    "social_relating": 32,
+    "teamwork": 28,
+    "social_adaptability": 23,
+    "social_interest": 32,
+    "social_relationships": 53
+  }
+}

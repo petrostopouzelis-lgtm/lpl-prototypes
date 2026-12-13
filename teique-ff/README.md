@@ -12,6 +12,7 @@ The two Short Form versions (TEIQue-SF, 2026-12-13) take five scores only: globa
 | `developmental` | `TEIQue-FF Developmental Report [SAMPLE].pdf` | **Its own template** (Figma 442:695 to 442:837): introduction, wheel, summary, then each factor (a paragraph beside the wheel, a card of pointers) and each facet (name beside the wheel, then headed suggestion cards). 34 pages for the sample (the sample has 35: here every facet starts a page, as in Figma) |
 | `recruitment` | `TEIQue-FF Recruitment Report [SAMPLE].pdf` | **Its own template** (Figma 273:1469): introduction, summary, Global Trait EI with the auxiliary facets, then one page per factor with all its facets, a small wheel per row. **Seven score levels** (1–15 very low … 86–99 very high, from its introduction); the opening sentence ("The Happiness score is low.") is built from the level; average levels without their own text get the sample's standard average sentence. 10 pages, as the sample |
 | `sf_personal` | `TEIQue-SF Personal_Counselling Report [SAMPLE].pdf` | **Short Form**, five scores: the Personal pages without the facets. Its own introduction ("Introduction to Your TEIQue-SF Report"), a factor wheel (one sector per factor, `C.factorWheel`), a summary graph of global and the factors, then Global Score and the four factor pages with their own definitions and interpretations. 13 pages, as the sample. Platform product `short` |
+| `tsique` | `TSIQue-FF Personal_Counselling Report [SAMPLE].pdf` | **TSIQue** (trait social intelligence), its own structure: Global, three factors (Social acting, cognizing, relating) and 13 facets (`T.MODELS.tsique` in `../teique-360/src/model.js`; the charts switch with `T.useModel`). The Personal pages; facet pages carry "High scores / Advantages / Caveats / Low scores" above the card. Colours from the sample: acting yellow, cognizing orange, relating blue. 25 pages, as the sample. Platform product `tsique` (columns `tot_tsi` … `soc_rel`). No TSIQue cover in the design system: the generated cover is the default, the Personal cover the fallback |
 | `sf_corporate` | `TEIQue-SF Corporate Report [SAMPLE].pdf` | **Short Form**, as `sf_personal` with the Corporate pages: no Scores card on the structure page (the sample has none), "Factor and Facets" above the uses. 13 pages, as the sample. Platform product `c_short` |
 
 Pick the version in the page viewer's **Version** menu (`report.html?version=corporate`), with the **Version** buttons
@@ -111,7 +112,12 @@ sample's 28 pages.
    stop in "facet scores For example" (Self-Control definition, copied as printed, `flag`). The Short Form's wheel and
    summary titles reuse the Full Form's Figma titles (the samples have none; no Short Form frames in Figma yet).
    A Short Form data file (`report.form` "TEIQue-SF", five scores) is always made as a Short Form version.
-6. Developmental and Recruitment: the sample has text for one band (Developmental) or one level (Recruitment) per scale, so
+6. TSIQue: the sample has text for one band per scale (34 of 51 missing). Copied as printed and flagged: "Negotating" (title and contents),
+   "Communicative anxiety" in the Social acting definition and the contents (the facet is "Communicative confidence"), "Social
+   Forecasting" in the contents (the page is "Social prediction"); the sample prints Perspective taking as 0% (the sample data uses 1).
+   Its wheel and summary titles ("Your TSIQue Wheel Chart") follow the TEIQue Figma titles. In the hub, the chart cards still list
+   TEIQue scales for a TSIQue file (the report itself is right).
+7. Developmental and Recruitment: the sample has text for one band (Developmental) or one level (Recruitment) per scale, so
    38 of 57 and 121 of 140 texts are missing (the Recruitment average levels are covered by the standard sentence).
-7. Next: the remaining reports in the samples folder (TSIQue, Scan-In, 3Rs, DISC, RoleSync, team and group reports...).
+8. Next: the remaining reports in the samples folder (TSIQue, Scan-In, 3Rs, DISC, RoleSync, team and group reports...).
    Each needs its sample read with `extract-sample.py` and `ocr-cards.py`, then proofread.
