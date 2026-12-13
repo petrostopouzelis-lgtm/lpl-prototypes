@@ -1,0 +1,15 @@
+/* The other report products: what their pages add to the TEIQue reports' styles
+   (teique-360/src/report/report.css, teique-ff/src/ff.css). Units are points (595 x 842). */
+
+/* a headed card: the blue title above a white card (the samples' "Scope of Assessment", "Adequate sleep"...) */
+.rp-card h4.sub { margin-bottom: 8pt; }
+.rp-card .card p { font-size: 11.5pt; line-height: 14.5pt; }
+
+/* a chart in a white card */
+.card.rp-chart { padding: 12pt 14pt 8pt; }
+
+/* the cover until the cover generator has this product: the title and the name, centred, and a marker */
+.rp-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10pt; padding: 0 60pt; }
+.rp-cover .needed { margin-bottom: 30pt; }
+.rp-cover .t { font: 400 30pt/36pt Inter, sans-serif; color: #1F1F1F; }
+.rp-cover .n { font: 200 22pt/28pt Inter, sans-serif; color: #555; }

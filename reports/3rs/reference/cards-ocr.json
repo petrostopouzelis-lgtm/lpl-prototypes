@@ -1,0 +1,59 @@
+{
+ "source": "3Rs Report[SAMPLE].pdf",
+ "pages": {
+  "2": [],
+  "3": [
+   [
+    "Your score: 1oo"
+   ]
+  ],
+  "4": [
+   [
+    "This test does not evaluate IQ. Traditional IQ assessments measure a much broader range of skills and require proctoring under standardized conditions, typically lasting 45-9o minutes. Given their limited capacity to reflect the full spectrum of an individual's talents, skills, and experiences, we question the practical value of the full-scale IQ index and generally do not recommend its use in most scenarios."
+   ],
+   [
+    "Due to the streamlined nature of the 3RsTest, there is a total error margin of approximately 10 points for a 95% confidence interval. This means that if you were to take this test 100 times under similar conditions, we expect that your score would fall between 95 (-5 points) and 105 （+5 points) in 95 out of those 10o times."
+   ],
+   [
+    "The 3RsTest is designed primarily to screen for learning difficulties or neurological conditions that may necessitate special accommodations in the workplace. It is not intended to definitively measure intellectual capacity, much less to evaluate capacity for job performance."
+   ],
+   [
+    "Numerous factors could have influenced your performance on the test, including mood, any prescription medications, test environment, administration conditions, and previous testing experience. If you are considering retaking the test, we recommend a minimum two-week intervalbetweenadministrations."
+   ],
+   [
+    "Petrides, K. V. (2020). Radix Intelligence: A new definition and integrative model of intelligence. Personality and Individual Differences, 169, Doi.org/10.1016/j. paid.2019.109784"
+   ]
+  ],
+  "5": [
+   [
+    "Getting sufficient high-quality sleep is essential for cognitive function, including reasoning and problem-solving skills. Sleep helps consolidate memories and allows the brain to process information more effectively."
+   ],
+   [
+    "A diet rich in omega-3 fatty acids, antioxidants, and other brain-healthy nutrients can support cognitive function. Some studies suggest tha fol at lowing Mediterranean-style diet may be particularly beneficial for brain health and cognitive abilities."
+   ],
+   [
+    "Physical activity, especially aerobic exercise, has been shown to improve cognitive function, including reasoning skills. Exercise increases blood flow to the brain, promotes neuroplasticity, and stimulates the growth of new brain cells."
+   ]
+  ],
+  "6": [
+   [
+    "Engaging in novel and intellectually stimulating activities, such as learning a new language, solving puzzles, or studying a new subject, can enhance cognitive flexibility and reasoning abilities."
+   ],
+   [
+    "Regular meditation practice has been associated with improvements in attention, working memory, and cognitive flexibility, all of which are important components of reasoning ability. These benefits are in addition to its proven positive effects on mental health and psychological insight, as well as its ability to provide access to higher consciousness. We recommend meditation as the top practice to incorporate into your daily schedule for all- roundedpersonalgrowth."
+   ]
+  ],
+  "7": [],
+  "8": []
+ },
+ "review": [
+  {
+   "top": 261,
+   "bottom": 300,
+   "ocr": "support cognitive function. Some studies suggest tha fol at lowing Mediterranean-style diet",
+   "conf": 0.664,
+   "image": "000.png",
+   "page": 5
+  }
+ ]
+}
