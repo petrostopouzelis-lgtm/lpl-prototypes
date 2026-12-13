@@ -1,0 +1,35 @@
+{
+  "schema": "teique-platform/1",
+  "product": "full",
+  "report_id": 0,
+  "lang_id": 3,
+  "date": "2025-11-21",
+  "subject": {
+    "name": "Maria Green"
+  },
+  "scores": {
+    "tot_tei": 8,
+    "welbeing": 8,
+    "hap": 8,
+    "opt": 9,
+    "est": 14,
+    "selfcon": 25,
+    "con": 14,
+    "imp": 59,
+    "str": 22,
+    "emotion": 8,
+    "emp": 2,
+    "per": 13,
+    "exp": 22,
+    "rel": 17,
+    "sociabil": 10,
+    "man": 22,
+    "ass": 22,
+    "soc": 6,
+    "ada": 28,
+    "mot": 14
+  },
+  "central_responding": true,
+  "watermark": false,
+  "_note": "Made-up example of what a platform page sends (src/platform.js). Scores are the Personal sample's; central_responding is on to show the warning."
+}

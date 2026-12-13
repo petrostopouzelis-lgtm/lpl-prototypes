@@ -9,6 +9,9 @@
     file=<name>       one of the data files in data/ (default: sample-ff)
     version=<id>      the report version, its wording: personal, corporate, leadership (default: the data file's)
     data=<url>        report data JSON from any address (needs a server; used by build-pdf.js)
+    platform=<url>    the live platform's report data (teique-platform/1, see src/platform.js) from any address;
+                      a platform page can instead put it inline, in <script type="application/json" id="platform-data">
+                      Either way the page sets <html data-ready="1"> once every page is laid out: the printer waits for it.
     fill=none|typical|long   how much filler to show where text is still missing (default typical)
     watermark=1       force the sample watermark on
     view=grid         start in the all-pages overview
@@ -26,6 +29,7 @@
 <script>document.write('<link rel="stylesheet" href="../teique-360/src/report/report.css?v=' + Date.now() + '"><link rel="stylesheet" href="src/ff.css?v=' + Date.now() + '">');</script>
 <style>
   .viewer { display: none; }
+  .viewer[hidden] { display: none !important; }
   @media screen {
     .viewer { display: flex; position: sticky; top: 0; z-index: 50; gap: 8px 14px; align-items: center; flex-wrap: wrap; padding: 8px 14px; margin: -16pt 0 16pt;
       background: #1F2733; color: #fff; font: 500 13px/1.2 Inter, 'Segoe UI', Arial, sans-serif; }
@@ -61,7 +65,7 @@
   // running old cached scripts draws nothing.
   (function () {
     var v = '?v=' + Date.now(), shared = '../teique-360/src/';
-    ['data/files.js', 'text/library.js', shared + 'model.js', shared + 'svg.js', shared + 'charts/radial.js', shared + 'charts/linear.js', shared + 'cover-art.js', 'src/content.js', shared + 'report/paginate.js'].forEach(function (src) { document.write('<script src="' + src + v + '"><\/script>'); });
+    ['data/files.js', 'text/library.js', shared + 'model.js', shared + 'svg.js', shared + 'charts/radial.js', shared + 'charts/linear.js', shared + 'cover-art.js', 'src/content.js', 'src/platform.js', shared + 'report/paginate.js'].forEach(function (src) { document.write('<script src="' + src + v + '"><\/script>'); });
   })();
 </script>
 <script>
@@ -88,7 +92,9 @@
     if (!grid) store.set('teiqueff-zoom', zoom.single);
     applyView();
   }
-  if (!q.get('data')) {
+  const inlinePlatform = document.getElementById('platform-data');
+  const fromPlatform = !!(q.get('platform') || inlinePlatform);
+  if (!q.get('data') && !fromPlatform) {
     $('viewer').hidden = false;
     $('v-file').innerHTML = list.map(n => `<option value="${n}"${n === file ? ' selected' : ''}>${n}</option>`).join('');
     $('v-fill').value = q.get('fill') || 'typical';
@@ -140,7 +146,12 @@
   // ---- build the pages
   try {
     let data;
-    if (q.get('data')) data = await (await fetch(q.get('data'))).json();
+    if (fromPlatform) {
+      // the live platform's row (teique-platform/1): its product picks the version
+      const raw = inlinePlatform ? JSON.parse(inlinePlatform.textContent) : await (await fetch(q.get('platform'))).json();
+      const conv = T.ff.fromPlatform(raw, window.TEIQ_FF_TEXT);
+      data = conv.data; q.set('version', conv.version);
+    } else if (q.get('data')) data = await (await fetch(q.get('data'))).json();
     else { await script('data/' + file + '.js?v=' + Date.now()); data = window.TEIQ_FF_FILES[file]; }
     const cover = T.ff.covers + window.TEIQ_FF_TEXT.versions[T.ff.versionOf(data, window.TEIQ_FF_TEXT, q.get('version'))].cover_image;
     const images = ['back-cover.jpg', 'logo-monogram.png'].map(src => '../teique-360/assets/' + src).concat(cover).map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; }));

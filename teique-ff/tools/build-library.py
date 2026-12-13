@@ -454,6 +454,12 @@ lib = {
     'source': 'TEIQue-FF sample reports (2025), word for word, one version per sample. Built by tools/build-library.py.',
     'footer': {'copyright': '© K. V. Petrides {year}. All rights reserved.', 'legal': 'A product of London Psychometric Laboratory Ltd.'},
     'card_headings': CARD_HEADINGS,
+    # Shown when the platform flags central responding (its report's "error" element). Wording copied from the
+    # live platform (teique_dev, common/models/RcBlocksContent.php, case 'error').
+    'notices': {'central_responding': {
+        'title': 'Central Tendency Index',
+        'text': 'The results from this report should be interpreted with caution, as there is an indication of central responding in the TEIQue Assessment. Central responding means that this person has utilized only the middle options on the response scale being unable or unwilling to reveal information about their self.',
+        'source': 'teique_dev common/models/RcBlocksContent.php, show_element() case error'}},
     # where the live text goes on each cover (assets/covers/layout.json, made by tools/clean-covers.py)
     'covers': json.load(open(os.path.join(ROOT, 'assets', 'covers', 'layout.json'), encoding='utf-8')),
     'versions': {vid: build_version(vid, spec) for vid, spec in VERSIONS.items()},

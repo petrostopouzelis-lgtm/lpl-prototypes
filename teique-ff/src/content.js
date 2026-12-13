@@ -161,6 +161,9 @@
 
     // ---- the end of every version: back cover, running header and footer
     function finish() {
+      // the platform's central responding warning (its report's "error" element), at the top of the introduction
+      const cr = (lib.notices || {}).central_responding, intro = sections.find(x => x.id === 'intro');
+      if (st.central_responding && cr && intro) intro.blocks.splice(1, 0, `<div class="card notice"><h4 class="sub">${esc(cr.title)}</h4>${P(cr.text)}</div>`);
       sections.push({ id: 'back', kind: 'back', title: 'Back cover', html: `<img class="bg" src="${ASSETS}back-cover.jpg" alt="">` });
       return {
       sections,

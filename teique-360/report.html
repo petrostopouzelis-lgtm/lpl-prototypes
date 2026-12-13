@@ -28,6 +28,7 @@
 <script>document.write('<link rel="stylesheet" href="src/report/report.css?v=' + Date.now() + '">');</script>
 <style>
   .viewer { display: none; }
+  .viewer[hidden] { display: none !important; }
   @media screen {
     .viewer { display: flex; position: sticky; top: 0; z-index: 50; gap: 8px 14px; align-items: center; flex-wrap: wrap; padding: 8px 14px; margin: -16pt 0 16pt;
       background: #1F2733; color: #fff; font: 500 13px/1.2 Inter, 'Segoe UI', Arial, sans-serif; }

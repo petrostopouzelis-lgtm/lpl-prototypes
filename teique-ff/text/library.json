@@ -10,6 +10,13 @@
     "Possible Positive",
     "Possible Negative"
   ],
+  "notices": {
+    "central_responding": {
+      "title": "Central Tendency Index",
+      "text": "The results from this report should be interpreted with caution, as there is an indication of central responding in the TEIQue Assessment. Central responding means that this person has utilized only the middle options on the response scale being unable or unwilling to reveal information about their self.",
+      "source": "teique_dev common/models/RcBlocksContent.php, show_element() case error"
+    }
+  },
   "covers": {
     "personal": {
       "image": "personal.png",

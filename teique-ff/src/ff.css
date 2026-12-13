@@ -70,3 +70,7 @@ h1.title.second { margin-top: 6pt; }
 .dev-sec h5.caps { font: 600 10pt/13pt Inter, sans-serif; letter-spacing: .02em; margin: 0 0 6pt; }
 .dev-sec .card p { font-size: 11pt; line-height: 14pt; }
 .dev-top.factor { padding-left: 0; }
+
+/* the platform's central responding warning */
+.card.notice { border-left: 4pt solid #EC1C24; }
+.card.notice h4.sub { color: #EC1C24; margin-bottom: 6pt; }
