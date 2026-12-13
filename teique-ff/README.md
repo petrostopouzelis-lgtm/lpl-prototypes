@@ -35,7 +35,6 @@ Page design: Figma file `OABrZx0GBrroCvGFQfj89Z`, page "TEIQue + TSIQue" (frame 
 | `tools/audit-text.py` | Checks a built PDF against its version's sample, both ways (see below) |
 | `tools/build-library.py` | Makes `text/library.json` from `reference/`, with every proofreading correction listed |
 | `tools/extract-sample.py`, `tools/ocr-cards.py` | How `reference/` was made (pypdf; RapidOCR for the cards). Needed again for the other versions |
-| `tools/clean-covers.py` | Makes `assets/covers/` from the design system's covers: name card and copyright taken out, positions recorded |
 | `tools/wrap-json.js` | After adding or editing a data file: writes the `data/*.js` scripts and `data/files.js` |
 
 Shared with `../teique-360/` (not copied): the score model and colours (`src/model.js`), the SVG helpers, the charts
@@ -66,7 +65,7 @@ Scale ids are the 360's: `global`, the factors `wellbeing`, `self_control`, `emo
 
 ## The pages (28, as in the sample)
 
-Cover (the version's design-system cover: `personal.png`, `corporate.png`, `leadership.png`) · Contents · Introduction · Structure of the TEIQue (15-4-1 tree, "Scores" card with three example wheels) ·
+Cover (drawn from the scores by the cover generator) · Contents · Introduction · Structure of the TEIQue (15-4-1 tree, "Scores" card with three example wheels) ·
 Uses of the TEIQue report (15 circles) · Wheel chart and quote · Summary graph · Global Score · each factor page followed by
 its facets · Independent Facets (Adaptability, Self-Motivation) · back cover.
 
@@ -80,14 +79,12 @@ sample's 28 pages.
 - Everything on the pages is the version's sample text, word for word: the text layer for titles, introduction,
   definitions and lead lines; the card pictures (OCR, then proofread line by line against the pictures) for the
   interpretations and the score explanation. `tools/build-library.py` lists every correction made to the OCR.
-- **Covers drawn from the scores** (2026-11-28, the default): the cover generator in `../report-covers/` draws each
-  cover from the person's facet scores, with the title line "TEIQue <Version> Report • Full Form", the name and date
-  (via `../teique-360/src/cover-art.js`). `report.html?cover=design` and the hub's Cover option use the picture covers below.
-- **Picture covers** (Petros, 2026-11-28): the design system's report covers. Until the editable covers arrive,
-  `tools/clean-covers.py` takes the placeholder name card ("John Smith") and the old copyright line out of them
-  (`assets/covers/`, with their positions in `assets/covers/layout.json`), and the report draws a new card in the same
-  place (title and the person's name, widening for a long name) and the current copyright line as live text. Next: editable covers, the illustration
-  without text from Petros, with the name, date and titles as live text added by the generator.
+- **Covers drawn from the scores** (2026-11-28; the only cover since 2026-12-13): the cover generator in
+  `../report-covers/` draws each cover from the person's scores, with the title line "TEIQue <Version> Report • Full Form",
+  the name and date (via `../teique-360/src/cover-art.js`). Petros, 2026-12-13: the generated covers replace the old
+  design-system picture covers, so those pictures, `tools/clean-covers.py` and the viewer's and hub's Cover option are gone.
+  If the generator cannot run, the cover page shows a "Cover needed" marker. Report types the generator has no
+  structure for yet get their covers later (Petros: after the report generation).
 - From Figma, not the sample: "Your Score", "Your TEIQue Wheel Chart", "Your TEIQue Summary Graph",
   the header "TEIQue Personal" (and, on the same pattern, "TEIQue Corporate", "TEIQue Leadership"; the samples say
   "TEIQue Report"), the factor titles in the contents ("Well-Being Factor"), (the cover's "Full Form" went with the 2026 template cover).

@@ -36,11 +36,11 @@ PAGES = {8: 'global', 9: 'wellbeing', 10: 'happiness', 11: 'optimism', 12: 'self
          26: 'adaptability', 27: 'self_motivation'}
 
 VERSIONS = {
-    'personal': {'name': 'Personal', 'cover': 'Personal Report', 'header': 'Personal', 'sample': 'sample-ff.json', 'cover_image': 'personal.png',
+    'personal': {'name': 'Personal', 'cover': 'Personal Report', 'header': 'Personal', 'sample': 'sample-ff.json',
                  'pdf': 'TEIQue-FF Personal_Counselling Report [SAMPLE].pdf'},
-    'corporate': {'name': 'Corporate', 'cover': 'Corporate Report', 'header': 'Corporate', 'sample': 'sample-ff-corporate.json', 'cover_image': 'corporate.png',
+    'corporate': {'name': 'Corporate', 'cover': 'Corporate Report', 'header': 'Corporate', 'sample': 'sample-ff-corporate.json',
                   'pdf': 'TEIQue-FF Corporate Report [SAMPLE].pdf'},
-    'leadership': {'name': 'Leadership', 'cover': 'Leadership Report', 'header': 'Leadership', 'sample': 'sample-ff-leadership.json', 'cover_image': 'leadership.png',
+    'leadership': {'name': 'Leadership', 'cover': 'Leadership Report', 'header': 'Leadership', 'sample': 'sample-ff-leadership.json',
                    'pdf': 'TEIQue-FF Leadership Report [SAMPLE].pdf'},
 }
 
@@ -48,10 +48,8 @@ VERSIONS = {
 # otherwise the pages of the matching Full Form version. Its files in reference/ start with "sf-".
 SF_PAGES = {8: 'global', 9: 'wellbeing', 10: 'self_control', 11: 'emotionality', 12: 'sociability'}
 SF_VERSIONS = {
-    'sf_personal': {'name': 'SF Personal', 'cover': 'SF Personal Report', 'cover_accent': 2, 'header': 'SF Personal', 'sample': 'sample-sf.json',
-                    'cover_image': 'personal.png', 'pdf': 'TEIQue-SF Personal_Counselling Report [SAMPLE].pdf', 'ref': 'sf-personal', 'like': 'personal'},
-    'sf_corporate': {'name': 'SF Corporate', 'cover': 'SF Corporate Report', 'cover_accent': 2, 'header': 'SF Corporate', 'sample': 'sample-sf-corporate.json',
-                     'cover_image': 'corporate.png', 'pdf': 'TEIQue-SF Corporate Report [SAMPLE].pdf', 'ref': 'sf-corporate', 'like': 'corporate'},
+    'sf_personal': {'name': 'SF Personal', 'cover': 'SF Personal Report', 'header': 'SF Personal', 'sample': 'sample-sf.json', 'pdf': 'TEIQue-SF Personal_Counselling Report [SAMPLE].pdf', 'ref': 'sf-personal', 'like': 'personal'},
+    'sf_corporate': {'name': 'SF Corporate', 'cover': 'SF Corporate Report', 'header': 'SF Corporate', 'sample': 'sample-sf-corporate.json', 'pdf': 'TEIQue-SF Corporate Report [SAMPLE].pdf', 'ref': 'sf-corporate', 'like': 'corporate'},
 }
 # the Short Form's contents (sample page 2): one entry per factor, without "Factor"
 SF_CONTENTS = {'wellbeing': 'Well-Being', 'self_control': 'Self-Control', 'emotionality': 'Emotionality', 'sociability': 'Sociability'}
@@ -64,8 +62,7 @@ TS_PAGES = {8: 'global', 9: 'social_acting', 10: 'communicative_confidence', 11:
             21: 'teamwork', 22: 'social_adaptability', 23: 'social_interest', 24: 'social_relationships'}
 TS_VERSIONS = {
     'tsique': {'name': 'TSIQue', 'cover': 'TSIQue Report', 'header': 'Report', 'brand': 'TSIQue', 'model': 'tsique', 'sample': 'sample-tsique.json',
-               # no TSIQue cover in the design system yet: the Personal cover stands in (only when the generated cover is off)
-               'cover_image': 'personal.png', 'pdf': 'TSIQue-FF Personal_Counselling Report [SAMPLE].pdf', 'pages_map': TS_PAGES,
+               'pdf': 'TSIQue-FF Personal_Counselling Report [SAMPLE].pdf', 'pages_map': TS_PAGES,
                'diagram_top': 'Trait Social Intelligence', 'scores_from': 0,
                # the contents (sample page 2, a picture) names the factors without "Factor"
                'contents_factors': {'social_acting': 'Social acting', 'social_cognizing': 'Social cognizing', 'social_relating': 'Social relating'},
@@ -237,12 +234,11 @@ def build_version(vid, spec):
             raw = re.sub(a, b, raw)
         return [typo(p) for p in raw.split('\n\n')]
 
-    v = dict((k, spec[k]) for k in ('name', 'cover', 'header', 'cover_image'))   # cover_image: assets/covers/ (the design-system cover without its name and copyright)
+    v = dict((k, spec[k]) for k in ('name', 'cover', 'header'))   # cover: the report title on the generated cover
     v['source'] = spec['pdf']
     v['form'] = 'Short Form' if short else 'Full Form'
     if short:
         v['template'] = 'short'
-        v['cover_accent'] = spec['cover_accent']   # words of the cover title in the accent colour ("SF Personal Report")
     for k in ('model', 'brand'):   # another instrument's structure (T.MODELS) and name ("TSIQue")
         if k in spec:
             v[k] = spec[k]
@@ -321,7 +317,7 @@ def build_recruitment():
     cards = ref('recruitment-cards.json')['cards']
     blocks = lambda page: [b for b in layer[page - 1]['blocks'] if not (b['text'] == 'Page' or b['text'].isdigit() or b['text'].startswith('©'))]
     level_of = lambda s: next(l for l in LEVELS if l['min'] <= s <= l['max'])
-    v = {'name': 'Recruitment', 'cover': 'Recruitment Report', 'header': 'Recruitment', 'cover_image': 'recruitment.png', 'template': 'recruitment',
+    v = {'name': 'Recruitment', 'cover': 'Recruitment Report', 'header': 'Recruitment', 'template': 'recruitment',
          'source': 'TEIQue-FF Recruitment Report [SAMPLE].pdf', 'levels': LEVELS, 'opening': OPENING, 'average_text': AVERAGE_TEXT,
          'average_source': 'Recruitment introduction (page 3) and the sample\'s average cards (Assertiveness, page 9)'}
     p3 = blocks(3)
@@ -478,7 +474,7 @@ def build_developmental():
             raw = re.sub(a, b, raw)
         return [[typo(x) for x in c.split('\n\n')] for c in raw.split('\n\n\n')]
 
-    v = {'name': 'Developmental', 'cover': 'Developmental Report', 'header': 'Developmental', 'cover_image': 'developmental.png',
+    v = {'name': 'Developmental', 'cover': 'Developmental Report', 'header': 'Developmental',
          'template': 'developmental', 'source': 'TEIQue-FF Developmental Report [SAMPLE].pdf'}
     p3 = blocks(3)
     sign = [b['text'] for b in p3[1:] if len(b['text']) < 60]
@@ -541,8 +537,6 @@ lib = {
         'title': 'Central Tendency Index',
         'text': 'The results from this report should be interpreted with caution, as there is an indication of central responding in the TEIQue Assessment. Central responding means that this person has utilized only the middle options on the response scale being unable or unwilling to reveal information about their self.',
         'source': 'teique_dev common/models/RcBlocksContent.php, show_element() case error'}},
-    # where the live text goes on each cover (assets/covers/layout.json, made by tools/clean-covers.py)
-    'covers': json.load(open(os.path.join(ROOT, 'assets', 'covers', 'layout.json'), encoding='utf-8')),
     'versions': {vid: build_version(vid, spec) for vid, spec in VERSIONS.items()},
 }
 lib['versions']['developmental'] = build_developmental()

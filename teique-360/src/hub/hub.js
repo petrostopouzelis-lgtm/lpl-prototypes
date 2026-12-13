@@ -31,7 +31,7 @@
     el.onload = res; el.onerror = () => { el.remove(); rej(new Error('Could not load ' + src)); };
     document.head.appendChild(el);
   });
-  let ffP = null, ffCovers = '';   // ffCovers: the Full Form's covers (teique-ff/assets/covers/), wherever teique-ff/ was found
+  let ffP = null;
   const loadFF = () => ffP || (ffP = (async () => {
     let base = null;
     for (const b of ['../teique-ff/', 'teique-ff/']) { try { await loadScript(b + 'data/files.js'); base = b; break; } catch (e) { /* try the next place */ } }
@@ -40,7 +40,6 @@
     await loadScript(base + 'text/library.js');
     await loadScript(base + 'src/content.js');
     await new Promise(res => { ffCss.onload = ffCss.onerror = res; ffCss.href = base + 'src/ff.css' + V; });
-    ffCovers = base + 'assets/covers/';
     return base;
   })().catch(e => { ffP = null; throw e; }));
   const ffView = d => ({ data: d, self: d.self, others: d.self, groups: [], shownGroups: [], responded: 0, gap: () => 0 });
@@ -197,7 +196,7 @@
     </style><div id="report"></div>`;
   const mount = shadow.getElementById('report'), ffCss = shadow.getElementById('ff-css');
   const cssReady = new Promise(res => { const l = shadow.querySelector('link'); l.onload = l.onerror = res; });
-  const assetsReady = Promise.all(['assets/cover-2026.jpg', 'assets/back-cover.jpg', 'assets/logo-monogram.png'].map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; })))
+  const assetsReady = Promise.all(['assets/back-cover.jpg', 'assets/logo-monogram.png'].map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; })))
     .then(() => Promise.all([document.fonts.load('300 12pt Inter'), document.fonts.load('500 26pt Manrope'), document.fonts.load('700 12pt Manrope')]))
     .then(() => document.fonts.ready);
   let lastReport = null, building = 0;
@@ -207,18 +206,15 @@
     await Promise.all([cssReady, assetsReady]);
     if (ticket !== building) return;
     const data = effectiveData();
-    // the cover drawn from the person's own scores by the cover generator (report-covers/); if it cannot run,
-    // the report keeps its picture cover
+    // the cover, drawn from the person's own scores by the cover generator (report-covers/)
     let coverImage = null;
-    if ($('o-cover').value === 'generated') {
-      setStatus('Drawing the cover…');
-      try { coverImage = await T.coverArt.render(data, isFF() ? T.ff.coverTitles(data, window.TEIQ_FF_TEXT, state.ffVersion) : { reportTitle: '360° Report', subtitle: 'Full Form' }); }
-      catch (e) { console.warn('Cover generator unavailable:', e); }
-      if (ticket !== building) return;
-    }
+    setStatus('Drawing the cover…');
+    try { coverImage = await T.coverArt.render(data, isFF() ? T.ff.coverTitles(data, window.TEIQ_FF_TEXT, state.ffVersion) : { reportTitle: '360° Report', subtitle: 'Full Form' }); }
+    catch (e) { console.warn('Cover generator unavailable:', e); }
+    if (ticket !== building) return;
     ffCss.media = isFF() ? 'all' : 'not all';
     const built = isFF()
-      ? T.ff.build(data, window.TEIQ_FF_TEXT, { fill: $('o-fill').value, watermark: $('o-wm').checked, assets: 'assets/', covers: ffCovers, version: state.ffVersion, coverImage })
+      ? T.ff.build(data, window.TEIQ_FF_TEXT, { fill: $('o-fill').value, watermark: $('o-wm').checked, assets: 'assets/', version: state.ffVersion, coverImage })
       : T.report.build(data, LIB, {
         fill: $('o-fill').value, watermark: $('o-wm').checked, extras: $('o-extras').checked,
         scales: $('o-scales').value, marks: $('o-marks').checked, coverImage
@@ -305,13 +301,6 @@
     s.onerror = () => { embedP = null; rej(new Error('Could not load src/hub/embed.js (run tools/build-hub-embed.js).')); };
     document.head.appendChild(s);
   }));
-  let coversP = null;
-  const loadCovers = () => coversP || (coversP = new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = 'src/hub/covers.js' + V;
-    s.onload = () => (window.TEIQ_COVERS ? res(window.TEIQ_COVERS) : rej(new Error('covers file is empty')));
-    s.onerror = () => { coversP = null; rej(new Error('Could not load src/hub/covers.js (run tools/build-hub-embed.js).')); };
-    document.head.appendChild(s);
-  }));
   const fontFaces = E => `@font-face{font-family:'Inter';src:url(data:font/ttf;base64,${E.fonts.Inter}) format('truetype');font-weight:100 900}` +
     `@font-face{font-family:'Manrope';src:url(data:font/ttf;base64,${E.fonts.Manrope}) format('truetype');font-weight:200 800}`;
 
@@ -368,11 +357,6 @@
     const E = await loadEmbed();
     let body = mount.innerHTML;
     Object.keys(E.images).forEach(p => { body = body.split(`src="${p}"`).join(`src="${E.images[p]}"`); });
-    // the Full Form's cover, from the design system: its picture is in src/hub/covers.js, loaded only for this
-    if (isFF()) {
-      const C2 = await loadCovers();
-      Object.keys(C2).forEach(f => { body = body.split(`src="${ffCovers}${f}"`).join(`src="${C2[f]}"`); });
-    }
     const css = (E.reportCss + (isFF() ? '\n' + (E.ffCss || '') : '')).replace(/@font-face\s*{[^}]*}/g, '');
     const html = `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
       `<title>${esc(reportName())}</title><style>${fontFaces(E)}\n${css}\n.page{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head>` +
@@ -523,7 +507,7 @@
     setReport(next).then(() => document.querySelector(`#rtypes [data-report="${state.report}"]`).focus());
   });
 
-  ['o-fill', 'o-cover', 'o-scales', 'o-follows', 'o-min', 'o-extras', 'o-marks', 'o-wm'].forEach(id => { $(id).onchange = refresh; });
+  ['o-fill', 'o-scales', 'o-follows', 'o-min', 'o-extras', 'o-marks', 'o-wm'].forEach(id => { $(id).onchange = refresh; });
   ['c-format', 'c-scale', 'c-bg'].forEach(id => { $(id).onchange = () => note(''); });
   $('c-types').addEventListener('change', e => { const t = e.target.dataset.type; if (!t) return; e.target.checked ? state.charts.types.add(t) : state.charts.types.delete(t); refresh(); });
   $('c-scales').addEventListener('click', e => {

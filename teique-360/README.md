@@ -45,7 +45,7 @@ Petros asked for better readability throughout, larger chart text, larger Low/Hi
 
 - The cover follows Petros's template (`brief/cover-template-2026-11.pdf`): ribbon artwork, Psychometric Laboratory logo, three title lines, and a blue bar with the name and the date.
 - Title lines: "TEIQue" / "360 Report" / "Full Form". The last two come from `cover` in the text library; the form line follows `report.form` in the data ("TEIQue-360" gives "Full Form", "TEIQue-360-S" gives "Short Form"). **To confirm with Petros.**
-- The artwork is one image, `assets/cover-2026.jpg`; `tools/cover-artwork.py` says how it was made. The template is CMYK with no colour profile, so the script converts ink by ink and was checked against the brand blue of the logo.
+- The artwork was one image, `assets/cover-2026.jpg` (made by `tools/cover-artwork.py`). **2026-12-13: removed.** The cover generator's cover replaced this template cover (see CONTINUE-HERE.md, item 15).
 - The earlier Figma cover (chess pieces) is kept as `reference/earlier-prototypes/cover-chess-figma.jpg`.
 
 ### Contents page and the name "TEIQue 360°" (2026-11-14, last edits)
@@ -108,7 +108,7 @@ src/       model.js      facets, factors, colours, score scales, the anonymity r
            charts/       radial.js (wheel, gauge), linear.js (strip, summary, gap), overview.js (map, raters)
            report/       content.js (pages as blocks), paginate.js (A4 layout), report.css
            web/          web.css
-assets/    cover artwork (cover-2026.jpg, from the cover template), back cover and header logo (from Figma)
+assets/    back cover and header logo (from Figma); the cover is drawn by ../report-covers/
 fonts/     Inter and Manrope
 tools/     build-pdf.js and the scripts above; extract_definitions.py read the 2025 definitions (not shown in the 360 report)
 out/       built PDFs (only sample-360.pdf is kept in git)

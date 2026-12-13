@@ -18,114 +18,11 @@ window.TEIQ_FF_TEXT = {
       "source": "teique_dev common/models/RcBlocksContent.php, show_element() case error"
     }
   },
-  "covers": {
-    "personal": {
-      "image": "personal.png",
-      "card": {
-        "x": 190.8,
-        "y": 317.1,
-        "w": 213.6,
-        "h": 74.9,
-        "title_cap_top": 332.2,
-        "title_cap": 15.9,
-        "name_baseline": 374.7,
-        "name_cap": 12.2,
-        "accent": "#249DD6"
-      },
-      "copyright": {
-        "cx": 297.3,
-        "top": 823.3,
-        "bottom": 835.0,
-        "color": "#F8D8BF"
-      }
-    },
-    "corporate": {
-      "image": "corporate.png",
-      "card": {
-        "x": 190.8,
-        "y": 317.1,
-        "w": 213.6,
-        "h": 74.9,
-        "title_cap_top": 332.2,
-        "title_cap": 15.9,
-        "name_baseline": 374.7,
-        "name_cap": 12.2,
-        "accent": "#249DD6"
-      },
-      "copyright": {
-        "cx": 297.5,
-        "top": 821.8,
-        "bottom": 838.4,
-        "color": "#C5C6D8"
-      }
-    },
-    "leadership": {
-      "image": "leadership.png",
-      "card": {
-        "x": 188.4,
-        "y": 317.1,
-        "w": 218.7,
-        "h": 74.9,
-        "title_cap_top": 332.0,
-        "title_cap": 16.1,
-        "name_baseline": 374.7,
-        "name_cap": 12.2,
-        "accent": "#249DD6"
-      },
-      "copyright": {
-        "cx": 398.7,
-        "top": 823.3,
-        "bottom": 835.0,
-        "color": "#BDBEC0"
-      }
-    },
-    "developmental": {
-      "image": "developmental.png",
-      "card": {
-        "x": 167.8,
-        "y": 307.0,
-        "w": 259.7,
-        "h": 74.9,
-        "title_cap_top": 322.1,
-        "title_cap": 15.9,
-        "name_baseline": 364.6,
-        "name_cap": 12.2,
-        "accent": "#249DD6"
-      },
-      "copyright": {
-        "cx": 297.3,
-        "top": 824.7,
-        "bottom": 836.5,
-        "color": "#C5C6C8"
-      }
-    },
-    "recruitment": {
-      "image": "recruitment.png",
-      "card": {
-        "x": 182.7,
-        "y": 317.1,
-        "w": 229.9,
-        "h": 74.9,
-        "title_cap_top": 331.7,
-        "title_cap": 16.3,
-        "name_baseline": 374.7,
-        "name_cap": 12.2,
-        "accent": "#E38645"
-      },
-      "copyright": {
-        "cx": 297.5,
-        "top": 821.8,
-        "bottom": 838.4,
-        "color": "#D5C6C8"
-      }
-    }
-  },
   "versions": {
     "personal": {
       "name": "Personal",
       "cover": "Personal Report",
       "header": "Personal",
-      "cover_image": "personal.png",
       "source": "TEIQue-FF Personal_Counselling Report [SAMPLE].pdf",
       "form": "Full Form",
       "pages": {
@@ -421,7 +318,6 @@ window.TEIQ_FF_TEXT = {
       "name": "Corporate",
       "cover": "Corporate Report",
       "header": "Corporate",
-      "cover_image": "corporate.png",
       "source": "TEIQue-FF Corporate Report [SAMPLE].pdf",
       "form": "Full Form",
       "pages": {
@@ -722,7 +618,6 @@ window.TEIQ_FF_TEXT = {
       "name": "Leadership",
       "cover": "Leadership Report",
       "header": "Leadership",
-      "cover_image": "leadership.png",
       "source": "TEIQue-FF Leadership Report [SAMPLE].pdf",
       "form": "Full Form",
       "pages": {
@@ -1021,7 +916,6 @@ window.TEIQ_FF_TEXT = {
       "name": "Developmental",
       "cover": "Developmental Report",
       "header": "Developmental",
-      "cover_image": "developmental.png",
       "template": "developmental",
       "source": "TEIQue-FF Developmental Report [SAMPLE].pdf",
       "pages": {
@@ -1712,7 +1606,6 @@ window.TEIQ_FF_TEXT = {
       "name": "Recruitment",
       "cover": "Recruitment Report",
       "header": "Recruitment",
-      "cover_image": "recruitment.png",
       "template": "recruitment",
       "source": "TEIQue-FF Recruitment Report [SAMPLE].pdf",
       "levels": [
@@ -2250,11 +2143,9 @@ window.TEIQ_FF_TEXT = {
       "name": "SF Personal",
       "cover": "SF Personal Report",
       "header": "SF Personal",
-      "cover_image": "personal.png",
       "source": "TEIQue-SF Personal_Counselling Report [SAMPLE].pdf",
       "form": "Short Form",
       "template": "short",
-      "cover_accent": 2,
       "pages": {
         "intro": {
           "title": "Introduction to Your TEIQue-SF Report",
@@ -2390,11 +2281,9 @@ window.TEIQ_FF_TEXT = {
       "name": "SF Corporate",
       "cover": "SF Corporate Report",
       "header": "SF Corporate",
-      "cover_image": "corporate.png",
       "source": "TEIQue-SF Corporate Report [SAMPLE].pdf",
       "form": "Short Form",
       "template": "short",
-      "cover_accent": 2,
       "pages": {
         "intro": {
           "title": "Introduction to Your TEIQue Report",
@@ -2530,7 +2419,6 @@ window.TEIQ_FF_TEXT = {
       "name": "TSIQue",
       "cover": "TSIQue Report",
       "header": "Report",
-      "cover_image": "personal.png",
       "source": "TSIQue-FF Personal_Counselling Report [SAMPLE].pdf",
       "form": "Full Form",
       "model": "tsique",

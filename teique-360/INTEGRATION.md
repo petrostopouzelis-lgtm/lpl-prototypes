@@ -57,7 +57,7 @@ const svg = TEIQ.charts.gauge(TEIQ.view(data), 'empathy');
 ## Fonts and images
 
 - `fonts/` holds Inter and Manrope (variable fonts, SIL Open Font License), copied from this machine. Both pages load them from there, so no network access is needed.
-- `assets/` holds the cover artwork (`cover-2026.jpg`, from the cover template), and the back cover and header logo exported from the Figma file. The cover's title lines, name and date are live text.
+- `assets/` holds the back cover and header logo exported from the Figma file. The cover is drawn from the person's scores by the cover generator (`../report-covers/`, via `src/cover-art.js`), title, name and date included.
 
 ## Not done, and decisions that change the integration
 

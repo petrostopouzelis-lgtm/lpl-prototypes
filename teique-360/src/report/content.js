@@ -55,20 +55,12 @@
       return sc.low_scorers || sc.high_scorers ? `<div class="scorers">${sc.low_scorers ? box(sc.low_scorers) : ''}${sc.high_scorers ? box(sc.high_scorers) : ''}</div>` : '';
     };
 
-    // ---- cover: Petros's cover template (brief/cover-template-2026-11.pdf). The artwork (ribbon, logo,
-    // name bar) is one image; the title lines, name, date and the two small lines are live text.
-    const cv = lib.cover || {}, formLine = (cv.forms || {})[data.report.form] || '';
-    const cd = String(data.report.date || '').split('-'), coverDate = cd.length === 3 ? `${cd[2]}/${cd[1]}/${cd[0]}` : data.report.date || '';
-    // a long name gets smaller type so name and date always fit the bar
-    const nameLen = String(data.subject.name).length, whoSize = nameLen > 24 ? Math.max(14, Math.round(22 * 24 / nameLen * 10) / 10) : 22;
-    // opt.coverImage: the cover drawn from the person's scores by the cover generator (T.coverArt), which then
-    // replaces the template cover; it carries its own title, name, date and legal line
-    if (opt.coverImage) sections.push({ id: 'cover', kind: 'cover', title: 'Cover', html: `<img class="bg" src="${opt.coverImage}" alt="${esc('TEIQue 360° Report: ' + data.subject.name)}">` });
-    else sections.push({ id: 'cover', kind: 'cover', title: 'Cover',
-      html: `<img class="bg" src="assets/cover-2026.jpg" alt=""><div class="cr">${esc(fmt(lib.footer.copyright, { year }))}</div>
-        <div class="ttl"><div>TEIQ<i>ue</i></div><div>${esc(cv.report || '360° Report')}</div>${formLine ? `<div class="form">${esc(formLine)}</div>` : ''}</div>
-        <div class="who" style="font-size:${whoSize}pt"><span>${esc(data.subject.name)}</span>${coverDate ? `<i></i><span>${esc(coverDate)}</span>` : ''}</div>
-        <div class="legal">${esc(lib.footer.legal)}</div>` });
+    // ---- cover: drawn from the person's scores by the cover generator (report-covers/, T.coverArt), passed in
+    // as opt.coverImage; it carries its own title, name, date and legal line. (Petros, 2026-12-13: the generated
+    // covers replace the old template cover.) If the generator could not run, the page says so.
+    sections.push({ id: 'cover', kind: 'cover', title: 'Cover', html: opt.coverImage
+      ? `<img class="bg" src="${opt.coverImage}" alt="${esc('TEIQue 360° Report: ' + data.subject.name)}">`
+      : `<div class="needed" style="margin:300pt 40pt 0">Cover needed: the cover generator (report-covers/) did not run</div>` });
 
     // ---- contents page: filled in by the paginator once the page numbers are known. Its entries are the
     // page titles; a section's tocSubs are entries without a page of their own.

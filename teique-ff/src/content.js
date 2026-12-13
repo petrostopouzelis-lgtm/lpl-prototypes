@@ -67,35 +67,14 @@
     return [want, data && data.report && data.report.version].concat(Object.keys(lib.versions)).find(fits) || 'personal';
   };
   // opt.assets: where the 360's back cover and logo images are, seen from the page (the Report Hub sits next
-  // to them); opt.covers: where the design system's report covers are; opt.fill and opt.watermark as in the 360
-  F.covers = 'assets/covers/';
-  // A cover: the design system's cover picture without its name card and copyright (tools/clean-covers.py), with a
-  // new card in the same place (the report title, the first word in the cover's accent colour, and the person's
-  // name; it widens for a long name) and the current copyright line. Positions come from lib.covers.
-  // accent: how many words of the title take the accent colour (1; the Short Form's "SF Personal Report": 2)
-  F.cover = (lib, image, title, name, copyright, base, accent = 1) => {
-    const L = lib.covers[image.replace(/\.png$/, '')], c = L.card, r = L.copyright;
-    const words = String(title).split(' '), first = words.slice(0, accent).join(' '), rest = words.slice(accent);
-    // type sizes from the measured cap heights (Inter's cap height is 0.727 of its size; the name's "J" dips a
-    // little below the baseline, so it measures 0.70), checked against the width of the original lines; a line
-    // set at line-height 1 has its cap top 0.137 em and its baseline 0.864 em below the line's top
-    const tSize = c.title_cap / 0.727, nSize = c.name_cap / 0.70, f = v => Math.round(v * 10) / 10;
-    const tTop = c.title_cap_top - c.y - 0.137 * tSize, nTop = c.name_baseline - c.y - 0.864 * nSize, gap = nTop - tTop - tSize;
-    // copyright: 13pt (the original line's width); its measured bottom is the parentheses', 0.19 em below the baseline
-    const crSize = 13, crTop = r.bottom - (0.19 + 0.864) * crSize;
-    return `<img class="bg" src="${base}${image}" alt="">
-      <div class="cv-card" style="top:${c.y}pt;min-width:${c.w}pt;height:${c.h}pt;padding-top:${f(tTop)}pt">
-        <div class="cv-t" style="font-size:${f(tSize)}pt"><b style="color:${c.accent}">${esc(first)}</b> ${esc(rest.join(' '))}</div>
-        <div class="cv-n" style="font-size:${f(nSize)}pt;margin-top:${f(gap)}pt">${esc(name)}</div></div>
-      <div class="cv-cr" style="left:${r.cx}pt;top:${f(crTop)}pt;font-size:${crSize}pt;color:${r.color}">${esc(copyright)}</div>`;
-  };
+  // to them); opt.fill and opt.watermark as in the 360
   // the cover generator's title line for a version: "TEIQue Personal Report • Full Form"
   // (it also sets the charts' structure, T.useModel, for the cover generator's facet names)
   F.coverTitles = (data, lib, version) => { const V = lib.versions[F.versionOf(data, lib, version)]; T.useModel(V.model || 'teique');
     // the generator sets the instrument's name itself ("TEIQue" / "TSIQue"), so a title that starts with it loses it
     return { reportTitle: V.cover.replace(/^T[ES]IQue\s+/, ''), subtitle: V.form || 'Full Form', theory: V.model || 'teique' }; };
   F.build = (data, lib, opt = {}) => {
-    const ASSETS = opt.assets || '../teique-360/assets/', COVERS = opt.covers || F.covers;
+    const ASSETS = opt.assets || '../teique-360/assets/';
     const ver = F.versionOf(data, lib, opt.version), V = lib.versions[ver], pg = V.pages, SC = V.scales, heads = lib.card_headings || [];
     T.useModel(V.model || 'teique');   // TEIQue, or another instrument's structure (TSIQue)
     const fill = opt.fill || 'typical', st = data.settings || {};
@@ -116,13 +95,12 @@
       return t ? cardParas(t, heads) : needed(`interpretation for ${T.nameOf(id)} in the ${band.label} band`, 2);
     };
 
-    // ---- cover: the version's cover from the design system (Petros, 2026-11-28: always the design-system covers),
-    // its placeholder name and old copyright replaced by live text (F.cover). Editable covers come later.
-    // opt.coverImage: the cover drawn from the person's scores by the cover generator (T.coverArt), which then
-    // replaces the design-system cover; it carries its own title, name, date and legal line
+    // ---- cover: drawn from the person's scores by the cover generator (report-covers/, T.coverArt), passed in
+    // as opt.coverImage; it carries its own title, name, date and legal line. (Petros, 2026-12-13: the generated
+    // covers replace the design-system picture covers.) If the generator could not run, the page says so.
     sections.push({ id: 'cover', kind: 'cover', title: 'Cover', html: opt.coverImage
-      ? `<img class="bg" src="${opt.coverImage}" alt="${esc('TEIQue ' + V.cover + ': ' + data.subject.name)}">`
-      : F.cover(lib, V.cover_image, V.cover, data.subject.name, fmt(lib.footer.copyright, { year }), COVERS, V.cover_accent || 1) });
+      ? `<img class="bg" src="${opt.coverImage}" alt="${esc(V.cover.replace(/^(?!T[ES]IQue)/, 'TEIQue ') + ': ' + data.subject.name)}">`
+      : `<div class="needed" style="margin:300pt 40pt 0">Cover needed: the cover generator (report-covers/) did not run</div>` });
 
     if (V.template === 'recruitment') return recruitment();
     if (V.template === 'developmental') return developmental();
