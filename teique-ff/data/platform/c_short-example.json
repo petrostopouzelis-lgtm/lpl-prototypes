@@ -1,0 +1,19 @@
+{
+  "schema": "teique-platform/1",
+  "product": "c_short",
+  "report_id": 0,
+  "lang_id": 3,
+  "date": "2025-11-21",
+  "subject": {
+    "name": "Aka Shiiro"
+  },
+  "scores": {
+    "tot_tei": 7,
+    "welbeing": 26,
+    "selfcon": 19,
+    "emotion": 1,
+    "sociabil": 12
+  },
+  "central_responding": false,
+  "watermark": false
+}

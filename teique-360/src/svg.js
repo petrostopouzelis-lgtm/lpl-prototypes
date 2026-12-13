@@ -94,7 +94,7 @@
     const tw = (w - 2 * gap) / 3, t = T.thirds(score);
     let out = '';
     for (let i = 0; i <= t.i; i++) {
-      const f = i < t.i ? 1 : t.f, fw = Math.max(f * tw, f > 0 ? Math.min(h, tw) : 0);
+      const f = i < t.i ? 1 : t.f, show = f > 0 || (i === 0 && score >= 1), fw = Math.max(f * tw, show ? Math.min(h, tw) : 0);   // the lowest score (1) still shows as a dot, as in the samples
       if (fw > 0) out += S.el('rect', { x: S.n(x0 + i * (tw + gap)), y: S.n(y), width: S.n(fw), height: h, rx: h / 2, fill });
     }
     return out;

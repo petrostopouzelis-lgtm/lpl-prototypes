@@ -1,7 +1,8 @@
-# TEIQue Full Form report
+# TEIQue Full Form and Short Form reports
 
 The TEIQue Full Form (TEIQue-FF) report generator, built on the TEIQue 360° report's engine. It turns one person's
-20 TEIQue scores into the A4 report, in one of three **versions**, which share the page design and differ in wording:
+20 TEIQue scores into the A4 report, in one of these **versions**, which share the page design and differ in wording.
+The two Short Form versions (TEIQue-SF, 2026-12-13) take five scores only: global trait EI and the four factors.
 
 | Version | Source of every word (`2025/Samples/Sample Reports 28-11-2025/`) | What differs from Personal |
 |---|---|---|
@@ -10,6 +11,8 @@ The TEIQue Full Form (TEIQue-FF) report generator, built on the TEIQue 360° rep
 | `leadership` | `TEIQue-FF Leadership Report [SAMPLE].pdf` | Introduction, structure paragraph, a third Scores paragraph, definitions, interpretations in "Possible Positive" / "Possible Negative" parts, "Emotion Perception (self and others)" |
 | `developmental` | `TEIQue-FF Developmental Report [SAMPLE].pdf` | **Its own template** (Figma 442:695 to 442:837): introduction, wheel, summary, then each factor (a paragraph beside the wheel, a card of pointers) and each facet (name beside the wheel, then headed suggestion cards). 34 pages for the sample (the sample has 35: here every facet starts a page, as in Figma) |
 | `recruitment` | `TEIQue-FF Recruitment Report [SAMPLE].pdf` | **Its own template** (Figma 273:1469): introduction, summary, Global Trait EI with the auxiliary facets, then one page per factor with all its facets, a small wheel per row. **Seven score levels** (1–15 very low … 86–99 very high, from its introduction); the opening sentence ("The Happiness score is low.") is built from the level; average levels without their own text get the sample's standard average sentence. 10 pages, as the sample |
+| `sf_personal` | `TEIQue-SF Personal_Counselling Report [SAMPLE].pdf` | **Short Form**, five scores: the Personal pages without the facets. Its own introduction ("Introduction to Your TEIQue-SF Report"), a factor wheel (one sector per factor, `C.factorWheel`), a summary graph of global and the factors, then Global Score and the four factor pages with their own definitions and interpretations. 13 pages, as the sample. Platform product `short` |
+| `sf_corporate` | `TEIQue-SF Corporate Report [SAMPLE].pdf` | **Short Form**, as `sf_personal` with the Corporate pages: no Scores card on the structure page (the sample has none), "Factor and Facets" above the uses. 13 pages, as the sample. Platform product `c_short` |
 
 Pick the version in the page viewer's **Version** menu (`report.html?version=corporate`), with the **Version** buttons
 in the Report Hub, with `--version=` on the PDF builder, or in the data file (`report.version`).
@@ -104,7 +107,11 @@ sample's 28 pages.
 4. Developmental and Recruitment, errors in the samples copied as printed (`flag` in the library): Developmental "should be
    allowed to overshadow" (Social Awareness, probably "should not"), "not always easy recognize", "Be especially weary"; Recruitment's
    average cards use "see the introduction on p. XX" and the Optimism card's average sentence is broken.
-5. Developmental and Recruitment: the sample has text for one band (Developmental) or one level (Recruitment) per scale, so
+5. Short Form: each sample shows the Low band only, so 10 of 15 texts per version are missing; the Personal sample has no full
+   stop in "facet scores For example" (Self-Control definition, copied as printed, `flag`). The Short Form's wheel and
+   summary titles reuse the Full Form's Figma titles (the samples have none; no Short Form frames in Figma yet).
+   A Short Form data file (`report.form` "TEIQue-SF", five scores) is always made as a Short Form version.
+6. Developmental and Recruitment: the sample has text for one band (Developmental) or one level (Recruitment) per scale, so
    38 of 57 and 121 of 140 texts are missing (the Recruitment average levels are covered by the standard sentence).
-6. Next: the remaining reports in the samples folder (Short Form, TSIQue, team and group reports...).
+7. Next: the remaining reports in the samples folder (TSIQue, Scan-In, 3Rs, DISC, RoleSync, team and group reports...).
    Each needs its sample read with `extract-sample.py` and `ocr-cards.py`, then proofread.

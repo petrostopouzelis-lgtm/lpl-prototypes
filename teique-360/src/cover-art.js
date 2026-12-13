@@ -6,7 +6,8 @@
 //   T.coverArt.available()                         the generator's scripts are loaded
 //   await T.coverArt.render(data, { reportTitle, subtitle, scores, layout, scale })   -> image URL (JPEG data URL)
 //     data      the report data file (subject.name, report.date)
-//     scores    { id: percentile } in the report's scale ids (data.self by default); only facets are used,
+//     scores    { id: percentile } in the report's scale ids (data.self by default); facets are used, and the
+//               factors where there are no facets (the short form),
 //               the generator works out factors and Global from them
 //     layout    'pill' (default) or 'plain', the generator's cover layouts
 //     scale     pixels per point; 300/72 (300 dpi, 2480 x 3508) by default
@@ -48,6 +49,8 @@
     });
     return out;
   };
+  // the factor scores, used by the generator for a factor without facet scores (the short form has none)
+  const factorsOf = scores => { const out = {}; T.GROUPS.filter(g => g.scored).forEach(g => { if (scores[g.id] != null) out[g.id] = scores[g.id]; }); return out; };
   const dmy = iso => { const d = String(iso || '').split('-'); return d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : String(iso || ''); };
 
   const cache = new Map();
@@ -57,7 +60,7 @@
     await L.ready();
     const scores = opt.scores || data.self;
     const d = { theory: 'teique', type: 'individual', name: data.subject.name, date: dmy(data.report.date),
-      reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [{ name: data.subject.name, facets: facetsOf(scores) }] };
+      reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [{ name: data.subject.name, facets: facetsOf(scores), factors: factorsOf(scores) }] };
     const o = { shape: 'contours', guide: true, layout: opt.layout || 'pill', scale: opt.scale || 300 / 72 };
     const key = JSON.stringify([d, o]);
     if (cache.has(key)) return cache.get(key);

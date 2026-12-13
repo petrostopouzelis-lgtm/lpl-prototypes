@@ -126,6 +126,7 @@
       "header": "Personal",
       "cover_image": "personal.png",
       "source": "TEIQue-FF Personal_Counselling Report [SAMPLE].pdf",
+      "form": "Full Form",
       "pages": {
         "intro": {
           "title": "Introduction to Your TEIQue Report",
@@ -421,6 +422,7 @@
       "header": "Corporate",
       "cover_image": "corporate.png",
       "source": "TEIQue-FF Corporate Report [SAMPLE].pdf",
+      "form": "Full Form",
       "pages": {
         "intro": {
           "title": "Introduction to Your TEIQue Report",
@@ -721,6 +723,7 @@
       "header": "Leadership",
       "cover_image": "leadership.png",
       "source": "TEIQue-FF Leadership Report [SAMPLE].pdf",
+      "form": "Full Form",
       "pages": {
         "intro": {
           "title": "Introduction to your TEIQue Report",
@@ -2239,6 +2242,286 @@
           },
           "source": "sample page 5; card for a score of 4 (very low)",
           "flag": ""
+        }
+      }
+    },
+    "sf_personal": {
+      "name": "SF Personal",
+      "cover": "SF Personal Report",
+      "header": "SF Personal",
+      "cover_image": "personal.png",
+      "source": "TEIQue-SF Personal_Counselling Report [SAMPLE].pdf",
+      "form": "Short Form",
+      "template": "short",
+      "cover_accent": 2,
+      "pages": {
+        "intro": {
+          "title": "Introduction to Your TEIQue-SF Report",
+          "paragraphs": [
+            "This report provides a general overview of your scores on global (i.e., total) trait emotional intelligence and its four factors. Its contents can help you optimize your personality, taking into account its strengths, weaknesses, and potential development areas. The TEIQue-SF assessment is based on the theory of trait emotional intelligence, pioneered by Professor K. V. Petrides.",
+            "Trait emotional intelligence concerns our perceptions of our emotional world; how good we believe we are in terms of understanding, managing, and utilizing our own and other people’s emotions. The model comprises a broad collection of traits that can help us figure out and navigate emotional and social situations. Awareness of our emotional world is critical for intelligent behavior because it enables and facilitates our capacities for resilience, communication, and reasoning, to name a few.",
+            "In personal life, trait emotional intelligence plays a key role in fulfilling relationships with family, friends, and significant others, and is a major contributor to an overall balanced and happy life. In the workplace, it is often no longer enough to simply rely on our technical skills and knowledge to get the job done. Our job performance is also a function of how well we collaborate with colleagues, resolve differences, and communicate our ideas, all of which are affected by trait emotional intelligence.",
+            "The TEIQue-SF yields scores on global trait emotional intelligence as well as on its four factors. As such, it provides a general overview of your emotional functioning and of the perceptions underpinning it. These perceptions are completely vital not simply because they impact on virtually all our external behaviors and achievements, but because they have a creative influence in our life – in the sense that they generate the very experiences we encounter in it.",
+            "Scores on the TEIQue-SF are relatively stable over time, however, life and work events can have an impact on them, sometimes major. As with all psychometric assessments, scores can fluctuate and should be interpreted with reference to your life context at the time of completing the assessment. In addition, note that TEIQue-SF factor scores tend to be somewhat less accurate than the corresponding scores obtained from the full form of the instrument."
+          ]
+        },
+        "structure": {
+          "title": "Structure of the TEIQue",
+          "paragraph": "The 15-4-1 structure of the TEIQue is depicted in the graph below. The graph shows the hierarchical structure of the instrument, comprising 15 specific facets at the bottom, four factors in the intermediate level, and global trait EI at the apex. The full form of the TEIQue yields scores on all 20 of those domains (15 facets + 4 factors + global trait), while the short form yields five scores (4 factors and the global trait).",
+          "diagram_top": "Trait Emotional Intelligence",
+          "scores_title": "Scores",
+          "scores": [
+            "Your score is presented as a percentile, showing your position with reference to other people in the comparison norms. Percentile scores are banded in three tiers for ease of interpretation:",
+            "It must be understood and born in mind that higher scores are not necessarily good or desirable and lower scores are not necessarily bad or undesirable. Low, average, and high scores all have positive as well as negative implications.",
+            "If anything, my emphasis is on the latter, since the purpose of these reports is to inspire and boost psychological growth, rather than to instill or buttress a sense of complacency and self-satisfaction within your current comfort zone. Simply put, the purpose of this report is to provide a mirror of your personality. It will then be up to you whether you choose to act on the information provided, igniting a process that can unlock the astonishing potential laying dormant in every human being or ignore it and continue as before. Contrary to what you may have been led to believe, you have complete control over your destiny in life; contrary to what may seem obvious to you, your true nature is genuinely unlimited. It is my hope that this report will prompt you to start investigating these truths and prove them conclusively to your own self."
+          ]
+        },
+        "uses": {
+          "title": "Uses of the TEIQue report",
+          "paragraph": "The TEIQue report can be used in all life domains in which emotions are relevant. Our research has demonstrated that this includes most areas of life experience. Examples are provided below, but it should be borne in mind that the list is indicative, rather than exhaustive:",
+          "items": [
+            "Selection and Recruitment",
+            "Academic Counselling and Performance",
+            "Career Counselling and Development",
+            "Communication skills",
+            "Teamwork",
+            "Life Coaching",
+            "Benchmarking",
+            "Decision Making",
+            "Self Development",
+            "Relationship Counselling",
+            "Work Engagement and Productivity",
+            "Mental Health and Resilience",
+            "Performance Appraisals",
+            "Leadership and Management",
+            "Subconscious Reprogramming"
+          ]
+        },
+        "wheel": {
+          "title": "Your TEIQue Wheel Chart",
+          "quote": "“Your perceptions create your reality and your self-perceptions create yourself.”",
+          "quote_by": "Konstantinos V. Petrides",
+          "title_source": "Figma Full Form (the Short Form sample page has no title); contents entry: Wheel Chart"
+        },
+        "summary": {
+          "title": "Your TEIQue Summary Graph",
+          "title_source": "Figma Full Form (the Short Form sample page has no title); contents entry: Summary Graphs"
+        },
+        "contents": {
+          "title": "Contents",
+          "intro": "Introduction",
+          "wheel": "Wheel Chart",
+          "summary": "Summary Graphs",
+          "global": "Global Score",
+          "independent": "Independent Facets",
+          "factors": {
+            "wellbeing": "Well-Being",
+            "self_control": "Self-Control",
+            "emotionality": "Emotionality",
+            "sociability": "Sociability"
+          }
+        },
+        "scale": {
+          "your_score": "Your Score",
+          "source": "Figma global and factor pages (the sample has no heading above the card)"
+        }
+      },
+      "scales": {
+        "global": {
+          "title": "Global Score",
+          "lead": "The Global score gives you a snapshot of your general emotional functioning.",
+          "definition": "It is an index of your perceived ability to understand, process, and utilize emotion-related information in your everyday life. According to trait emotional intelligence theory, these perceptions are completely central and vital because they have a creative influence in your life, in the specific sense that they create the reality you are experiencing. Changing your perceptions directly contributes to changing your reality.",
+          "interpretation": {
+            "low": "Overall, your TEIQue score indicates general dissatisfaction with your emotional functioning. You are more likely than most to experience difficulties in social contexts, to overreact in situations that you find unpleasant, and to undergo bouts of worry, gloom, and unease. The TEIQue report presents the detailed profile that yields this low global trait EI score, while the TEIQue Developmental Reports describe ways in which the profile may be managed or even permanently altered. It is important to remember that a low global trait EI score has its advantages (most importantly, modesty and unpretentiousness, but also less preoccupation with feelings, greater willingness to receive feedback and to seek help, etc).\n\nThe consequences of a low trait EI score can be managed, in the first instance, by addressing the specific pattern of facets and factors that give rise to it without embarking on a conscious effort to change your level on the trait itself, which is a more arduous process. Changes in the core of such a central, fundamental, and broad constellation of perceptions as those encompassed by trait EI, require equally broad methodologies, of which generalized mindfulness (unbiased awareness) is the most effective.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 8; interpretation for a score of 1 (low band)"
+        },
+        "wellbeing": {
+          "title": "Well-Being Factor",
+          "lead": "The Well-being factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Happiness, Optimism, and Self-esteem.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets than the other way around. Well-being is one of the most essential areas of life. Many people consciously view it as their main goal in life, with study after study showing that it is associated with manifold benefits in the domains of health, work, family, relationships, and others. Such findings are emulated at macro levels, where many organisations, and even countries, utilise ‘well-being’ or ‘better life’ indices.",
+          "interpretation": {
+            "low": "The Well-being factor of the TEIQue comprises the facets of Happiness, Optimism, and Self-esteem. As such, it concerns a generalized sense of well-being extending from past achievements to future expectations. Your score suggests that you are not satisfied with yourself in this area. While this has certain advantages, many of which will have been mentioned under the relevant facets in this report and are further discussed in the TEIQue Developmental reports (e.g., you are quite unlikely to be haughty and self-important), a sense of dissatisfaction or concern with life is certainly something that requires attention. In many cases, that very sense itself will be what prompts you to look deep into your life experiences and act because most people tend to find it unbearable after some time. Changes in Well-being are eminently possible and, although they do require commitment and systematic application over time, they are very much worth it.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 9; interpretation for a score of 7 (low band)"
+        },
+        "self_control": {
+          "title": "Self-Control Factor",
+          "lead": "The Self-control factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Emotion regulation, Impulse control, and Stress management.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets, rather than the other way around. This also means that your factor score may be misaligned with some of your facet scores For example, a high Self-control score could be coupled with an average score on, say, Emotion regulation. This would suggest that the broad Self-control process is at a high level (with all the advantages and disadvantages this entails), but certain narrow, identifiable factors are specifically diminishing the Emotion regulation score (with all the advantages and disadvantages this entails). Self-control is perhaps the TEIQue factor most readily responsive to training, although it is not necessary to change your standing on the factor in order to manage some of its consequences that may be troubling you.",
+          "interpretation": {
+            "low": "Your low score on the Self-control factor suggests that you are prone to impulsive behavior and uncontrolled emotions. These challenges are not confined to a specific domain, but are generalized and could be manifested in many different areas, such as addictions of various kinds, eating behavior disorders, rules- or law-breaking, stress and temper problems, etc. It is also possible that they may interfere with your ability or willingness to be flexible in your approach to life. A low Self-control score comes with its own advantages, many of which will have been mentioned under the relevant facets in this report and are further discussed in the TEIQue Developmental reports. Weak Self-control renders you much more susceptible to your existing habits and routines, an unexpected benefit of which is that it can entrench any healthy habits that you have already firmly established in your life (exercising, fasting, meditation, etc.).",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 10; interpretation for a score of 2 (low band)",
+          "flag": "The sample has no full stop in \"misaligned with some of your facet scores For example\". Copied as printed."
+        },
+        "emotionality": {
+          "title": "Emotionality Factor",
+          "lead": "The Emotionality factor essentially reflects the common, overlapping core of the four facets it comprises, i.e., Emotion expression, Emotion perception, Empathy, and Relationships.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets, rather than the other way around. This also means that your factor score may be misaligned with some of your facet scores. For example, an average Emotionality score could be coupled with a low score on, say, Relationships. This would suggest that while the broad process underpinning Emotionality is at average levels (with all the advantages and disadvantages this entails), certain narrow, identifiable issues are specifically diminishing the Relationships facet score (with all the advantages and disadvantages this entails). Emotionality is a central factor in trait emotional intelligence and many of the advantages and disadvantages its various possible profiles involve have the potential to influence your personality more broadly.",
+          "interpretation": {
+            "low": "Your score on the factor of Emotionality falls in the low end, which suggests that you are quite uncertain about your emotional world. This can be manifested in some, or indeed all, of the facets in the Emotionality factor. A low Emotionality score has certain advantages, many of which will have been mentioned under the relevant facets in this report and are further discussed in the TEIQue Developmental reports (e.g., you are less susceptible to emotional thinking). Nevertheless, as noted in the description of this factor, its centrality in trait emotional intelligence means that its disadvantages may well spill over – to various degrees – into your broader personality. Thus, even if you are not keen to change your Emotionality profile, you should take care to manage its consequences for yourself and others.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 11; interpretation for a score of 1 (low band)"
+        },
+        "sociability": {
+          "title": "Sociability Factor",
+          "lead": "The Sociability factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Assertiveness, Emotion management, and Social awareness.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets, rather than the other way around. This also means that your factor score may be misaligned with some of your facet scores. For example, an average Sociability score could be coupled with a high score on, say, Assertiveness. This would suggest that the broad Sociability process is at an average level (with all the advantages and disadvantages this entails), but certain narrow, identifiable factors are specifically inflating the Assertiveness score (with all the advantages and disadvantages this entails). The Sociability factor differs from the Emotionality factor in that it emphasizes social relationships and social influence. In other words, the former is intrapersonally oriented, while the latter is interpersonally oriented. That said, TEIQue Sociability touches on only a small part of the interpersonal domain, which is comprehensively covered in my cognate construct of trait social intelligence.",
+          "interpretation": {
+            "low": "You have scored within the low range on the Sociability factor, which suggests that you lack confidence in your social skills. This can be manifested in many different areas and ways, some of which will have been mentioned under the relevant facets in this report and are further discussed in the TEIQue Developmental Reports (e.g., small social networks and inability to influence others). These difficulties can render you introverted or otherwise force you to expend disproportional amounts of effort and energy in the interpersonal domain. Of course, there are also advantages to a low Sociability score, including, importantly, that a lack of interest in social relationships allows for a more introspective approach to life that may, potentially, prove exceptionally fruitful. Like for its sister Emotionality factor, changes in your Sociability profile are undoubtedly possible, although managing its consequences is both easier and, typically, a prerequisite for deeper and more lasting change.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 12; interpretation for a score of 1 (low band)"
+        }
+      }
+    },
+    "sf_corporate": {
+      "name": "SF Corporate",
+      "cover": "SF Corporate Report",
+      "header": "SF Corporate",
+      "cover_image": "corporate.png",
+      "source": "TEIQue-SF Corporate Report [SAMPLE].pdf",
+      "form": "Short Form",
+      "template": "short",
+      "cover_accent": 2,
+      "pages": {
+        "intro": {
+          "title": "Introduction to Your TEIQue Report",
+          "paragraphs": [
+            "This report is an overview of your Trait Emotional Intelligence profile and can be used as a guide to becoming more self-aware. Its introduction covers essential pointers concerning the interpretation of the report, followed by a detailed analysis of your scores. The TEIQue assessment is grounded in the trait theory of emotional intelligence, pioneered by Professor K. V. Petrides.",
+            "Trait emotional intelligence concerns our perceptions of our emotional world. How good we believe we are in terms of understanding and managing our own and other people’s emotions. It is a collection of traits that can help us to figure out and navigate emotional and social situations. Self-awareness of our emotional intelligence is critical for emotionally and socially intelligent behaviour because it facilitates our capacities for resilience, communication, and reasoning to name a few.",
+            "In the workplace, it is no longer enough to simply rely on our technical skills and knowledge in order to get the job done. Our work performance is also based on how well we collaborate with colleagues, resolve differences, and communicate our ideas, all of which are affected by Trait Emotional Intelligence. In our personal lives, Trait Emotional Intelligence plays a major role in fulfilling relationships with family and friends and it is a significant contributor to an overall balanced and happy life.",
+            "The Trait Emotional Intelligence Questionnaire (referred to as TEIQue and pronounced as TQ) measures a constellation of emotional perceptions and traits as part of your personality. Trait emotional intelligence and the TEIQue comprehensively capture our perceptions and beliefs about our emotional world. These perceptions and beliefs are completely central and vital because they have a creative influence in our life and impact on all our behaviours and achievements. The aim of this report is to support you with developing a higher level of self-awareness, and with achieving a conscious knowledge of your strengths and potential development areas.",
+            "Scores on the Trait Emotional Intelligence Questionnaire are relatively stable over time, however life and work events can have an impact on them. As with most psychometric assessments, scores can fluctuate and should be interpreted within the context of events and stresses in your life at the time of completing the assessment. Analysis and interpretation of this report should be done in collaboration with an established practitioner who has a thorough understanding of Trait Emotional Intelligence theory. Attempting to understand and interpret this report on your own may minimise its potential benefits."
+          ]
+        },
+        "structure": {
+          "title": "Structure of the TEIQue",
+          "paragraph": "The 15-4-1 structure of the TEIQue is depicted in the graph below. The graph shows the hierarchical structure of the instrument, comprising 15 specific facets at the bottom, four factors in the intermediate level, and global trait EI at the apex. The full form of the TEIQue yields scores on all 20 of those domains (15 facets + 4 factors + global trait), while the short form yields five scores (4 factors and the global trait).",
+          "diagram_top": "Trait Emotional Intelligence"
+        },
+        "factors": {
+          "title": "Factor and Facets",
+          "paragraphs": [
+            "Trait Emotional Intelligence comprises four broad emotional categories and 15 more specific emotional characteristics. These broad categories, or factor scores, are Well-Being, Self-Control, Emotionality, and Sociability. Together, they provide a general summary of the specific emotional characteristics or facet scores. These are grouped as shown in Figure 1. In addition, there are two auxiliary facets called Adaptability and Motivation that feed directly into Global Trait EI. Within each factor group, sit 3 to 4 facets. Together, a total of 15 facets constitute the building blocks of the Trait Emotional Intelligence (TEIQue) profile.",
+            "This report is based on your responses to the questionnaire. Your scores are presented as percentiles, showing your position with reference to other people in the comparison norms. A particular score is indicative of how you responded, compared to others who also completed the questionnaire. Percentile scores are banded in three tiers for ease of interpretation: 1-30% = Low, 31-70% = Average, 71-100% = High (in comparison to others). The use of the words “low” , “average” and “high” does not imply that high scores are good or desirable and low scores are bad or undesirable. On a related note, there are no right or wrong answers in the TEIQue. Low, average and high scores all have positive as well as negative implications."
+          ]
+        },
+        "uses": {
+          "title": "Uses of the TEIQue report",
+          "paragraph": "The Trait Emotional Intelligence Questionnaire was developed by K.V. Petrides, PhD at the London Psychometric Laboratory. It is one of the best-researched and most widely applied psychometric instruments in the world today. For more information and scientific outputs, visit www.psychometriclab.com and the related Social Media.",
+          "items": [
+            "Selection and Recruitment",
+            "Academic Counselling and Performance",
+            "Career Counselling and Development",
+            "Communication skills",
+            "Teamwork",
+            "Life Coaching",
+            "Benchmarking",
+            "Decision Making",
+            "Self Development",
+            "Relationship Counselling",
+            "Work Engagement and Productivity",
+            "Mental Health and Resilience",
+            "Performance Appraisals",
+            "Leadership and Management",
+            "Subconscious Reprogramming"
+          ]
+        },
+        "wheel": {
+          "title": "Your TEIQue Wheel Chart",
+          "quote": "“Your perceptions create your reality and your self-perceptions create yourself.”",
+          "quote_by": "Konstantinos V. Petrides",
+          "title_source": "Figma Full Form (the Short Form sample page has no title); contents entry: Wheel Chart"
+        },
+        "summary": {
+          "title": "Your TEIQue Summary Graph",
+          "title_source": "Figma Full Form (the Short Form sample page has no title); contents entry: Summary Graphs"
+        },
+        "contents": {
+          "title": "Contents",
+          "intro": "Introduction",
+          "wheel": "Wheel Chart",
+          "summary": "Summary Graphs",
+          "global": "Global Score",
+          "independent": "Independent Facets",
+          "factors": {
+            "wellbeing": "Well-Being",
+            "self_control": "Self-Control",
+            "emotionality": "Emotionality",
+            "sociability": "Sociability"
+          }
+        },
+        "scale": {
+          "your_score": "Your Score",
+          "source": "Figma global and factor pages (the sample has no heading above the card)"
+        }
+      },
+      "scales": {
+        "global": {
+          "title": "Global Score",
+          "lead": "The Global Trait EI score provides a snapshot of your general emotional functioning.",
+          "definition": "It is an index of your perceptions relating to the understanding, management, and utilisation of emotion-related information in your everyday life. According to Trait Emotional Intelligence theory, these perceptions are completely central and vital because they have a creative influence on your reality and a major impact on your behaviours and achievements. Changing your emotional perceptions directly contributes to changing your life.",
+          "interpretation": {
+            "low": "Your Global Trait EI score indicates that you may be less satisfied with your ability to understand and manage emotions, while perhaps more likely to experience difficulties in emotional and social contexts. It is important to remember that a low Global Trait EI score has its own advantages, like modesty and unpretentiousness, but also less preoccupation with feelings, and a greater willingness to receive feedback. With the support of coaching and other resources, you have excellent chances to accomplish inner development work. Your TEIQue report presents the detailed profile that yields your particular score on Global Trait EI and this should be carefully considered for a complete understanding.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 8; interpretation for a score of 7 (low band)"
+        },
+        "wellbeing": {
+          "title": "Well-Being Factor",
+          "lead": "The Well-being factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Happiness, Optimism, and Self-esteem.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets than the other way around. Well-being is one of the most essential areas of life. Many people consciously view it as their main goal in life, with study after study showing that it is associated with manifold benefits in the domains of health, work, family, relationships, and others. Such findings are emulated at macro levels, where many organisations, and even countries, utilise ‘well-being’ or ‘better life’ indices.",
+          "interpretation": {
+            "low": "The Well-being factor of the TEIQue comprises the facets of Happiness, Optimism, and Self-esteem. As such, it concerns a generalised sense of well-being extending from past achievements to future expectations. Your score suggests that you may be less satisfied with yourself in this area, compared to other people. While this has certain advantages, some of which will have been mentioned under the relevant facets in this report, a sense of dissatisfaction or concern with life is something that perhaps requires attention. Try to identify what reasons might be causing your particular score. Are you generally unsatisfied with life or are you experiencing something at the moment that might be impacting your overall well-being and satisfaction levels? Changes in Well-being are eminently possible and, although they require commitment and systematic application over time, they are very much worth it.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 9; interpretation for a score of 26 (low band)"
+        },
+        "self_control": {
+          "title": "Self-Control Factor",
+          "lead": "The Self-control factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Emotion regulation, Impulse control, and Stress management.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets than the other way around. This factor has to do with regulating pressures and impulses, whether external or psychological. Self-control is perhaps the TEIQue factor most readily responsive to training, although it is not necessary to change your standing on the factor in order to manage any of its consequences that may be disturbing you.",
+          "interpretation": {
+            "low": "Your score on the Self-control factor is below average, which suggests that you may be prone to impulsive behaviour and uncontrolled feelings. These challenges are not confined to a specific domain, but could be generalised and manifested in various life domains – personal as well as professional. While low Self-control can be counterproductive at work, it comes with its own advantages; for example, you may be more easy-going in team settings and less likely to be critical of others. Other advantages and disadvantages of a low score on the Self-control factor will have been mentioned under the relevant facets in this report.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 10; interpretation for a score of 19 (low band)"
+        },
+        "emotionality": {
+          "title": "Emotionality Factor",
+          "lead": "The Emotionality factor essentially reflects the common, overlapping core of the four facets it comprises, i.e., Emotion expression, Emotion perception, Empathy, and Relationships.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets than the other way around. Emotionality is a very central factor in Trait Emotional Intelligence and many of the advantages and disadvantages that its various possible profiles entail have the potential to influence your personality more broadly.",
+          "interpretation": {
+            "low": "Your score on the factor of Emotionality falls in the lower end and suggests that you may be quite uncertain about how you handle emotions. You might find it difficult to recognise and express your feelings to others. The overall low score can be manifested in some, or all, of the facets in the Emotionality factor and you should take care to manage its consequences for yourself and others. Bear in mind that a low Emotionality score also has advantages, for example, you are unlikely to be preoccupied with feelings and moods or susceptible to emotional thinking. Other positive implications will have been mentioned under the relevant facets in this report.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 11; interpretation for a score of 1 (low band)"
+        },
+        "sociability": {
+          "title": "Sociability Factor",
+          "lead": "The Sociability factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Assertiveness, Emotion management, and Social awareness.",
+          "definition": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets than the other way around. The Sociability factor differs from the Emotionality factor in that it emphasizes social relationships and social influence. In other words, the former is interpersonally oriented, while the latter is intrapersonally oriented.",
+          "interpretation": {
+            "low": "You have scored within the low range on the Sociability factor, which suggests that you may lack confidence in your social skills. This can be manifested in different areas and ways (e.g., smaller social networks), some of which will have been mentioned under the relevant facets in this report. You might find social interactions tiring and avoid sharing your opinions and ideas, even if you feel passionate about them. There are many techniques to help you improve your interpersonal skills. Identify which parts of this domain are most important for your personal and professional development and start from there. Of course, there are also advantages to a low Sociability score like, for example, a lower interest in socializing, which allows for a more introspective approach to life that could prove exceptionally fruitful under certain circumstances.",
+            "average": "",
+            "high": ""
+          },
+          "source": "sample page 12; interpretation for a score of 12 (low band)"
         }
       }
     }

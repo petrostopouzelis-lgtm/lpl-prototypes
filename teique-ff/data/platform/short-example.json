@@ -1,0 +1,19 @@
+{
+  "schema": "teique-platform/1",
+  "product": "short",
+  "report_id": 0,
+  "lang_id": 3,
+  "date": "2025-11-21",
+  "subject": {
+    "name": "Wei Bo"
+  },
+  "scores": {
+    "tot_tei": 1,
+    "welbeing": 7,
+    "selfcon": 2,
+    "emotion": 1,
+    "sociabil": 1
+  },
+  "central_responding": false,
+  "watermark": false
+}

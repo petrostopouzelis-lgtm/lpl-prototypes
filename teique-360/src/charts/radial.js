@@ -24,6 +24,39 @@
   //   G  petals with a profile line: the petals are others, a line through 15 points is you
   // opt.single: one score per facet (TEIQue report): a whole petal for the person's own score, one number
   // per facet, the Global score in the hub, no legend.
+  // opt.factors (with opt.single): the short form's wheel, one sector per factor (the four scored factors, the
+  // independent facets have no score of their own on the short form), the factor's score as one petal.
+  C.factorWheel = (v, opt = {}) => {
+    const W = 600, H = 600, cx = 300, cy = 300, R = { hub: 46, p0: 52, p1: 204, lab0: 206, lab1: 257, fac1: 293 };
+    const groups = T.GROUPS.filter(g => g.scored), step = 360 / groups.length, rOf = s => T.lin(s, R.p0, R.p1), uid = S.id('fwheel');
+    let defs = shadow(`${uid}-sh`, 5, 0.15), ring = '', petals = '', labels = '', dividers = '';
+    const radial = (id, r, c0, c1, from) => `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r}"><stop offset="${n(from / r)}" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></radialGradient>`;
+    groups.forEach((g, i) => {
+      const a0 = i * step, a1 = a0 + step, mid = a0 + step / 2, flip = mid > 90 && mid < 270, val = v.self[g.id];
+      defs += radial(`${uid}-p-${g.id}`, R.p1, g.fill, g.light, R.p0) + radial(`${uid}-r-${g.id}`, R.fac1, g.fill, g.light, R.lab1);
+      ring += S.el('path', { d: S.ring(cx, cy, R.lab1, R.fac1, a0, a1), fill: `url(#${uid}-r-${g.id})` });
+      const rr = (R.lab1 + R.fac1) / 2, pid = `${uid}-f-${g.id}`, vid = `${uid}-v-${g.id}`;
+      defs += S.el('path', { id: pid, d: flip ? S.arc(cx, cy, rr, a1, a0, true) : S.arc(cx, cy, rr, a0, a1) });
+      labels += `<text font-family="${S.FONT_T}" font-size="13.5" font-weight="700" fill="#fff" dominant-baseline="central"><textPath href="#${pid}" startOffset="50%" text-anchor="middle">${S.esc(g.name)}</textPath></text>`;
+      defs += S.el('path', { id: vid, d: flip ? S.arc(cx, cy, 236, a1, a0, true) : S.arc(cx, cy, 228, a0, a1) });
+      labels += `<text font-family="${S.FONT_B}" font-size="15" font-weight="700" fill="${g.text}" dominant-baseline="central"><textPath href="#${vid}" startOffset="50%" text-anchor="middle">${val}%</textPath></text>`;
+      petals += S.el('path', { d: S.petal(cx, cy, R.p0, Math.max(rOf(val), R.p0 + 8), a0 + 2, a1 - 2, 3.5, 10, 4), fill: `url(#${uid}-p-${g.id})` }, S.title(`${g.name}: ${val}`));
+      const d0 = S.pt(cx, cy, R.p0, a0), d2 = S.pt(cx, cy, R.lab1, a0);
+      dividers += S.el('line', { x1: n(d0[0]), y1: n(d0[1]), x2: n(d2[0]), y2: n(d2[1]), stroke: '#D5D8DD', 'stroke-width': 0.6 });
+    });
+    let grid = S.el('circle', { cx, cy, r: R.lab1, fill: '#fff' }) + S.el('circle', { cx, cy, r: R.lab0, fill: 'none', stroke: T.RULE, 'stroke-width': 0.8 });
+    [30, 70].forEach(sc => { grid += S.el('circle', { cx, cy, r: n(rOf(sc)), fill: 'none', stroke: '#C9CDD3', 'stroke-width': 0.7, 'stroke-dasharray': '4 3' }); });
+    let bands = '';
+    [['Low', 15], ['Average', 50], ['High', 85]].forEach(([t, sc]) => {
+      const y = cy - rOf(sc);
+      bands += S.el('rect', { x: cx - 18, y: n(y - 6), width: 36, height: 12, rx: 6, fill: '#fff', 'fill-opacity': 0.92 }) + S.text(cx, y + 2.8, t, { 'text-anchor': 'middle', 'font-size': 7.8, 'font-weight': 600, fill: T.MUTED });
+    });
+    const hub = S.el('circle', { cx, cy, r: R.hub, fill: '#fff', filter: `url(#${uid}-sh)` }) +
+      `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="${S.FONT_T}" font-size="22" font-weight="700" fill="${T.INK}">${v.self.global}<tspan font-size="13" font-weight="500">%</tspan></text>` +
+      S.text(cx, cy + 20, 'Global Score', { 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 600, fill: T.MUTED });
+    return S.root(W, H, `<defs>${defs}</defs>${ring}${grid}${dividers}${petals}${bands}${labels}${hub}`, opt.label || 'TEIQue wheel chart');
+  };
+
   C.wheel = (v, opt = {}) => {
     const single = !!opt.single;
     const variant = single ? 'S' : 'DEFG'.includes(opt.variant) ? opt.variant : 'D';   // D picked by Petros, 2026-11-11

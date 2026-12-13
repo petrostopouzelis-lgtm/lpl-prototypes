@@ -7,7 +7,8 @@
 //
 // The contract a platform page sends (`teique-platform/1`), as JSON:
 //   { "schema": "teique-platform/1",
-//     "product": "full",                 systems2.type / user_reports.system_id
+//     "product": "full",                 systems2.type / user_reports.system_id (full, c_full, leadership,
+//                                        development, recruitment; short and c_short: the short form, five scores)
 //     "report_id": 12345,                user_reports.Id (shown nowhere; kept for logs)
 //     "lang_id": 3,                      report language (3 = English, the only one built so far)
 //     "date": "2025-11-21",              the report's date (UserReports::headerDate)
@@ -34,7 +35,10 @@
   // platform product (systems2.type) -> the version of this generator that makes it
   F.PLATFORM_PRODUCTS = {
     full: 'personal', c_full: 'corporate', leadership: 'leadership', development: 'developmental', recruitment: 'recruitment',
+    short: 'sf_personal', c_short: 'sf_corporate',
   };
+  // the short form (TEIQue-SF) scores global trait EI and the four factors only
+  F.PLATFORM_SHORT_KEYS = ['tot_tei', 'welbeing', 'selfcon', 'emotion', 'sociabil'];
 
   F.fromPlatform = (p, lib) => {
     if (!p || typeof p !== 'object') throw new Error('No platform data');
@@ -43,7 +47,8 @@
     if (!version) throw new Error(`The platform product "${p.product}" is not built by this generator yet`);
     if (lib && !lib.versions[version]) throw new Error(`The text library has no "${version}" version`);
     const self = {}, missing = [];
-    Object.entries(F.PLATFORM_KEYS).forEach(([code, id]) => {
+    const short = F.PLATFORM_SHORT_KEYS && /^sf_/.test(version);
+    Object.entries(F.PLATFORM_KEYS).filter(([code]) => !short || F.PLATFORM_SHORT_KEYS.includes(code)).forEach(([code, id]) => {
       const v = p.scores ? Number(p.scores[code]) : NaN;
       if (Number.isFinite(v)) self[id] = Math.max(1, Math.min(99, Math.round(v)));
       else missing.push(code);
@@ -51,7 +56,7 @@
     if (missing.length) throw new Error('Scores missing from the platform data: ' + missing.join(', '));
     const data = {
       schema: 'teique-ff/1',
-      report: { form: 'TEIQue-FF', version, language: p.lang_id === 3 || p.lang_id == null ? 'en' : String(p.lang_id),
+      report: { form: short ? 'TEIQue-SF' : 'TEIQue-FF', version, language: p.lang_id === 3 || p.lang_id == null ? 'en' : String(p.lang_id),
         date: p.date || '', id: p.report_id != null ? String(p.report_id) : '', platform_product: p.product },
       subject: { name: (p.subject && p.subject.name) || '' },
       settings: { watermark: !!p.watermark, central_responding: !!p.central_responding },

@@ -122,7 +122,9 @@
     const single = !!opt.single;
     const variant = opt.variant || 'C', W = Math.max(540, opt.width || 540), lx = 16, x0 = 143, gap = 5, vx = W - 64, w = single ? W - 16 - x0 : vx - 15 - x0, uid = S.id('sum');
     const rows = [{ id: 'global', level: 0 }];
-    T.GROUPS.forEach(g => { rows.push({ id: g.id, level: 1, scored: g.scored }); g.facets.forEach(f => rows.push({ id: f, level: 2 })); });
+    // opt.factors: global and the four scored factors only (the short form)
+    if (opt.factors) T.GROUPS.filter(g => g.scored).forEach(g => rows.push({ id: g.id, level: 1, scored: true }));
+    else T.GROUPS.forEach(g => { rows.push({ id: g.id, level: 1, scored: g.scored }); g.facets.forEach(f => rows.push({ id: f, level: 2 })); });
     let out = gradDefs(uid, opt) + S.bandHeader(x0, 14, w, gap), y = 34;
     const tw = (w - 2 * gap) / 3;
     [[1, x0], [30, x0 + tw + gap / 2], [70, x0 + 2 * tw + 1.5 * gap], [99, x0 + w]].forEach(([t, x]) => { out += S.text(x, 24.5, t, { 'text-anchor': 'middle', 'font-size': 8, fill: '#808080' }); });

@@ -1,7 +1,7 @@
 """Checks a built Full Form report's wording against its 2025 sample, both ways.
 
     python teique-ff/tools/audit-text.py [version] [built.pdf]
-      version    personal (default), corporate or leadership
+      version    personal (default), corporate, leadership, developmental, recruitment, sf_personal or sf_corporate
       built.pdf  default: out/<the version's sample data file>.pdf, e.g. out/sample-ff-corporate.pdf
 
 1. Sample -> built report: every block of the sample's own text (reference/<version>-text-layer.json) and
@@ -17,14 +17,15 @@ from pypdf import PdfReader
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLES = {'personal': 'sample-ff', 'corporate': 'sample-ff-corporate', 'leadership': 'sample-ff-leadership',
-           'developmental': 'sample-ff-developmental', 'recruitment': 'sample-ff-recruitment'}
+           'developmental': 'sample-ff-developmental', 'recruitment': 'sample-ff-recruitment',
+           'sf_personal': 'sample-sf', 'sf_corporate': 'sample-sf-corporate'}
 args = sys.argv[1:]
 ver = args[0] if args and args[0] in SAMPLES else 'personal'
 pdf = next((a for a in args if a.endswith('.pdf')), os.path.join(ROOT, 'out', SAMPLES[ver] + '.pdf'))
 key = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
 
 built = key(' '.join(p.extract_text() or '' for p in PdfReader(pdf).pages))
-layer = json.load(open(os.path.join(ROOT, f'reference/{ver}-text-layer.json'), encoding='utf-8'))
+layer = json.load(open(os.path.join(ROOT, f"reference/{ver.replace('_', '-')}-text-layer.json"), encoding='utf-8'))
 lib = json.load(open(os.path.join(ROOT, 'text/library.json'), encoding='utf-8'))
 V = lib['versions'][ver]
 person = json.load(open(os.path.join(ROOT, 'data', SAMPLES[ver] + '.json'), encoding='utf-8'))['subject']['name']
@@ -64,7 +65,7 @@ elif ver == 'developmental':
     cards = [(sid, band, p) for sid, s in V['scales'].items() for band, t in s['interpretation'].items() if t for p in flat(t)]
 else:
     cards = [(sid, band, t) for sid, s in V['scales'].items() for band, t in s['interpretation'].items() if t]
-    cards += [('structure', 'scores', t) for t in V['pages']['structure']['scores']]
+    cards += [('structure', 'scores', t) for t in V['pages']['structure'].get('scores', [])]
     cards += [('uses', 'item', t) for t in V['pages']['uses']['items']]
 
 missing = [(p, t) for p, t in sample_blocks if key(t) not in built]
@@ -79,13 +80,13 @@ rest = built
 for t in sorted([t for _, t in sample_blocks] + [p for _, _, t in cards for p in t.split('\n\n')], key=len, reverse=True):
     rest = rest.replace(key(t), ' ')
 # words from the Figma frames and the cover template (listed in text/library.json with their source)
-FIGMA = ['TEIQue ' + V['header'], 'Auxiliary Facets', 'YourScore', 'YourTEIQueWheelChart', 'YourTEIQueSummaryGraph', 'Contents', V['cover'], 'FullForm',
+FIGMA = ['TEIQue ' + V['header'], 'Auxiliary Facets', 'YourScore', 'YourTEIQueWheelChart', 'YourTEIQueSummaryGraph', 'Contents', V['cover'], 'FullForm', 'ShortForm',
          'WellBeingFactor', 'SelfControlFactor', 'EmotionalityFactor', 'SociabilityFactor', 'TraitEmotionalIntelligence']
 # labels that are not sample sentences: running header and footer, scale names, band names, numbers
 names = ['Global Score', 'Well-Being', 'Self-Control', 'Emotionality', 'Sociability', 'Independent Facets'] + [s['title'] for s in V['scales'].values() if 'title' in s]
 names += [s['title'] for s in lib['versions']['personal']['scales'].values()]   # the charts' labels use the plain scale names
 ct = V['pages']['contents']   # the sample's contents page is a picture: its entries are copied in the library
-labels = FIGMA + names + flat(ct) + [f"TEIQue {V['cover']} Full Form"]
+labels = FIGMA + names + flat(ct) + [f"TEIQue {V['cover']} {V.get('form', 'Full Form')}"]
 labels += lib['footer']['copyright'].split('{year}') + [lib['footer']['legal'], 'Low', 'Average', 'High', 'page']
 labels += [json.load(open(os.path.join(ROOT, 'data', d), encoding='utf-8'))['subject']['name'] for d in os.listdir(os.path.join(ROOT, 'data')) if d.endswith('.json')]
 rest = re.sub(r'\d+', ' ', rest)

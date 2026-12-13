@@ -57,16 +57,23 @@
   // The version (Personal, Corporate, Leadership...) picks the wording: opt.version, else the data file's
   // report.version, else Personal. Each version's pages, definitions and interpretations are in
   // lib.versions[version]; the page design is the same.
-  F.versionOf = (data, lib, want) => [want, data && data.report && data.report.version].find(x => x && lib.versions[x]) || 'personal';
+  // A Short Form data file has five scores only (global and the factors), so it cannot fill a Full Form version:
+  // it is then made as its own version.
+  F.versionOf = (data, lib, want) => {
+    const hasFacets = !!(data && data.self && data.self.happiness != null);
+    const fits = x => x && lib.versions[x] && (hasFacets || lib.versions[x].template === 'short');
+    return [want, data && data.report && data.report.version].find(fits) || (hasFacets ? 'personal' : 'sf_personal');
+  };
   // opt.assets: where the 360's back cover and logo images are, seen from the page (the Report Hub sits next
   // to them); opt.covers: where the design system's report covers are; opt.fill and opt.watermark as in the 360
   F.covers = 'assets/covers/';
   // A cover: the design system's cover picture without its name card and copyright (tools/clean-covers.py), with a
   // new card in the same place (the report title, the first word in the cover's accent colour, and the person's
   // name; it widens for a long name) and the current copyright line. Positions come from lib.covers.
-  F.cover = (lib, image, title, name, copyright, base) => {
+  // accent: how many words of the title take the accent colour (1; the Short Form's "SF Personal Report": 2)
+  F.cover = (lib, image, title, name, copyright, base, accent = 1) => {
     const L = lib.covers[image.replace(/\.png$/, '')], c = L.card, r = L.copyright;
-    const [first, ...rest] = String(title).split(' ');
+    const words = String(title).split(' '), first = words.slice(0, accent).join(' '), rest = words.slice(accent);
     // type sizes from the measured cap heights (Inter's cap height is 0.727 of its size; the name's "J" dips a
     // little below the baseline, so it measures 0.70), checked against the width of the original lines; a line
     // set at line-height 1 has its cap top 0.137 em and its baseline 0.864 em below the line's top
@@ -81,7 +88,7 @@
       <div class="cv-cr" style="left:${r.cx}pt;top:${f(crTop)}pt;font-size:${crSize}pt;color:${r.color}">${esc(copyright)}</div>`;
   };
   // the cover generator's title line for a version: "TEIQue Personal Report • Full Form"
-  F.coverTitles = (data, lib, version) => { const V = lib.versions[F.versionOf(data, lib, version)]; return { reportTitle: V.cover, subtitle: 'Full Form' }; };
+  F.coverTitles = (data, lib, version) => { const V = lib.versions[F.versionOf(data, lib, version)]; return { reportTitle: V.cover, subtitle: V.form || 'Full Form' }; };
   F.build = (data, lib, opt = {}) => {
     const ASSETS = opt.assets || '../teique-360/assets/', COVERS = opt.covers || F.covers;
     const ver = F.versionOf(data, lib, opt.version), V = lib.versions[ver], pg = V.pages, SC = V.scales, heads = lib.card_headings || [];
@@ -109,10 +116,11 @@
     // replaces the design-system cover; it carries its own title, name, date and legal line
     sections.push({ id: 'cover', kind: 'cover', title: 'Cover', html: opt.coverImage
       ? `<img class="bg" src="${opt.coverImage}" alt="${esc('TEIQue ' + V.cover + ': ' + data.subject.name)}">`
-      : F.cover(lib, V.cover_image, V.cover, data.subject.name, fmt(lib.footer.copyright, { year }), COVERS) });
+      : F.cover(lib, V.cover_image, V.cover, data.subject.name, fmt(lib.footer.copyright, { year }), COVERS, V.cover_accent || 1) });
 
     if (V.template === 'recruitment') return recruitment();
     if (V.template === 'developmental') return developmental();
+    const short = V.template === 'short';
 
     // ---- contents: filled in by the paginator. Entries as in the sample and Figma: Introduction,
     // Wheel Chart, Summary Graphs, Global Score, each factor with its facets, Independent Facets.
@@ -122,9 +130,9 @@
     // ---- introduction, structure, uses: one contents entry, "Introduction"
     add('intro', pg.intro.title, T.BLUE, [head(pg.intro.title), `<div>${pg.intro.paragraphs.map(t => P(t)).join('')}</div>`], { tocTitle: ct.intro });
     const st4 = pg.structure, examples = [25, 50, 75].map(s => `<div class="ex">${C.gauge({ self: { global: s }, others: { global: s } }, 'global', { single: true, compact: true })}<span>${esc(T.bandOf(s).label)}</span></div>`).join('');
-    add('structure', st4.title, T.BLUE, [head(st4.title), P(st4.paragraph), tree(st4.diagram_top),
+    add('structure', st4.title, T.BLUE, [head(st4.title), P(st4.paragraph), tree(st4.diagram_top)].concat(st4.scores ? [
       `<h4 class="sub blue">${esc(st4.scores_title)}</h4>`,
-      { html: `<div><div class="card scores-card"><div class="lead-row">${P(st4.scores[0])}<div class="examples">${examples}</div></div>${st4.scores.slice(1).map(t => P(t)).join('')}</div></div>`, split: '.card' }],
+      { html: `<div><div class="card scores-card"><div class="lead-row">${P(st4.scores[0])}<div class="examples">${examples}</div></div>${st4.scores.slice(1).map(t => P(t)).join('')}</div></div>`, split: '.card' }] : []),
       { noToc: true });
     // Corporate opens this page with "Factor and Facets", then the uses under their own title
     const uses = [head(pg.uses.title, pg.factors ? 'second' : ''), P(pg.uses.paragraph), `<div class="chart bubbles">${bubbles(pg.uses.items)}</div>`];
@@ -132,9 +140,11 @@
     else add('uses', pg.uses.title, T.BLUE, uses, { noToc: true });
 
     // ---- wheel chart and summary graph
-    add('wheel', pg.wheel.title, T.BLUE, [head(pg.wheel.title), `<div class="chart wheel-chart">${C.wheel(v, { single: true, label: 'TEIQue wheel chart' })}</div>`,
+    // the Short Form's wheel has one sector per factor, its summary graph global and the factors only
+    const wheel = short ? C.factorWheel(v, { label: 'TEIQue wheel chart' }) : C.wheel(v, { single: true, label: 'TEIQue wheel chart' });
+    add('wheel', pg.wheel.title, T.BLUE, [head(pg.wheel.title), `<div class="chart wheel-chart">${wheel}</div>`,
       `<figure class="quote"><blockquote>${esc(pg.wheel.quote)}</blockquote><figcaption>${esc(pg.wheel.quote_by)}</figcaption></figure>`], { tocTitle: ct.wheel });
-    add('summary', pg.summary.title, T.BLUE, [head(pg.summary.title), `<div class="chart">${C.summary(v, { single: true, width: 540, label: 'TEIQue summary graph' })}</div>`], { tocTitle: ct.summary });
+    add('summary', pg.summary.title, T.BLUE, [head(pg.summary.title), `<div class="chart">${C.summary(v, { single: true, width: 540, factors: short, label: 'TEIQue summary graph' })}</div>`], { tocTitle: ct.summary });
 
     // ---- one page per scale: title, lead line (Global and factors), definition beside the score wheel,
     // "Your Score", and the interpretation card for the person's band
@@ -145,6 +155,11 @@
         { html: `<div><h4 class="sub">${esc(pg.scale.your_score)}</h4><div class="card">${interpretation(id)}</div></div>`, split: '.card' }];
     };
     add('global', SC.global.title, T.GLOBAL.text, scalePage('global'), { tocTitle: ct.global });
+    // the Short Form: one page per factor, contents entries as its sample names them ("Well-Being")
+    if (short) {
+      T.GROUPS.filter(g => g.scored).forEach(g => add(g.id, SC[g.id].title, g.text, scalePage(g.id), { tocTitle: ct.factors[g.id] }));
+      return finish();
+    }
     T.GROUPS.forEach(g => {
       if (g.scored) {
         add(g.id, SC[g.id].title, g.text, scalePage(g.id));

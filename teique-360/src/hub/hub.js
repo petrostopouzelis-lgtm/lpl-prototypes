@@ -45,7 +45,8 @@
   })().catch(e => { ffP = null; throw e; }));
   const ffView = d => ({ data: d, self: d.self, others: d.self, groups: [], shownGroups: [], responded: 0, gap: () => 0 });
   const FACTORS = T.GROUPS.filter(g => g.scored).map(g => g.id);
-  const SCALES = ['global'].concat(FACTORS, T.FACET_ORDER);
+  const ALL_SCALES = ['global'].concat(FACTORS, T.FACET_ORDER), SCALES = ALL_SCALES;
+  const SHORT_SCALES = ['global'].concat(FACTORS);   // the Full Form generator's short form versions (TEIQue-SF)
   const nameOf = id => (id === 'global' ? 'Global score' : T.nameOf(id));
 
   // ---------------------------------------------------------------- state
@@ -61,7 +62,7 @@
   // ---------------------------------------------------------------- data check
   // Follows data/DATA-FORMAT.md. Errors stop the report; warnings are shown and the report still builds.
   const isScore = x => typeof x === 'number' && isFinite(x) && x >= 1 && x <= 99;
-  const scoresCheck = (errors, warnings) => (obj, where) => {
+  const scoresCheck = (errors, warnings, SCALES = ALL_SCALES) => (obj, where) => {
       if (!obj || typeof obj !== 'object') { errors.push(`<b>${where}</b> is missing.`); return; }
       const missing = SCALES.filter(k => obj[k] == null), bad = SCALES.filter(k => obj[k] != null && !isScore(obj[k]));
       if (missing.length) errors.push(`<b>${where}</b> has no score for ${list(missing.map(nameOf))}.`);
@@ -82,9 +83,10 @@
     const errors = [], warnings = [];
     if (!d || typeof d !== 'object' || Array.isArray(d)) return { errors: ['The file does not hold a report: expected an object with <b>subject</b>, <b>report</b> and <b>self</b>.'], warnings };
     const rep = checkCommon(d, errors, warnings), FFLIB = window.TEIQ_FF_TEXT || { versions: {} };
-    if (rep.form && rep.form !== 'TEIQue-FF') warnings.push(`<b>report.form</b> is "${esc(String(rep.form))}"; this report is the full form (TEIQue-FF).`);
+    const short = rep.form === 'TEIQue-SF';   // five scores: made as a short form version
+    if (rep.form && rep.form !== 'TEIQue-FF' && !short) warnings.push(`<b>report.form</b> is "${esc(String(rep.form))}"; this report is the full form (TEIQue-FF) or the short form (TEIQue-SF).`);
     if (!FFLIB.versions[rep.version]) warnings.push(`<b>report.version</b> is ${rep.version ? `"${esc(String(rep.version))}"` : 'missing'}; built so far: ${Object.keys(FFLIB.versions).join(', ')}. The version picked under Report is made.`);
-    scoresCheck(errors, warnings)(d.self, 'self');
+    scoresCheck(errors, warnings, short ? SHORT_SCALES : ALL_SCALES)(d.self, 'self');
     if (d.others || d.groups) warnings.push('This file has rater scores (<b>others</b>, <b>groups</b>); the Full Form report uses the person\'s own scores only.');
     return { errors, warnings };
   }
@@ -221,6 +223,8 @@
         fill: $('o-fill').value, watermark: $('o-wm').checked, extras: $('o-extras').checked,
         scales: $('o-scales').value, marks: $('o-marks').checked, coverImage
       });
+    // a short form file (five scores) is always made as a short form version
+    if (isFF() && built.version !== state.ffVersion) setVersion(built.version, false);
     mount.innerHTML = '';
     mount.style.setProperty('--zoom', 1);       // measured at full size
     const r = T.report.paginate(built, mount);
@@ -345,7 +349,7 @@
   }
   const slug = s => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'report';
   const fileBase = () => `${R().file}${isFF() ? '-' + state.ffVersion : ''}_${slug(state.data.subject.name)}`;
-  const reportName = () => `${isFF() ? `TEIQue ${window.TEIQ_FF_TEXT.versions[state.ffVersion].name} Report (Full Form)` : R().title} - ${String(state.data.subject.name).replace(/[\\/:*?"<>|]+/g, ' ').trim()}`;
+  const reportName = () => `${isFF() ? `TEIQue ${window.TEIQ_FF_TEXT.versions[state.ffVersion].name} Report (${window.TEIQ_FF_TEXT.versions[state.ffVersion].form || 'Full Form'})` : R().title} - ${String(state.data.subject.name).replace(/[\\/:*?"<>|]+/g, ' ').trim()}`;
 
   function note(text, bad) { const n = $('x-note'); n.textContent = text; n.classList.toggle('bad', !!bad); }
   function saveError(e) {

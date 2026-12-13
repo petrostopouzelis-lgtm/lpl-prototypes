@@ -1,0 +1,637 @@
+{
+ "source": "TEIQue-SF Personal_Counselling Report [SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "SF Personal",
+     "top": 538.6,
+     "x": 201.7,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "Report",
+     "top": 538.6,
+     "x": 327.4,
+     "font": "Inter-ExtraLightBETA",
+     "size": 19.8
+    },
+    {
+     "text": "Wei Bo",
+     "top": 522.0,
+     "x": 282.4,
+     "font": "Inter-ThinBETA",
+     "size": 12.2
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "2",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Introduction to Your TEIQue-SF Report",
+     "top": 744.1,
+     "x": 106.1,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "This report provides a general overview of your scores on global (i.e., total) trait emotional intelligence and its four factors. Its contents can help you optimize your personality, taking into account its strengths, weaknesses, and potential development areas. The TEIQue-SF assessment is based on the theory of trait emotional intelligence, pioneered by Professor K. V. Petrides.",
+     "top": 713.3,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Trait emotional intelligence concerns our perceptions of our emotional world; how good we believe we are in terms of understanding, managing, and utilizing our own and other people’s emotions. The model comprises a broad collection of traits that can help us figure out and navigate emotional and social situations. Awareness of our emotional world is critical for intelligent behavior because it enables and facilitates our capacities for resilience, communication, and reasoning, to name a few.",
+     "top": 652.8,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "In personal life, trait emotional intelligence plays a key role in fulfilling relationships with family, friends, and significant others, and is a major contributor to an overall balanced and happy life. In the workplace, it is often no longer enough to simply rely on our technical skills and knowledge to get the job done. Our job performance is also a function of how well we collaborate with colleagues, resolve differences, and communicate our ideas, all of which are affected by trait emotional intelligence.",
+     "top": 581.4,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "The TEIQue-SF yields scores on global trait emotional intelligence as well as on its four factors. As such, it provides a general overview of your emotional functioning and of the perceptions underpinning it. These perceptions are completely vital not simply because they impact on virtually all our external behaviors and achievements, but because they have a creative influence in our life – in the sense that they generate the very experiences we encounter in it.",
+     "top": 510.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Scores on the TEIQue-SF are relatively stable over time, however, life and work events can have an impact on them, sometimes major. As with all psychometric assessments, scores can fluctuate and should be interpreted with reference to your life context at the time of completing the assessment. In addition, note that TEIQue-SF factor scores tend to be somewhat less accurate than the corresponding scores obtained from the full form of the instrument.",
+     "top": 449.5,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "3",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "Structure of the TEIQue",
+     "top": 744.1,
+     "x": 180.2,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The 15-4-1 structure of the TEIQue is depicted in the graph below. The graph shows the hierarchical structure of the instrument, comprising 15 specific facets at the bottom, four factors in the intermediate level, and global trait EI at the apex. The full form of the TEIQue yields scores on all 20 of those domains (15 facets + 4 factors + global trait), while the short form yields five scores (4 factors and the global trait).",
+     "top": 713.3,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Scores",
+     "top": 409.6,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "4",
+     "top": 69.3,
+     "x": 282.4,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "Uses of the TEIQue report",
+     "top": 709.9,
+     "x": 168.4,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The TEIQue report can be used in all life domains in which emotions are relevant. Our research has demonstrated that this includes most areas of life experience. Examples are provided below, but it should be borne in mind that the list is indicative, rather than exhaustive:",
+     "top": 679.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "5",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "Well-being",
+     "top": 621.7,
+     "x": 443.3,
+     "font": "Inter-LightBETA",
+     "size": 5.1
+    },
+    {
+     "text": "Sociability",
+     "top": 598.4,
+     "x": 121.0,
+     "font": "Inter-LightBETA",
+     "size": 4.5
+    },
+    {
+     "text": "7% 1%",
+     "top": 483.6,
+     "x": 326.1,
+     "font": "Inter-LightBETA",
+     "size": 6.9
+    },
+    {
+     "text": "1%",
+     "top": 447.6,
+     "x": 283.9,
+     "font": "Inter-LightBETA",
+     "size": 15.4
+    },
+    {
+     "text": "Global Score",
+     "top": 436.4,
+     "x": 268.7,
+     "font": "Inter-LightBETA",
+     "size": 7.7
+    },
+    {
+     "text": "2%1%",
+     "top": 414.9,
+     "x": 319.2,
+     "font": "Inter-LightBETA",
+     "size": 6.9
+    },
+    {
+     "text": "Self-ControlEmotionality",
+     "top": 269.8,
+     "x": 445.0,
+     "font": "Inter-LightBETA",
+     "size": 5.2
+    },
+    {
+     "text": "“Your perceptions create your reality and your self-perceptions create yourself.”",
+     "top": 177.2,
+     "x": 88.6,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "Konstantinos V. Petrides",
+     "top": 142.4,
+     "x": 234.2,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "6",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "Low Average High",
+     "top": 731.6,
+     "x": 264.7,
+     "font": "LiberationSans",
+     "size": 9.1
+    },
+    {
+     "text": "1 30 70 99",
+     "top": 721.9,
+     "x": 218.6,
+     "font": "LiberationSans",
+     "size": 8.4
+    },
+    {
+     "text": "Global score",
+     "top": 703.0,
+     "x": 60.5,
+     "font": "LiberationSans-Bold",
+     "size": 10.7
+    },
+    {
+     "text": "Well-being",
+     "top": 609.4,
+     "x": 60.5,
+     "font": "LiberationSans-Bold",
+     "size": 10.7
+    },
+    {
+     "text": "Self-Control",
+     "top": 538.0,
+     "x": 60.5,
+     "font": "LiberationSans-Bold",
+     "size": 10.7
+    },
+    {
+     "text": "Emotionality",
+     "top": 466.7,
+     "x": 60.5,
+     "font": "LiberationSans-Bold",
+     "size": 10.7
+    },
+    {
+     "text": "Sociability",
+     "top": 395.3,
+     "x": 60.5,
+     "font": "LiberationSans-Bold",
+     "size": 10.7
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "7",
+     "top": 69.3,
+     "x": 282.7,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "Global Score",
+     "top": 744.1,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Global score gives you a snapshot of your general emotional functioning.",
+     "top": 707.0,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "It is an index of your perceived ability to understand, process, and utilize emotion-related information in your everyday life. According to trait emotional intelligence theory, these perceptions are completely central and vital because they have a creative influence in your life, in the specific sense that they create the reality you are experiencing. Changing your perceptions directly contributes to changing your reality.",
+     "top": 667.0,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "8",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": [
+    {
+     "text": "Well-Being Factor",
+     "top": 744.1,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Well-being factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Happiness, Optimism, and Self-esteem.",
+     "top": 707.0,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets than the other way around. Well-being is one of the most essential areas of life. Many people consciously view it as their main goal in life, with study after study showing that it is associated with manifold benefits in the domains of health, work, family, relationships, and others. Such findings are emulated at macro levels, where many organisations, and even countries, utilise ‘well-being’ or ‘better life’ indices.",
+     "top": 643.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "9",
+     "top": 69.3,
+     "x": 282.5,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "blocks": [
+    {
+     "text": "Self-Control Factor",
+     "top": 744.1,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Self-control factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Emotion regulation, Impulse control, and Stress management.",
+     "top": 707.0,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets, rather than the other way around. This also means that your factor score may be misaligned with some of your facet scores For example, a high Self-control score could be coupled with an average score on, say, Emotion regulation. This would suggest that the broad Self-control process is at a high level (with all the advantages and disadvantages this entails), but certain narrow, identifiable factors are specifically diminishing the Emotion regulation score (with all the advantages and disadvantages this entails). Self-control is perhaps the TEIQue factor most readily responsive to training, although it is not necessary to change your standing on the factor in order to manage some of its consequences that may be troubling you.",
+     "top": 643.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "10",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "blocks": [
+    {
+     "text": "Emotionality Factor",
+     "top": 744.1,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Emotionality factor essentially reflects the common, overlapping core of the four facets it comprises, i.e., Emotion expression, Emotion perception, Empathy, and Relationships.",
+     "top": 707.0,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets, rather than the other way around. This also means that your factor score may be misaligned with some of your facet scores. For example, an average Emotionality score could be coupled with a low score on, say, Relationships. This would suggest that while the broad process underpinning Emotionality is at average levels (with all the advantages and disadvantages this entails), certain narrow, identifiable issues are specifically diminishing the Relationships facet score (with all the advantages and disadvantages this entails). Emotionality is a central factor in trait emotional intelligence and many of the advantages and disadvantages its various possible profiles involve have the potential to influence your personality more broadly.",
+     "top": 643.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 281.0,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "11",
+     "top": 69.3,
+     "x": 281.0,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "blocks": [
+    {
+     "text": "Sociability Factor",
+     "top": 744.1,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 19.8
+    },
+    {
+     "text": "The Sociability factor essentially reflects the common, overlapping core of the three facets it comprises, i.e., Assertiveness, Emotion management, and Social awareness.",
+     "top": 707.0,
+     "x": 60.5,
+     "font": "Inter-Medium",
+     "size": 9.9
+    },
+    {
+     "text": "The factor is more basic than the facets it encompasses, meaning that changes in the factor are more readily fed through to the facets, rather than the other way around. This also means that your factor score may be misaligned with some of your facet scores. For example, an average Sociability score could be coupled with a high score on, say, Assertiveness. This would suggest that the broad Sociability process is at an average level (with all the advantages and disadvantages this entails), but certain narrow, identifiable factors are specifically inflating the Assertiveness score (with all the advantages and disadvantages this entails). The Sociability factor differs from the Emotionality factor in that it emphasizes social relationships and social influence. In other words, the former is intrapersonally oriented, while the latter is interpersonally oriented. That said, TEIQue Sociability touches on only a small part of the interpersonal domain, which is comprehensively covered in my cognate construct of trait social intelligence.",
+     "top": 643.1,
+     "x": 60.5,
+     "font": "Inter-LightBETA",
+     "size": 9.1
+    },
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "12",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-ThinBETA",
+     "size": 8.4
+    },
+    {
+     "text": "13",
+     "top": 69.3,
+     "x": 280.3,
+     "font": "Inter-LightBETA",
+     "size": 8.4
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 51.1,
+     "x": 209.4,
+     "font": "Inter-LightBETA",
+     "size": 7.6
+    }
+   ]
+  }
+ ]
+}

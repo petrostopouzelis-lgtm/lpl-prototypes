@@ -6,13 +6,16 @@ One version of the report per 2025 sample (2025/Samples/Sample Reports 28-11-202
   personal     TEIQue-FF Personal_Counselling Report [SAMPLE].pdf
   corporate    TEIQue-FF Corporate Report [SAMPLE].pdf
   leadership   TEIQue-FF Leadership Report [SAMPLE].pdf
+  sf_personal  TEIQue-SF Personal_Counselling Report [SAMPLE].pdf   (files sf-personal-*)
+  sf_corporate TEIQue-SF Corporate Report [SAMPLE].pdf               (files sf-corporate-*)
 For each, two files in reference/:
   <version>-text-layer.json   the PDF's own text (tools/extract-sample.py): titles, introduction pages, the
                               lead line and definition of every scale
   <version>-cards-ocr.json    the text cards, which are pictures (tools/ocr-cards.py): the interpretation of
                               every scale, and the score explanation
 
-Every card was proofread against its picture (Personal 2026-11-27, Corporate and Leadership 2026-11-27).
+Every card was proofread against its picture (Personal 2026-11-27, Corporate and Leadership 2026-11-27, Short Form
+Personal and Corporate 2026-12-13).
 OCR reads curly quotes and apostrophes as straight ones, adds a space after a line-end hyphen, runs some
 words together and loses some full stops after a closing quote. TYPO and GENERIC fix the first two by rule;
 FIXES lists every other correction, word for word as the samples print them. Nothing here is new wording:
@@ -40,6 +43,18 @@ VERSIONS = {
     'leadership': {'name': 'Leadership', 'cover': 'Leadership Report', 'header': 'Leadership', 'sample': 'sample-ff-leadership.json', 'cover_image': 'leadership.png',
                    'pdf': 'TEIQue-FF Leadership Report [SAMPLE].pdf'},
 }
+
+# The Short Form (TEIQue-SF): five scores (global and the four factors), one page each (sample pages 8 to 12);
+# otherwise the pages of the matching Full Form version. Its files in reference/ start with "sf-".
+SF_PAGES = {8: 'global', 9: 'wellbeing', 10: 'self_control', 11: 'emotionality', 12: 'sociability'}
+SF_VERSIONS = {
+    'sf_personal': {'name': 'SF Personal', 'cover': 'SF Personal Report', 'cover_accent': 2, 'header': 'SF Personal', 'sample': 'sample-sf.json',
+                    'cover_image': 'personal.png', 'pdf': 'TEIQue-SF Personal_Counselling Report [SAMPLE].pdf', 'ref': 'sf-personal', 'like': 'personal'},
+    'sf_corporate': {'name': 'SF Corporate', 'cover': 'SF Corporate Report', 'cover_accent': 2, 'header': 'SF Corporate', 'sample': 'sample-sf-corporate.json',
+                     'cover_image': 'corporate.png', 'pdf': 'TEIQue-SF Corporate Report [SAMPLE].pdf', 'ref': 'sf-corporate', 'like': 'corporate'},
+}
+# the Short Form's contents (sample page 2): one entry per factor, without "Factor"
+SF_CONTENTS = {'wellbeing': 'Well-Being', 'self_control': 'Self-Control', 'emotionality': 'Emotionality', 'sociability': 'Sociability'}
 
 # Headings inside a card (Leadership: each interpretation in two parts). Shown as headings, not paragraphs.
 CARD_HEADINGS = ['Possible Positive', 'Possible Negative']
@@ -90,6 +105,13 @@ FIXES = {
         (22, 'ldentify which', 'Identify which'),
         (27, 'rewards tokeep', 'rewards to keep'),
     ],
+    'sf_personal': [
+        (11, 'spill over - to various degrees - into', 'spill over – to various degrees – into'),
+    ],
+    'sf_corporate': [
+        (10, 'life domains - personal', 'life domains – personal'),
+        (12, 'ldentify which', 'Identify which'),
+    ],
     'leadership': [
         (4, 'hierarchies - indeed', 'hierarchies – indeed'),
         (9, 'vulnerableto change', 'vulnerable to change'),
@@ -139,6 +161,9 @@ USES = ['Selection and Recruitment', 'Academic Counselling and Performance', 'Ca
 
 # Known oddities in the samples, kept word for word and listed for LPL to check.
 FLAGS = {
+    'sf_personal': {
+        'self_control': 'The sample has no full stop in "misaligned with some of your facet scores For example". Copied as printed.',
+    },
     'leadership': {
         'emotion_regulation': 'The sample\'s Emotion Regulation page carries a definition of Emotion Management ("Where Emotion regulation is concerned with managing your own feelings, the facet Emotion management is concerned with..."). Copied as printed; LPL to supply the right text.',
         'emotion_management': 'The sample has no space in "feelings.How effective". Copied as printed.',
@@ -147,7 +172,9 @@ FLAGS = {
 
 
 def build_version(vid, spec):
-    layer, cards = ref(f'{vid}-text-layer.json')['pages'], ref(f'{vid}-cards-ocr.json')['pages']
+    short = vid in SF_VERSIONS
+    name = spec.get('ref', vid)
+    layer, cards = ref(f'{name}-text-layer.json')['pages'], ref(f'{name}-cards-ocr.json')['pages']
     sample = data(spec['sample'])
     used = set()
 
@@ -177,12 +204,17 @@ def build_version(vid, spec):
 
     v = dict((k, spec[k]) for k in ('name', 'cover', 'header', 'cover_image'))   # cover_image: assets/covers/ (the design-system cover without its name and copyright)
     v['source'] = spec['pdf']
+    v['form'] = 'Short Form' if short else 'Full Form'
+    if short:
+        v['template'] = 'short'
+        v['cover_accent'] = spec['cover_accent']   # words of the cover title in the accent colour ("SF Personal Report")
     pages = v['pages'] = {}
     p3 = titled(3)[0]
     pages['intro'] = {'title': p3['title'], 'paragraphs': p3['paragraphs']}
     p4 = titled(4)
-    pages['structure'] = {'title': p4[0]['title'], 'paragraph': p4[0]['paragraphs'][0], 'diagram_top': 'Trait Emotional Intelligence',
-                          'scores_title': p4[1]['title'], 'scores': SCORES_OPENING[vid] + card_paras(4)[1:]}
+    pages['structure'] = {'title': p4[0]['title'], 'paragraph': p4[0]['paragraphs'][0], 'diagram_top': 'Trait Emotional Intelligence'}
+    if len(p4) > 1:   # the Short Form Corporate has no score explanation on this page
+        pages['structure'].update({'scores_title': p4[1]['title'], 'scores': SCORES_OPENING[spec.get('like', vid)] + card_paras(4)[1:]})
     p5 = titled(5)
     if len(p5) > 1:   # Corporate: "Factor and Facets" above the uses
         pages['factors'] = {'title': p5[0]['title'], 'paragraphs': p5[0]['paragraphs']}
@@ -194,9 +226,13 @@ def build_version(vid, spec):
     pages['contents'] = {'title': 'Contents', 'intro': 'Introduction', 'wheel': 'Wheel Chart', 'summary': 'Summary Graphs',
                          'global': 'Global Score', 'independent': 'Independent Facets'}
     pages['scale'] = {'your_score': 'Your Score', 'source': 'Figma global and factor pages (the sample has no heading above the card)'}
+    if short:
+        pages['contents']['factors'] = SF_CONTENTS
+        pages['wheel']['title_source'] = 'Figma Full Form (the Short Form sample page has no title); contents entry: Wheel Chart'
+        pages['summary']['title_source'] = 'Figma Full Form (the Short Form sample page has no title); contents entry: Summary Graphs'
 
     scales = v['scales'] = {}
-    for page, sid in PAGES.items():
+    for page, sid in (SF_PAGES if short else PAGES).items():
         bl = blocks(page)
         title = bl[0]['text']
         lead = ' '.join(b['text'] for b in bl[1:] if 'Medium' in b['font'])
@@ -466,6 +502,7 @@ lib = {
 }
 lib['versions']['developmental'] = build_developmental()
 lib['versions']['recruitment'] = build_recruitment()
+lib['versions'].update({vid: build_version(vid, spec) for vid, spec in SF_VERSIONS.items()})
 
 out = os.path.join(ROOT, 'text/library.json')
 json.dump(lib, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
