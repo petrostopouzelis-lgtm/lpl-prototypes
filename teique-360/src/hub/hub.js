@@ -249,9 +249,20 @@
     { id: 'strip', name: 'Rater-group chart', perScale: true, draw: (v, id) => C.strip(v, id) }
   ];
   // the Full Form has one score per scale: its own wheel chart, summary graph and score wheel
+  // the version's own structure: TEIQue, or the TSIQue's (T.MODELS); a Short Form version has its factors only
+  const ffVer = () => (isFF() && window.TEIQ_FF_TEXT && window.TEIQ_FF_TEXT.versions[state.ffVersion]) || {};
+  const ffShort = () => ffVer().template === 'short', ffBrand = () => ffVer().brand || 'TEIQue';
+  let chartModel = 'teique';
+  // switch the charts to the report's structure; when it changes, the picked scales start again from Global and the factors
+  function syncModel() {
+    const m = (isFF() && ffVer().model) || 'teique';
+    T.useModel(m);
+    if (m !== chartModel) { chartModel = m; state.charts.scales = new Set(['global'].concat(T.GROUPS.filter(g => g.scored).map(g => g.id))); }
+  }
+  const scalesNow = () => ['global'].concat(T.GROUPS.filter(g => g.scored).map(g => g.id), ffShort() ? [] : T.FACET_ORDER);
   const FF_CHART_TYPES = [
-    { id: 'wheel-chart', name: 'Wheel chart', wide: true, draw: v => C.wheel(v, { single: true, label: 'TEIQue wheel chart' }) },
-    { id: 'summary', name: 'Summary graph', wide: true, draw: v => C.summary(v, { single: true, label: 'TEIQue summary graph' }) },
+    { id: 'wheel-chart', name: 'Wheel chart', wide: true, draw: v => ffShort() ? C.factorWheel(v, { label: ffBrand() + ' wheel chart' }) : C.wheel(v, { single: true, label: ffBrand() + ' wheel chart' }) },
+    { id: 'summary', name: 'Summary graph', wide: true, draw: v => C.summary(v, { single: true, factors: ffShort(), label: ffBrand() + ' summary graph' }) },
     { id: 'wheel', name: 'Score wheel', perScale: true, narrow: true, draw: (v, id) => C.gauge(v, id, { single: true }) }
   ];
   const chartTypes = () => (isFF() ? FF_CHART_TYPES : CHART_TYPES);
@@ -260,8 +271,9 @@
     return { legendOthers: p.legend_others ? p.legend_others.replace('{n}', v.responded) : undefined, legendYou: p.legend_self };
   }
   function chartJobs() {
+    syncModel();
     const v = isFF() ? ffView(effectiveData()) : T.view(effectiveData()), jobs = [];
-    const scales = SCALES.filter(s => state.charts.scales.has(s));
+    const scales = scalesNow().filter(s => state.charts.scales.has(s));
     chartTypes().forEach(t => {
       if (!state.charts.types.has(t.id)) return;
       if (!t.perScale) jobs.push({ key: t.id, title: t.name, sub: '', type: t, svg: () => t.draw(v) });
@@ -284,12 +296,13 @@
     $('empty').hidden = !!n; if (!n) $('empty-text').textContent = isFF() ? 'Pick at least one chart, and for score wheels at least one scale.' : 'Pick at least one chart, and for score wheels and rater-group charts at least one scale.';
   }
   function renderChartPicker() {
-    const counts = { perScale: state.charts.scales.size };
+    syncModel();
+    const counts = { perScale: scalesNow().filter(s => state.charts.scales.has(s)).length };
     $('c-scales-title').textContent = isFF() ? 'Scales for the score wheels' : 'Scales for the score wheels and rater-group charts';
     $('c-types').innerHTML = chartTypes().map(t => `<label class="pick"><input type="checkbox" data-type="${t.id}"${state.charts.types.has(t.id) ? ' checked' : ''}><span>${esc(t.name)}</span><em>${t.perScale ? `× ${counts.perScale}` : ''}</em></label>`).join('');
     const chip = (id, color, head) => `<button type="button" class="chip${head ? ' head' : ''}" data-scale="${id}" style="--c:${color}" aria-pressed="${state.charts.scales.has(id)}">${esc(nameOf(id))}</button>`;
     let html = `<div class="sg">${chip('global', T.GLOBAL.fill, true)}</div>`;
-    T.GROUPS.forEach(g => { html += `<div class="sg">${g.scored ? chip(g.id, g.fill, true) : ''}${g.facets.map(f => chip(f, g.fill)).join('')}</div>`; });
+    T.GROUPS.forEach(g => { html += `<div class="sg">${g.scored ? chip(g.id, g.fill, true) : ''}${ffShort() ? '' : g.facets.map(f => chip(f, g.fill)).join('')}</div>`; });
     $('c-scales').innerHTML = html;
   }
 
@@ -474,6 +487,7 @@
   function setVersion(v, rebuild = true) {
     state.ffVersion = v;
     document.querySelectorAll('#ff-versions [data-version]').forEach(b => b.setAttribute('aria-checked', b.dataset.version === v));
+    renderChartPicker();   // the version's own scales (TSIQue, or the Short Form's factors only)
     if (!rebuild) return;
     const own = R().files().find(n => (R().data()[n].report || {}).version === v && /^sample/.test(n));
     // a version's own sample swaps for the new version's; a test file or the reader's own file keeps its data
@@ -516,7 +530,7 @@
     on ? state.charts.scales.add(id) : state.charts.scales.delete(id);
     b.setAttribute('aria-pressed', on); renderChartPicker(); refresh();
   });
-  $('c-all').onclick = () => { SCALES.forEach(s => state.charts.scales.add(s)); renderChartPicker(); refresh(); };
+  $('c-all').onclick = () => { syncModel(); scalesNow().forEach(s => state.charts.scales.add(s)); renderChartPicker(); refresh(); };
   $('c-none').onclick = () => { state.charts.scales.clear(); renderChartPicker(); refresh(); };
   $('cards').addEventListener('click', e => {
     const b = e.target.closest('button[data-fmt]'); if (!b) return;

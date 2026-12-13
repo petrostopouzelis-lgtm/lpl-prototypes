@@ -22,7 +22,10 @@ pdf = next((a for a in sys.argv[2:] if a.endswith('.pdf')), os.path.join(ROOT, '
 key = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
 built = key(' '.join(p.extract_text() or '' for p in PdfReader(pdf).pages))
 lib = json.load(open(os.path.join(D, 'text.json'), encoding='utf-8'))
-layer = json.load(open(os.path.join(D, 'reference', 'text-layer.json'), encoding='utf-8'))
+# a product with no sample report (Big Five, Coaching Aid, CDC) has no text layer: its reference/cards.json then
+# holds the text LPL's code prints for the sample data
+layer_f = os.path.join(D, 'reference', 'text-layer.json')
+layer = json.load(open(layer_f, encoding='utf-8')) if os.path.exists(layer_f) else {'pages': []}
 cards_f = os.path.join(D, 'reference', 'cards.json')
 cards = json.load(open(cards_f, encoding='utf-8'))['cards'] if os.path.exists(cards_f) else []
 skip = set(audit.get('skip', {}).get('texts', []))
