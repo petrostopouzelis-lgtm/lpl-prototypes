@@ -1,0 +1,73 @@
+{
+ "source": "the text in the sample's pictures (cover title, contents list, the overview circles' labels, the four index explanations), as printed, read by OCR (cards-ocr.json and page OCR) and proofread against the pictures and teique_dev's team_report index.php",
+ "cards": [
+  {
+   "page": 1,
+   "text": "TEIQue Team Report™"
+  },
+  {
+   "page": 2,
+   "text": "CONTENTS"
+  },
+  {
+   "page": 2,
+   "text": "Introduction"
+  },
+  {
+   "page": 2,
+   "text": "Group Overview"
+  },
+  {
+   "page": 2,
+   "text": "Summary graphs"
+  },
+  {
+   "page": 2,
+   "text": "Team Emotional Elevation Index"
+  },
+  {
+   "page": 2,
+   "text": "Top 5%ers Index"
+  },
+  {
+   "page": 2,
+   "text": "Team Emotional Heterogeneity Index"
+  },
+  {
+   "page": 2,
+   "text": "Potential for Emotional Conflict Index"
+  },
+  {
+   "page": 4,
+   "text": "Team Emotional Elevation"
+  },
+  {
+   "page": 4,
+   "text": "Top 5%ers"
+  },
+  {
+   "page": 4,
+   "text": "Team Emotional Heterogeneity"
+  },
+  {
+   "page": 4,
+   "text": "Potential for Emotional Conflict"
+  },
+  {
+   "page": 5,
+   "text": "This index is represented as a percentage, ranging from 1% to 100%. A higher score signifies higher team trait emotional intelligence. The fundamental principle of trait emotional intelligence theory that high scores are not necessarily good or desirable, and low scores are not necessarily bad or undesirable also holds true for teams. However, within a team setting, the context significantly moderates potential negative effects of high scores, such as narcissistic tendencies, hyper-assertiveness, and a sense of entitlement. Consequently, higher scores on this index typically indicate increased group cohesiveness."
+  },
+  {
+   "page": 6,
+   "text": "This index is represented as a percentage, ranging between 1% and 100%. It is based on the percentage of the team that falls within the top 5% of global trait EI scores in our general norms. Higher percentages indicate a greater proportion of team members with extremely high trait EI scores. Individuals with these scores are much more likely to exhibit narcissistic and related tendencies, which undermines the functioning and cohesiveness of teams. Consequently, higher scores on this index typically indicate decreased group cohesiveness."
+  },
+  {
+   "page": 7,
+   "text": "This index is represented as a percentage, ranging between 1% and 100%. A higher score signifies greater team diversity. This diversity in team trait EI stems from the cumulative emotional discrepancies among team members. People are concerned about how their personalities align with others’, so much so that they might camouflage their true traits to blend in. Psychologically, individuals favor those who resemble them. This preference is accounted for in both these team reports and our trailblazing partner compatibility reports. Higher scores on this index typically indicate decreased group cohesiveness."
+  },
+  {
+   "page": 8,
+   "text": "This index is expressed as a percentage, ranging from 1% to 100%. It serves as the primary metric of this report and is derived from a proprietary algorithm based on a weighted sum of various indicators. A higher percentage suggests a heightened potential for emotional conflict."
+  }
+ ]
+}

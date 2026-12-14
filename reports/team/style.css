@@ -1,0 +1,18 @@
+/* TraitEI Team Report: what its pages add to the shared styles (reports/src/reports.css). Points. */
+
+/* the sign-off under the introduction */
+.tm-signoff p + p { margin-top: 10pt; }
+
+/* overview page: the circles, then the bars */
+.chart.tm-overview { width: 515pt; align-self: center; margin-top: 8pt; }
+.chart.tm-bars { width: 515pt; align-self: center; margin-top: 18pt; }
+
+/* index pages: the ring beside the explanation, the explanation in the index's colour, large, as in the sample */
+.tm-row { display: flex; gap: 24pt; align-items: flex-start; }
+.tm-row .tm-gauge { width: 236pt; flex: none; }
+.tm-row .tm-txt { flex: 1; min-width: 0; }
+.tm-txt p { font: 400 14.5pt/19pt Inter, sans-serif; color: var(--c); text-align: left; hyphens: manual; }
+
+/* titles and chart text without ligatures, so "fl" in "Conflict" stays two letters in the PDF's text (the
+   wording check reads it) */
+h1.title, .chart svg text { font-variant-ligatures: none; }

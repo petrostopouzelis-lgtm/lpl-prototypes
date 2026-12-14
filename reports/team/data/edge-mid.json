@@ -1,0 +1,6 @@
+{
+ "report": { "product": "team", "date": "2026-12-14", "form": "TraitEI Team" },
+ "subject": { "name": "Maria Green" },
+ "indices": { "elevation": 30, "top5": 50, "heterogeneity": 70, "conflict": 71 },
+ "source": "test: values on and next to the bars' 30% and 70% marks"
+}

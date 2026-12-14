@@ -1,0 +1,17 @@
+{
+ "sample_pdf": "TraitEI - Team Report[SAMPLE].pdf",
+ "sample_data": "sample",
+ "skip": {
+  "why": "text on the sample's pages the built report does not repeat on purpose",
+  "texts": []
+ },
+ "labels": {
+  "why": "words in the built report that are not sample sentences: the header title (a picture in the sample), the index rings' labels Low, Average, High (in the sample's text layer, kept as chart furniture), the contents numbering",
+  "texts": [
+   "TraitEI Team Report™",
+   "Low",
+   "High",
+   "Average"
+  ]
+ }
+}

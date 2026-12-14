@@ -1,0 +1,6 @@
+{
+ "report": { "product": "team", "date": "2026-12-14", "form": "TraitEI Team" },
+ "subject": { "name": "Jo Li" },
+ "indices": { "elevation": 1, "top5": 1, "heterogeneity": 1, "conflict": 1 },
+ "source": "test: the lowest values teique_dev gives (1%), a short name"
+}
