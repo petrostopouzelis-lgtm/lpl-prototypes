@@ -16,7 +16,7 @@ folder here. The products and their 2025 samples (`2025/Samples/Sample Reports 2
 | `team/` | TraitEI Team Report | `TraitEI - Team Report[SAMPLE].pdf`, 9 pages | Done, audited both ways; the indices come in the data (LPL's team norms are in its database) |
 | `team-selection/` | TraitEI Team Selection | `TraitEI - Team Selection Report[SAMPLE].pdf`, 8 pages | Done, audited both ways; two pages named in the sample's contents exist nowhere (no wording) |
 | `group-sort/` | TraitEI Group Sort | `TraitEI - Group Sort Report[SAMPLE].pdf`, 9 pages | Done, audited both ways |
-| `cdc/` | Career Development Compass (CDC) | none: wording and logic from teique_dev's cdc_report | Done, 13 pages; the calculation ported from teique_dev and checked against it on 26,000+ birth and issue dates; audited against what teique_dev prints |
+| `cdc/` | Career Development Compass (CDC) | none: wording and logic from teique_dev's cdc_report | Done, 13 pages; the calculation ported from teique_dev and checked against it on 26,000+ birth and issue dates; audited against what teique_dev prints; cover and Editorial Plate picture from LPL's Figma file (2026-12-14), the rest on the engine's look |
 | `big-five/` | TEIQue® Big Five | none: wording and logic from teique_dev's big_five_report | Done, 30 pages, styled as LPL's Figma file (trait icons, table, radar, wheel, score ring, cards); the five percentiles come in the data (LPL's Big Five norms are in its database); audited against what teique_dev prints |
 | `coaching-aid/` | TEIQue® Coaching Aid | none: wording and logic from teique_dev's aid_report | Done, 11 pages; the commonality calculation ported from teique_dev and checked against it on 400 test profiles; audited against what teique_dev prints; its 7,992 + 91 rare-combination texts make text.js about 10 MB |
 
@@ -114,3 +114,4 @@ split across pages.
 - 3Rs: confirm the revised percentile and level cut points with LPL (`3rs/text.json` flags).
 - Covers for the products the cover generator does not have yet (Scan-In has its generated cover since 2026-12-14).
 - Report Hub: add these products.
+- **CDC look** (Petros, 2026-12-14): the cover is LPL's Figma cover (its background picture as `cdc/cover.jpg`, the words set on it live) and the Editorial Plate is the picture from LPL's Figma file (`cdc/icons/plate.png`; teique_dev's cdc.png was not in its code). The Profile Snapshot keeps teique_dev's three layer cards although Figma's page has none, as gradient cards with the report cards' drop shadow. The rest of Figma's CDC pages follow an older draft of the wording (e.g. a 'Practical actions' section, 'Plate 1', 'TEIQue Corporate Report'), so the wording stays teique_dev's; see cdc/text.json flags.

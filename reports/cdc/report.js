@@ -171,44 +171,9 @@
   const S = T.svg, RP = T.reports, C = T.charts;
   const OR = '#F3792A', BLUE = T.BLUE;
   const esc = S.esc;
-  // the three layer colours: the brand blue, from pale to full, as teique_dev's three layer cards deepen
-  const LAYER = [{ fill: '#7CC3EC', light: '#A9D7F2' }, { fill: '#4FABE0', light: '#86C6EC' }, { fill: '#2B8FCB', light: '#5FAEDF' }];
-
-  // The CDC Editorial Plate, drawn from the report's own description (LPL's picture is not in the code): Development
-  // Pattern, Phase and Focus inside the Developmental Lens, joined by solid arrows (Pattern shapes Phase, Phase shapes
-  // Focus); Global trait EI above as the stabiliser; Observable Indicators testing the Focus (dashed arrow); all
-  // feeding the Profile Snapshot.
-  function plate(D) {
-    const W = 500, H = 340, uid = S.id('cdc');
-    const grad = (k, c0, c1) => S.vGrad(`${uid}-${k}`, c0, c1);
-    let defs = LAYER.map((c, i) => grad('l' + i, c.fill, c.light)).join('') + grad('ei', T.GLOBAL.fill, T.GLOBAL.light) + grad('oi', '#F3792A', '#EBA97C') + grad('ps', '#1F6FA3', '#2B8FCB') +
-      `<marker id="${uid}-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#2B8FCB"/></marker>` +
-      `<marker id="${uid}-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#E47C2D"/></marker>` +
-      `<filter id="${uid}-sh" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-opacity=".16"/></filter>`;
-    const box = (x, y, w, h, fill, lines, size = 10.5) => S.el('rect', { x, y, width: w, height: h, rx: 9, fill, filter: `url(#${uid}-sh)` }) +
-      lines.map((l, i) => S.text(x + w / 2, y + h / 2 + (i - (lines.length - 1) / 2) * (size + 2) + size * 0.36, l, { 'text-anchor': 'middle', 'font-size': size, 'font-weight': 600, fill: '#fff' })).join('');
-    const line = (x1, y1, x2, y2, a) => S.el('line', Object.assign({ x1, y1, x2, y2, stroke: '#9AA3AE', 'stroke-width': 1.2 }, a || {}));
-    let out = '';
-    // the lens
-    out += S.el('rect', { x: 14, y: 78, width: 472, height: 132, rx: 16, fill: '#EEF7FD', stroke: '#BFE0F4', 'stroke-width': 1 });
-    out += S.text(30, 100, D.lens, { 'font-size': 11, 'font-weight': 600, fill: '#2B8FCB' });
-    // the three layers and the solid arrows between them
-    const bx = [34, 190, 346], by = 120, bw = 120, bh = 62;
-    [D.pattern, D.phase, D.focus].forEach((t, i) => { out += box(bx[i], by, bw, bh, `url(#${uid}-l${i})`, t.split(' ')); });
-    out += line(bx[0] + bw + 3, by + bh / 2, bx[1] - 4, by + bh / 2, { stroke: '#2B8FCB', 'stroke-width': 1.6, 'marker-end': `url(#${uid}-a)` });
-    out += line(bx[1] + bw + 3, by + bh / 2, bx[2] - 4, by + bh / 2, { stroke: '#2B8FCB', 'stroke-width': 1.6, 'marker-end': `url(#${uid}-a)` });
-    // Global trait EI, the stabiliser, above the lens
-    out += line(250, 50, 250, 78);
-    out += box(165, 12, 170, 38, `url(#${uid}-ei)`, [D.ei]);
-    // Observable Indicators below, testing the Focus (dashed arrow)
-    const ox = 346, oy = 236;
-    out += line(ox + bw / 2, oy - 2, ox + bw / 2, by + bh + 4, { stroke: '#E47C2D', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', 'marker-end': `url(#${uid}-o)` });
-    out += box(ox, oy, bw, 44, `url(#${uid}-oi)`, D.indicators.split(' '));
-    // everything feeds the Profile Snapshot
-    out += line(170, 210, 170, 300) + line(170, 300, 182, 300) + line(ox, oy + 22, 330, oy + 22) + line(330, oy + 22, 330, 300) + line(330, 300, 318, 300);
-    out += box(182, 282, 136, 38, `url(#${uid}-ps)`, [D.snapshot]);
-    return S.root(W, H, `<defs>${defs}</defs>${out}`, `${D.lens}: ${D.pattern}, ${D.phase}, ${D.focus}; ${D.ei}; ${D.indicators}; ${D.snapshot}`);
-  }
+  // the three layer cards: gradients in the blues of LPL's Figma plate (lighter at the top, darker at the foot, as
+  // Figma's cards are), deepening from Layer 01 to 03 as teique_dev's three layer cards do
+  const LAYER = [['#6FC0E5', '#3AA6D9'], ['#4FB0DE', '#1F96D0'], ['#2F9CD6', '#0E7DB8']];
 
   RP.register('cdc', {
     name: 'Career Development Compass',
@@ -232,7 +197,13 @@
       const lead = ([b, t]) => `<b>${esc(b)}</b> ${esc(t)}`;
       const CT = lib.contents.entries;
 
-      k.cover(esc(lib.cover_html), lib.cover_html);
+      // the cover: LPL's Figma cover (its background picture, cdc/cover.jpg) with the logo and the words set on it
+      const CV = lib.cover, IC = lib.icons || {};
+      k.cover(esc(lib.cover_html), lib.cover_html, `<div class="cdc-cover"><p class="top">${esc(CV.top)}</p>` +
+        (IC['logo-white'] ? `<img class="logo" src="${IC['logo-white']}" alt="Psychometric Laboratory">` : '') +
+        `<div class="t">${esc(lib.cover_html)}</div><div class="ins">${esc(CV.insight)}</div>` +
+        `<div class="glass"><div class="gt">${CV.glass_html}</div><div class="gn">${esc(data.subject.name)}</div></div>` +
+        `<p class="c">${esc(k.fmt(lib.footer.copyright, { year: k.year }))}</p></div>`);
       k.sections.push({ id: 'toc', kind: 'contents', title: lib.contents.title, color: OR, headHtml: `<h1 class="title">${esc(lib.contents.title)}</h1>` });
 
       // 1. context and application
@@ -250,13 +221,13 @@
       // 3. the editorial plate
       const Pl = lib.plate;
       add('plate', Pl.title, OR, [head(Pl.title), sub(Pl.heading, P(Pl.text)),
-        `<div class="cdc-plate"><div class="needed">Picture needed: ${esc(Pl.picture_needed)}</div><div class="chart">${plate(Pl.diagram)}</div></div>`,
-        `<p class="cdc-caption">${esc(Pl.caption)}</p>`, `<div class="cdc-legend"><hr><h4 class="sub">${esc(Pl.legend_heading)}</h4>${Pl.legend.map(t => P(t)).join('')}</div>`], { tocTitle: CT[2] });
+        `<div class="cdc-plate">${(lib.icons || {}).plate ? `<img src="${lib.icons.plate}" alt="${esc(Pl.heading)}">` : k.needed('the CDC Editorial Plate picture (cdc/icons/plate.png)', 0)}</div>`,
+        `<div class="cdc-legend"><p class="cdc-caption">${esc(Pl.caption)}</p><hr><h4 class="sub">${esc(Pl.legend_heading)}</h4>${Pl.legend.map(t => P(t)).join('')}</div>`], { tocTitle: CT[2] });
 
       // 4. the profile snapshot: the Global score wheel, the three layers, the three paragraphs
       const Sn = lib.snapshot, v = { self: { global: total }, others: { global: total } };
       const names = [lib.patterns[pat], lib.phases[ph], lib.focuses[foc]];
-      const layers = Sn.layers.map((l, i) => `<div class="cdc-layer" style="${T.colourCard(LAYER[i]).style}"><div class="ltag">${esc(l.tag)}</div><div class="lt">${esc(l.title)}</div>
+      const layers = Sn.layers.map((l, i) => `<div class="cdc-layer" style="background:linear-gradient(180deg, ${LAYER[i][0]}, ${LAYER[i][1]})"><div class="ltag">${esc(l.tag)}</div><div class="lt">${esc(l.title)}</div>
         <div class="ld">${esc(l.desc)}</div><div class="pill">${esc(names[i] || '')}</div></div>`).join('');
       add('snapshot', Sn.title, OR, [head(Sn.title), `<div class="cdc-snap"><div class="gauge chart">${C.gauge(v, 'global', { single: true })}</div><div class="cdc-layers">${layers}</div></div>`,
         { html: `<div><div class="cdc-paras">${[1, 2, 3].map(i => L ? P(L[i]) : line(i)).join('')}</div></div>`, split: '.cdc-paras' }], { tocTitle: CT[3] });

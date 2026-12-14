@@ -20,10 +20,9 @@ h1.title.second { margin-top: 6pt; }
 .cdc-q p.qh { font-weight: 600; color: #42A2DA; margin: 0 0 2pt; }
 .cdc-q p.qh + p { margin-top: 0; }
 
-/* the editorial plate */
-.cdc-plate .needed { margin-bottom: 6pt; }
-.cdc-plate .chart { width: 440pt; margin: 0 auto; }
-p.cdc-caption { text-align: center; font-style: italic; font-size: 11pt; line-height: 14pt; max-width: 240pt; align-self: center; }
+/* the editorial plate: LPL's picture from the Figma file, the 400pt wide (Figma: 515pt) so the caption and legend stay on its page */
+.cdc-plate img { display: block; width: 400pt; height: 389.9pt; margin: 0 auto; }   /* the picture is 1588 x 1548 px; a set height lets the page be laid out before it loads */
+p.cdc-caption { text-align: center; font-style: italic; font-size: 11pt; line-height: 14pt; max-width: 240pt; margin: 0 auto 12pt; }
 .cdc-legend { text-align: center; }
 .cdc-legend hr { width: 150pt; border: none; height: 1pt; background: #ccc; margin: 0 auto 12pt; }
 .cdc-legend p { text-align: center; }
@@ -32,7 +31,7 @@ p.cdc-caption { text-align: center; font-style: italic; font-size: 11pt; line-he
 .cdc-snap { display: flex; gap: 14pt; align-items: center; }
 .cdc-snap .gauge { width: 140pt; flex: none; }
 .cdc-layers { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
-.cdc-layer { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0, "dlig" 0; border-radius: 12pt; padding: 10pt 9pt 9pt; display: flex; flex-direction: column; gap: 3pt; min-height: 172pt; }
+.cdc-layer { color: #fff; box-shadow: 0 0 10pt rgba(0, 0, 0, .15); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0, "dlig" 0; border-radius: 12pt; padding: 10pt 9pt 9pt; display: flex; flex-direction: column; gap: 3pt; min-height: 172pt; }
 .cdc-layer .ltag { font: 700 6.5pt/9pt Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
 .cdc-layer .lt { font: 700 10.5pt/12.5pt Manrope, sans-serif; letter-spacing: .01em; }
 .cdc-layer .ld { font: 400 8.5pt/11pt Inter, sans-serif; }
@@ -50,3 +49,21 @@ h4.sub.cdc-gh { margin: 0; }
 .cdc-gloss td { font: 300 8.6pt/11pt Inter, sans-serif; padding: 6pt 7pt; vertical-align: top; border-top: .6pt solid #D5D7DB; text-align: left; }
 .cdc-gloss tr:first-child td { border-top: none; }
 .cdc-gloss td b { font-weight: 600; }
+
+/* the cover, as LPL's Figma cover (CDC page 'Cover'): the blue background picture (cover.jpg) and, set on it in white,
+   the product line, the logo, the title, 'Insights on:', the glass box with the report and the person's name, and the
+   copyright. Positions are Figma's (its column spreads the groups evenly down the page). Units are points. */
+.page.full:has(.cdc-cover) img.bg.own { top: 0; left: 0; width: 595pt; height: 842pt; object-fit: cover; }
+.cdc-cover { position: absolute; inset: 0; color: #fff; }
+.cdc-cover > * { position: absolute; left: 40pt; right: 40pt; margin: 0; }
+.cdc-cover p.top { top: 14.5pt; text-align: center; font: 400 11pt/14.5pt Inter, sans-serif; }
+.cdc-cover img.logo { top: 209pt; width: 337pt; right: auto; }
+.cdc-cover .t { top: 473.5pt; font: 700 27pt/1.366 Manrope, sans-serif; white-space: nowrap; }
+.cdc-cover .ins { top: 520.5pt; font: 500 20pt/1.366 Manrope, sans-serif; }
+.cdc-cover .glass { top: 555.5pt; padding: 16pt; border-radius: 16pt; box-shadow: 0 0 20pt rgba(0, 0, 0, .15); display: flex; flex-direction: column; gap: 16pt; }
+.cdc-cover .glass::before { content: ''; position: absolute; inset: 0; border-radius: 16pt; background: rgba(130, 209, 255, .13); mix-blend-mode: plus-lighter; }
+.cdc-cover .glass > div { position: relative; }
+.cdc-cover .gt { font: 300 21pt/14.5pt Inter, sans-serif; height: 15pt; font-variant-ligatures: none; }
+.cdc-cover .gt strong { font-weight: 500; }
+.cdc-cover .gn { font: 300 16pt/14.5pt Inter, sans-serif; }
+.cdc-cover p.c { top: 813pt; text-align: center; font: 300 11pt/14.5pt Inter, sans-serif; }
