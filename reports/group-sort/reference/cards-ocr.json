@@ -1,0 +1,79 @@
+{
+ "source": "TraitEI - Group Sort Report[SAMPLE].pdf",
+ "pages": {
+  "2": [
+   [
+    "[?]",
+    "Introduction3",
+    "Dataset Overview & Summary Statistics4",
+    "optimal Group Compositions5",
+    "Team1overview6",
+    "Team2overview7",
+    "Team3overview8"
+   ]
+  ],
+  "3": [],
+  "4": [
+   [
+    "StatisticValue",
+    "Number of candidates in the datasetI7",
+    "Number of groups to be formed 3",
+    "Number of participants per group 3",
+    "AverageIndex（%）96",
+    "Standard Deviation（%）1.98",
+    "Minimum Index（%）94.2",
+    "Maximum Index（%）98.16"
+   ]
+  ],
+  "5": [
+   [
+    "[?] [?] [?] [?]"
+   ]
+  ],
+  "6": [
+   [
+    "Candidate List",
+    "CandidateGlobal TraitEl Score"
+   ]
+  ],
+  "7": [
+   [
+    "Candidate List",
+    "CandidateGlobal TraitEl Score"
+   ]
+  ],
+  "8": [
+   [
+    "Candidate List",
+    "CandidateGlobal TraitEl Score"
+   ]
+  ],
+  "9": []
+ },
+ "review": [
+  {
+   "top": 21,
+   "bottom": 86,
+   "ocr": "[?]",
+   "conf": 0,
+   "image": "000.png",
+   "page": 2
+  },
+  {
+   "top": 706,
+   "bottom": 759,
+   "ocr": "AverageIndex（%）96",
+   "conf": 0.791,
+   "image": "001.png",
+   "page": 4
+  },
+  {
+   "top": 662,
+   "bottom": 684,
+   "ocr": "[?] [?] [?] [?]",
+   "conf": 0,
+   "image": "002.png",
+   "page": 5
+  }
+ ]
+}

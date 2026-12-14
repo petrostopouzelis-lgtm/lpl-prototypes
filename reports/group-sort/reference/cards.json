@@ -1,0 +1,141 @@
+{
+ "source": "the text in the sample's pictures (cover title, contents list, dataset box, statistics table, group table headings, circle labels, candidate list headings; names and numbers are in the sample data), as printed, read by OCR (cards-ocr.json and page OCR) and proofread against the pictures and teique_dev's team_grouping_report index.php. The folder's group name ('Report groupin', cut off) is data, not here. The group table's one-word heading 'Group' is left out here: the wording check would take that word out of every other text first (it is printed by the report, from text.json optimal.group)",
+ "cards": [
+  {
+   "page": 1,
+   "text": "Team TraitEI Group Sort Report"
+  },
+  {
+   "page": 2,
+   "text": "CONTENTS"
+  },
+  {
+   "page": 2,
+   "text": "Introduction"
+  },
+  {
+   "page": 2,
+   "text": "Dataset Overview & Summary Statistics"
+  },
+  {
+   "page": 2,
+   "text": "Optimal Group Compositions"
+  },
+  {
+   "page": 2,
+   "text": "Team 1 Overview"
+  },
+  {
+   "page": 2,
+   "text": "Team 2 Overview"
+  },
+  {
+   "page": 2,
+   "text": "Team 3 Overview"
+  },
+  {
+   "page": 4,
+   "text": "Candidate Dataset"
+  },
+  {
+   "page": 4,
+   "text": "7 Candidates"
+  },
+  {
+   "page": 4,
+   "text": "Summary Statistics of Potential for Emotional Conflict Index"
+  },
+  {
+   "page": 4,
+   "text": "Statistic"
+  },
+  {
+   "page": 4,
+   "text": "Value"
+  },
+  {
+   "page": 4,
+   "text": "Number of candidates in the dataset"
+  },
+  {
+   "page": 4,
+   "text": "Number of groups to be formed"
+  },
+  {
+   "page": 4,
+   "text": "Number of participants per group"
+  },
+  {
+   "page": 4,
+   "text": "Average Index (%)"
+  },
+  {
+   "page": 4,
+   "text": "Standard Deviation (%)"
+  },
+  {
+   "page": 4,
+   "text": "Minimum Index (%)"
+  },
+  {
+   "page": 4,
+   "text": "Maximum Index (%)"
+  },
+  {
+   "page": 5,
+   "text": "Relative Ranking"
+  },
+  {
+   "page": 5,
+   "text": "Potential for Emotional Conflict Index (%)"
+  },
+  {
+   "page": 6,
+   "text": "Potentional for Emotional Conflict"
+  },
+  {
+   "page": 6,
+   "text": "Candidate List"
+  },
+  {
+   "page": 6,
+   "text": "Candidate"
+  },
+  {
+   "page": 6,
+   "text": "Global TraitEI Score"
+  },
+  {
+   "page": 7,
+   "text": "Potentional for Emotional Conflict"
+  },
+  {
+   "page": 7,
+   "text": "Candidate List"
+  },
+  {
+   "page": 7,
+   "text": "Candidate"
+  },
+  {
+   "page": 7,
+   "text": "Global TraitEI Score"
+  },
+  {
+   "page": 8,
+   "text": "Potentional for Emotional Conflict"
+  },
+  {
+   "page": 8,
+   "text": "Candidate List"
+  },
+  {
+   "page": 8,
+   "text": "Candidate"
+  },
+  {
+   "page": 8,
+   "text": "Global TraitEI Score"
+  }
+ ]
+}

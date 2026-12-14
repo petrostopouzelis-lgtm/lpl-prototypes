@@ -1,0 +1,57 @@
+/* TraitEI Group Sort Report: what its pages add to the shared styles (reports/src/reports.css). Points. */
+
+/* the header's two-line product name, centred, as in the sample */
+.hdr .prod .gs-hdr { display: block; text-align: center; font-size: 14.5pt; line-height: 17.5pt; }
+
+/* titles and chart text without ligatures, so "fl" in "Conflict" stays two letters in the PDF's text */
+h1.title, .chart svg text { font-variant-ligatures: none; }
+
+/* introduction: the areas of application as a plain list, the sign-off */
+ul.gs-areas { margin: 0; padding-left: 16pt; font: 300 12pt/15pt Inter, sans-serif; }
+.gs-signoff p + p { margin-top: 2pt; }
+
+/* dataset overview: the candidate count beside the group's folder */
+.card.gs-dataset { display: flex; justify-content: space-between; align-items: flex-start; gap: 20pt; padding: 18pt 20pt 26pt; }
+.gs-dataset h4 { font: 300 16pt/20pt Inter, sans-serif; margin: 0 0 10pt; }
+.gs-dataset p { font-size: 13.5pt; line-height: 17pt; }
+.gs-dataset .folder { width: 122pt; flex: none; border-radius: 6pt; box-shadow: 0 0 10pt rgba(0, 0, 0, .10); padding: 14pt 10pt 10pt; text-align: center; }
+.gs-dataset .folder .ic { width: 56pt; margin: 0 auto 6pt; }
+.gs-dataset .folder .nm { font: 300 11pt/14pt Inter, sans-serif; color: #2B9CD6; text-decoration: underline; overflow-wrap: anywhere; }
+h1.title.gs-second { margin-top: 6pt; }
+
+/* summary statistics table */
+.card.gs-stats { padding: 14pt 20pt 18pt; }
+.gs-stats table { width: 100%; border-collapse: collapse; font: 300 13pt/16pt Inter, sans-serif; }
+.gs-stats th { font-weight: 300; color: #2B9CD6; text-align: left; padding: 6pt 7pt 8pt; border-bottom: 1pt solid #D9D9D9; }
+.gs-stats td { padding: 7pt 7pt; border-bottom: 1pt solid #D9D9D9; }
+.gs-stats tr:last-child td { border-bottom: none; }
+.gs-stats th:last-child, .gs-stats td:last-child { width: 96pt; border-left: 1pt solid #D9D9D9; }
+
+/* optimal group compositions table */
+.card.gs-optimal { padding: 14pt 18pt 16pt; }
+.gs-optimal table { width: 100%; border-collapse: collapse; font: 300 13pt/16pt Inter, sans-serif; }
+.gs-optimal th { font: 300 10pt/13pt Inter, sans-serif; color: #F08A34; padding: 4pt 8pt 12pt; border-left: 1pt solid #EEEEEE; position: relative; }
+.gs-optimal td { text-align: center; padding: 7pt 8pt; border-left: 1pt solid #EEEEEE; }
+.gs-optimal th:first-child, .gs-optimal td:first-child { border-left: none; width: 96pt; }
+.gs-optimal th:nth-child(2), .gs-optimal td:nth-child(2) { width: 50pt; }
+.gs-optimal td.first { color: #F08A34; }
+.gs-optimal .ends { position: absolute; left: 8pt; right: 8pt; bottom: 0; display: flex; justify-content: space-between; font: 300 6.5pt/8pt Inter, sans-serif; color: #B7B6B7; }
+.gs-optimal td.b { padding-left: 8pt; padding-right: 8pt; }
+.gs-optimal .bar svg { display: block; width: 100%; height: auto; max-width: none !important; }
+
+/* a group page: the title beside its circle, then the candidate list */
+.gs-top { display: flex; justify-content: space-between; align-items: center; }
+.chart.gs-circle { width: 136pt; flex: none; }
+.card.gs-list { padding: 16pt 18pt 18pt; }
+.gs-list h4 { font: 300 16pt/20pt Inter, sans-serif; color: #2B9CD6; margin: 0 0 8pt; }
+.gs-list table { width: 100%; border-collapse: collapse; font: 300 13.5pt/17pt Inter, sans-serif; }
+.gs-list th { font-weight: 300; text-align: center; padding: 0 0 5pt; border-bottom: 1pt solid #EEEEEE; }
+.gs-list th:first-child { width: 1%; white-space: nowrap; padding-right: 16pt; }
+.gs-list td { padding: 5pt 0; vertical-align: middle; }
+.gs-list tbody tr:first-child td { padding-top: 10pt; }
+.gs-list td.nm { white-space: nowrap; padding-right: 10pt; border-right: 1pt solid #EEEEEE; }
+.gs-list td.sc { padding-left: 8pt; }
+.gs-list td.sc .in { display: flex; align-items: center; gap: 8pt; }
+.gs-list td.sc span { width: 30pt; flex: none; text-align: right; font-size: 10.5pt; color: #C02B27; }
+.gs-list td.sc .bar { flex: 1; min-width: 0; max-width: 300pt; }
+.gs-list td.sc .bar svg { display: block; width: 100%; height: auto; max-width: none !important; }

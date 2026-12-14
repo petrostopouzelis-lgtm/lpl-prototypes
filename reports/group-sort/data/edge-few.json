@@ -1,0 +1,36 @@
+{
+ "report": {
+  "product": "group-sort",
+  "date": "2026-12-14",
+  "form": "TraitEI Group Sort",
+  "size": 3
+ },
+ "subject": {
+  "name": "Jo Li"
+ },
+ "members": [
+  {
+   "name": "Ann Bell",
+   "score": 50
+  },
+  {
+   "name": "Bo Chan",
+   "score": 51
+  },
+  {
+   "name": "Cy Dorn",
+   "score": 49
+  }
+ ],
+ "groups": [
+  {
+   "conflict": 42,
+   "members": [
+    "Ann Bell",
+    "Bo Chan",
+    "Cy Dorn"
+   ]
+  }
+ ],
+ "source": "test: the smallest case, one group of three, no group name (the folder says 'Without group'), a standard deviation of one value (0.00)"
+}

@@ -1,0 +1,16 @@
+{
+ "sample_pdf": "TraitEI - Group Sort Report[SAMPLE].pdf",
+ "sample_data": "sample",
+ "skip": {
+  "why": "text on the sample's pages the built report does not repeat on purpose",
+  "texts": []
+ },
+ "labels": {
+  "why": "words in the built report that are not sample sentences: the header title (a picture in the sample), the sample data's group name in the folder box (cut off in the sample), the group table's 0% and 100% ends, the group table's one-word heading 'Group' (in the sample's picture; see reference/cards.json source)",
+  "texts": [
+   "Team TraitEI Group Sort Report",
+   "Report grouping",
+   "Group"
+  ]
+ }
+}
