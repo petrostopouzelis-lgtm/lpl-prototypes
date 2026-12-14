@@ -1,0 +1,225 @@
+{
+ "report": {
+  "product": "rolesync",
+  "date": "2025-11-27"
+ },
+ "subject": {
+  "name": "Admin Test"
+ },
+ "profile": {
+  "name": "Other",
+  "facets": {
+   "happiness": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "optimism": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "self_esteem": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "emotion_regulation": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "impulse_control": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "stress_management": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "empathy": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "emotion_perception": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "emotion_expression": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "relationships": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "emotion_management": {
+    "desired": "low",
+    "importance": "unimportant"
+   },
+   "assertiveness": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "social_awareness": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "adaptability": {
+    "desired": "average",
+    "importance": "very"
+   },
+   "self_motivation": {
+    "desired": "average",
+    "importance": "very"
+   }
+  }
+ },
+ "group": "Report rolesync 2025-11-27",
+ "members": [
+  {
+   "name": "Victoria Chen",
+   "compatibility": 76,
+   "supply": {
+    "happiness": "desired",
+    "optimism": "desired",
+    "self_esteem": "desired",
+    "emotion_regulation": "desired",
+    "impulse_control": "desired",
+    "stress_management": "desired",
+    "empathy": "desired",
+    "emotion_perception": "over",
+    "emotion_expression": "over",
+    "relationships": "desired",
+    "emotion_management": "over",
+    "assertiveness": "over",
+    "social_awareness": "over",
+    "adaptability": "desired",
+    "self_motivation": "over"
+   }
+  },
+  {
+   "name": "George Tsingkas",
+   "compatibility": 48,
+   "supply": {
+    "happiness": "desired",
+    "optimism": "desired",
+    "self_esteem": "desired",
+    "emotion_regulation": "under",
+    "impulse_control": "under",
+    "stress_management": "desired",
+    "empathy": "over",
+    "emotion_perception": "over",
+    "emotion_expression": "over",
+    "relationships": "over",
+    "emotion_management": "over",
+    "assertiveness": "over",
+    "social_awareness": "over",
+    "adaptability": "over",
+    "self_motivation": "over"
+   }
+  },
+  {
+   "name": "Jimmy Jhonson",
+   "compatibility": 29,
+   "supply": {
+    "happiness": "under",
+    "optimism": "under",
+    "self_esteem": "under",
+    "emotion_regulation": "under",
+    "impulse_control": "under",
+    "stress_management": "under",
+    "empathy": "under",
+    "emotion_perception": "desired",
+    "emotion_expression": "under",
+    "relationships": "under",
+    "emotion_management": "desired",
+    "assertiveness": "under",
+    "social_awareness": "desired",
+    "adaptability": "desired",
+    "self_motivation": "desired"
+   }
+  },
+  {
+   "name": "Joe Smith",
+   "compatibility": 8,
+   "supply": {
+    "happiness": "under",
+    "optimism": "under",
+    "self_esteem": "under",
+    "emotion_regulation": "under",
+    "impulse_control": "under",
+    "stress_management": "under",
+    "empathy": "under",
+    "emotion_perception": "under",
+    "emotion_expression": "under",
+    "relationships": "under",
+    "emotion_management": "desired",
+    "assertiveness": "desired",
+    "social_awareness": "under",
+    "adaptability": "under",
+    "self_motivation": "under"
+   }
+  },
+  {
+   "name": "Wei Bo",
+   "compatibility": 8,
+   "supply": {
+    "happiness": "under",
+    "optimism": "under",
+    "self_esteem": "under",
+    "emotion_regulation": "under",
+    "impulse_control": "under",
+    "stress_management": "under",
+    "empathy": "under",
+    "emotion_perception": "under",
+    "emotion_expression": "under",
+    "relationships": "under",
+    "emotion_management": "desired",
+    "assertiveness": "under",
+    "social_awareness": "under",
+    "adaptability": "desired",
+    "self_motivation": "under"
+   }
+  },
+  {
+   "name": "Maria Green",
+   "compatibility": 1,
+   "supply": {
+    "happiness": "under",
+    "optimism": "under",
+    "self_esteem": "under",
+    "emotion_regulation": "under",
+    "impulse_control": "under",
+    "stress_management": "under",
+    "empathy": "under",
+    "emotion_perception": "under",
+    "emotion_expression": "under",
+    "relationships": "under",
+    "emotion_management": "desired",
+    "assertiveness": "under",
+    "social_awareness": "under",
+    "adaptability": "under",
+    "self_motivation": "under"
+   }
+  },
+  {
+   "name": "Greg Roll",
+   "compatibility": 1,
+   "supply": {
+    "happiness": "under",
+    "optimism": "under",
+    "self_esteem": "under",
+    "emotion_regulation": "under",
+    "impulse_control": "under",
+    "stress_management": "under",
+    "empathy": "under",
+    "emotion_perception": "under",
+    "emotion_expression": "under",
+    "relationships": "under",
+    "emotion_management": "desired",
+    "assertiveness": "under",
+    "social_awareness": "under",
+    "adaptability": "under",
+    "self_motivation": "under"
+   }
+  }
+ ],
+ "source": "the 2025 sample report's people, percentages and ticks (pages 4 to 11). The sample does not show its job profile: the desired levels follow from the ticks, the importance is a guess (see text.json flags). compatibility: the percentage the sample prints; supply: the tick on each facet"
+}
