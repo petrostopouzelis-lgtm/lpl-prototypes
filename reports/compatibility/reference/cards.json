@@ -1,0 +1,285 @@
+{
+ "source": "the text in the sample's pictures (cover title, contents list, introduction title, summary pages' candidate cards, facet names and percentages, the index titles and percentages), as printed, read by OCR (cards-ocr.json and page OCR of the 150 dpi page pictures) and proofread against the pictures and teique_dev's compatibility report.php",
+ "cards": [
+  {
+   "page": 1,
+   "text": "TEIQue® Compatibility Report"
+  },
+  {
+   "page": 2,
+   "text": "CONTENTS"
+  },
+  {
+   "page": 2,
+   "text": "Introduction"
+  },
+  {
+   "page": 2,
+   "text": "Summary Graph"
+  },
+  {
+   "page": 2,
+   "text": "Elevation Compatibility"
+  },
+  {
+   "page": 2,
+   "text": "Scatter Compatibility"
+  },
+  {
+   "page": 2,
+   "text": "Shape Compatibility"
+  },
+  {
+   "page": 2,
+   "text": "TEIQue® Signature Match Score"
+  },
+  {
+   "page": 3,
+   "text": "Introduction to Your Trait Emotional Intelligence Compatibility Report"
+  },
+  {
+   "page": 4,
+   "text": "Summary"
+  },
+  {
+   "page": 4,
+   "text": "Candidate 1"
+  },
+  {
+   "page": 4,
+   "text": "Candidate 2"
+  },
+  {
+   "page": 4,
+   "text": "TEIQue Facets Comparison"
+  },
+  {
+   "page": 4,
+   "text": "Happiness"
+  },
+  {
+   "page": 4,
+   "text": "George Tsingkas 99%"
+  },
+  {
+   "page": 4,
+   "text": "Joe Smith 18%"
+  },
+  {
+   "page": 4,
+   "text": "Optimism"
+  },
+  {
+   "page": 4,
+   "text": "George Tsingkas 90%"
+  },
+  {
+   "page": 4,
+   "text": "Joe Smith 50%"
+  },
+  {
+   "page": 4,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 4,
+   "text": "George Tsingkas 95%"
+  },
+  {
+   "page": 4,
+   "text": "Joe Smith 24%"
+  },
+  {
+   "page": 4,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 4,
+   "text": "George Tsingkas 63%"
+  },
+  {
+   "page": 4,
+   "text": "Joe Smith 25%"
+  },
+  {
+   "page": 4,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 4,
+   "text": "George Tsingkas 46%"
+  },
+  {
+   "page": 4,
+   "text": "Joe Smith 10%"
+  },
+  {
+   "page": 4,
+   "text": "Stress Management"
+  },
+  {
+   "page": 4,
+   "text": "George Tsingkas 96%"
+  },
+  {
+   "page": 4,
+   "text": "Joe Smith 25%"
+  },
+  {
+   "page": 5,
+   "text": "Summary"
+  },
+  {
+   "page": 5,
+   "text": "TEIQue Facets Comparison"
+  },
+  {
+   "page": 5,
+   "text": "Empathy"
+  },
+  {
+   "page": 5,
+   "text": "George Tsingkas 93%"
+  },
+  {
+   "page": 5,
+   "text": "Joe Smith 4%"
+  },
+  {
+   "page": 5,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 5,
+   "text": "George Tsingkas 98%"
+  },
+  {
+   "page": 5,
+   "text": "Joe Smith 23%"
+  },
+  {
+   "page": 5,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 5,
+   "text": "George Tsingkas 96%"
+  },
+  {
+   "page": 5,
+   "text": "Joe Smith 9%"
+  },
+  {
+   "page": 5,
+   "text": "Relationships"
+  },
+  {
+   "page": 5,
+   "text": "George Tsingkas 72%"
+  },
+  {
+   "page": 5,
+   "text": "Joe Smith 13%"
+  },
+  {
+   "page": 5,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 5,
+   "text": "George Tsingkas 97%"
+  },
+  {
+   "page": 5,
+   "text": "Joe Smith 6%"
+  },
+  {
+   "page": 5,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 5,
+   "text": "George Tsingkas 98%"
+  },
+  {
+   "page": 5,
+   "text": "Joe Smith 37%"
+  },
+  {
+   "page": 5,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 5,
+   "text": "George Tsingkas 94%"
+  },
+  {
+   "page": 5,
+   "text": "Joe Smith 16%"
+  },
+  {
+   "page": 6,
+   "text": "Summary"
+  },
+  {
+   "page": 6,
+   "text": "TEIQue Facets Comparison"
+  },
+  {
+   "page": 6,
+   "text": "Adaptability"
+  },
+  {
+   "page": 6,
+   "text": "George Tsingkas 78%"
+  },
+  {
+   "page": 6,
+   "text": "Joe Smith 8%"
+  },
+  {
+   "page": 6,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 6,
+   "text": "George Tsingkas 94%"
+  },
+  {
+   "page": 6,
+   "text": "Joe Smith 4%"
+  },
+  {
+   "page": 8,
+   "text": "Elevation Compatibility"
+  },
+  {
+   "page": 8,
+   "text": "1%"
+  },
+  {
+   "page": 8,
+   "text": "Scatter compatibility"
+  },
+  {
+   "page": 8,
+   "text": "98%"
+  },
+  {
+   "page": 9,
+   "text": "Shape compatibility"
+  },
+  {
+   "page": 9,
+   "text": "69%"
+  },
+  {
+   "page": 9,
+   "text": "TEIQue® Signature Match Score"
+  },
+  {
+   "page": 9,
+   "text": "3%"
+  }
+ ]
+}

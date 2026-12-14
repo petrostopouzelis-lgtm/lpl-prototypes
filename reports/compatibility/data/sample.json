@@ -1,0 +1,60 @@
+{
+ "report": {
+  "product": "compatibility",
+  "date": "2025-11-27"
+ },
+ "subject": {
+  "name": "Admin Test"
+ },
+ "members": [
+  {
+   "name": "George Tsingkas",
+   "global": 96,
+   "facets": {
+    "happiness": 99,
+    "optimism": 90,
+    "self_esteem": 95,
+    "emotion_regulation": 63,
+    "impulse_control": 46,
+    "stress_management": 96,
+    "empathy": 93,
+    "emotion_perception": 98,
+    "emotion_expression": 96,
+    "relationships": 72,
+    "emotion_management": 97,
+    "assertiveness": 98,
+    "social_awareness": 94,
+    "adaptability": 78,
+    "self_motivation": 94
+   }
+  },
+  {
+   "name": "Joe Smith",
+   "global": 9,
+   "facets": {
+    "happiness": 18,
+    "optimism": 50,
+    "self_esteem": 24,
+    "emotion_regulation": 25,
+    "impulse_control": 10,
+    "stress_management": 25,
+    "empathy": 4,
+    "emotion_perception": 23,
+    "emotion_expression": 9,
+    "relationships": 13,
+    "emotion_management": 6,
+    "assertiveness": 37,
+    "social_awareness": 16,
+    "adaptability": 8,
+    "self_motivation": 4
+   }
+  }
+ ],
+ "indices": {
+  "elevation": 1,
+  "scatter": 98,
+  "shape": 69,
+  "signature": 3
+ },
+ "source": "the 2025 sample report's two people (pages 4 to 7: facet percentages and Global scores) and its four indices (pages 8 and 9)"
+}

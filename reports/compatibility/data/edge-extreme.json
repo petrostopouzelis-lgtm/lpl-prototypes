@@ -1,0 +1,60 @@
+{
+ "report": {
+  "product": "compatibility",
+  "date": "2026-03-02"
+ },
+ "subject": {
+  "name": "Dr Evangelos Theodorakopoulos-Hadjimichael"
+ },
+ "members": [
+  {
+   "name": "Alexandra Konstantinidou-Papadimitriou",
+   "global": 100,
+   "facets": {
+    "happiness": 100,
+    "optimism": 100,
+    "self_esteem": 100,
+    "emotion_regulation": 100,
+    "impulse_control": 100,
+    "stress_management": 100,
+    "empathy": 100,
+    "emotion_perception": 100,
+    "emotion_expression": 100,
+    "relationships": 100,
+    "emotion_management": 100,
+    "assertiveness": 100,
+    "social_awareness": 100,
+    "adaptability": 100,
+    "self_motivation": 100
+   }
+  },
+  {
+   "name": "Maximilian Fitzgerald-Worthington",
+   "global": 0,
+   "facets": {
+    "happiness": 0,
+    "optimism": 0,
+    "self_esteem": 0,
+    "emotion_regulation": 0,
+    "impulse_control": 0,
+    "stress_management": 0,
+    "empathy": 0,
+    "emotion_perception": 0,
+    "emotion_expression": 0,
+    "relationships": 0,
+    "emotion_management": 0,
+    "assertiveness": 0,
+    "social_awareness": 0,
+    "adaptability": 0,
+    "self_motivation": 0
+   }
+  }
+ ],
+ "indices": {
+  "elevation": 0,
+  "scatter": 100,
+  "shape": -5,
+  "signature": 0.4
+ },
+ "source": "test case: opposite extremes (every facet 100 against every facet 0), long names, indices outside 1 to 99 (shown as 1% and 99%, as teique_dev keeps them)"
+}

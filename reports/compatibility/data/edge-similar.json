@@ -1,0 +1,60 @@
+{
+ "report": {
+  "product": "compatibility",
+  "date": "2026-03-02"
+ },
+ "subject": {
+  "name": "Admin Test"
+ },
+ "members": [
+  {
+   "name": "Wei Bo",
+   "global": 52,
+   "facets": {
+    "happiness": 29,
+    "optimism": 30,
+    "self_esteem": 31,
+    "emotion_regulation": 69,
+    "impulse_control": 70,
+    "stress_management": 71,
+    "empathy": 50,
+    "emotion_perception": 50,
+    "emotion_expression": 50,
+    "relationships": 1,
+    "emotion_management": 99,
+    "assertiveness": 45,
+    "social_awareness": 55,
+    "adaptability": 60,
+    "self_motivation": 40
+   }
+  },
+  {
+   "name": "Maria Green",
+   "global": 51,
+   "facets": {
+    "happiness": 30,
+    "optimism": 29,
+    "self_esteem": 33,
+    "emotion_regulation": 70,
+    "impulse_control": 69,
+    "stress_management": 72,
+    "empathy": 49,
+    "emotion_perception": 51,
+    "emotion_expression": 52,
+    "relationships": 3,
+    "emotion_management": 97,
+    "assertiveness": 44,
+    "social_awareness": 57,
+    "adaptability": 61,
+    "self_motivation": 38
+   }
+  }
+ ],
+ "indices": {
+  "elevation": 97,
+  "scatter": 91,
+  "shape": 99,
+  "signature": 96
+ },
+ "source": "test case: two very similar profiles with scores at the band edges (29, 30, 69, 70, 71), high indices"
+}

@@ -1,0 +1,22 @@
+{
+ "sample_pdf": "TraitEI - Compatibility report[SAMPLE].pdf",
+ "sample_data": "sample",
+ "skip": {
+  "why": "text on the sample's pages the built report does not repeat on purpose: the last page (replaced by the shared LPL back cover, see text.json flags), and the summary pages' column of names, which the sample's text layer holds as one block ('George Tsingkas Joe Smith') while the percentages beside them are pictures; each name with its percentage is checked through reference/cards.json",
+  "pages": [
+   10
+  ],
+  "texts": [
+   "George Tsingkas Joe Smith"
+  ]
+ },
+ "labels": {
+  "why": "words in the built report that are not sample sentences: the header title (a picture in the sample) and the wheel charts' band labels on the summary graph page (Low / Average / High; the facet and factor names and 'Global Score' are sample text)",
+  "texts": [
+   "Compatibility Report",
+   "Low",
+   "Average",
+   "High"
+  ]
+ }
+}

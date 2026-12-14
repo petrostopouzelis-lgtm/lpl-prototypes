@@ -1,0 +1,580 @@
+{
+ "source": "TraitEI - Compatibility report[SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "2",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Trait",
+     "top": 714.9,
+     "x": 260.5,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Emotional Intelligence Compatibility",
+     "top": 714.9,
+     "x": 308.3,
+     "font": "Inter-SemiBold",
+     "size": 20.8
+    },
+    {
+     "text": "Thank you for purchasing this pioneering product from LPL Ltd. The TEIQue compatibility reports assess the emotional compatibility of two individuals. Emotional compatibility goes much deeper than conventional compatibility indicators like resources, social class, cultural background, and physical appearance, which often feature prominently in partnership calculations. Even if all these dimensions match, emotional discord can still, on its own, stagnate or break a relationship.",
+     "top": 615.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "While deriving an index of overall profile similarity may seem straightforward, conceptualizing agreement between profiles is complex, with no single optimal method. Accordingly, these reports include four unique indices of compatibility, each thoroughly explained in its respective section. The indices are based on algorithms designed to quantify the extent of agreement between two profiles across 15 distinct TEIQue facets. We anticipate most of the usage will be for the purposes of assessing romantic partnerships, however, the reports are equally suitable for those wishing to enter into business or other dyadic partnerships such as coach-athlete, artist-curator, mentor- mentee, doctor-patient, writer-editor, etc.",
+     "top": 534.7,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "In addition, the profiles compared can also be from different administrations of the TEIQue to the same individual (e.g., before and after an intervention or training) or from two observers of a single individual (e.g., two clinical experts rating a client). It’s important to note that these reports mainly assess the conscious aspects of personality, which represent just one part of the input necessary to establish emotional compatibility in a dyad. The subconscious mind plays a potentially larger role and requires altogether different methodologies to uncover. However, incorporating the information from this report into your decision-making is certainly better than ignoring it.",
+     "top": 430.1,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "We trust you will find this information helpful and wish you the best in your future endeavors.",
+     "top": 326.2,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Sincerely, Konstantinos V. Petrides",
+     "top": 286.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "3",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "TEIQ",
+     "top": 573.1,
+     "x": 48.1,
+     "font": "Inter-SemiBold",
+     "size": 19.2
+    },
+    {
+     "text": "ue",
+     "top": 573.1,
+     "x": 94.8,
+     "font": "Inter-LightBETA",
+     "size": 19.2
+    },
+    {
+     "text": "Facets Comparison",
+     "top": 573.1,
+     "x": 118.2,
+     "font": "Inter-LightBETA",
+     "size": 16.0
+    },
+    {
+     "text": "Well-Being",
+     "top": 538.9,
+     "x": 99.2,
+     "font": "Inter-SemiBold",
+     "size": 16.0
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 495.6,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 434.9,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 374.9,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "Self-Control",
+     "top": 322.0,
+     "x": 88.0,
+     "font": "Inter-SemiBold",
+     "size": 16.0
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 279.3,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 218.6,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 158.0,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "4",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "TEIQ",
+     "top": 679.5,
+     "x": 48.1,
+     "font": "Inter-SemiBold",
+     "size": 19.2
+    },
+    {
+     "text": "ue",
+     "top": 679.5,
+     "x": 94.8,
+     "font": "Inter-LightBETA",
+     "size": 19.2
+    },
+    {
+     "text": "Facets Comparison",
+     "top": 679.5,
+     "x": 118.2,
+     "font": "Inter-LightBETA",
+     "size": 16.0
+    },
+    {
+     "text": "Emotionality",
+     "top": 645.2,
+     "x": 86.1,
+     "font": "Inter-SemiBold",
+     "size": 16.0
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 602.0,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 541.9,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 481.2,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 420.5,
+     "x": 81.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "Sociability",
+     "top": 368.2,
+     "x": 105.3,
+     "font": "Inter-SemiBold",
+     "size": 16.0
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 325.0,
+     "x": 83.9,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 264.9,
+     "x": 83.9,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 204.2,
+     "x": 83.9,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "5",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "TEIQ",
+     "top": 679.5,
+     "x": 48.1,
+     "font": "Inter-SemiBold",
+     "size": 19.2
+    },
+    {
+     "text": "ue",
+     "top": 679.5,
+     "x": 94.8,
+     "font": "Inter-LightBETA",
+     "size": 19.2
+    },
+    {
+     "text": "Facets Comparison",
+     "top": 679.5,
+     "x": 118.2,
+     "font": "Inter-LightBETA",
+     "size": 16.0
+    },
+    {
+     "text": "Independent Facets",
+     "top": 645.2,
+     "x": 49.9,
+     "font": "Inter-SemiBold",
+     "size": 16.0
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 602.0,
+     "x": 106.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "George Tsingkas Joe Smith",
+     "top": 541.9,
+     "x": 106.1,
+     "font": "Inter-LightBETA",
+     "size": 12.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "6",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "George Tsingkas",
+     "top": 587.5,
+     "x": 433.5,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "96%",
+     "top": 583.8,
+     "x": 214.9,
+     "font": "Inter-Bold",
+     "size": 13.2
+    },
+    {
+     "text": "Global Score",
+     "top": 574.9,
+     "x": 210.3,
+     "font": "Inter-LightBETA",
+     "size": 5.9
+    },
+    {
+     "text": "Joe Smith",
+     "top": 239.1,
+     "x": 466.9,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "9%",
+     "top": 235.4,
+     "x": 219.5,
+     "font": "Inter-Bold",
+     "size": 13.2
+    },
+    {
+     "text": "Global Score",
+     "top": 226.5,
+     "x": 210.3,
+     "font": "Inter-LightBETA",
+     "size": 5.9
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "7",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "This index is represented as a percentage, ranging from 1% to 100%. It is calculated based on the average score across the 15 TEIQue facets and indicates the overall level of trait emotional intelligence. It is important to note that high trait EI scores are not inherently good or desirable, nor are low scores inherently bad or undesirable. Instead, the adaptive value of high and low scores should be determined based on the specific context. The question this index addresses is: How similar are the two TEIQue profiles in terms of their elevation?",
+     "top": 688.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "This index is represented as a percentage, ranging from 1% to 100%. It is calculated based on the variability among the 15 TEIQue facet scores and indicates the degree of fluctuation in the profile. High scores in some facets versus low in others would indicate a high degree of profile scatter. A high level of scatter might suggest a more complex personality profile, where the individual exhibits a wider range of characteristics. The question this index addresses is: How similar are the two TEIQue profiles in terms of their variability?",
+     "top": 440.3,
+     "x": 284.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "8",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": [
+    {
+     "text": "This index is represented as a percentage, ranging from 1% to 100%. It reflects the specific pattern of an individual’s scores across the 15 TEIQue facets, indicating which ones are high and which low. Profile shape can be used to understand how the various trait EI facets manifest in relation to each other, providing a holistic view of someone’s psychological makeup. While there is no statistic quantifying the shape of an individual profile, it is possible to quantify the similarity of shapes of two different TEIQue profiles, that is, the extent to which the configuration of scores in one TEIQue profile corresponds to the configuration of scores in another. The question this index addresses, then, is: How similar are the two TEIQue profiles in terms of their shape?",
+     "top": 688.5,
+     "x": 284.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "This index is represented as a percentage, ranging from 1% to 100%. It aims to integrate information about profile elevation, variability, and shape into a single coherent index of overall profile similarity. Profile shape, as the most critical element in assessing profile similarity, contributes significantly to this index. However, shape alone is not always an adequate indicator of similarity. For instance, two profiles could have the same configuration, but differ significantly in their facet score levels. Combining the three profile elements of shape, elevation, and scatter offers simplicity – a key benefit of the TEIQue® Signature Match Score – but comes at the cost of reduced nuance. Thus, for a comprehensive understanding of profile similarity, it is advisable to consider all three elements with emphasis on shape compatibility. Bearing these caveats in mind, the question that the TEIQue® Signature Match Score seeks to address is: How similar are the two TEIQue profiles overall?",
+     "top": 395.3,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "9",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "blocks": [
+    {
+     "text": "Register your interest at",
+     "top": 510.0,
+     "x": 172.8,
+     "font": "Inter-LightBETA",
+     "size": 20.8
+    },
+    {
+     "text": "teique.com/register",
+     "top": 461.4,
+     "x": 198.1,
+     "font": "Inter-LightBETA",
+     "size": 20.8
+    },
+    {
+     "text": "Understand your personalityConsciously reboot your lifeCreate time by overcoming and boost self-awarenessexperienceself-handicapping habits",
+     "top": 63.6,
+     "x": 46.5,
+     "font": "Inter-ExtraLightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  }
+ ]
+}
