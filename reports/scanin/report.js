@@ -146,6 +146,15 @@
 
   RP.register('scanin', {
     name: 'Scan-In™',
+    // the cover generator's Scan-In cover (report-covers/, theory "scanin"): belief and importance percentiles per
+    // life domain (the 0-500 score scaled when a file has no percentile), the total belief percentile as its centre
+    cover(data) {
+      const pc = (p, raw) => (p != null ? p : raw != null ? Math.round(raw / 5) : null);
+      const belief = {}, importance = {};
+      (data.domains || []).forEach(d => { belief[d.name] = pc(d.beliefPct, d.belief); importance[d.name] = pc(d.importancePct, d.importance); });
+      const t = data.total || {};
+      return { reportTitle: 'Report', subtitle: '', theory: 'scanin', person: { belief, importance, global: pc(t.beliefPct, t.belief) } };
+    },
     build(data, lib, k) {
       const { P, esc, fmt, add, head, card } = k;
       const list = lib.domains.list, byId = {};

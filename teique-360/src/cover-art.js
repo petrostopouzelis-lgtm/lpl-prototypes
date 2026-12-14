@@ -11,6 +11,9 @@
 //               the generator works out factors and Global from them
 //     layout    'pill' (default) or 'plain', the generator's cover layouts
 //     scale     pixels per point; 300/72 (300 dpi, 2480 x 3508) by default
+//     theory    the generator's structure: teique (default), tsique, scanin
+//     person    the generator's own person data, for a structure not on the TEIQue scales
+//               (Scan-In: { belief: { domain: percentile }, importance: { ... }, global })
 // The covers' look (contours with facet spokes and spheres, the saved finish) is the generator's own default.
 (function (root) {
   const T = root.TEIQ, CA = (T.coverArt = T.coverArt || {});
@@ -58,10 +61,10 @@
     await CA.load();
     const L = root.LPLCovers;
     await L.ready();
-    const scores = opt.scores || data.self;
+    const scores = opt.scores || data.self || {};
     const theory = opt.theory || 'teique';   // tsique: the cover generator's TSIQue structure
     const d = { theory, type: 'individual', name: data.subject.name, date: dmy(data.report.date),
-      reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [{ name: data.subject.name, facets: facetsOf(scores, theory), factors: factorsOf(scores) }] };
+      reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [opt.person ? Object.assign({ name: data.subject.name }, opt.person) : { name: data.subject.name, facets: facetsOf(scores, theory), factors: factorsOf(scores) }] };
     const o = { shape: 'contours', guide: true, layout: opt.layout || 'pill', scale: opt.scale || 300 / 72 };
     const key = JSON.stringify([d, o]);
     if (cache.has(key)) return cache.get(key);

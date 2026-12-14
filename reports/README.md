@@ -107,5 +107,5 @@ split across pages.
 ## Open items
 
 - 3Rs: confirm the revised percentile and level cut points with LPL (`3rs/text.json` flags).
-- Covers for the products the cover generator does not have yet.
+- Covers for the products the cover generator does not have yet (Scan-In has its generated cover since 2026-12-14).
 - Report Hub: add these products.
