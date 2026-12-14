@@ -21,7 +21,7 @@ window.TEIQ_REPORT_PRODUCTS = [
    "edge-isc-note",
    "sample"
   ],
-  "css": false
+  "css": true
  },
  {
   "id": "group-sort",

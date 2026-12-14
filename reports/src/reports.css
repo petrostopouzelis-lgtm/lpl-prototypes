@@ -13,3 +13,7 @@
 .rp-cover .needed { margin-bottom: 30pt; }
 .rp-cover .t { font: 400 30pt/36pt Inter, sans-serif; color: #1F1F1F; }
 .rp-cover .n { font: 200 22pt/28pt Inter, sans-serif; color: #555; }
+
+/* Manrope titles and chart labels would set "fl", "fi" as ligatures: the PDF text then reads "Conict" for
+   "Conflict", which breaks copying and the wording check. Plain letters everywhere. */
+h1.title, .chart svg text { font-variant-ligatures: none; }

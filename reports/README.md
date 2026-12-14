@@ -13,9 +13,9 @@ folder here. The products and their 2025 samples (`2025/Samples/Sample Reports 2
 | `disc/` | TEIQue-DISC® | `TEIQue-DISC®[SAMPLE].pdf`, 30 pages | In progress |
 | `rolesync/` | TraitEI RoleSync | `TraitEI - RoleSync Report [SAMPLE].pdf`, 12 pages | In progress |
 | `compatibility/` | TraitEI Compatibility | `TraitEI - Compatibility report[SAMPLE].pdf`, 10 pages | In progress |
-| `team/` | TraitEI Team Report | `TraitEI - Team Report[SAMPLE].pdf`, 9 pages | In progress |
-| `team-selection/` | TraitEI Team Selection | `TraitEI - Team Selection Report[SAMPLE].pdf`, 8 pages | In progress |
-| `group-sort/` | TraitEI Group Sort | `TraitEI - Group Sort Report[SAMPLE].pdf`, 9 pages | In progress |
+| `team/` | TraitEI Team Report | `TraitEI - Team Report[SAMPLE].pdf`, 9 pages | Done, audited both ways; the indices come in the data (LPL's team norms are in its database) |
+| `team-selection/` | TraitEI Team Selection | `TraitEI - Team Selection Report[SAMPLE].pdf`, 8 pages | Done, audited both ways; two pages named in the sample's contents exist nowhere (no wording) |
+| `group-sort/` | TraitEI Group Sort | `TraitEI - Group Sort Report[SAMPLE].pdf`, 9 pages | Done, audited both ways |
 
 No samples exist for Big Five, Coaching Aid and CDC; their wording is only in LPL's code
 (`teique_dev/common/modules/{big_five_report,aid_report,cdc_report}/views/default/`). They come last.
