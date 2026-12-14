@@ -1,0 +1,6 @@
+{
+ "report": { "product": "cdc", "date": "2026-06-30" },
+ "subject": { "name": "Sam Lee", "birth_date": "2003-11-06" },
+ "global": 12,
+ "source": "test case: Low Global trait EI, Development Pattern 22 (a master number), Development Focus 11, Development Phase 2"
+}

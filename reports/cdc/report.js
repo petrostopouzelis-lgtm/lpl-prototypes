@@ -256,7 +256,7 @@
       // 4. the profile snapshot: the Global score wheel, the three layers, the three paragraphs
       const Sn = lib.snapshot, v = { self: { global: total }, others: { global: total } };
       const names = [lib.patterns[pat], lib.phases[ph], lib.focuses[foc]];
-      const layers = Sn.layers.map((l, i) => `<div class="cdc-layer" style="${T.colourCard(LAYER[i]).style}"><div class="tag">${esc(l.tag)}</div><div class="lt">${esc(l.title)}</div>
+      const layers = Sn.layers.map((l, i) => `<div class="cdc-layer" style="${T.colourCard(LAYER[i]).style}"><div class="ltag">${esc(l.tag)}</div><div class="lt">${esc(l.title)}</div>
         <div class="ld">${esc(l.desc)}</div><div class="pill">${esc(names[i] || '')}</div></div>`).join('');
       add('snapshot', Sn.title, OR, [head(Sn.title), `<div class="cdc-snap"><div class="gauge chart">${C.gauge(v, 'global', { single: true })}</div><div class="cdc-layers">${layers}</div></div>`,
         { html: `<div><div class="cdc-paras">${[1, 2, 3].map(i => L ? P(L[i]) : line(i)).join('')}</div></div>`, split: '.cdc-paras' }], { tocTitle: CT[3] });

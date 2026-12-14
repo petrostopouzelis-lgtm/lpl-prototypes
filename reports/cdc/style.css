@@ -32,9 +32,9 @@ p.cdc-caption { text-align: center; font-style: italic; font-size: 11pt; line-he
 .cdc-snap { display: flex; gap: 14pt; align-items: center; }
 .cdc-snap .gauge { width: 140pt; flex: none; }
 .cdc-layers { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
-.cdc-layer { border-radius: 12pt; padding: 10pt 9pt 9pt; display: flex; flex-direction: column; gap: 3pt; min-height: 172pt; }
-.cdc-layer .tag { font: 700 6.5pt/9pt Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
-.cdc-layer .lt { font: 700 10.5pt/12.5pt Manrope, sans-serif; }
+.cdc-layer { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0, "dlig" 0; border-radius: 12pt; padding: 10pt 9pt 9pt; display: flex; flex-direction: column; gap: 3pt; min-height: 172pt; }
+.cdc-layer .ltag { font: 700 6.5pt/9pt Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.cdc-layer .lt { font: 700 10.5pt/12.5pt Manrope, sans-serif; letter-spacing: .01em; }
 .cdc-layer .ld { font: 400 8.5pt/11pt Inter, sans-serif; }
 .cdc-layer .pill { margin-top: auto; background: #fff; color: #1F2733; border-radius: 7pt; padding: 6pt 6pt; font: 600 8pt/10.5pt Inter, sans-serif; text-align: center; }
 .cdc-paras p { font-size: 11pt; line-height: 14pt; }

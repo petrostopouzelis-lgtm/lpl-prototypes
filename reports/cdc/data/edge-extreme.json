@@ -1,0 +1,6 @@
+{
+ "report": { "product": "cdc", "date": "2025-11-21" },
+ "subject": { "name": "Bo", "birth_date": "1950-03-08" },
+ "global": 99,
+ "source": "test case: the highest Global score, a very short name, Development Phase 4 (an older person)"
+}

@@ -1,0 +1,985 @@
+{
+ "source": "What teique_dev's CDC page prints for data/sample.json: views/default/index.php (with _header.php, _footer.php and models/CDC.php) run with PHP 8.3 (Yii's database lookups stubbed with the data file's name, birth date, issue date and Global score), one entry per printed block, page = the PHP page (1 cover, 2 contents, 13 the Contact Us page). Made by running the PHP, so it checks report.js and text.json independently. Note '25%' is the chart's placeholder, which the page's script replaces with the score.",
+ "cards": [
+  {
+   "page": 1,
+   "text": "A product of London Psychometric Laboratory Ltd."
+  },
+  {
+   "page": 1,
+   "text": "Career Development Compass Report"
+  },
+  {
+   "page": 1,
+   "text": "Insights on:"
+  },
+  {
+   "page": 1,
+   "text": "TEIQue Personal Report"
+  },
+  {
+   "page": 1,
+   "text": "Jordan Avery"
+  },
+  {
+   "page": 1,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 2,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 2,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 2,
+   "text": "Contents"
+  },
+  {
+   "page": 2,
+   "text": "Contents"
+  },
+  {
+   "page": 2,
+   "text": "1. CONTEXT AND APPLICATION 1"
+  },
+  {
+   "page": 2,
+   "text": "2. CDC PRIMER 2"
+  },
+  {
+   "page": 2,
+   "text": "3. CDC EDITORIAL PLATE 4"
+  },
+  {
+   "page": 2,
+   "text": "4. PROFILE SNAPSHOT5"
+  },
+  {
+   "page": 2,
+   "text": "5. OPTIMAL PERFORMANCE CONTRIBUTIONS6"
+  },
+  {
+   "page": 2,
+   "text": "6. POTENTIAL RISKS AND BLIND SPOTS 6"
+  },
+  {
+   "page": 2,
+   "text": "7. COACHING AND DEVELOPMENT PRIORITIES 6"
+  },
+  {
+   "page": 2,
+   "text": "8. OBSERVABLE INDICATORS 7"
+  },
+  {
+   "page": 2,
+   "text": "9. GLOSSARY 8"
+  },
+  {
+   "page": 2,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 3,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 3,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 3,
+   "text": "Page 1"
+  },
+  {
+   "page": 3,
+   "text": "1. CONTEXT AND APPLICATION"
+  },
+  {
+   "page": 3,
+   "text": "Purpose"
+  },
+  {
+   "page": 3,
+   "text": "This report provides development insights from a proprietary assessment framework informed by 30 years of research in trait emotional intelligence and professional development patterns applied across multiple industries and cultures worldwide. The content is designed to support targeted coaching conversations and strengthen professional growth. It highlights recurring developmental themes linked to workplace effectiveness and potential derailment risks."
+  },
+  {
+   "page": 3,
+   "text": "Appropriate Use"
+  },
+  {
+   "page": 3,
+   "text": "This report identifies development priorities, behavioural tendencies, and capability gaps specific to your pattern. Use these insights to:"
+  },
+  {
+   "page": 3,
+   "text": "Structure coaching and development planning conversations"
+  },
+  {
+   "page": 3,
+   "text": "Identify high priority skill building areas"
+  },
+  {
+   "page": 3,
+   "text": "Anticipate performance challenges before they emerge"
+  },
+  {
+   "page": 3,
+   "text": "Design targeted development experiences"
+  },
+  {
+   "page": 3,
+   "text": "Application Boundaries"
+  },
+  {
+   "page": 3,
+   "text": "While research based, this assessment is a development tool, not a psychometric diagnostic instrument. It should be used alongside, not instead of, performance data, 360 feedback, and manager observations. Do not use this report as the sole basis for hiring, promotion, compensation, or disciplinary decisions."
+  },
+  {
+   "page": 3,
+   "text": "How to Apply the Insights"
+  },
+  {
+   "page": 3,
+   "text": "Content offers insight on potential developmental themes and behavioural tendencies. If a specific insight does not match your immediate experience, consult the Observable Indicators section to determine whether the pattern appears across different contexts, relationships, or time periods. Patterns that seem absent may indicate either high developmental maturity in that area or situational factors suppressing typical expression."
+  },
+  {
+   "page": 3,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 4,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 4,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 4,
+   "text": "Page 2"
+  },
+  {
+   "page": 4,
+   "text": "2. CDC PRIMER I"
+  },
+  {
+   "page": 4,
+   "text": "How to read the Career Development Compass quickly and correctly"
+  },
+  {
+   "page": 4,
+   "text": "How to read the report in five steps"
+  },
+  {
+   "page": 4,
+   "text": "Start with the CDC Editorial Plate, “How the parts fit together.” Read it as a map of the framework, not as a scorecard. The plate shows Development Pattern, Development Phase, and Development Focus inside the Developmental Lens. Development Pattern is the long view, Development Phase gives the current context, and Development Focus is the near-term priority within that context. Global trait EI acts as a stabiliser and calibration mechanism. Observable Indicators show what is visible in practice and help you judge where the person is operating now. All of these feed into the Profile Snapshot."
+  },
+  {
+   "page": 4,
+   "text": "Read the first section of the glossary. That gives you the five terms that unlock the rest of the report."
+  },
+  {
+   "page": 4,
+   "text": "Read Section 4 slowly. This is the densest section because it does the synthesis work."
+  },
+  {
+   "page": 4,
+   "text": "Read Sections 5, 6, and 7 as the practical translation. These sections turn the synthesis into contributions, risks, and development priorities."
+  },
+  {
+   "page": 4,
+   "text": "Finish with Section 8. Observable Indicators are the reality check. They help you judge what seems most visible now."
+  },
+  {
+   "page": 4,
+   "text": "How Section 4 Profile Snapshot is built"
+  },
+  {
+   "page": 4,
+   "text": "Section 4 follows a consistent internal structure. Reading it in chunks makes it much easier."
+  },
+  {
+   "page": 4,
+   "text": "Paragraph 1: Trait EI first: how emotional self-perceptions may shape influence, repair, decision quality, interpersonal impact, and derailment risk management."
+  },
+  {
+   "page": 4,
+   "text": "Paragraph 2: The core synthesis: Development Pattern, current Development Phase, and current Development Focus are woven together, along with the warning that “optimal operating mode” is directional rather than a claim of mastery."
+  },
+  {
+   "page": 4,
+   "text": "Paragraph 3: The reality-based close: risks, signals of consistency or inconsistency, and the priorities most worth practising now."
+  },
+  {
+   "page": 4,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 5,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 5,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 5,
+   "text": "Page 3"
+  },
+  {
+   "page": 5,
+   "text": "2. CDC PRIMER II"
+  },
+  {
+   "page": 5,
+   "text": "Three points that prevent misreading"
+  },
+  {
+   "page": 5,
+   "text": "Pattern and Focus describe curriculum, not proof of current strengths. Treat them as the developmental agenda the report is describing."
+  },
+  {
+   "page": 5,
+   "text": "Development Phase is not a maturity label. It frames the current context for the report. It does not tell you how advanced the person is."
+  },
+  {
+   "page": 5,
+   "text": "If the interpretive prose and what you actually observe do not fully match, treat the Observable Indicators as the stronger evidence for what is most true now. The interpretation describes the direction; the Indicators show the current expression."
+  },
+  {
+   "page": 5,
+   "text": "Questions to use with your coach"
+  },
+  {
+   "page": 5,
+   "text": "Section 4"
+  },
+  {
+   "page": 5,
+   "text": "Which parts of this profile describe a long-term curriculum, and which parts feel most visible in current work?"
+  },
+  {
+   "page": 5,
+   "text": "Section 4 + CDC Editorial Plate"
+  },
+  {
+   "page": 5,
+   "text": "How do Development Pattern, Development Phase, and Development Focus fit together in this report?"
+  },
+  {
+   "page": 5,
+   "text": "Section 5"
+  },
+  {
+   "page": 5,
+   "text": "Which potential contributions feel most available now, and under what conditions do they show up best?"
+  },
+  {
+   "page": 5,
+   "text": "Section 6 + Section 7"
+  },
+  {
+   "page": 5,
+   "text": "Which risk pattern is most costly if left unmanaged, and what is the single priority to practise next?"
+  },
+  {
+   "page": 5,
+   "text": "Section 8"
+  },
+  {
+   "page": 5,
+   "text": "Which two Observable Indicators suggest stronger consistency now, and which two suggest that more support or discipline is needed?"
+  },
+  {
+   "page": 5,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 6,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 6,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 6,
+   "text": "Page 4"
+  },
+  {
+   "page": 6,
+   "text": "3. CDC EDITORIAL PLATE"
+  },
+  {
+   "page": 6,
+   "text": "How the parts fit together"
+  },
+  {
+   "page": 6,
+   "text": "This diagram shows the framework at a glance. Development Pattern is the long view. Development Phase gives the current context. Development Focus is the near term priority within that context. Global trait EI acts as a stabiliser and calibration mechanism. Observable Indicators show what is visible in practice and help you judge where the person is operating now."
+  },
+  {
+   "page": 6,
+   "text": "Read the report as a trajectory, not as fixed facts about current capability"
+  },
+  {
+   "page": 6,
+   "text": "Legend"
+  },
+  {
+   "page": 6,
+   "text": "Solid arrows: how the layers nest (Pattern shapes Phase, Phase shapes Focus)."
+  },
+  {
+   "page": 6,
+   "text": "Dashed arrow: Observable Indicators test whether the Focus is active, a reality check rather than a downstream output."
+  },
+  {
+   "page": 6,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 7,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 7,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 7,
+   "text": "Page 5"
+  },
+  {
+   "page": 7,
+   "text": "4. PROFILE SNAPSHOT"
+  },
+  {
+   "page": 7,
+   "text": "25%"
+  },
+  {
+   "page": 7,
+   "text": "High Low Average"
+  },
+  {
+   "page": 7,
+   "text": "LAYER · 01"
+  },
+  {
+   "page": 7,
+   "text": "Development Pattern"
+  },
+  {
+   "page": 7,
+   "text": "is the Career`s long-term growth agenda"
+  },
+  {
+   "page": 7,
+   "text": "Intuitive Sensitivity, Insight and Inspirational Communication"
+  },
+  {
+   "page": 7,
+   "text": "LAYER · 02"
+  },
+  {
+   "page": 7,
+   "text": "Development Phase"
+  },
+  {
+   "page": 7,
+   "text": "is the Career`s current cycle context"
+  },
+  {
+   "page": 7,
+   "text": "Deliver Tangible Outputs Through Scope, Closure and Follow-Through"
+  },
+  {
+   "page": 7,
+   "text": "LAYER · 03"
+  },
+  {
+   "page": 7,
+   "text": "Development Focus"
+  },
+  {
+   "page": 7,
+   "text": "is the Career`s near-term emphasis"
+  },
+  {
+   "page": 7,
+   "text": "Care, Responsibility and Harmonious Boundaries"
+  },
+  {
+   "page": 7,
+   "text": "Average global trait EI suggests a broadly typical self view of emotional understanding, regulation, and interpersonal effectiveness. This can support practical judgement and adaptability across varied workplace settings. The possible disadvantage is that responses may become less predictable when pressure, conflict, or uncertainty increases, making active calibration especially important."
+  },
+  {
+   "page": 7,
+   "text": "This Development Pattern describes a long term curriculum centred on insight, sensitivity to nuance, creative communication, and the ability to turn ambiguous signals into useful direction. In this framework, Development Phase identifies the current cycle context for this report as delivering tangible outputs through scope, closure and follow-through; Development Focus names the substantive emphasis most relevant now. The Development Focus is the near term emphasis within this Phase that channels how the broader Development Pattern is practised. The current Development Focus puts the substantive emphasis on responsibility, stewardship, care, and sustained support for others while protecting boundaries and shared accountability. In this report, optimal operating mode means the directional expression of the curriculum rather than an assumption of current mastery or typical day to day capability, and Observable Indicators should guide interpretation rather than conclusions drawn from Development Phase. This profile describes an optimal operating mode associated with your Development Pattern, and it also highlights signals that may reflect either strong consistency or a period of inconsistency. The coach will help interpret which is most relevant in your situation. When this curriculum is well integrated, it can translate into perceptive stewardship that supports people reliably while keeping ownership, boundaries, and expectations clear."
+  },
+  {
+   "page": 7,
+   "text": "Derailment risk can increase if insight becomes over-responsibility, if support turns into rescuing, or if care for others reduces clarity about ownership and limits. In this context, consistency and inconsistency are best read as steadiness versus variability in engaging the curriculum’s learning agenda across contexts, not as a judgement about developmental stage. Useful signals include clear support agreements, visible boundaries, reliable handovers, timely escalation, and care that strengthens capability rather than dependency compared with absorbing work without agreement, delayed handback, softened expectations, uneven follow-through, or decisions becoming dependent on personal intervention. Development priorities include turning insight into practical stewardship, explicit boundaries, and support routines that build capability without taking ownership away from others, while using emotional self-awareness to stabilise tone, confidence, and follow-through as pressure changes."
+  },
+  {
+   "page": 7,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 8,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 8,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 8,
+   "text": "Page 6"
+  },
+  {
+   "page": 8,
+   "text": "5. OPTIMAL PERFORMANCE CONTRIBUTIONS"
+  },
+  {
+   "page": 8,
+   "text": "The bullets below describe potential contributions that may be most visible when this curriculum is well integrated and conditions support it, rather than guaranteed current strengths."
+  },
+  {
+   "page": 8,
+   "text": "Can contribute by sensing where people need support and translating that insight into clear, bounded help."
+  },
+  {
+   "page": 8,
+   "text": "May add value by strengthening reliability, commitment management, and care without obscuring accountability."
+  },
+  {
+   "page": 8,
+   "text": "Is likely to be most visible when nuanced judgement helps stabilise relationships while preserving ownership and delivery discipline."
+  },
+  {
+   "page": 8,
+   "text": "6. POTENTIAL RISKS AND BLIND SPOTS"
+  },
+  {
+   "page": 8,
+   "text": "Can become a derailment risk when support becomes over-involvement and others have less room to own decisions."
+  },
+  {
+   "page": 8,
+   "text": "A potential blind spot is softening expectations to maintain goodwill, which can weaken accountability and pace."
+  },
+  {
+   "page": 8,
+   "text": "This may create a liability if personal care absorbs too much complexity and creates a bottleneck around judgement or approval."
+  },
+  {
+   "page": 8,
+   "text": "7. COACHING AND DEVELOPMENT PRIORITIES"
+  },
+  {
+   "page": 8,
+   "text": "Development Pattern growth agenda: turn insight and nuanced communication into clear direction, practical commitments, and shared understanding."
+  },
+  {
+   "page": 8,
+   "text": "Priority in this Development Phase: provide responsible support while maintaining boundaries and shared accountability so priorities move into scoped outputs, closure, and visible follow-through."
+  },
+  {
+   "page": 8,
+   "text": "Competency gap to close through the current Development Focus: provide responsible support through clear boundaries, explicit ownership, and stewardship routines that build capability."
+  },
+  {
+   "page": 8,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 9,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 9,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 9,
+   "text": "Page 7"
+  },
+  {
+   "page": 9,
+   "text": "8. OBSERVABLE INDICATORS"
+  },
+  {
+   "page": 9,
+   "text": "Indicators of optimal performance state"
+  },
+  {
+   "page": 9,
+   "text": "Others may observe reliable support paired with clear expectations, owners, and handover points."
+  },
+  {
+   "page": 9,
+   "text": "In high stakes interactions, you may be seen protecting commitments while keeping accountability with the right person or group."
+  },
+  {
+   "page": 9,
+   "text": "Indicators of suboptimal performance state"
+  },
+  {
+   "page": 9,
+   "text": "Others may observe you absorbing extra work, delaying handback, or becoming a bottleneck for decisions."
+  },
+  {
+   "page": 9,
+   "text": "In high stakes interactions, you may be seen softening expectations to reduce pressure on others."
+  },
+  {
+   "page": 9,
+   "text": "Indicators the Development Focus is active"
+  },
+  {
+   "page": 9,
+   "text": "You increase attention to mentoring, stewardship, and support routines that help others sustain performance."
+  },
+  {
+   "page": 9,
+   "text": "You clarify boundaries and ownership so support strengthens capability rather than dependency."
+  },
+  {
+   "page": 9,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 10,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 10,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 10,
+   "text": "Page 8"
+  },
+  {
+   "page": 10,
+   "text": "9. Glossary I"
+  },
+  {
+   "page": 10,
+   "text": "Plain-English guide to the key terms in the Career Development Compass"
+  },
+  {
+   "page": 10,
+   "text": "Most readers only need Section 1 below."
+  },
+  {
+   "page": 10,
+   "text": "a) Read these first"
+  },
+  {
+   "page": 10,
+   "text": "Term"
+  },
+  {
+   "page": 10,
+   "text": "Plain meaning"
+  },
+  {
+   "page": 10,
+   "text": "Why it matters"
+  },
+  {
+   "page": 10,
+   "text": "Common misreading"
+  },
+  {
+   "page": 10,
+   "text": "Global trait EI"
+  },
+  {
+   "page": 10,
+   "text": "A snapshot of how you perceive your ability to interpret, process, and use information about your own and others’ emotions."
+  },
+  {
+   "page": 10,
+   "text": "It helps calibrate how the rest of the report is likely to show up in practice, including influence, relationship repair, decision quality, interpersonal impact, and derailment risk management."
+  },
+  {
+   "page": 10,
+   "text": "Not a clinical or diagnostic measure. High is not purely positive and Low is not purely negative; each level can bring both advantages and risks in corporate settings."
+  },
+  {
+   "page": 10,
+   "text": "Development Pattern"
+  },
+  {
+   "page": 10,
+   "text": "The long-term developmental curriculum in the report. It describes the broad agenda the person keeps growing through over time."
+  },
+  {
+   "page": 10,
+   "text": "It gives the long view. It tells the reader what the report is fundamentally about, without claiming that this is already fully expressed every day."
+  },
+  {
+   "page": 10,
+   "text": "Not a fixed personality label. Not a statement of current strengths. Not a verdict about maturity."
+  },
+  {
+   "page": 10,
+   "text": "Development Phase"
+  },
+  {
+   "page": 10,
+   "text": "The current cycle context for the report. It identifies the lifecycle context in which the broader developmental agenda is being interpreted now."
+  },
+  {
+   "page": 10,
+   "text": "It helps the reader understand the current context for the report, while Development Focus names the substantive emphasis most relevant now."
+  },
+  {
+   "page": 10,
+   "text": "Not a maturity rating. Not early, middle, late, advanced, or mastered."
+  },
+  {
+   "page": 10,
+   "text": "Development Focus"
+  },
+  {
+   "page": 10,
+   "text": "The near-term emphasis within the current Phase. It is the specific developmental priority through which the broader Pattern is being practised now."
+  },
+  {
+   "page": 10,
+   "text": "It tells the reader what to watch for in current behaviour, priorities, and coaching work."
+  },
+  {
+   "page": 10,
+   "text": "Not a separate personality type. Not a guarantee that the person is already doing this well."
+  },
+  {
+   "page": 10,
+   "text": "Observable Indicators"
+  },
+  {
+   "page": 10,
+   "text": "The visible behaviours that help the reader judge what is happening now in practice."
+  },
+  {
+   "page": 10,
+   "text": "They are the reality check. They help the reader decide whether the report’s directional description is showing up more strongly, less strongly, or unevenly."
+  },
+  {
+   "page": 10,
+   "text": "Not an afterthought. Not decorative examples. They are how current expression is tested."
+  },
+  {
+   "page": 10,
+   "text": "Optimal operating mode"
+  },
+  {
+   "page": 10,
+   "text": "The best version of this developmental curriculum when it is well integrated and conditions support it. It shows what the curriculum points toward, not what the person is already delivering every day. ‘Directional’ means where things are heading when they go well, not a claim about where the person is now."
+  },
+  {
+   "page": 10,
+   "text": "It shows what the profile can look like when it is well integrated and working cleanly."
+  },
+  {
+   "page": 10,
+   "text": "Not a claim of current mastery. Not a promise about day-to-day behaviour."
+  },
+  {
+   "page": 10,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 11,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 11,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 11,
+   "text": "Page 9"
+  },
+  {
+   "page": 11,
+   "text": "9. Glossary II"
+  },
+  {
+   "page": 11,
+   "text": "b) Terms that help you read the report"
+  },
+  {
+   "page": 11,
+   "text": "Term"
+  },
+  {
+   "page": 11,
+   "text": "Plain meaning"
+  },
+  {
+   "page": 11,
+   "text": "Why it matters"
+  },
+  {
+   "page": 11,
+   "text": "Common misreading"
+  },
+  {
+   "page": 11,
+   "text": "Profile Snapshot"
+  },
+  {
+   "page": 11,
+   "text": "The synthesis section. It weaves together trait EI, Development Pattern, Development Phase, and Development Focus in prose."
+  },
+  {
+   "page": 11,
+   "text": "Read it as a guided interpretation, not as a scorecard. It explains the logic of the profile before the practical sections that follow."
+  },
+  {
+   "page": 11,
+   "text": "Not a short summary of strengths. It is the densest interpretive section in the report."
+  },
+  {
+   "page": 11,
+   "text": "Consistency / inconsistency"
+  },
+  {
+   "page": 11,
+   "text": "Steadiness versus variability in engaging the developmental agenda across contexts."
+  },
+  {
+   "page": 11,
+   "text": "This helps the reader think about pattern stability without turning the report into a maturity judgement. Example: if delivery dates hold and plans rarely change, that may suggest stronger consistency with a delivery-oriented Development Focus. If plans shift weekly and rework is frequent, that may suggest inconsistency that needs watching and coaching around, not a verdict on the person."
+  },
+  {
+   "page": 11,
+   "text": "Not a stage model. Not a hidden label of ‘developed’ versus ‘undeveloped’."
+  },
+  {
+   "page": 11,
+   "text": "Current expression"
+  },
+  {
+   "page": 11,
+   "text": "What seems most true now in behaviour and work patterns."
+  },
+  {
+   "page": 11,
+   "text": "This is what the reader is trying to judge after reading the report, especially through Observable Indicators."
+  },
+  {
+   "page": 11,
+   "text": "Not something to infer from Development Phase alone."
+  },
+  {
+   "page": 11,
+   "text": "Learning edge"
+  },
+  {
+   "page": 11,
+   "text": "The capability or discipline most worth practising next, usually where the long-term Pattern and current Focus meet."
+  },
+  {
+   "page": 11,
+   "text": "It turns the report from description into development action."
+  },
+  {
+   "page": 11,
+   "text": "Not a weakness label. Not a sign that something is ‘wrong’ with the person."
+  },
+  {
+   "page": 11,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 12,
+   "text": "Career Development Compass"
+  },
+  {
+   "page": 12,
+   "text": "TEIQue Personal Report • Jordan Avery"
+  },
+  {
+   "page": 12,
+   "text": "Page 10"
+  },
+  {
+   "page": 12,
+   "text": "9. Glossary III"
+  },
+  {
+   "page": 12,
+   "text": "c) Terms you will see in the section headings and risk language"
+  },
+  {
+   "page": 12,
+   "text": "Term"
+  },
+  {
+   "page": 12,
+   "text": "Plain meaning"
+  },
+  {
+   "page": 12,
+   "text": "Why it matters"
+  },
+  {
+   "page": 12,
+   "text": "Common misreading"
+  },
+  {
+   "page": 12,
+   "text": "Optimal Performance Contributions"
+  },
+  {
+   "page": 12,
+   "text": "The potential workplace value that may be most visible when the curriculum is well integrated and conditions support it."
+  },
+  {
+   "page": 12,
+   "text": "It shows the upside in observable workplace language."
+  },
+  {
+   "page": 12,
+   "text": "Not guaranteed current strengths."
+  },
+  {
+   "page": 12,
+   "text": "Potential Risks and Blind Spots"
+  },
+  {
+   "page": 12,
+   "text": "The main derailment risks, liabilities, or recurring weak points that can show up under pressure."
+  },
+  {
+   "page": 12,
+   "text": "It helps the reader watch for predictable performance costs before they grow."
+  },
+  {
+   "page": 12,
+   "text": "Not moral criticism. Not motive-reading. Not a character judgement."
+  },
+  {
+   "page": 12,
+   "text": "Coaching and Development Priorities"
+  },
+  {
+   "page": 12,
+   "text": "The practical development priorities for this report."
+  },
+  {
+   "page": 12,
+   "text": "It tells the reader what to work on next rather than leaving the profile at the level of interpretation."
+  },
+  {
+   "page": 12,
+   "text": "Not generic advice. It should connect directly to Pattern, Phase, and Focus."
+  },
+  {
+   "page": 12,
+   "text": "Derailment risk"
+  },
+  {
+   "page": 12,
+   "text": "An observable risk pattern that can interfere with performance, judgement, relationships, or delivery."
+  },
+  {
+   "page": 12,
+   "text": "It keeps the report anchored in practical workplace consequences."
+  },
+  {
+   "page": 12,
+   "text": "Not a claim that derailment is inevitable."
+  },
+  {
+   "page": 12,
+   "text": "Blind spot"
+  },
+  {
+   "page": 12,
+   "text": "Something the person may under-notice, under-test, or under-check in themselves or in the situation."
+  },
+  {
+   "page": 12,
+   "text": "It points to a predictable gap in self-monitoring or judgement."
+  },
+  {
+   "page": 12,
+   "text": "Not a hidden flaw in character."
+  },
+  {
+   "page": 12,
+   "text": "Liability"
+  },
+  {
+   "page": 12,
+   "text": "A behaviour pattern that may create cost, friction, delay, or rework if left unmanaged."
+  },
+  {
+   "page": 12,
+   "text": "It translates risk into practical workplace effect."
+  },
+  {
+   "page": 12,
+   "text": "Not a legal term here, and not a statement that harm has already happened."
+  },
+  {
+   "page": 12,
+   "text": "Quick rule of thumb: Read Section 1 first. Then read the report. Come back to Sections 2 and 3 here only when a term slows you down. Throughout this glossary, ‘curriculum’ means the long-term developmental agenda a person keeps growing through. It is a trajectory, not a course to be completed."
+  },
+  {
+   "page": 12,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  },
+  {
+   "page": 13,
+   "text": "A product of London Psychometric Laboratory Ltd."
+  },
+  {
+   "page": 13,
+   "text": "Contact Us"
+  },
+  {
+   "page": 13,
+   "text": "London Psychometric Laboratory Ltd"
+  },
+  {
+   "page": 13,
+   "text": "27 Old Gloucester St, Holborn, London,"
+  },
+  {
+   "page": 13,
+   "text": "WC1N 3AX, United Kingdom"
+  },
+  {
+   "page": 13,
+   "text": "Email: support@teique.com"
+  },
+  {
+   "page": 13,
+   "text": "Phone No.: +44 790 891 26 56"
+  },
+  {
+   "page": 13,
+   "text": "www.teique.com"
+  },
+  {
+   "page": 13,
+   "text": "www.psychometriclab.com"
+  },
+  {
+   "page": 13,
+   "text": "© K. V. Petrides 2025. All rights reserved."
+  }
+ ]
+}
