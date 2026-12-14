@@ -12,9 +12,34 @@ window.TEIQ_REPORT_PRODUCTS = [
   "css": false
  },
  {
+  "id": "big-five",
+  "name": "Big Five",
+  "files": [
+   "edge-bands",
+   "edge-high",
+   "edge-low",
+   "sample"
+  ],
+  "css": true
+ },
+ {
   "id": "cdc",
   "name": "Career Development Compass",
   "files": [
+   "edge-extreme",
+   "edge-high",
+   "edge-low",
+   "edge-young",
+   "sample"
+  ],
+  "css": true
+ },
+ {
+  "id": "compatibility",
+  "name": "TraitEI Compatibility",
+  "files": [
+   "edge-extreme",
+   "edge-similar",
    "sample"
   ],
   "css": true
@@ -37,6 +62,17 @@ window.TEIQ_REPORT_PRODUCTS = [
   "files": [
    "edge-few",
    "edge-many",
+   "sample"
+  ],
+  "css": true
+ },
+ {
+  "id": "rolesync",
+  "name": "TraitEI RoleSync",
+  "files": [
+   "edge-many",
+   "edge-one",
+   "edge-scores",
    "sample"
   ],
   "css": true
