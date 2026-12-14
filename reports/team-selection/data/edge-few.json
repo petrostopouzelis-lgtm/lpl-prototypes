@@ -1,0 +1,41 @@
+{
+ "report": {
+  "product": "team-selection",
+  "date": "2026-12-14",
+  "form": "TraitEI Team Selection",
+  "size": 3
+ },
+ "subject": {
+  "name": "Jo Li"
+ },
+ "members": [
+  {
+   "name": "Ann Bell",
+   "score": 50
+  },
+  {
+   "name": "Bo Chan",
+   "score": 51
+  },
+  {
+   "name": "Cy Dorn",
+   "score": 49
+  }
+ ],
+ "teams": [
+  {
+   "indices": {
+    "conflict": 5,
+    "elevation": 50,
+    "top5": 1,
+    "heterogeneity": 2
+   },
+   "members": [
+    "Ann Bell",
+    "Bo Chan",
+    "Cy Dorn"
+   ]
+  }
+ ],
+ "source": "test: the smallest case, three candidates and only the ideal team (no alternatives)"
+}

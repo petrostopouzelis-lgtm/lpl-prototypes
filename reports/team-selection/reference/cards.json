@@ -1,0 +1,153 @@
+{
+ "source": "the text in the sample's pictures (cover title, contents list, each team page's circle labels and candidate list headings; the names and percentages are in the sample data), as printed, read by OCR (cards-ocr.json and page OCR) and proofread against the pictures and teique_dev's team_ideal_report index.php",
+ "cards": [
+  {
+   "page": 1,
+   "text": "Team TraitEI Team Selection Report"
+  },
+  {
+   "page": 2,
+   "text": "CONTENTS"
+  },
+  {
+   "page": 2,
+   "text": "Introduction"
+  },
+  {
+   "page": 2,
+   "text": "Structure"
+  },
+  {
+   "page": 2,
+   "text": "Dataset Overview & Group Results"
+  },
+  {
+   "page": 2,
+   "text": "Ideal Team Overview"
+  },
+  {
+   "page": 2,
+   "text": "Alternative 1 Overview"
+  },
+  {
+   "page": 2,
+   "text": "Alternative 2 Overview"
+  },
+  {
+   "page": 2,
+   "text": "Alternative 3 Overview"
+  },
+  {
+   "page": 4,
+   "text": "Potential for Emotional Conflict"
+  },
+  {
+   "page": 4,
+   "text": "Team Emotional Elevation"
+  },
+  {
+   "page": 4,
+   "text": "Top 5%ers"
+  },
+  {
+   "page": 4,
+   "text": "Team Emotional Heterogeneity"
+  },
+  {
+   "page": 4,
+   "text": "Candidate List"
+  },
+  {
+   "page": 4,
+   "text": "Candidate"
+  },
+  {
+   "page": 4,
+   "text": "Global TraitEI Score"
+  },
+  {
+   "page": 5,
+   "text": "Potential for Emotional Conflict"
+  },
+  {
+   "page": 5,
+   "text": "Team Emotional Elevation"
+  },
+  {
+   "page": 5,
+   "text": "Top 5%ers"
+  },
+  {
+   "page": 5,
+   "text": "Team Emotional Heterogeneity"
+  },
+  {
+   "page": 5,
+   "text": "Candidate List"
+  },
+  {
+   "page": 5,
+   "text": "Candidate"
+  },
+  {
+   "page": 5,
+   "text": "Global TraitEI Score"
+  },
+  {
+   "page": 6,
+   "text": "Potential for Emotional Conflict"
+  },
+  {
+   "page": 6,
+   "text": "Team Emotional Elevation"
+  },
+  {
+   "page": 6,
+   "text": "Top 5%ers"
+  },
+  {
+   "page": 6,
+   "text": "Team Emotional Heterogeneity"
+  },
+  {
+   "page": 6,
+   "text": "Candidate List"
+  },
+  {
+   "page": 6,
+   "text": "Candidate"
+  },
+  {
+   "page": 6,
+   "text": "Global TraitEI Score"
+  },
+  {
+   "page": 7,
+   "text": "Potential for Emotional Conflict"
+  },
+  {
+   "page": 7,
+   "text": "Team Emotional Elevation"
+  },
+  {
+   "page": 7,
+   "text": "Top 5%ers"
+  },
+  {
+   "page": 7,
+   "text": "Team Emotional Heterogeneity"
+  },
+  {
+   "page": 7,
+   "text": "Candidate List"
+  },
+  {
+   "page": 7,
+   "text": "Candidate"
+  },
+  {
+   "page": 7,
+   "text": "Global TraitEI Score"
+  }
+ ]
+}

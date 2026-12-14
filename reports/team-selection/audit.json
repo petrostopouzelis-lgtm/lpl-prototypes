@@ -1,0 +1,17 @@
+{
+ "sample_pdf": "TraitEI - Team Selection Report[SAMPLE].pdf",
+ "sample_data": "sample",
+ "skip": {
+  "why": "contents entries for pages the sample does not have (see text.json flags: Structure; Dataset Overview & Group Results)",
+  "texts": [
+   "Structure",
+   "Dataset Overview & Group Results"
+  ]
+ },
+ "labels": {
+  "why": "words in the built report that are not sample sentences: the header title (a picture in the sample)",
+  "texts": [
+   "Team TraitEI Team Selection Report"
+  ]
+ }
+}

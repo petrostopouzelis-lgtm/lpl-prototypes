@@ -1,0 +1,69 @@
+{
+ "source": "TraitEI - Team Selection Report[SAMPLE].pdf",
+ "pages": {
+  "2": [
+   [
+    "[?]",
+    "Introduction3",
+    "structure4",
+    "Dataset overview & Group Results5",
+    "Ideal Teamoverview6",
+    "Alternative 1 Overview [?] [?]",
+    "Alternative 2 overview8",
+    "Alternative3 overview9"
+   ]
+  ],
+  "3": [],
+  "4": [
+   [
+    "Candidate List",
+    "CandidateGlobal TraitEl Score George Tsingkas |96%"
+   ]
+  ],
+  "5": [
+   [
+    "Candidate List",
+    "CandidateGlobal TraitEl Score"
+   ]
+  ],
+  "6": [
+   [
+    "Candidate List",
+    "CandidateGlobal TraitEl Score"
+   ]
+  ],
+  "7": [
+   [
+    "Candidate List",
+    "CandidateGlobal TraitEl Score Joe smith9%"
+   ]
+  ],
+  "8": []
+ },
+ "review": [
+  {
+   "top": 21,
+   "bottom": 86,
+   "ocr": "[?]",
+   "conf": 0,
+   "image": "000.png",
+   "page": 2
+  },
+  {
+   "top": 783,
+   "bottom": 825,
+   "ocr": "Alternative 1 Overview [?] [?]",
+   "conf": 0,
+   "image": "001.png",
+   "page": 2
+  },
+  {
+   "top": 452,
+   "bottom": 541,
+   "ocr": "Joe smith9%",
+   "conf": 0.767,
+   "image": "002.png",
+   "page": 7
+  }
+ ]
+}

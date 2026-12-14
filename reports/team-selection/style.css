@@ -1,0 +1,27 @@
+/* TraitEI Team Selection Report: what its pages add to the shared styles (reports/src/reports.css). Points. */
+
+/* the header's two-line product name, centred, as in the sample */
+.hdr .prod .ts-hdr { display: block; text-align: center; font-size: 14.5pt; line-height: 17.5pt; }
+
+/* titles and chart text without ligatures, so "fl" in "Conflict" stays two letters in the PDF's text */
+h1.title, .chart svg text { font-variant-ligatures: none; }
+
+/* introduction: the title in two lines, the areas of application as a plain list, the sign-off */
+ul.ts-areas { margin: 0; padding-left: 16pt; font: 300 12pt/15pt Inter, sans-serif; }
+.ts-signoff p + p { margin-top: 10pt; }
+
+/* a team page: the four circles, then the candidate list */
+.chart.ts-circles { width: 515pt; margin-top: 10pt; }
+.card.ts-list { padding: 16pt 18pt 18pt; }
+.ts-list h4 { font: 300 16pt/20pt Inter, sans-serif; color: #2B9CD6; margin: 0 0 8pt; }
+.ts-list table { width: 100%; border-collapse: collapse; font: 300 13.5pt/17pt Inter, sans-serif; }
+.ts-list th { font-weight: 300; text-align: center; padding: 0 0 5pt; border-bottom: 1pt solid #EEEEEE; }
+.ts-list th:first-child { width: 1%; white-space: nowrap; padding-right: 16pt; }
+.ts-list td { padding: 5pt 0; vertical-align: middle; }
+.ts-list tbody tr:first-child td { padding-top: 10pt; }
+.ts-list td.nm { white-space: nowrap; padding-right: 10pt; border-right: 1pt solid #EEEEEE; }
+.ts-list td.sc { padding-left: 8pt; }
+.ts-list td.sc .in { display: flex; align-items: center; gap: 8pt; }
+.ts-list td.sc span { width: 30pt; flex: none; text-align: right; font-size: 10.5pt; color: #C02B27; }
+.ts-list td.sc .bar { flex: 1; min-width: 0; max-width: 300pt; }
+.ts-list td.sc .bar svg { display: block; width: 100%; height: auto; max-width: none !important; }
