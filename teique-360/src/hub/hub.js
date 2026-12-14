@@ -20,10 +20,17 @@
     '360': { schema: 'teique-360/1', form: 'TEIQue-360', sample: 'sample-360', file: 'teique360', title: 'TEIQue 360 Report',
       files: () => window.TEIQ_FILE_LIST || Object.keys(window.TEIQ_FILES || {}), data: () => window.TEIQ_FILES || {} },
     ff: { schema: 'teique-ff/1', form: 'TEIQue-FF', sample: 'sample-ff', file: 'teique-ff', title: 'TEIQue Full Form Report',
-      files: () => window.TEIQ_FF_FILE_LIST || [], data: () => window.TEIQ_FF_FILES || {} }
+      files: () => window.TEIQ_FF_FILE_LIST || [], data: () => window.TEIQ_FF_FILES || {} },
+    // the other products (../reports/): one entry, the product picked under Report; their files are keyed '<product>/<name>'
+    more: { sample: 'sample', get file() { return state.product; }, get title() { return `${rpName()} Report`; },
+      files: () => (rpProduct() || { files: [] }).files.slice().sort((a, b) => (b === 'sample') - (a === 'sample') || a.localeCompare(b)),
+      data: () => { const out = {}, all = window.TEIQ_REPORT_FILES || {}; Object.keys(all).forEach(k => { if (k.startsWith(state.product + '/')) out[k.slice(state.product.length + 1)] = all[k]; }); return out; } }
   };
   const R = () => REPORTS[state.report];
   const isFF = () => state.report === 'ff';
+  const isMore = () => state.report === 'more';
+  const rpProduct = () => (window.TEIQ_REPORT_PRODUCTS || []).find(p => p.id === state.product);
+  const rpName = () => { const p = rpProduct(); return p ? ((window.TEIQ_REPORT_TEXT || {})[p.id] || {}).cover_html ? String(window.TEIQ_REPORT_TEXT[p.id].cover_html).replace(/<[^>]+>/g, '').replace(/\s*Report$/, '') : p.name : ''; };
   // The Full Form's code, text and samples live in ../teique-ff/ and load when it is first chosen. In the
   // published hub they sit in teique-ff/ next to this page instead, so both places are tried.
   const loadScript = src => new Promise((res, rej) => {
@@ -31,6 +38,8 @@
     el.onload = res; el.onerror = () => { el.remove(); rej(new Error('Could not load ' + src)); };
     document.head.appendChild(el);
   });
+  // point a stylesheet link at a file and wait for it; a link already there loads nothing new, so it does not wait
+  const setCss = (link, href) => new Promise(res => { if (link.getAttribute('href') === href) return res(); link.onload = link.onerror = res; link.href = href; });
   let ffP = null;
   const loadFF = () => ffP || (ffP = (async () => {
     let base = null;
@@ -39,9 +48,32 @@
     for (const n of window.TEIQ_FF_FILE_LIST || []) await loadScript(base + 'data/' + n + '.js');
     await loadScript(base + 'text/library.js');
     await loadScript(base + 'src/content.js');
-    await new Promise(res => { ffCss.onload = ffCss.onerror = res; ffCss.href = base + 'src/ff.css' + V; });
+    await setCss(ffCss, base + 'src/ff.css' + V);
     return base;
   })().catch(e => { ffP = null; throw e; }));
+  // The other products' code, text and samples live in ../reports/ (published hub: reports/ next to this page).
+  let moreP = null, rpBase = null;
+  const loadMore = () => moreP || (moreP = (async () => {
+    for (const b of ['../reports/', 'reports/']) { try { await loadScript(b + 'src/products.js'); rpBase = b; break; } catch (e) { /* try the next place */ } }
+    if (!rpBase) throw new Error('The report products were not found: reports/ should sit next to teique-360/.');
+    await loadScript(rpBase + 'src/common.js');
+    await setCss(rpCss, rpBase + 'src/reports.css' + V);
+    await setCss(ffCss, (rpBase === 'reports/' ? 'teique-ff/' : '../teique-ff/') + 'src/ff.css' + V);
+  })().catch(e => { moreP = null; throw e; }));
+  const rpLoaded = {};
+  const loadProduct = id => rpLoaded[id] || (rpLoaded[id] = (async () => {
+    const p = (window.TEIQ_REPORT_PRODUCTS || []).find(x => x.id === id);
+    if (!p) throw new Error(`No report product "${id}".`);
+    await loadScript(rpBase + id + '/text.js');
+    await loadScript(rpBase + id + '/report.js');
+    for (const n of p.files) await loadScript(`${rpBase}${id}/data/${n}.js`);
+  })().catch(e => { delete rpLoaded[id]; throw e; }));
+  // only the picked product's own styles apply (they may restyle the same page elements differently)
+  const useProductCss = id => new Promise(res => {
+    const p = (window.TEIQ_REPORT_PRODUCTS || []).find(x => x.id === id), href = p && p.css ? rpBase + id + '/style.css' + V : '';
+    if (!href) { prodCss.removeAttribute('href'); prodCss.media = 'not all'; return res(); }
+    prodCss.media = 'all'; setCss(prodCss, href).then(res);
+  });
   const ffView = d => ({ data: d, self: d.self, others: d.self, groups: [], shownGroups: [], responded: 0, gap: () => 0 });
   const FACTORS = T.GROUPS.filter(g => g.scored).map(g => g.id);
   const ALL_SCALES = ['global'].concat(FACTORS, T.FACET_ORDER), SCALES = ALL_SCALES;
@@ -51,7 +83,8 @@
   // ---------------------------------------------------------------- state
   const state = {
     report: '360',
-    ffVersion: 'personal',      // the Full Form version picked under Report: its wording
+    ffVersion: 'personal',
+    product: null,              // the other products: the one picked under Report (reports/<id>/)      // the Full Form version picked under Report: its wording
     mode: 'report',
     data: null, source: null, issues: { errors: [], warnings: [] },
     zoom: null,
@@ -89,8 +122,19 @@
     if (d.others || d.groups) warnings.push('This file has rater scores (<b>others</b>, <b>groups</b>); the Full Form report uses the person\'s own scores only.');
     return { errors, warnings };
   }
+  function checkMore(d) {
+    const errors = [], warnings = [];
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return { errors: ['The file does not hold a report: expected an object with <b>report</b> and <b>subject</b>.'], warnings };
+    const rep = d.report || {};
+    if (!d.subject || !String(d.subject.name || '').trim()) errors.push('<b>subject.name</b> is missing: the name goes on the cover and every page.');
+    if (rep.product !== state.product) errors.push(`<b>report.product</b> is ${rep.product ? `"${esc(String(rep.product))}"` : 'missing'}; the product picked under Report is "${esc(state.product)}".`);
+    if (!rep.date) warnings.push('<b>report.date</b> is missing; the page headers will have no date.');
+    else if (!/^\d{4}-\d{2}-\d{2}$/.test(rep.date)) warnings.push(`<b>report.date</b> "${esc(String(rep.date))}" is not in the form YYYY-MM-DD.`);
+    return { errors, warnings };
+  }
   function check(d) {
     if (isFF()) return checkFF(d);
+    if (isMore()) return checkMore(d);
     const errors = [], warnings = [], scores = scoresCheck(errors, warnings);
     if (!d || typeof d !== 'object' || Array.isArray(d)) return { errors: ['The file does not hold a report: expected an object with <b>subject</b>, <b>self</b>, <b>others</b> and <b>groups</b>.'], warnings };
     const rep = checkCommon(d, errors, warnings);
@@ -158,8 +202,10 @@
       const rep = d.report || {}, o = d.others || {}, groups = Array.isArray(d.groups) ? d.groups : [];
       html += `<div class="who"><b>${esc(String(d.subject.name || 'No name'))}</b>${tag}</div><dl>`;
       if (rep.date) html += `<dt>Date</dt><dd>${esc(dmy(rep.date))}</dd>`;
-      html += `<dt>Form</dt><dd>${esc(String(rep.form || 'not given'))}${rep.norm ? ` · ${esc(String(rep.norm))} norms` : ''}</dd>`;
-      if (isFF()) {
+      if (isMore()) html += `<dt>Report</dt><dd>${esc(rpName())}</dd>`;
+      else html += `<dt>Form</dt><dd>${esc(String(rep.form || 'not given'))}${rep.norm ? ` · ${esc(String(rep.norm))} norms` : ''}</dd>`;
+      if (isMore()) { /* the products' own scores are described in their report.js */ }
+      else if (isFF()) {
         const VL = window.TEIQ_FF_TEXT.versions, fileV = rep.version && VL[rep.version] ? VL[rep.version].name : (rep.version || 'not given');
         html += `<dt>Version</dt><dd>${esc(VL[state.ffVersion].name)}${String(fileV) !== VL[state.ffVersion].name ? ` <span class="muted">(file: ${esc(String(fileV))})</span>` : ''}</dd>`;
         if (d.self && isScore(d.self.global)) html += `<dt>Global</dt><dd>${d.self.global}</dd>`;
@@ -188,13 +234,13 @@
   // The pages are laid out inside a shadow root, so the report's stylesheet applies to them and nothing
   // else, and printing the hub prints exactly these pages.
   const host = $('report-host'), shadow = host.attachShadow({ mode: 'open' });
-  shadow.innerHTML = `<link rel="stylesheet" href="src/report/report.css${V}"><link rel="stylesheet" id="ff-css" media="not all">
+  shadow.innerHTML = `<link rel="stylesheet" href="src/report/report.css${V}"><link rel="stylesheet" id="ff-css" media="not all"><link rel="stylesheet" id="rp-css" media="not all"><link rel="stylesheet" id="prod-css" media="not all">
     <style>
       #report { zoom: var(--zoom, 1); padding: 22px 0 8px; }
       .page { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       @media print { #report { zoom: 1 !important; padding: 0; } .page { margin: 0 !important; box-shadow: none !important; } }
     </style><div id="report"></div>`;
-  const mount = shadow.getElementById('report'), ffCss = shadow.getElementById('ff-css');
+  const mount = shadow.getElementById('report'), ffCss = shadow.getElementById('ff-css'), rpCss = shadow.getElementById('rp-css'), prodCss = shadow.getElementById('prod-css');
   const cssReady = new Promise(res => { const l = shadow.querySelector('link'); l.onload = l.onerror = res; });
   const assetsReady = Promise.all(['assets/back-cover.jpg', 'assets/logo-monogram.png'].map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; })))
     .then(() => Promise.all([document.fonts.load('300 12pt Inter'), document.fonts.load('500 26pt Manrope'), document.fonts.load('700 12pt Manrope')]))
@@ -208,12 +254,20 @@
     const data = effectiveData();
     // the cover, drawn from the person's own scores by the cover generator (report-covers/)
     let coverImage = null;
-    setStatus('Drawing the cover…');
-    try { coverImage = await T.coverArt.render(data, isFF() ? T.ff.coverTitles(data, window.TEIQ_FF_TEXT, state.ffVersion) : { reportTitle: '360° Report', subtitle: 'Full Form' }); }
-    catch (e) { console.warn('Cover generator unavailable:', e); }
+    const def = isMore() && T.reports.products[state.product];
+    if (!isMore() || (def && def.cover)) {
+      setStatus('Drawing the cover…');
+      try { coverImage = await T.coverArt.render(data, isMore() ? def.cover(data, window.TEIQ_REPORT_TEXT[state.product]) : isFF() ? T.ff.coverTitles(data, window.TEIQ_FF_TEXT, state.ffVersion) : { reportTitle: '360° Report', subtitle: 'Full Form' }); }
+      catch (e) { console.warn('Cover generator unavailable:', e); }
+    }
     if (ticket !== building) return;
-    ffCss.media = isFF() ? 'all' : 'not all';
-    const built = isFF()
+    ffCss.media = isFF() || isMore() ? 'all' : 'not all';
+    rpCss.media = isMore() ? 'all' : 'not all';
+    if (isMore()) await useProductCss(state.product); else prodCss.media = 'not all';
+    if (ticket !== building) return;
+    const built = isMore()
+      ? T.reports.build(data, { fill: $('o-fill').value, watermark: $('o-wm').checked, assets: 'assets/', coverImage })
+      : isFF()
       ? T.ff.build(data, window.TEIQ_FF_TEXT, { fill: $('o-fill').value, watermark: $('o-wm').checked, assets: 'assets/', version: state.ffVersion, coverImage })
       : T.report.build(data, LIB, {
         fill: $('o-fill').value, watermark: $('o-wm').checked, extras: $('o-extras').checked,
@@ -223,7 +277,9 @@
     if (isFF() && built.version !== state.ffVersion) setVersion(built.version, false);
     mount.innerHTML = '';
     mount.style.setProperty('--zoom', 1);       // measured at full size
-    const r = T.report.paginate(built, mount);
+    let r;
+    try { r = T.report.paginate(built, mount); }
+    finally { if (isMore()) syncModel(); }   // the products switch the scales to TEIQue's; put the hub's back
     const missing = mount.querySelectorAll('.needed').length;
     lastReport = { name: String(data.subject.name), pages: r.pages, warnings: r.warnings, missing };
     if (state.zoom == null) state.zoom = fitZoom();
@@ -351,7 +407,7 @@
   }
   const slug = s => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'report';
   const fileBase = () => `${R().file}${isFF() ? '-' + state.ffVersion : ''}_${slug(state.data.subject.name)}`;
-  const reportName = () => `${isFF() ? `TEIQue ${window.TEIQ_FF_TEXT.versions[state.ffVersion].name} Report (${window.TEIQ_FF_TEXT.versions[state.ffVersion].form || 'Full Form'})` : R().title} - ${String(state.data.subject.name).replace(/[\\/:*?"<>|]+/g, ' ').trim()}`;
+  const reportName = () => `${isMore() ? R().title : isFF() ? `TEIQue ${window.TEIQ_FF_TEXT.versions[state.ffVersion].name} Report (${window.TEIQ_FF_TEXT.versions[state.ffVersion].form || 'Full Form'})` : R().title} - ${String(state.data.subject.name).replace(/[\\/:*?"<>|]+/g, ' ').trim()}`;
 
   function note(text, bad) { const n = $('x-note'); n.textContent = text; n.classList.toggle('bad', !!bad); }
   function saveError(e) {
@@ -370,13 +426,15 @@
     const E = await loadEmbed();
     let body = mount.innerHTML;
     Object.keys(E.images).forEach(p => { body = body.split(`src="${p}"`).join(`src="${E.images[p]}"`); });
-    const css = (E.reportCss + (isFF() ? '\n' + (E.ffCss || '') : '')).replace(/@font-face\s*{[^}]*}/g, '');
+    const css = (E.reportCss + (isFF() || isMore() ? '\n' + (E.ffCss || '') : '') + (isMore() ? '\n' + sheetText(rpCss) + '\n' + sheetText(prodCss) : '')).replace(/@font-face\s*{[^}]*}/g, '');
     const html = `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` +
       `<title>${esc(reportName())}</title><style>${fontFaces(E)}\n${css}\n.page{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head>` +
       `<body><!-- To make a PDF: open in Chrome or Edge, print (Ctrl+P / Cmd+P), Destination "Save as PDF", Margins "None", tick "Background graphics". -->${body}</body></html>`;
     const r = await saveBlob(reportName() + '.html', new Blob([html], { type: 'text/html' }));
     note(r && r.status === 'delivered' ? 'Sent.' : 'HTML saved. Open it in Chrome or Edge and print it to PDF.');
   }
+  // a loaded stylesheet's text (the products' styles are not in embed.js)
+  const sheetText = link => { try { return link.media === 'all' && link.sheet ? [...link.sheet.cssRules].map(r => r.cssText).join('\n') : ''; } catch (e) { return ''; } };
   function printPdf() {
     const title = document.title;
     document.title = reportName();                 // the browser's suggested PDF file name
@@ -428,6 +486,7 @@
   let timer = 0;
   function refresh() { clearTimeout(timer); timer = setTimeout(render, 60); }
   async function render() {
+    if (isMore() && state.mode !== 'report') state.mode = 'report';
     const report = state.mode === 'report', ok = usable();
     $('opts-report').hidden = !report; $('opts-charts').hidden = report;
     $('x-report').hidden = !report; $('x-charts').hidden = report;
@@ -503,7 +562,17 @@
       setStatus('Loading the Full Form report…');
       try { await loadFF(); } catch (e) { setStatus(`<span class="w">${esc(e.message)}</span>`); return; }
     }
+    if (r === 'more') {
+      setStatus('Loading the reports…');
+      try { await loadMore(); state.product = state.product || (window.TEIQ_REPORT_PRODUCTS[0] || {}).id; await loadProduct(state.product); }
+      catch (e) { setStatus(`<span class="w">${esc(e.message)}</span>`); return; }
+      renderProducts();
+    }
     state.report = r;
+    $('rp-pick').hidden = r !== 'more';
+    $('mode-charts').disabled = r === 'more';
+    $('mode-charts').title = r === 'more' ? 'Charts only is not offered for these reports yet' : '';
+    if (r === 'more') setModeQuiet('report');
     document.querySelectorAll('#rtypes .rtype').forEach(b => b.setAttribute('aria-checked', b.dataset.report === r));
     $('opts-360').hidden = $('opts-360b').hidden = r !== '360';
     $('ff-version').hidden = r !== 'ff';
@@ -513,11 +582,27 @@
     state.zoom = state.zoom == null ? null : Math.min(state.zoom, fitZoom());
     useSample(R().sample);
   }
+  // the other products: the picker lists them by their report names; picking one loads it and its sample
+  function renderProducts() {
+    const P = (window.TEIQ_REPORT_PRODUCTS || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+    $('rp-product').innerHTML = P.map(p => `<option value="${esc(p.id)}"${p.id === state.product ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+  }
+  async function setProduct(id) {
+    if (!id || id === state.product) return;
+    setStatus('Loading the report…');
+    try { await loadProduct(id); } catch (e) { setStatus(`<span class="w">${esc(e.message)}</span>`); return; }
+    state.product = id; $('rp-product').value = id;
+    listSamples();
+    useSample(R().sample);
+  }
+  $('rp-product').onchange = e => setProduct(e.target.value);
+  function setModeQuiet(m) { state.mode = m; $('mode-report').setAttribute('aria-pressed', m === 'report'); $('mode-charts').setAttribute('aria-pressed', m === 'charts'); }
   $('rtypes').addEventListener('click', e => { const b = e.target.closest('[data-report]'); if (b) setReport(b.dataset.report); });
   $('rtypes').addEventListener('keydown', e => {
     if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
     e.preventDefault();
-    const next = state.report === '360' ? 'ff' : '360';
+    const order = ['360', 'ff', 'more'], step = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : 2;
+    const next = order[(order.indexOf(state.report) + step) % 3];
     setReport(next).then(() => document.querySelector(`#rtypes [data-report="${state.report}"]`).focus());
   });
 
@@ -567,5 +652,6 @@
   useSample('sample-360');
   // hub.html?report=ff opens on the Full Form (&version=corporate on one of its versions)
   const qs = new URLSearchParams(location.search);
-  if (qs.get('report') === 'ff') setReport('ff').then(() => { if (qs.get('version') && window.TEIQ_FF_TEXT.versions[qs.get('version')]) setVersion(qs.get('version')); });
+  if (qs.get('report') === 'more') { state.product = qs.get('product') || null; setReport('more'); }
+  else if (qs.get('report') === 'ff') setReport('ff').then(() => { if (qs.get('version') && window.TEIQ_FF_TEXT.versions[qs.get('version')]) setVersion(qs.get('version')); });
 })();

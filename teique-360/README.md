@@ -149,3 +149,8 @@ Differences from the 2010 report that remain: scale names and factor order follo
 - The anonymity rule in `data/DATA-FORMAT.md`.
 - One page per factor and per facet (34 numbered pages for the sample); `--scales=pair` gives the earlier two-per-page flow.
 - Body text is Inter Light, as in Figma. If it still prints too faintly, change one line in `src/report/report.css`.
+
+### Other reports in the hub (2026-12-14)
+
+- The hub's third report type, **Other reports**, makes the eleven products in `reports/` (3Rs, Scan-In, DISC, Big Five, CDC, Coaching Aid, Compatibility, RoleSync and the three team reports): pick the product, then a sample or your own data file. It loads `reports/` next to `teique-360/` (in the published hub: `reports/` next to the page) and uses each product's own `text.js`, `report.js`, `style.css` and data files. Charts only is not offered for them yet.
+- The published hub (claude.ai) carries a copy of `reports/src/`, each product's folder (without reference/ and the JSON files) and `teique-ff/`; republish it after changing any of them.

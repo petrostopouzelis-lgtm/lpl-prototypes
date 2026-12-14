@@ -202,12 +202,20 @@ details.fmt code { font: 500 11.5px/1 ui-monospace, Consolas, monospace; color: 
           <button type="button" class="rtype" role="radio" aria-checked="false" data-report="ff">
             <span class="dot"></span><div><b>TEIQ<i>ue</i> and TSIQ<i>ue</i></b><span>One person's scores · eight versions · A4</span></div>
           </button>
+          <button type="button" class="rtype" role="radio" aria-checked="false" data-report="more">
+            <span class="dot"></span><div><b>Other reports</b><span>3Rs, Scan-In, DISC, Big Five, CDC, Coaching Aid, team reports… · A4</span></div>
+          </button>
+        </div>
+        <div id="rp-pick" hidden>
+          <label class="f" style="margin:12px 0 0">Product
+            <select id="rp-product"></select>
+          </label>
         </div>
         <div id="ff-version" hidden>
           <div class="group-title">Version<span class="gt-note">sets the wording</span></div>
           <div class="seg vers" role="radiogroup" aria-label="Report version" id="ff-versions"></div>
         </div>
-        <div class="seg" role="group" aria-label="What to make">
+        <div class="seg" role="group" aria-label="What to make" id="mode-seg">
           <button type="button" id="mode-report" aria-pressed="true">Full report<small>PDF or HTML</small></button>
           <button type="button" id="mode-charts" aria-pressed="false">Charts only<small>PNG or SVG</small></button>
         </div>
@@ -247,6 +255,15 @@ details.fmt code { font: 500 11.5px/1 ui-monospace, Consolas, monospace; color: 
             <li>Optional: <code>settings</code> (<code>watermark</code>).</li>
           </ul>
           <p class="hint" style="margin-top:8px"><button type="button" class="linkbtn" data-template>Download a data template</button> (the sample, to fill in). Full description: <code>teique-ff/README.md</code>.</p>
+        </details>
+        <details class="fmt" data-for="more" hidden>
+          <summary>What the data file holds</summary>
+          <ul>
+            <li><code>report</code>: <code>product</code> (which report, e.g. <code>disc</code>, <code>coaching-aid</code>) and date.</li>
+            <li><code>subject</code>: the person's name (the team reports: the team's members).</li>
+            <li>The product's own scores, as described at the top of <code>reports/&lt;product&gt;/report.js</code>.</li>
+          </ul>
+          <p class="hint" style="margin-top:8px"><button type="button" class="linkbtn" data-template>Download a data template</button> (the sample, to fill in). Full description: <code>reports/README.md</code>.</p>
         </details>
       </section>
 
