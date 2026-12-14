@@ -698,7 +698,7 @@
   },
   {
    "where": "Cover, header and back page",
-   "what": "teique_dev's cover picture, its header (TEIQue® Big Five, the name and the date the page is opened) and its last picture page are replaced by the engine's cover, header and back cover, styled as in Figma ('TEIQue® Big Five Report'). Figma's own cover (a chess picture with the wheel) is not built yet: covers for the products without a generated cover come later. The copyright year is the report's year (teique_dev prints the year the page is opened)."
+   "what": "teique_dev's cover picture, its header (TEIQue® Big Five, the name and the date the page is opened) and its last picture page are replaced by the engine's cover, header and back cover, styled as in Figma ('TEIQue® Big Five Report'). The cover is drawn by the cover generator from the five scores (its Big Five option, 2026-12-14: five spokes in the trait colours), as the TEIQue covers are; Figma's own cover (a chess picture with the wheel) is not used. The copyright year is the report's year (teique_dev prints the year the page is opened)."
   },
   {
    "where": "Wording",

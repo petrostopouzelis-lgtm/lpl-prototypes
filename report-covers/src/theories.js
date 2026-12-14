@@ -8,6 +8,7 @@
 // Scan-In domain colours come from the LPL - Reports Figma file (see below).
 // TSIQue: structure and colours from LPL's 2025 TSIQue sample report (its summary graph and wheel): Social acting
 // yellow, Social cognizing orange, Social relating blue (2026-12-13; before, proposals in purple, orange and green).
+// Big Five: the five traits in the Big Five report's colours (2026-12-14).
 // Change them here only; everything else reads from this file.
 (function (root) {
   const C = {
@@ -19,6 +20,9 @@
     magenta: { full: '#B271A4', light: '#C99BBF' },
     blue:    { full: '#259DD5', light: '#66BAE2' }, // color-primary-full / -light
   };
+  // Big Five trait colours, from the Big Five report in the LPL - Reports Figma file (reports/big-five/text.json).
+  // Four are the palette above; Conscientiousness is a slightly deeper orange than Well-Being's.
+  const BF = { neur: C.magenta, extra: C.purple, open: C.yellow, agree: C.green, cons: { full: '#E47C2D', light: '#EBA97C' } };
 
   const THEORIES = {
     teique: {
@@ -46,6 +50,20 @@
           facets: ['Understanding others', 'Social prediction', 'Perspective taking', 'Social attention'] },
         { id: 'social_relating', name: 'Social relating', color: C.blue,
           facets: ['Teamwork', 'Social adaptability', 'Social interest', 'Social relationships'] },
+      ],
+    },
+    bigfive: {
+      // The Big Five report scores five traits and nothing finer, so each trait is its own one facet: the cover
+      // has five spokes, in the report's order. There is no global score; the cover's overall size uses the
+      // mean of the five, as for the other theories.
+      id: 'bigfive', label: 'Big Five', wordmark: ['TEIQ', 'ue'],
+      global: { name: 'Mean of the five traits', color: C.blue },
+      factors: [
+        { id: 'neur', name: 'Neuroticism', color: BF.neur, facets: ['Neuroticism'] },
+        { id: 'extra', name: 'Extraversion', color: BF.extra, facets: ['Extraversion'] },
+        { id: 'open', name: 'Openness', color: BF.open, facets: ['Openness'] },
+        { id: 'agree', name: 'Agreeableness', color: BF.agree, facets: ['Agreeableness'] },
+        { id: 'cons', name: 'Conscientiousness', color: BF.cons, facets: ['Conscientiousness'] },
       ],
     },
     scanin: {

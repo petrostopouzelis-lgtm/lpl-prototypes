@@ -78,47 +78,87 @@
   // and all legal lines together at the foot. No black rules.
   const SAFE = { x0: 70, y0: 214, x1: W - 70, y1: 700 };   // the side spokes run past x0/x1 to a 28pt page margin   // free area for the diagram and its labels
   const ART = { centreY: (SAFE.y0 + SAFE.y1) / 2 / H, fit: 0.58 };
-  function header(ctx, d, T) {
-    drawLogo(ctx, W / 2, 34, 300, 'center');
-    // one line: wordmark • report title • form, separated by small blue gradient circles
-    const px = 24, gap = 13, r = 4, y = 170;
+  function header(ctx, d, T) { drawLogo(ctx, W / 2, 34, 300, 'center'); titleLine(ctx, d, T, 170); }
+  // one line: wordmark and report title as one phrase, then a blue gradient circle and the form
+  function titleLine(ctx, d, T, y, o = {}) {
+    const px = o.px || 24, gap = o.gap || 13, r = o.r || 4, col = o.color, cxl = o.cx != null ? o.cx : W / 2;
     const parts = [{ wm: true }, { t: titleOf(d), w: 700 }].concat(d.subtitle ? [{ t: d.subtitle, w: 400 }] : []);
     parts.forEach(p => {
       if (p.wm) { p.width = T.wordmark.reduce((a, q) => { ctx.font = MANROPE(700, q === '™' ? px * 0.5 : px); return a + ctx.measureText(q).width; }, 0); }
       else { ctx.font = MANROPE(p.w, px); p.width = ctx.measureText(p.t).width; }
     });
     const sep = gap * 2 + r * 2;
-    let x = W / 2 - (parts.reduce((a, p) => a + p.width, 0) + px * 0.3 + sep * (parts.length - 2)) / 2;
+    const total = parts.reduce((a, p) => a + p.width, 0) + px * 0.3 + sep * (parts.length - 2);
+    if (o.measure) return total;
+    let x = cxl - total / 2;
     parts.forEach((p, i) => {
       if (i === 1) x += px * 0.3; // wordmark and report title read as one phrase
       else if (i) {
         const ccx = x + gap + r, ccy = y - px * 0.34;
-        const g = ctx.createLinearGradient(ccx - r, ccy - r, ccx + r, ccy + r); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2');
+        let g = col; if (!g) { g = ctx.createLinearGradient(ccx - r, ccy - r, ccx + r, ccy + r); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2'); }
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ccx, ccy, r, 0, Math.PI * 2); ctx.fill();
         x += sep;
       }
-      if (p.wm) wordmark(ctx, T, x, y, px); else text(ctx, p.t, x, y, MANROPE(p.w, px), RBLUE);
+      if (p.wm) { if (col) { let xx = x; T.wordmark.forEach(q => { const sup = q === '™'; ctx.font = MANROPE(700, sup ? px * 0.5 : px); ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(q, xx, sup ? y - px * 0.42 : y); xx += ctx.measureText(q).width; }); } else wordmark(ctx, T, x, y, px); }
+      else text(ctx, p.t, x, y, MANROPE(p.w, px), col || RBLUE);
       x += p.width;
     });
   }
+  // name and date in the design system's blue gradient pill, centred
+  function pillAt(ctx, d, py) {
+    const name = d.name || '', date = d.date || '';
+    const nf = fit(ctx, name, f => MANROPE(400, f), 16, 380, 10);
+    ctx.font = MANROPE(400, nf); const nw = ctx.measureText(name).width, dw = ctx.measureText(date).width;
+    const ph = 40, pw = nw + dw + 74, px = W / 2 - pw / 2;
+    const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2');
+    ctx.save(); ctx.shadowColor = 'rgba(37,157,213,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.restore();
+    text(ctx, name, px + 22, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 22 + nw + 14, py + ph / 2, 3.2, 0, Math.PI * 2); ctx.fill();
+    text(ctx, date, px + 22 + nw + 28, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
+  }
+  // Title and person as ONE label: a blue gradient card, the report title on the first line
+  // and name • date on the second, both in white.
+  function labelCard(ctx, d, T, y) {
+    const tp = 17, np = 13.5, padX = 28, padY = 15, lineGap = 9;
+    const tw = titleLine(ctx, d, T, 0, { px: tp, gap: 10, r: 3, measure: true });
+    const name = d.name || '', date = d.date || '';
+    const nf = fit(ctx, name, f => MANROPE(400, f), np, W - 120 - padX * 2, 9);
+    ctx.font = MANROPE(400, nf); const nw = ctx.measureText(name).width, dw = ctx.measureText(date).width;
+    const second = nw + 24 + dw;
+    const cw = Math.min(W - 60, Math.max(tw, second) + padX * 2), ch = padY * 2 + tp + lineGap + nf;
+    const x0 = W / 2 - cw / 2;
+    const g = ctx.createLinearGradient(x0, 0, x0 + cw, 0); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2');
+    ctx.save(); ctx.shadowColor = 'rgba(37,157,213,0.3)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x0, y, cw, ch, 18); ctx.fill(); ctx.restore();
+    const y1 = y + padY + tp * 0.78;
+    titleLine(ctx, d, T, y1, { px: tp, gap: 10, r: 3, color: '#fff' });
+    const y2 = y1 + lineGap + nf * 0.95, sx = W / 2 - second / 2;
+    text(ctx, name, sx, y2, MANROPE(400, nf), 'rgba(255,255,255,0.92)');
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.beginPath(); ctx.arc(sx + nw + 12, y2 - nf * 0.34, 2.6, 0, Math.PI * 2); ctx.fill();
+    text(ctx, date, sx + nw + 24, y2, MANROPE(400, nf), 'rgba(255,255,255,0.92)');
+    return ch;
+  }
+  // logo alone at the top; the title-and-name label at the foot
+  const SAFE_B = { x0: 70, y0: 150, x1: W - 70, y1: 668 };
+  const ART_B = { centreY: (SAFE_B.y0 + SAFE_B.y1) / 2 / H, fit: 0.58 };
   function legal(ctx, d) {
     text(ctx, COPYRIGHT(yearOf(d)) + '   ·   ' + PRODUCT, W / 2, 820, INTER(300, 8), MUTED, 'center');
   }
   const LAYOUTS = {
+    bottom: {
+      art: ART_B, safe: SAFE_B,
+      draw(ctx, d, T) {
+        drawLogo(ctx, W / 2, 34, 300, 'center');
+        labelCard(ctx, d, T, 712);
+        legal(ctx, d);
+      },
+    },
     pill: {
       art: ART, safe: SAFE,
       draw(ctx, d, T) {
         header(ctx, d, T); legal(ctx, d);
-        const name = d.name || '', date = d.date || '';
-        const nf = fit(ctx, name, f => MANROPE(400, f), 16, 380, 10);
-        ctx.font = MANROPE(400, nf); const nw = ctx.measureText(name).width, dw = ctx.measureText(date).width;
-        const ph = 40, pw = nw + dw + 74, px = W / 2 - pw / 2, py = 742;
-        const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2');
-        ctx.save(); ctx.shadowColor = 'rgba(37,157,213,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
-        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.restore();
-        text(ctx, name, px + 22, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 22 + nw + 14, py + ph / 2, 3.2, 0, Math.PI * 2); ctx.fill();
-        text(ctx, date, px + 22 + nw + 28, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
+        pillAt(ctx, d, 742);
       },
     },
     plain: {
@@ -142,7 +182,7 @@
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.save(); ctx.scale(s, s); if (L.under) L.under(ctx, data, T); ctx.restore();
     const art = document.createElement('canvas');
-    NS.renderIllustration(art, data, Object.assign({}, opts, L.art, { avoid: L.avoid || [], safe: L.safe, bleedX: true }, { scale: s }));
+    NS.renderIllustration(art, data, Object.assign({}, opts, L.art, { avoid: L.avoid || [], safe: L.safe, leaders: true }, { scale: s }));
     ctx.drawImage(art, 0, 0);
     ctx.save(); ctx.scale(s, s); L.draw(ctx, data, T); ctx.restore();
   };

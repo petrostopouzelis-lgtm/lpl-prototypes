@@ -369,7 +369,8 @@
       const a = q.a + S.rot0, dx = Math.sin(a), dy = -Math.cos(a), v = S.vals[j];
       return { q, j, dx, dy, v };
     });
-    at.forEach(({ q, dx, dy, v }) => {
+    if (opts.safe && opts.leaders) { drawLeaders(ctx, at, S, cx, cy, Rmax, opts); }
+    else at.forEach(({ q, dx, dy, v }) => {
       ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 0.4;
       // spokes stop just beyond the shape's furthest point, so the chart stays compact
       const label = q.name, tw = ctx.measureText(label).width, th = 7;
@@ -380,9 +381,15 @@
       };
       let end = S.reach + 10;
       if (opts.safe) {
-        // spokes reach as far as they can while the label stays inside the free area
+        // spokes reach as far as they can while the label stays inside the free area. Where the
+        // shape's furthest point leaves no room (a tall shape and a spoke pointing up), the spoke may
+        // stop closer: just past its own score, where the outline crosses it.
         const R = opts.safe, inside = b => b.x0 >= R.x0 && b.x1 <= R.x1 && b.y0 >= R.y0 && b.y1 <= R.y1;
-        for (let e = Math.hypot(I().W, I().H); e > S.reach + 10; e -= 1) if (inside(place(e))) { end = e; break; }
+        const own = Rmax * (0.22 + 0.78 * v) + 12;
+        let found = false;
+        for (let e = Math.hypot(I().W, I().H); e > S.reach + 10; e -= 1) if (inside(place(e))) { end = e; found = true; break; }
+        if (!found) for (let e = S.reach + 10; e > own; e -= 1) if (inside(place(e))) { end = e; found = true; break; }
+        if (!found) end = Math.min(end, own);
       }
       let b = place(end), bleed = false;
       if (opts.safe && opts.bleedX && Math.abs(dx) > 1e-6) {
@@ -455,6 +462,98 @@
     ctx.shadowColor = 'rgba(25,35,70,0.14)'; ctx.shadowBlur = 3.5 * s; ctx.shadowOffsetX = 0.8 * s; ctx.shadowOffsetY = 1.6 * s;
     ctx.drawImage(fin, 0, 0);
     ctx.restore();
+  }
+
+  // Leaders: instead of spokes from the centre, a line from each facet's sphere out to its
+  // label. Labels sit on a frame (opts.safe, held to opts.margin at the sides): each where
+  // its spoke direction meets the frame, nudged apart along the edge so none overlap. The
+  // leader ends at the near end of a hairline underline beneath the name. Four corner
+  // strokes mark the frame.
+  function drawLeaders(ctx, at, S, cx, cy, Rmax, opts) {
+    const PW = I().W, mg = opts.margin != null ? opts.margin : 28;
+    const F = { x0: mg, x1: PW - mg, y0: opts.safe.y0 + 6, y1: opts.safe.y1 - 4 };
+    const ink = '#c9ced5', lab = '#6b7380', gapX = 8, gapY = 13;
+    const items = at.map(({ q, dx, dy, v }) => {
+      const r = Rmax * (0.22 + 0.78 * v), sx = cx + dx * r, sy = cy + dy * r;
+      const tw = ctx.measureText(q.name).width;
+      // where the direction from the centre meets the frame
+      const tx = dx > 0 ? (F.x1 - cx) / dx : dx < 0 ? (F.x0 - cx) / dx : Infinity;
+      const ty = dy > 0 ? (F.y1 - cy) / dy : dy < 0 ? (F.y0 - cy) / dy : Infinity;
+      const t = Math.min(tx, ty), px = cx + dx * t, py = cy + dy * t;
+      const edge = tx < ty ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'B' : 'T');
+      return { q, sx, sy, tw, px, py, edge, dx };
+    });
+    // Place labels one by one. Each tries positions along its edge, nearest its ideal spot
+    // first, and takes the first where: its leader is at least MINA off horizontal and
+    // vertical; its text (and underline) overlaps no placed label; no placed leader runs
+    // through its text; and its own leader runs through no placed text. The leader always
+    // meets the underline at the end facing the sphere, so it never crosses its own text.
+    const MINA = 10 * Math.PI / 180, tanA = Math.tan(MINA);
+    const angled = (x1, y1, x2, y2) => { const ax = Math.abs(x2 - x1), ay = Math.abs(y2 - y1); return ay >= ax * tanA && ax >= ay * tanA; };
+    const boxOf = (x0, x1, uy) => ({ x0: x0 - 1.5, x1: x1 + 1.5, y0: uy - 8.5, y1: uy + 1.5 });
+    const hit = (A, B) => A.x0 < B.x1 && B.x0 < A.x1 && A.y0 < B.y1 && B.y0 < A.y1;
+    const segHits = (x1, y1, x2, y2, R) => { // segment against rectangle (Liang-Barsky)
+      let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+      for (const [p, q] of [[-dx, x1 - R.x0], [dx, R.x1 - x1], [-dy, y1 - R.y0], [dy, R.y1 - y1]]) {
+        if (p === 0) { if (q < 0) return false; } else { const t = q / p; if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; } }
+      }
+      return true;
+    };
+    const lo = F.y0 + 20, hi = F.y1 - 16; // side labels stay clear of the top and bottom rows
+    const cands = it => {
+      const out = [];
+      if (it.edge === 'L' || it.edge === 'R') {
+        const ux0 = it.edge === 'L' ? F.x0 : F.x1 - it.tw, ex = it.edge === 'L' ? ux0 + it.tw : ux0;
+        for (let k = 0; k < 400; k++) {
+          const d = (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 1.5, uy = it.py + d;
+          if (uy < lo || uy > hi) continue;
+          out.push({ ux0, ux1: ux0 + it.tw, uy, ex });
+        }
+      } else {
+        const right = it.dx >= 0; // text extends away from the centre line
+        [0, 11].forEach(row => {
+          const uy = it.edge === 'T' ? F.y0 + row : F.y1 - row;
+          for (let k = 0; k < 500; k++) {
+            const d = (k % 2 ? -1 : 1) * Math.ceil(k / 2) * 1.5, ex = it.px + d;
+            const ux0 = right ? ex : ex - it.tw;
+            if (ux0 < F.x0 || ux0 + it.tw > F.x1) continue;
+            out.push({ ux0, ux1: ux0 + it.tw, uy, ex });
+          }
+        });
+      }
+      return out;
+    };
+    const placed = [];
+    const order = items.slice().sort((a, b) => (a.edge === 'T' || a.edge === 'B') - (b.edge === 'T' || b.edge === 'B'));
+    order.forEach(it => {
+      const list = cands(it);
+      const ok = (c, strict) => {
+        if (!angled(it.sx, it.sy, c.ex, c.uy)) return false;
+        const B = boxOf(c.ux0, c.ux1, c.uy);
+        if (placed.some(p => hit(B, p.box))) return false;
+        if (!strict) return true;
+        if (placed.some(p => segHits(p.sx, p.sy, p.ex, p.uy, B))) return false;
+        if (placed.some(p => segHits(it.sx, it.sy, c.ex, c.uy, p.box))) return false;
+        return true;
+      };
+      const c = list.find(c => ok(c, true)) || list.find(c => ok(c, false)) || list[0] || { ux0: F.x0, ux1: F.x0 + it.tw, uy: lo, ex: F.x0 + it.tw };
+      Object.assign(it, c, { box: boxOf(c.ux0, c.ux1, c.uy) });
+      placed.push(it);
+    });
+    ctx.lineWidth = 0.4; ctx.strokeStyle = ink; ctx.fillStyle = lab; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    items.forEach(it => {
+      // the leader meets the underline at its end nearest the sphere
+      ctx.beginPath(); ctx.moveTo(it.sx, it.sy); ctx.lineTo(it.ex, it.uy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(it.ux0, it.uy); ctx.lineTo(it.ux1, it.uy); ctx.stroke();
+      ctx.fillText(it.q.name, it.ux0, it.uy - 2.4);
+    });
+    NS._labelBoxes = items.map(it => ({ n: it.q.name, x0: it.ux0, x1: it.ux1, y0: it.uy - 8, y1: it.uy + 1, sx: it.sx, sy: it.sy, ex: it.ex, uy: it.uy }));
+    // corner strokes just outside the frame
+    const o = 8, L = 16, X0 = F.x0 - o, X1 = F.x1 + o, Y0 = F.y0 - 18, Y1 = F.y1 + o;
+    ctx.lineWidth = 0.6; ctx.strokeStyle = ink;
+    [[X0, Y0, 1, 1], [X1, Y0, -1, 1], [X0, Y1, 1, -1], [X1, Y1, -1, -1]].forEach(([x, y, a, b]) => {
+      ctx.beginPath(); ctx.moveTo(x + a * L, y); ctx.lineTo(x, y); ctx.lineTo(x, y + b * L); ctx.stroke();
+    });
   }
 
   NS.paintRadial = function (ctx, data, opts, s) {

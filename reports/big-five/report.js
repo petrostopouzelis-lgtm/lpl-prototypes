@@ -110,6 +110,12 @@
 
   RP.register('big-five', {
     name: 'Big Five',
+    // the cover generator's Big Five cover: five spokes, one per trait, in the trait colours
+    cover(data, lib) {
+      const facets = {};
+      lib.order.forEach(id => { const v = Math.round(+((data.scores || {})[id])); if (isFinite(v)) facets[lib.traits[id].chart_name] = T.clamp(v, 1, 99); });
+      return { reportTitle: 'Big Five Report', subtitle: '', theory: 'bigfive', person: { facets } };
+    },
     build(data, lib, k) {
       const { P, add, head, fmt } = k, sc = {}, lv = {}, Pg = lib.pages, IC = lib.icons || {};
       lib.order.forEach(id => {
