@@ -1,0 +1,425 @@
+{
+ "source": "What teique_dev's Coaching Aid page prints for data/sample.json: views/default/index.php and its partials run with PHP 8.3, together with the module's own calculation (DefaultController::calcData(), score_candidate()) and AidReports::getReportErrors(). Yii's database lookups are stood in for by the data file (name, facet scores, factor percentiles, answers); the norms table by the controller's reference sample (see text.json flags); the 153 question texts are not in the code, so the responses table is empty. One entry per printed block (paragraph, heading, list item, facet button); page = the PHP page. The header's date is the day this was made (teique_dev prints the day the page is opened).",
+ "cards": [
+  {
+   "page": 1,
+   "text": "TEIQue® Coaching Aid Report"
+  },
+  {
+   "page": 1,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 1,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 2,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 2,
+   "text": "Introduction to Your TEIQue® Coaching Aid Report"
+  },
+  {
+   "page": 2,
+   "text": "Dear Coach,"
+  },
+  {
+   "page": 2,
+   "text": "This guide supports your interpretation of the full-form TEIQue assessment and its variants (personal, corporate, leadership, developmental, etc.). It includes three key components: Dissimulation Indices, the Commonality Index, and Rare Facet Configurations. Its content is intended as supplementary, thought-provoking support designed to enhance or complement your expert insight, never replace it. It provides an entry point for interpreting TEIQue reports, facilitating your coaching rather than delivering direct client feedback."
+  },
+  {
+   "page": 2,
+   "text": "Sincerely,"
+  },
+  {
+   "page": 2,
+   "text": "Konstantinos V. Petrides"
+  },
+  {
+   "page": 2,
+   "text": "Page 2"
+  },
+  {
+   "page": 2,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 3,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 3,
+   "text": "Response style indices"
+  },
+  {
+   "page": 3,
+   "text": "Profile distortion, while often overstated, remains relevant to the interpretation of self-report assessments, especially in contexts where individuals may strategically manage impressions (e.g., high-stakes selection scenarios). Trait Emotional Intelligence theory stipulates that high EI scores are not universally beneficial and can reflect maladaptive traits such as excessive emotionality or hubris, making intentional inflation counterproductive. Therefore, the threat of “faking good” with the self-report forms of the TEIQue is considerably lower than with other self-report instruments."
+  },
+  {
+   "page": 3,
+   "text": "Nevertheless, a series of validity indices, intended as aids rather than substitutes for professional judgment, are provided in online TEIQue administrations to help coaches consider profile accuracy contextually, noting that the same scores might indicate dissimulation in one setting but not in another. The following validity indices are applicable in this administration of the TEIQue:"
+  },
+  {
+   "page": 3,
+   "text": "None"
+  },
+  {
+   "page": 3,
+   "text": "Page 3"
+  },
+  {
+   "page": 3,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 4,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 4,
+   "text": "Prototypicality"
+  },
+  {
+   "page": 4,
+   "text": "This section provides information about the prototypicality of the profile you are examining: How common is this person’s trait emotional intelligence profile compared to everyone else's It serves as a framing lens through which all other trait EI feedback can be interpreted and applied, making it foundational for effective trait EI coaching."
+  },
+  {
+   "page": 4,
+   "text": "Average Commonality (Middle)"
+  },
+  {
+   "page": 4,
+   "text": "Morgan Hale’s profile has AVERAGE (AVERAGE) commonality. Here are the main implications of this:"
+  },
+  {
+   "page": 4,
+   "text": "Your client’s pattern sits comfortably within the broad middle of the population – neither especially rare nor especially prototypical. This gives you a balanced starting point, yet there are still nuances worth tailoring:"
+  },
+  {
+   "page": 4,
+   "text": "Their emotional reactions are broadly familiar to most people, but certain combinations may still set them apart."
+  },
+  {
+   "page": 4,
+   "text": "Standard coaching frameworks will generally fit, yet modest tweaks will help you address their specific blend of strengths and stretch areas."
+  },
+  {
+   "page": 4,
+   "text": "Mid-range profiles often hide “quiet” differentiators (traits that can be turned into competitive advantages) or mild misfits that occasionally surface under pressure."
+  },
+  {
+   "page": 4,
+   "text": "Self-esteem"
+  },
+  {
+   "page": 4,
+   "text": "Emotion expression"
+  },
+  {
+   "page": 4,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 4,
+   "text": "The facets listed here represent the most unique aspects of your client's emotional makeup contributing most strongly to the profile’s high distinctiveness. Their individual or joint operation with other facets should be carefully considered in your interpretations and feedback."
+  },
+  {
+   "page": 4,
+   "text": "Coaching tip:"
+  },
+  {
+   "page": 4,
+   "text": "Help your client appreciate that their moderate distinctiveness allows them to relate to both highly common and highly unique personalities, serving as a bridge between different emotional styles. They have enough uniqueness to offer fresh insights and enough commonality to be understood and accepted in most environments. This “goldilocks zone” of emotional distinctiveness can be a significant advantage in leadership, teamwork, and relationship-building."
+  },
+  {
+   "page": 4,
+   "text": "Page 4"
+  },
+  {
+   "page": 4,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 5,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 5,
+   "text": "Complex TEIQue Facet Formations"
+  },
+  {
+   "page": 5,
+   "text": "When a client's TEIQue profile reveals certain rare combinations of facet scores, additional interpretive guidance becomes essential. These complex formations, typically involving three specific facet levels occurring together, represent psychological patterns that appear in fewer than 3% of profiles. They call for special attention because they reveal patterns that standard individual facet interpretations miss."
+  },
+  {
+   "page": 5,
+   "text": "Unlike standard interpretations that address individual facets separately, these formations focus on the joint psychological effects created when specific trait combinations interact. The interpretive implications go beyond simple addition of individual facet meanings to explore the unique psychological contrasts, tensions, and dynamics these combinations create."
+  },
+  {
+   "page": 5,
+   "text": "Each formation presents both potential challenges and advantages, reflecting the complex reality that no trait combination is inherently positive or negative. As always with trait emotional intelligence theory, the adaptive value depends heavily on context, role demands, and the individual's specific circumstances. This reflects the reality that psychological complexity involves trade-offs rather than simple strengths or weaknesses."
+  },
+  {
+   "page": 5,
+   "text": "When encountering these formations, consider them as psychological signatures that reveal important dynamics about how your client experiences and navigates their emotional and social world. The goal is to understand the underlying patterns that may not be immediately apparent from examining individual facets in isolation. Most important, these signatures can illuminate potential blind spots and unexpected resources that neither you nor your client might otherwise recognize or that may have seemed contradictory or puzzling when viewed through individual facet lenses"
+  },
+  {
+   "page": 5,
+   "text": "Page 5"
+  },
+  {
+   "page": 5,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 6,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 6,
+   "text": "Understanding Complex TEIQue Facet Formations"
+  },
+  {
+   "page": 6,
+   "text": "Low Self-esteem"
+  },
+  {
+   "page": 6,
+   "text": "High Assertiveness"
+  },
+  {
+   "page": 6,
+   "text": "Forceful communication with internal doubt: May speak firmly and push ideas forward, but a shaky self-image can lead to overcompensating or seeking validation."
+  },
+  {
+   "page": 6,
+   "text": "Risk of coming across as brusque: Their strong outward stance may mask deeper feelings of inadequacy, resulting in a confusing mix of confidence and self-criticism."
+  },
+  {
+   "page": 6,
+   "text": "Potential for friction in leadership: Even if they take charge, persistent self-doubt can undermine their ability to inspire long-term trust in teams."
+  },
+  {
+   "page": 6,
+   "text": "Pathway to growth: If they learn to pair assertive actions with self-affirmation, they can channel their direct style into constructive leadership."
+  },
+  {
+   "page": 6,
+   "text": "Page 6"
+  },
+  {
+   "page": 6,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 7,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 7,
+   "text": "Understanding Complex TEIQue Facet Formations"
+  },
+  {
+   "page": 7,
+   "text": "Low Self-esteem"
+  },
+  {
+   "page": 7,
+   "text": "High Stress management"
+  },
+  {
+   "page": 7,
+   "text": "Calm under pressure but self-doubting: They handle stress well but may struggle with feelings of inadequacy or low self-worth, limiting confidence in their achievements."
+  },
+  {
+   "page": 7,
+   "text": "Emotionally resilient but lacking confidence: They manage external challenges effectively but may experience internal struggles related to self-belief."
+  },
+  {
+   "page": 7,
+   "text": "Potential for internal dissonance: Their capacity to manage stress can be undermined by persistent negative self-perceptions."
+  },
+  {
+   "page": 7,
+   "text": "Effective coping but limited self-affirmation: They remain composed in tough situations but may struggle to feel competent or valued."
+  },
+  {
+   "page": 7,
+   "text": "Page 7"
+  },
+  {
+   "page": 7,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 8,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 8,
+   "text": "Understanding Complex TEIQue Facet Formations"
+  },
+  {
+   "page": 8,
+   "text": "Low Self-esteem"
+  },
+  {
+   "page": 8,
+   "text": "Low Emotion expression"
+  },
+  {
+   "page": 8,
+   "text": "High Assertiveness"
+  },
+  {
+   "page": 8,
+   "text": "This profile represents an intriguing contrast between negative self-evaluation and limited emotional communication alongside exceptional ability to advocate for personal needs, creating confident self-advocacy despite underlying self-doubt and emotional opacity."
+  },
+  {
+   "page": 8,
+   "text": "Their low self-esteem generates significant negative self-perception that their limited emotion expression keeps largely private, while their high assertiveness enables them to advocate effectively for their needs despite these internal doubts."
+  },
+  {
+   "page": 8,
+   "text": "These individuals might appear paradoxically both confident in advancing their interests and disconnected from emotional expression or positive self-regard, creating interpersonal dynamics where they effectively secure external resources without revealing either their self-doubt or full emotional experience."
+  },
+  {
+   "page": 8,
+   "text": "A potential advantage is their functional self-advocacy despite emotional limitations, as their exceptional assertiveness operates effectively regardless of their poor self-regard or limited emotional expression, potentially creating practical advancement that might eventually help address their underlying negative self-perception."
+  },
+  {
+   "page": 8,
+   "text": "Page 8"
+  },
+  {
+   "page": 8,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 9,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 9,
+   "text": "Understanding Complex TEIQue Facet Formations"
+  },
+  {
+   "page": 9,
+   "text": "High Empathy"
+  },
+  {
+   "page": 9,
+   "text": "Low Emotion expression"
+  },
+  {
+   "page": 9,
+   "text": "High Assertiveness"
+  },
+  {
+   "page": 9,
+   "text": "This profile indicates someone with exceptional understanding of others' perspectives who struggles significantly with communicating emotions yet advocates for their needs with remarkable force, creating a striking contrast between deep comprehension, limited expression, and powerful self-advocacy."
+  },
+  {
+   "page": 9,
+   "text": "Their high empathy enables sophisticated understanding of others' emotional experiences that their low emotion expression prevents them from reciprocally communicating about their own feelings, while their high assertiveness ensures powerful articulation of their needs despite this expressive limitation."
+  },
+  {
+   "page": 9,
+   "text": "These individuals likely understand others deeply while revealing little about their own emotional experience, yet advocate strongly for their concrete needs, potentially creating relationships where others feel deeply understood by someone who remains somewhat emotionally opaque despite very clearly expressing their practical requirements."
+  },
+  {
+   "page": 9,
+   "text": "A potential advantage is their effective advocacy informed by deep understanding, as their exceptional empathy provides sophisticated comprehension of others' perspectives that their remarkable assertiveness translates into effective negotiation that considers both parties' interests despite their limited emotional self-disclosure."
+  },
+  {
+   "page": 9,
+   "text": "Page 9"
+  },
+  {
+   "page": 9,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 10,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 10,
+   "text": "Understanding Complex TEIQue Facet Formations"
+  },
+  {
+   "page": 10,
+   "text": "Low Self-esteem"
+  },
+  {
+   "page": 10,
+   "text": "High Empathy"
+  },
+  {
+   "page": 10,
+   "text": "High Assertiveness"
+  },
+  {
+   "page": 10,
+   "text": "This intriguing psychological combination pairs negative self-evaluation with both exceptional understanding of others' emotional perspectives and strong self-advocacy, creating someone who values others highly while doubting their own worth, yet still effectively advocates for their position."
+  },
+  {
+   "page": 10,
+   "text": "Their high empathy enables deep understanding of others' emotional experiences, and their high assertiveness supports effective expression of their own needs and viewpoints, creating a seemingly contradictory pattern where they simultaneously doubt their personal value yet confidently assert their position."
+  },
+  {
+   "page": 10,
+   "text": "These individuals likely demonstrate unusual capacity to both deeply understand others' perspectives and clearly express their own views despite persistent self-doubt, potentially advocating more effectively for shared principles or others' needs than for matters directly addressing their own negative self-perception."
+  },
+  {
+   "page": 10,
+   "text": "A potential advantage is their balanced advocacy in collaborative contexts, as their strong empathy ensures consideration of diverse emotional perspectives while their high assertiveness enables clear articulation of positions, with their low self-esteem potentially reducing excessive self-interest that might otherwise compromise this balance."
+  },
+  {
+   "page": 10,
+   "text": "Page 10"
+  },
+  {
+   "page": 10,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 11,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 11,
+   "text": "TEIQue v1.50 - Completed Responses"
+  },
+  {
+   "page": 11,
+   "text": "#"
+  },
+  {
+   "page": 11,
+   "text": "Question"
+  },
+  {
+   "page": 11,
+   "text": "Response"
+  },
+  {
+   "page": 11,
+   "text": "Page 11"
+  },
+  {
+   "page": 11,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 12,
+   "text": "TEIQue® Coaching Aid Morgan Hale 2026-12-14"
+  },
+  {
+   "page": 12,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  }
+ ]
+}

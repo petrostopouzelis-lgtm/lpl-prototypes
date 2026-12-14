@@ -35,6 +35,17 @@ window.TEIQ_REPORT_PRODUCTS = [
   "css": true
  },
  {
+  "id": "coaching-aid",
+  "name": "Coaching Aid",
+  "files": [
+   "edge-indices",
+   "edge-low",
+   "edge-rare",
+   "sample"
+  ],
+  "css": true
+ },
+ {
   "id": "compatibility",
   "name": "TraitEI Compatibility",
   "files": [

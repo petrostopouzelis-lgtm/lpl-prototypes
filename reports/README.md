@@ -18,7 +18,7 @@ folder here. The products and their 2025 samples (`2025/Samples/Sample Reports 2
 | `group-sort/` | TraitEI Group Sort | `TraitEI - Group Sort Report[SAMPLE].pdf`, 9 pages | Done, audited both ways |
 | `cdc/` | Career Development Compass (CDC) | none: wording and logic from teique_dev's cdc_report | Done, 13 pages; the calculation ported from teique_dev and checked against it on 26,000+ birth and issue dates; audited against what teique_dev prints |
 | `big-five/` | TEIQue® Big Five | none: wording and logic from teique_dev's big_five_report | Done, 30 pages; the five percentiles come in the data (LPL's Big Five norms are in its database); audited against what teique_dev prints |
-| `coaching-aid/` | Coaching Aid | none: wording and logic from teique_dev's aid_report | In progress |
+| `coaching-aid/` | TEIQue® Coaching Aid | none: wording and logic from teique_dev's aid_report | Done, 11 pages; the commonality calculation ported from teique_dev and checked against it on 400 test profiles; audited against what teique_dev prints; its 7,992 + 91 rare-combination texts make text.js about 10 MB |
 
 No samples exist for Big Five, Coaching Aid and CDC; their wording and logic are only in LPL's code
 (`teique_dev/common/modules/{big_five_report,aid_report,cdc_report}/`), so they are checked against what that code prints.

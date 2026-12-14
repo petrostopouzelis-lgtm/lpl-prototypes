@@ -1,0 +1,28 @@
+/* TEIQue® Coaching Aid: what its pages add to the engine's styles. Units are points. */
+h1.title { font-size: 24pt; line-height: 29pt; }
+
+/* the response style indices: an orange heading (teique_dev's .h3_index) above a card */
+.ca-index h3 { color: #F2832C; font: 600 14pt/18pt Inter, sans-serif; margin: 6pt 0 8pt; }
+.ca-index .card p + p { margin-top: 10pt; }
+
+/* prototypicality: headings, cards, the facet pills */
+h2.ca-h { font: 600 16pt/20pt Manrope, Inter, sans-serif; color: #1F1F1F; margin: 4pt 0 0; }
+.card.ca-box { padding: 16pt 18pt; }
+.card.ca-box p { font-size: 11pt; line-height: 14.5pt; }
+.ca-list { list-style: none; margin: 8pt 0 0; padding: 0; }
+.ca-list li { font: 400 11pt/14.5pt Inter, sans-serif; margin: 0 0 6pt; padding-left: 14pt; position: relative; }
+.ca-list li::before { content: '•'; color: #209CD6; position: absolute; left: 2pt; }
+.ca-list.dark li::before { color: #1F1F1F; }
+.ca-pills { display: flex; justify-content: space-between; gap: 10pt; margin-bottom: 12pt; }
+.ca-pill { display: inline-block; border-radius: 50pt; padding: 6pt 18pt; color: #fff; font: 700 11pt/14pt Inter, sans-serif;
+  box-shadow: 0 0 14pt rgba(0, 0, 0, .15); text-align: center; }
+/* a formation: its facets as full-width pills above the list */
+.ca-formation .ca-pill { display: block; margin-bottom: 10pt; }
+
+/* the completed responses: two tables side by side, blue head row (teique_dev's _questions.php) */
+.ca-responses { display: flex; justify-content: space-between; align-items: flex-start; gap: 10pt; }
+.ca-responses table { width: calc(50% - 5pt); border-collapse: collapse; box-shadow: 0 0 14pt rgba(0, 0, 0, .15); }
+.ca-responses th { background: linear-gradient(180deg, #66BAE2, #42A2DA); color: #fff; font: 500 7pt/9pt Inter, sans-serif; padding: 1pt; border: .6pt solid #fff; border-top: none; }
+.ca-responses td { border: .6pt solid #DADADA; padding: 0 2pt; font: 400 6.6pt/8pt Inter, sans-serif; }
+.ca-responses td:first-child { text-align: center; color: #42A2DA; border-left: none; }
+.ca-responses td:last-child { text-align: center; white-space: nowrap; border-right: none; }

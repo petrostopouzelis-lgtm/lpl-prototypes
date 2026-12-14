@@ -1,0 +1,25 @@
+{
+ "sample_pdf": null,
+ "sample_data": "sample",
+ "note": "No sample report exists for the Coaching Aid: reference/cards.json holds what teique_dev's PHP prints for data/sample.json, and the audit checks the built report against it both ways.",
+ "skip": {
+  "why": "what teique_dev's page prints that the built report does not, on purpose: its header (product, name and the day the page was opened, as one block; the engine's header prints the product, the report date and the name) and its page numbers ('Page 2'; the engine prints 'page 2'); the cover's title and name (the generated cover is a picture); the responses table's column heads ('#', 'Question', 'Response'), which teique_dev prints over an empty table here (the questions are in LPL's database; the built report shows a 'Text needed' marker until the data sends them)",
+  "texts": [
+   "TEIQue® Coaching Aid Morgan Hale 2026-12-14",
+   "TEIQue® Coaching Aid Report",
+   "Morgan Hale",
+   "Page 10",
+   "Page 11",
+   "#",
+   "Question",
+   "Response"
+  ]
+ },
+ "labels": {
+  "why": "words in the built report that are not printed blocks of teique_dev's page: the running header's product name and the responses page's 'Text needed' marker (the questions are in LPL's database)",
+  "texts": [
+   "TEIQue® Coaching Aid",
+   "Text needed: the 153 TEIQue questions and their answer labels are in LPL's database; the platform sends them with the data (items)"
+  ]
+ }
+}
