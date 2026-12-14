@@ -63,7 +63,10 @@
       const { P, esc, fmt, add, head, card } = k, sc = lib.scoring;
       const score = Math.round(+data.score);
       if (!isFinite(score)) throw new Error('The 3Rs data file has no score.');
-      k.cover(lib.cover_html, '3RS Report');
+      // the sample's own cover (3rs/cover.jpg: its picture, without the sample watermark) with the title, the name and
+      // the copyright set where the sample prints them; the 3Rs has no generated cover (Petros, 2026-12-14)
+      k.cover(lib.cover_html, '3RS Report', `<div class="rr-cover"><div class="t">${lib.cover_title_html}</div>` +
+        `<div class="n">${esc(data.subject.name)}</div><div class="c">${esc(fmt(lib.footer.copyright, { year: k.year }))}</div></div>`);
       // the title's three Rs in orange, as in the sample
       const title = t => head(esc(t).replace(/\bR/g, `<span style="color:${OR}">R</span>`), true);
 

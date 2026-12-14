@@ -9,7 +9,7 @@ window.TEIQ_REPORT_PRODUCTS = [
    "edge-low",
    "sample"
   ],
-  "css": false
+  "css": true
  },
  {
   "id": "big-five",

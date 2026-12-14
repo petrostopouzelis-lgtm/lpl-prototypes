@@ -3,12 +3,10 @@
  "sample_data": "sample",
  "skip": {
   "why": "text on the sample's pages the built report does not repeat on purpose",
-  "texts": [
-   "Greg Roll"
-  ]
+  "texts": []
  },
  "labels": {
-  "why": "words in the built report that are not sample sentences: the cover and header title, the chart's furniture (from the sample's chart picture), the cover marker",
+  "why": "words in the built report that are not sample sentences: the cover and header title, the chart's furniture (from the sample's chart picture)",
   "texts": [
    "3RS Report",
    "Score Distribution",

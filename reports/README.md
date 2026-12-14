@@ -89,7 +89,7 @@ out/<id>-sample.pdf      the sample data's PDF (kept in git); other PDFs here ar
 | `k.card(body, heading)` | a white card with an optional blue heading above it; splits across pages by paragraph |
 | `k.add(id, title, color, blocks, extra)` | a section: blocks flow down A4 pages, a new page when one is full. `extra`: `noToc`, `tocTitle`, `parent`, `mergeNext` (shares the page with the next section) |
 | `k.needed(what, n)` | the "Text needed" marker (and filler paragraphs, per the viewer's setting) |
-| `k.cover(titleHtml, alt)` | the cover: the cover generator's picture when the viewer passes one (a module's `cover(data, lib)` returns the generator's titles and theory), else a plain title page with a "Cover needed" marker |
+| `k.cover(titleHtml, alt, overlay)` | the cover: the cover generator's picture when the viewer passes one (a module's `cover(data, lib)` returns the generator's titles and theory); else the product's own cover picture (`<id>/cover.jpg`, put into text.js by wrap.js) with `overlay` (the title, name and copyright the module places on it); else a plain title page with a "Cover needed" marker |
 | `k.finish(extra)` | adds the back cover and returns `{ sections, meta }` with the running header (`lib.header_html`), footer (`lib.footer.copyright`) and watermark |
 
 A contents page is a section `{ id: 'toc', kind: 'contents', title, color, headHtml }` pushed onto `k.sections`;
@@ -103,6 +103,7 @@ split across pages.
   and are maintained in one place. The samples' own differences in furniture (e.g. 3Rs prints name above date)
   follow the engine.
 - **Covers** (Petros, 2026-12-13): the cover generator's covers only. Products the generator has no structure for
+- **3Rs cover** (Petros, 2026-12-14): the 3Rs has no generated cover; it keeps the sample's own cover picture (`3rs/cover.jpg`, out of the sample PDF unchanged), placed as the sample places it, with the title, name and copyright set in the sample's fonts, sizes, colours and places.
   get a plain title page with a "Cover needed" marker until their covers are made, after the report generation.
 - **3Rs** score logic revised from teique_dev's iq module (percentile from the IQ curve, levels from the chart's
   middle band, score marked at its true place on the axis): see `3rs/text.json` flags.

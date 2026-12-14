@@ -44,8 +44,11 @@
       // the cover: drawn from the person's scores by the cover generator (report-covers/) when it has this
       // product's structure; until then (Petros, 2026-12-13: covers for these products come after the reports)
       // a plain page with the report title and the name, and a marker
-      cover: (titleHtml, alt) => sections.push({ id: 'cover', kind: 'cover', title: 'Cover', html: opt.coverImage
+      // A product that keeps its own cover picture (lib.cover_image, from <id>/cover.jpg: 3Rs) shows it with
+      // overlay: the title, name and copyright the module sets in their places on it.
+      cover: (titleHtml, alt, overlay) => sections.push({ id: 'cover', kind: 'cover', title: 'Cover', html: opt.coverImage
         ? `<img class="bg" src="${opt.coverImage}" alt="${esc(alt + ': ' + data.subject.name)}">`
+        : lib.cover_image ? `<img class="bg own" src="${lib.cover_image}" alt="">${overlay || ''}`
         : `<div class="rp-cover"><div class="needed">Cover needed: the cover generator has no cover for this report yet</div>
             <div class="t">${titleHtml}</div><div class="n">${esc(data.subject.name)}</div></div>` }),
       // the end of every report: the back cover, then the running header and footer

@@ -1,0 +1,10 @@
+/* 3Rs: the cover's text on the sample's cover picture, where the sample prints it (measured from the sample's PDF:
+   title Inter Regular 20.8pt, baseline 476.5pt from the top; name Inter Thin 12.8pt, baseline 493.9pt; copyright
+   Inter Light 8pt, baseline 833.3pt; all centred, letter-spaced as the sample). Units are points. Top = baseline - 0.864em (Inter, line-height 1). */
+/* the picture as the sample places it: 12pt above the page's top edge, 596 x 842.3pt (its foot is page white) */
+.page.full img.bg.own { top: -12pt; left: 0; width: 596pt; height: 842.3pt; object-fit: fill; }
+.rr-cover { position: absolute; inset: 0; }
+.rr-cover > div { position: absolute; left: 0; right: 0; text-align: center; line-height: 1; white-space: nowrap; }
+.rr-cover .t { top: 458.5pt; font: 400 20.8pt/1 Inter, sans-serif; color: #000; font-variant-ligatures: none; letter-spacing: .06em; padding-left: .06em; }
+.rr-cover .n { top: 482.8pt; font: 100 12.8pt/1 Inter, sans-serif; color: #000; letter-spacing: .07em; padding-left: .07em; }
+.rr-cover .c { top: 826.4pt; font: 300 8pt/1 Inter, sans-serif; color: #B7B6B7; letter-spacing: .1em; padding-left: .1em; }

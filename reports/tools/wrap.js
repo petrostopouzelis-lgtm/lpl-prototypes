@@ -1,5 +1,5 @@
 // Writes the scripts the report pages load (a page opened from disk cannot fetch JSON, but it can load a script):
-//   reports/<id>/text.js         from text.json        window.TEIQ_REPORT_TEXT['<id>']
+//   reports/<id>/text.js         from text.json (and cover.jpg, if any)   window.TEIQ_REPORT_TEXT['<id>']
 //   reports/<id>/data/<n>.js     from data/<n>.json    window.TEIQ_REPORT_FILES['<id>/<n>']
 //   reports/src/products.js      the products, their data files and whether they have a style.css, for the viewer
 // Run it after changing any of those JSON files:   node reports/tools/wrap.js
@@ -10,6 +10,10 @@ for (const id of fs.readdirSync(root).sort()) {
   const dir = path.join(root, id);
   if (!fs.existsSync(path.join(dir, 'report.js')) || !fs.existsSync(path.join(dir, 'text.json'))) continue;
   const lib = JSON.parse(fs.readFileSync(path.join(dir, 'text.json'), 'utf8'));
+  // a product whose cover stays its own picture (no generated cover: 3Rs) keeps it as <id>/cover.jpg; it goes into
+  // text.js as a data URL, so the report carries it wherever it is opened or exported
+  const cov = ['cover.jpg', 'cover.png'].find(f => fs.existsSync(path.join(dir, f)));
+  if (cov) lib.cover_image = `data:image/${cov.endsWith('png') ? 'png' : 'jpeg'};base64,` + fs.readFileSync(path.join(dir, cov)).toString('base64');
   fs.writeFileSync(path.join(dir, 'text.js'), head(`${id}/text.json`) + `(window.TEIQ_REPORT_TEXT = window.TEIQ_REPORT_TEXT || {})[${JSON.stringify(id)}] = ${JSON.stringify(lib)};\n`);
   const files = fs.existsSync(path.join(dir, 'data')) ? fs.readdirSync(path.join(dir, 'data')).filter(f => f.endsWith('.json')).sort() : [];
   for (const f of files) {

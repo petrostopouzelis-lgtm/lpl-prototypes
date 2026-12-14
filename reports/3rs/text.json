@@ -135,6 +135,11 @@
   {
    "where": "introduction",
    "what": "The sample calls the test '3RsTest' in the text and '3RS' in the header and cover. Copied as printed."
+  },
+  {
+   "where": "cover",
+   "what": "The 3Rs keeps the sample's own cover (Petros, 2026-12-14: no generated cover for this one): the sample's cover picture (3rs/cover.jpg, taken out of the sample PDF unchanged; the watermark is a separate layer, so it is not in it), with the title, the name and the copyright set in the sample's fonts, sizes, colours and places."
   }
- ]
+ ],
+ "cover_title_html": "<span style=\"color:#F2832C\">3</span><span style=\"color:#48ACE8\">RS</span> Report"
 }
