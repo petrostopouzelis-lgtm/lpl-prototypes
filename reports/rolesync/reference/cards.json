@@ -1,0 +1,849 @@
+{
+ "source": "the text in the sample's pictures (cover title, contents list, the ranking page, each candidate page's recap and facet table; the candidates' names are in the sample data), as printed, read by OCR (cards-ocr.json and page OCR of the 150 dpi page pictures) and proofread against the pictures and teique_dev's rolesync view.php",
+ "cards": [
+  {
+   "page": 1,
+   "text": "TraitEI RoleSync™"
+  },
+  {
+   "page": 2,
+   "text": "CONTENTS"
+  },
+  {
+   "page": 2,
+   "text": "Introduction to the TraitEI RoleSync™"
+  },
+  {
+   "page": 2,
+   "text": "Overview - Logistic Position Group"
+  },
+  {
+   "page": 2,
+   "text": "Relative Ranking"
+  },
+  {
+   "page": 2,
+   "text": "Individual Analysis"
+  },
+  {
+   "page": 2,
+   "text": "Relative Ranking"
+  },
+  {
+   "page": 4,
+   "text": "Compatibity Overview: Other"
+  },
+  {
+   "page": 4,
+   "text": "7 Candidates"
+  },
+  {
+   "page": 4,
+   "text": "Report rolesync 2025-11-27"
+  },
+  {
+   "page": 4,
+   "text": "Candidate Ranking"
+  },
+  {
+   "page": 4,
+   "text": "Relative Ranking"
+  },
+  {
+   "page": 4,
+   "text": "Candidate"
+  },
+  {
+   "page": 4,
+   "text": "Compatibility"
+  },
+  {
+   "page": 5,
+   "text": "Candidate"
+  },
+  {
+   "page": 5,
+   "text": "Compatibility: 76%"
+  },
+  {
+   "page": 5,
+   "text": "Individual Relative Ranking: 1"
+  },
+  {
+   "page": 5,
+   "text": "Individual Relative Ranking"
+  },
+  {
+   "page": 5,
+   "text": "Importance"
+  },
+  {
+   "page": 5,
+   "text": "Facet"
+  },
+  {
+   "page": 5,
+   "text": "Supply"
+  },
+  {
+   "page": 5,
+   "text": "Undersupply"
+  },
+  {
+   "page": 5,
+   "text": "Desired Level"
+  },
+  {
+   "page": 5,
+   "text": "Oversupply"
+  },
+  {
+   "page": 5,
+   "text": "Moderately important"
+  },
+  {
+   "page": 5,
+   "text": "Happiness"
+  },
+  {
+   "page": 5,
+   "text": "Optimism"
+  },
+  {
+   "page": 5,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 5,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 5,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 5,
+   "text": "Stress Management"
+  },
+  {
+   "page": 5,
+   "text": "Empathy"
+  },
+  {
+   "page": 5,
+   "text": "Relationships"
+  },
+  {
+   "page": 5,
+   "text": "Adaptability"
+  },
+  {
+   "page": 5,
+   "text": "Very Important"
+  },
+  {
+   "page": 5,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 5,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 5,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 5,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 5,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 5,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 6,
+   "text": "Candidate"
+  },
+  {
+   "page": 6,
+   "text": "Compatibility: 48%"
+  },
+  {
+   "page": 6,
+   "text": "Individual Relative Ranking: 2"
+  },
+  {
+   "page": 6,
+   "text": "Individual Relative Ranking"
+  },
+  {
+   "page": 6,
+   "text": "Importance"
+  },
+  {
+   "page": 6,
+   "text": "Facet"
+  },
+  {
+   "page": 6,
+   "text": "Supply"
+  },
+  {
+   "page": 6,
+   "text": "Undersupply"
+  },
+  {
+   "page": 6,
+   "text": "Desired Level"
+  },
+  {
+   "page": 6,
+   "text": "Oversupply"
+  },
+  {
+   "page": 6,
+   "text": "Moderately important"
+  },
+  {
+   "page": 6,
+   "text": "Happiness"
+  },
+  {
+   "page": 6,
+   "text": "Optimism"
+  },
+  {
+   "page": 6,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 6,
+   "text": "Stress Management"
+  },
+  {
+   "page": 6,
+   "text": "Unimportant"
+  },
+  {
+   "page": 6,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 6,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 6,
+   "text": "Very Important"
+  },
+  {
+   "page": 6,
+   "text": "Empathy"
+  },
+  {
+   "page": 6,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 6,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 6,
+   "text": "Relationships"
+  },
+  {
+   "page": 6,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 6,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 6,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 6,
+   "text": "Adaptability"
+  },
+  {
+   "page": 6,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 7,
+   "text": "Candidate"
+  },
+  {
+   "page": 7,
+   "text": "Compatibility: 29%"
+  },
+  {
+   "page": 7,
+   "text": "Individual Relative Ranking: 3"
+  },
+  {
+   "page": 7,
+   "text": "Individual Relative Ranking"
+  },
+  {
+   "page": 7,
+   "text": "Importance"
+  },
+  {
+   "page": 7,
+   "text": "Facet"
+  },
+  {
+   "page": 7,
+   "text": "Supply"
+  },
+  {
+   "page": 7,
+   "text": "Undersupply"
+  },
+  {
+   "page": 7,
+   "text": "Desired Level"
+  },
+  {
+   "page": 7,
+   "text": "Oversupply"
+  },
+  {
+   "page": 7,
+   "text": "Unimportant"
+  },
+  {
+   "page": 7,
+   "text": "Happiness"
+  },
+  {
+   "page": 7,
+   "text": "Optimism"
+  },
+  {
+   "page": 7,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 7,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 7,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 7,
+   "text": "Stress Management"
+  },
+  {
+   "page": 7,
+   "text": "Empathy"
+  },
+  {
+   "page": 7,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 7,
+   "text": "Relationships"
+  },
+  {
+   "page": 7,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 7,
+   "text": "Moderately important"
+  },
+  {
+   "page": 7,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 7,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 7,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 7,
+   "text": "Adaptability"
+  },
+  {
+   "page": 7,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 8,
+   "text": "Candidate"
+  },
+  {
+   "page": 8,
+   "text": "Compatibility: 8%"
+  },
+  {
+   "page": 8,
+   "text": "Individual Relative Ranking: 4"
+  },
+  {
+   "page": 8,
+   "text": "Individual Relative Ranking"
+  },
+  {
+   "page": 8,
+   "text": "Importance"
+  },
+  {
+   "page": 8,
+   "text": "Facet"
+  },
+  {
+   "page": 8,
+   "text": "Supply"
+  },
+  {
+   "page": 8,
+   "text": "Undersupply"
+  },
+  {
+   "page": 8,
+   "text": "Desired Level"
+  },
+  {
+   "page": 8,
+   "text": "Oversupply"
+  },
+  {
+   "page": 8,
+   "text": "Unimportant"
+  },
+  {
+   "page": 8,
+   "text": "Happiness"
+  },
+  {
+   "page": 8,
+   "text": "Optimism"
+  },
+  {
+   "page": 8,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 8,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 8,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 8,
+   "text": "Stress Management"
+  },
+  {
+   "page": 8,
+   "text": "Empathy"
+  },
+  {
+   "page": 8,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 8,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 8,
+   "text": "Relationships"
+  },
+  {
+   "page": 8,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 8,
+   "text": "Adaptability"
+  },
+  {
+   "page": 8,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 8,
+   "text": "Moderately important"
+  },
+  {
+   "page": 8,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 8,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 9,
+   "text": "Candidate"
+  },
+  {
+   "page": 9,
+   "text": "Compatibility: 8%"
+  },
+  {
+   "page": 9,
+   "text": "Individual Relative Ranking: 5"
+  },
+  {
+   "page": 9,
+   "text": "Individual Relative Ranking"
+  },
+  {
+   "page": 9,
+   "text": "Importance"
+  },
+  {
+   "page": 9,
+   "text": "Facet"
+  },
+  {
+   "page": 9,
+   "text": "Supply"
+  },
+  {
+   "page": 9,
+   "text": "Undersupply"
+  },
+  {
+   "page": 9,
+   "text": "Desired Level"
+  },
+  {
+   "page": 9,
+   "text": "Oversupply"
+  },
+  {
+   "page": 9,
+   "text": "Unimportant"
+  },
+  {
+   "page": 9,
+   "text": "Happiness"
+  },
+  {
+   "page": 9,
+   "text": "Optimism"
+  },
+  {
+   "page": 9,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 9,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 9,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 9,
+   "text": "Stress Management"
+  },
+  {
+   "page": 9,
+   "text": "Empathy"
+  },
+  {
+   "page": 9,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 9,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 9,
+   "text": "Relationships"
+  },
+  {
+   "page": 9,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 9,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 9,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 9,
+   "text": "Moderately important"
+  },
+  {
+   "page": 9,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 9,
+   "text": "Adaptability"
+  },
+  {
+   "page": 10,
+   "text": "Candidate"
+  },
+  {
+   "page": 10,
+   "text": "Compatibility: 1%"
+  },
+  {
+   "page": 10,
+   "text": "Individual Relative Ranking: 6"
+  },
+  {
+   "page": 10,
+   "text": "Individual Relative Ranking"
+  },
+  {
+   "page": 10,
+   "text": "Importance"
+  },
+  {
+   "page": 10,
+   "text": "Facet"
+  },
+  {
+   "page": 10,
+   "text": "Supply"
+  },
+  {
+   "page": 10,
+   "text": "Undersupply"
+  },
+  {
+   "page": 10,
+   "text": "Desired Level"
+  },
+  {
+   "page": 10,
+   "text": "Oversupply"
+  },
+  {
+   "page": 10,
+   "text": "Unimportant"
+  },
+  {
+   "page": 10,
+   "text": "Happiness"
+  },
+  {
+   "page": 10,
+   "text": "Optimism"
+  },
+  {
+   "page": 10,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 10,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 10,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 10,
+   "text": "Stress Management"
+  },
+  {
+   "page": 10,
+   "text": "Empathy"
+  },
+  {
+   "page": 10,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 10,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 10,
+   "text": "Relationships"
+  },
+  {
+   "page": 10,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 10,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 10,
+   "text": "Adaptability"
+  },
+  {
+   "page": 10,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 10,
+   "text": "Moderately important"
+  },
+  {
+   "page": 10,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 11,
+   "text": "Candidate"
+  },
+  {
+   "page": 11,
+   "text": "Compatibility: 1%"
+  },
+  {
+   "page": 11,
+   "text": "Individual Relative Ranking: 7"
+  },
+  {
+   "page": 11,
+   "text": "Individual Relative Ranking"
+  },
+  {
+   "page": 11,
+   "text": "Importance"
+  },
+  {
+   "page": 11,
+   "text": "Facet"
+  },
+  {
+   "page": 11,
+   "text": "Supply"
+  },
+  {
+   "page": 11,
+   "text": "Undersupply"
+  },
+  {
+   "page": 11,
+   "text": "Desired Level"
+  },
+  {
+   "page": 11,
+   "text": "Oversupply"
+  },
+  {
+   "page": 11,
+   "text": "Unimportant"
+  },
+  {
+   "page": 11,
+   "text": "Happiness"
+  },
+  {
+   "page": 11,
+   "text": "Optimism"
+  },
+  {
+   "page": 11,
+   "text": "Self-Esteem"
+  },
+  {
+   "page": 11,
+   "text": "Emotion Regulation"
+  },
+  {
+   "page": 11,
+   "text": "Impulse Control"
+  },
+  {
+   "page": 11,
+   "text": "Stress Management"
+  },
+  {
+   "page": 11,
+   "text": "Empathy"
+  },
+  {
+   "page": 11,
+   "text": "Emotion Perception"
+  },
+  {
+   "page": 11,
+   "text": "Emotion Expression"
+  },
+  {
+   "page": 11,
+   "text": "Relationships"
+  },
+  {
+   "page": 11,
+   "text": "Assertiveness"
+  },
+  {
+   "page": 11,
+   "text": "Social Awareness"
+  },
+  {
+   "page": 11,
+   "text": "Adaptability"
+  },
+  {
+   "page": 11,
+   "text": "Self-Motivation"
+  },
+  {
+   "page": 11,
+   "text": "Moderately important"
+  },
+  {
+   "page": 11,
+   "text": "Emotion Management"
+  },
+  {
+   "page": 4,
+   "text": "76%"
+  },
+  {
+   "page": 4,
+   "text": "48%"
+  },
+  {
+   "page": 4,
+   "text": "29%"
+  },
+  {
+   "page": 4,
+   "text": "8%"
+  },
+  {
+   "page": 4,
+   "text": "8%"
+  },
+  {
+   "page": 4,
+   "text": "1%"
+  },
+  {
+   "page": 4,
+   "text": "1%"
+  }
+ ]
+}

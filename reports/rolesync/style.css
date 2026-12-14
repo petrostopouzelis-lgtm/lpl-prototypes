@@ -1,0 +1,55 @@
+/* TraitEI RoleSync report: what its pages add to the shared styles (reports/src/reports.css). Points. */
+
+/* introduction and sign-off */
+.rs-intro p + p { margin-top: 9pt; }
+.rs-signoff p + p { margin-top: 12pt; }
+
+/* the cards' own headings (the sample's "Candidate Ranking", "Individual Relative Ranking", "Candidate") */
+.rs-over h2, .rs-rank h2, .rs-ind h2, .rs-cand h2 { font: 300 16pt/20pt Inter, sans-serif; color: #000; margin: 0; }
+.rs-over, .rs-rank, .rs-ind, .rs-cand { padding: 16pt 18pt 18pt; }
+
+/* ranking page: the job profile and the number of candidates, the group's folder on the right */
+.rs-over { display: flex; justify-content: space-between; align-items: flex-start; gap: 16pt; min-height: 150pt; }
+.rs-over .txt { max-width: 230pt; }
+.rs-over .txt p { font: 300 14pt/18pt Inter, sans-serif; color: #000; text-align: left; margin-top: 10pt; }
+.rs-over .folder { width: 96pt; flex: none; border-radius: 7pt; box-shadow: 0 0 14pt rgba(0, 0, 0, .08); padding: 16pt 12pt 14pt; text-align: center; }
+.rs-over .folder svg { width: 68pt; height: auto; display: block; margin: 0 auto 6pt; }
+.rs-over .folder p { font: 300 12pt/15pt Inter, sans-serif; color: #000; text-align: center; overflow-wrap: anywhere; margin: 0; }
+
+/* ranking table: rank, candidate, compatibility with its bar */
+.rs-rank table { width: 100%; border-collapse: collapse; margin-top: 10pt; font: 300 11pt/14pt Inter, sans-serif; color: #000; }
+.rs-rank th { font-weight: 300; padding: 0 6pt 6pt; border-bottom: 1pt solid #EEEEEE; text-align: center; }
+.rs-rank th:first-child, .rs-rank th:nth-child(2) { width: 1%; white-space: nowrap; }
+.rs-rank td { padding: 6pt 6pt; text-align: center; vertical-align: middle; }
+.rs-rank tbody tr:first-child td { padding-top: 10pt; }
+.rs-rank td.rk, .rs-rank td.nm { border-right: 1pt solid #EEEEEE; }
+.rs-rank td.rk.first { color: #48ACE8; }
+.rs-rank td.nm { white-space: nowrap; }
+.rs-rank td.cp .in { display: flex; align-items: center; gap: 4pt; }
+.rs-rank td.cp span { width: 26pt; flex: none; text-align: left; color: #48ACE8; }
+.rs-rank .track { flex: 1; height: 11pt; border-radius: 4pt; background: #fff; box-shadow: inset 0 0 2.5pt .8pt #E6E6E6; overflow: hidden; }
+.rs-rank .track i { display: block; height: 100%; min-width: 3pt; border-radius: 4pt; background: linear-gradient(28deg, #48ACE8 0%, rgba(72, 172, 232, .72) 100%); }
+
+/* candidate page: the recap card */
+.rs-cand { display: flex; align-items: flex-start; gap: 14pt; }
+.rs-cand h2 { width: 150pt; flex: none; }
+.rs-cand .who { flex: 1; min-width: 0; }
+.rs-cand .who p { font: 300 13pt/18pt Inter, sans-serif; color: #000; margin: 0; }
+.rs-cand .who p.nm { color: #48ACE8; font-weight: 500; }
+.rs-cand .who b { color: #48ACE8; font-weight: 500; }
+.rs-cand .av svg { width: 60pt; height: 60pt; display: block; }
+
+/* candidate page: the facets by importance, each with its three supply boxes */
+.rs-ind table { width: 100%; border-collapse: collapse; margin-top: 10pt; font: 300 10.5pt/12.5pt Inter, sans-serif; color: #000; }
+.rs-ind th { font-weight: 300; text-align: center; padding: 0 2pt 6pt; }
+.rs-ind thead tr:first-child th { border-bottom: 1pt solid #EEEEEE; }
+.rs-ind thead tr.sub th { padding: 6pt 2pt; }
+.rs-ind th.tier, .rs-ind td.tier { width: 62pt; }
+.rs-ind th.fc, .rs-ind td.fc { width: 130pt; }
+.rs-ind thead tr.sub th:nth-child(-n+2), .rs-ind td.tier, .rs-ind td.fc { border-right: 1pt solid #EEEEEE; }
+.rs-ind tbody { border-top: 1pt solid #EEEEEE; }
+.rs-ind td { text-align: center; vertical-align: middle; padding: 3.6pt 2pt; }
+.rs-ind tbody tr:first-child td { padding-top: 9pt; }
+.rs-ind tbody tr:last-child td { padding-bottom: 9pt; }
+.rs-ind td.tier span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); color: #999; font-size: 10.5pt; }
+.rs-ind td.bx svg { width: 14pt; height: 14pt; display: block; margin: 0 auto; }

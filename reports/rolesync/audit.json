@@ -1,0 +1,17 @@
+{
+ "sample_pdf": "TraitEI - RoleSync Report [SAMPLE].pdf",
+ "sample_data": "sample",
+ "skip": {
+  "why": "text on the sample's pages the built report does not repeat on purpose: the contents line with a fixed group name that is not the report's (the report prints 'Overview - ' with the job profile's name), and the 'Moderately important' group label, which the sample uses for every facet at the desired level; the report groups facets by their real importance and the sample data has no moderately important facet (see text.json flags)",
+  "texts": [
+   "Overview - Logistic Position Group",
+   "Moderately important"
+  ]
+ },
+ "labels": {
+  "why": "words in the built report that are not sample sentences: the contents line 'Overview - Other', the report's version of the sample's 'Overview - Logistic Position Group' with the job profile's name filled in (see text.json flags)",
+  "texts": [
+   "Overview - Other"
+  ]
+ }
+}
