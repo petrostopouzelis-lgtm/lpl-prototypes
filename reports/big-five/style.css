@@ -1,0 +1,37 @@
+/* TEIQue® Big Five: what its pages add to the engine's styles. Units are points. */
+h1.title { font-size: 24pt; line-height: 29pt; }
+.bf-sub h4.sub { margin-bottom: 6pt; }
+.bf-sub p.lead { margin: 0 0 8pt; }
+
+/* Summary of Results I: the table, blue head row, each trait's name on its colour */
+.card.bf-table { padding: 0; overflow: hidden; }
+.bf-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.bf-table th { background: linear-gradient(180deg, #66BAE2, #42A2DA); color: #fff; font: 500 11pt/14pt Inter, sans-serif; padding: 8pt 10pt; text-align: center; }
+.bf-table th + th { border-left: 1pt solid #fff; }
+.bf-table td { font: 400 11pt/14pt Inter, sans-serif; padding: 6pt 10pt; text-align: center; border-top: .6pt solid #C9C9C9; }
+.bf-table td:first-child { text-align: left; font-weight: 500; border-top-color: #fff; }
+.bf-table td + td { border-left: .6pt solid #C9C9C9; }
+.bf-table tr:first-child td { border-top: none; }
+.card.bf-radar { padding: 10pt; }
+.bf-radar .chart { width: 470pt; margin: 0 auto; }
+
+/* Summary of Results II: the trait cards and the wheel */
+.bf-sums { display: grid; gap: 12pt; }
+.bf-sums.three { grid-template-columns: repeat(3, 1fr); }
+.bf-sums.two { grid-template-columns: repeat(2, 1fr); padding: 0 40pt; }
+.bf-sum { border-radius: 15pt; padding: 12pt 13pt; }
+.bf-sum p { color: #fff; font: 400 10.5pt/13.5pt Inter, sans-serif; text-align: left; margin: 0; }
+.bf-sum p + p { margin-top: 4pt; }
+.bf-sum p.nm { font: 600 12.5pt/15pt Inter, sans-serif; margin-bottom: 6pt; }
+.chart.bf-wheel { width: 330pt; align-self: center; }
+
+/* trait pages: the score wheel beside the coloured score card; the two coloured cards side by side */
+.bf-score { display: flex; gap: 22pt; align-items: center; }
+.bf-score .gauge { width: 140pt; flex: none; }
+.bf-flex { border-radius: 15pt; padding: 13pt 15pt; }
+.bf-flex p { color: #fff; font-weight: 400; font-size: 11pt; line-height: 14pt; }
+.bf-score .bf-flex { flex: 1; }
+.bf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; align-items: stretch; }
+.bf-pair h5 { font: 600 13pt/16pt Inter, sans-serif; text-align: center; margin: 2pt 0 9pt; color: #fff; }
+.bf-pair p { font-size: 10.5pt; line-height: 13.6pt; text-align: left; hyphens: auto; }
+h4.sub.caps { text-transform: none; }

@@ -1,0 +1,1757 @@
+{
+ "source": "What teique_dev's Big Five page prints for data/sample.json: views/default/index.php and its partials run with PHP 8.3, with two changes made in a scratch copy: the score block (TEIQue answers against LPL's norms table, which we do not have) replaced by the data file's five percentiles, and the partials' misspelt key 'wstrenght2' corrected to 'wstrength2' (see text.json flags). Yii's lookups stubbed with the data file's name. One entry per printed block; page = the PHP page (1 cover, 2 contents, 29 the last picture page). '25%' is the score rings' placeholder, which the page's script replaces; the header's date is the day this was made (teique_dev prints the day the page is opened).",
+ "cards": [
+  {
+   "page": 1,
+   "text": "TEIQue® Big Five Report"
+  },
+  {
+   "page": 1,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 1,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 2,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 2,
+   "text": "Big Five"
+  },
+  {
+   "page": 2,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 2,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 2,
+   "text": "CONTENTS"
+  },
+  {
+   "page": 2,
+   "text": "1. Introduction"
+  },
+  {
+   "page": 2,
+   "text": "2"
+  },
+  {
+   "page": 2,
+   "text": "2. Summary of Results"
+  },
+  {
+   "page": 2,
+   "text": "3"
+  },
+  {
+   "page": 2,
+   "text": "3. Neuroticism"
+  },
+  {
+   "page": 2,
+   "text": "5"
+  },
+  {
+   "page": 2,
+   "text": "4. Extraversion"
+  },
+  {
+   "page": 2,
+   "text": "9"
+  },
+  {
+   "page": 2,
+   "text": "5. Openness to Experience"
+  },
+  {
+   "page": 2,
+   "text": "13"
+  },
+  {
+   "page": 2,
+   "text": "6. Agreeableness"
+  },
+  {
+   "page": 2,
+   "text": "18"
+  },
+  {
+   "page": 2,
+   "text": "7. Conscientiousness"
+  },
+  {
+   "page": 2,
+   "text": "23"
+  },
+  {
+   "page": 2,
+   "text": "Page 1"
+  },
+  {
+   "page": 2,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 3,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 3,
+   "text": "Big Five"
+  },
+  {
+   "page": 3,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 3,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 3,
+   "text": "Introduction to TEIQue® Big Five Report"
+  },
+  {
+   "page": 3,
+   "text": "Stemming out of the TEIQue® framework, this Big Five assessment represents a fundamental advancement in scientific psychological measurement. To extract the Big Five factors from the comprehensive trait emotional intelligence construct, we capitalize on the fact that traits emerge from the more basic substratum of emotional perceptions. Trait emotional intelligence is the core dimension of human personality."
+  },
+  {
+   "page": 3,
+   "text": "While the Big Five model offers certain interpretational advantages, acknowledging its conceptual roots in trait emotional intelligence provides correct theoretical grounding and concrete practical utility. The assimilation of the Big Five factors into trait emotional intelligence theory presents opportunities for strategically harvesting their tenets in everyday life."
+  },
+  {
+   "page": 3,
+   "text": "London Psychometric Laboratory Ltd. is fully committed to supporting your growth through evidence-based psychological assessment tools."
+  },
+  {
+   "page": 3,
+   "text": "Sincerely,"
+  },
+  {
+   "page": 3,
+   "text": "Konstantinos V. Petrides"
+  },
+  {
+   "page": 3,
+   "text": "Page 2"
+  },
+  {
+   "page": 3,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 4,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 4,
+   "text": "Big Five"
+  },
+  {
+   "page": 4,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 4,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 4,
+   "text": "Summary of Results I"
+  },
+  {
+   "page": 4,
+   "text": "Personality Factor"
+  },
+  {
+   "page": 4,
+   "text": "Percentile"
+  },
+  {
+   "page": 4,
+   "text": "Description"
+  },
+  {
+   "page": 4,
+   "text": "Neuroticism"
+  },
+  {
+   "page": 4,
+   "text": "28th"
+  },
+  {
+   "page": 4,
+   "text": "Low"
+  },
+  {
+   "page": 4,
+   "text": "Extraversion"
+  },
+  {
+   "page": 4,
+   "text": "64th"
+  },
+  {
+   "page": 4,
+   "text": "Average"
+  },
+  {
+   "page": 4,
+   "text": "Openness to Experience"
+  },
+  {
+   "page": 4,
+   "text": "47th"
+  },
+  {
+   "page": 4,
+   "text": "Average"
+  },
+  {
+   "page": 4,
+   "text": "Agreeableness"
+  },
+  {
+   "page": 4,
+   "text": "55th"
+  },
+  {
+   "page": 4,
+   "text": "Average"
+  },
+  {
+   "page": 4,
+   "text": "Conscientiousness"
+  },
+  {
+   "page": 4,
+   "text": "74th"
+  },
+  {
+   "page": 4,
+   "text": "High"
+  },
+  {
+   "page": 4,
+   "text": "This section summarizes your scores across the Big Five personality traits. Each score reflects your standing relative to the normative population."
+  },
+  {
+   "page": 4,
+   "text": "Page 3"
+  },
+  {
+   "page": 4,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 5,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 5,
+   "text": "Big Five"
+  },
+  {
+   "page": 5,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 5,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 5,
+   "text": "Summary of Results II"
+  },
+  {
+   "page": 5,
+   "text": "Conscientiousness"
+  },
+  {
+   "page": 5,
+   "text": "High Score:"
+  },
+  {
+   "page": 5,
+   "text": "Organized, systematic, punctual, and achievement oriented."
+  },
+  {
+   "page": 5,
+   "text": "Neuroticism"
+  },
+  {
+   "page": 5,
+   "text": "Low Score:"
+  },
+  {
+   "page": 5,
+   "text": "Anxious, irritable, temperamental, and moody"
+  },
+  {
+   "page": 5,
+   "text": "Extraversion"
+  },
+  {
+   "page": 5,
+   "text": "Average Score:"
+  },
+  {
+   "page": 5,
+   "text": "Outgoing, talkative, sociable, and enjoys being in social situations."
+  },
+  {
+   "page": 5,
+   "text": "Agreeableness"
+  },
+  {
+   "page": 5,
+   "text": "Average Score:"
+  },
+  {
+   "page": 5,
+   "text": "Affable, tolerant, sensitive, trusting, kind, and warm"
+  },
+  {
+   "page": 5,
+   "text": "Openness to Experience"
+  },
+  {
+   "page": 5,
+   "text": "Average Score:"
+  },
+  {
+   "page": 5,
+   "text": "Curious, original, intellectual, creative, and open to new ideas"
+  },
+  {
+   "page": 5,
+   "text": "Page 4"
+  },
+  {
+   "page": 5,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 6,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 6,
+   "text": "Big Five"
+  },
+  {
+   "page": 6,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 6,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 6,
+   "text": "Neuroticism I"
+  },
+  {
+   "page": 6,
+   "text": "Definition"
+  },
+  {
+   "page": 6,
+   "text": "Neuroticism reflects the tendencies to experience negative emotions and respond intensely to environmental demands."
+  },
+  {
+   "page": 6,
+   "text": "People higher in Neuroticism worry frequently, are prone to anxiety and self-doubt, and vulnerable to criticism and adversity. They notice and react strongly to risks in their environment. On the positive side, this heightened awareness renders them careful in planning, and empathetic to others’ circumstances."
+  },
+  {
+   "page": 6,
+   "text": "Those lower in Neuroticism are characterized by emotional stability. They typically maintain stable emotions, bounce back faster from psychological strain, and generally feel secure and relaxed. They are optimistic and less easily discouraged by setbacks. However, placidity sometimes leads them to underestimate genuine problems or legitimate concerns."
+  },
+  {
+   "page": 6,
+   "text": "Score and Interpretation"
+  },
+  {
+   "page": 6,
+   "text": "25%"
+  },
+  {
+   "page": 6,
+   "text": "Low"
+  },
+  {
+   "page": 6,
+   "text": "Your total score on Neuroticism places you in the 28th percentile, meaning that you scored higher than 28% and lower than 72% of the normative population. This score is deemed to be Low."
+  },
+  {
+   "page": 6,
+   "text": "Your results indicate that you hold your composure under pressure. You are not easily upset, and your mood is stable. While you still encounter negative emotions, they don’t linger or disrupt your overall sense of well-being. This emotional steadiness renders you even-tempered, patient, and confident in the face of adversity."
+  },
+  {
+   "page": 6,
+   "text": "Because you experience negative emotions less intensely than others, you tend to maintain a level head in charged situations. It keeps you focused on problem-solving, steering clear of worry or doubt. However, it is important to be able to recognize when a certain level of caution or concern is warranted. By tempering your natural calm with attentiveness to possible risks, you safeguard your composure as an advantage rather than a path to complacency."
+  },
+  {
+   "page": 6,
+   "text": "Page 5"
+  },
+  {
+   "page": 6,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 7,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 7,
+   "text": "Big Five"
+  },
+  {
+   "page": 7,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 7,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 7,
+   "text": "Neuroticism II"
+  },
+  {
+   "page": 7,
+   "text": "General Strengths"
+  },
+  {
+   "page": 7,
+   "text": "You possess an even-tempered emotional state, allowing you to face life’s ups and downs with composure. Hectic situations rarely unsettle you for long, and you are able to move forward without getting stuck in doubt or fear. This emotional stability fosters resilience and promotes confidence during challenges."
+  },
+  {
+   "page": 7,
+   "text": "Your emotional steadiness is also conducive to decision-making. Free from the fog of excessive worry and rumination, you evaluate information objectively and act in a measured manner. This clear-headedness is a notable asset as you deal with complex problems and weigh competing priorities in life."
+  },
+  {
+   "page": 7,
+   "text": "General Weaknesses"
+  },
+  {
+   "page": 7,
+   "text": "Low emotional reactivity sometimes results in underestimating the difficulties that others face. Because you don’t encounter negative emotions frequently or intensely, it may be harder for you to fully empathize with people who struggle under stress or anxiety. This could create unintentional distance in how you relate to them."
+  },
+  {
+   "page": 7,
+   "text": "Additionally, your steady composure makes you occasionally overlook red flags and omens of problems. In the absence of the internal nudges that nervousness or concern provide, you might continue on a chosen path longer than is prudent. Paying closer attention to subtle indicators that something is amiss prepares you for corrective action."
+  },
+  {
+   "page": 7,
+   "text": "Personal Development Tips"
+  },
+  {
+   "page": 7,
+   "text": "Deepen your understanding of your peers’ emotional experiences. Active listening, empathy training, or simply asking pertinent questions connects you to them on a more emotionally attuned level."
+  },
+  {
+   "page": 7,
+   "text": "Introducing mild, self-imposed challenges keeps you engaged and aware of subtle stress symptoms. Setting ambitious targets or exploring unfamiliar activities expands your comfort zone. Not only does this promote personal growth, but it also heightens your sensitivity to subtle warnings that something is not functioning as intended."
+  },
+  {
+   "page": 7,
+   "text": "Page 6"
+  },
+  {
+   "page": 7,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 8,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 8,
+   "text": "Big Five"
+  },
+  {
+   "page": 8,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 8,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 8,
+   "text": "Neuroticism III"
+  },
+  {
+   "page": 8,
+   "text": "Workplace-Specific Strengths"
+  },
+  {
+   "page": 8,
+   "text": "In a professional environment, you project a reassuring presence. Colleagues find comfort in your ability to remain even-tempered during hectic periods, which stabilizes group morale and supports productivity. Your even-handed demeanor makes you a reliable figure when tensions escalate."
+  },
+  {
+   "page": 8,
+   "text": "Composure allows you to handle critical feedback, shifting workloads, and demanding assignments as you stay unaffected by doubt or anxiety. You are likely to adapt smoothly to change, recover quickly from setbacks, and tackle stretching goals with a clear head. Your reliability makes you a dependable partner in any team setting."
+  },
+  {
+   "page": 8,
+   "text": "Workplace-Specific Weaknesses"
+  },
+  {
+   "page": 8,
+   "text": "Low emotional responsiveness may lead colleagues to perceive you as indifferent or unengaged during emergencies, or to assume that you are not fully grasping the seriousness of a situation, even if you are taking it seriously internally. Over time, this can cause misunderstandings and hamper trust."
+  },
+  {
+   "page": 8,
+   "text": "A lack of internal indicators sometimes allows minor issues to go unaddressed until they get out of hand. Without a sense of urgency, you might postpone action beyond what is advisable. Creating a system that checks for early signs of trouble in your projects and responsibilities will prevent small problems from becoming larger ones."
+  },
+  {
+   "page": 8,
+   "text": "Workplace-Specific Development Tips"
+  },
+  {
+   "page": 8,
+   "text": "Implement formal check-ins and structured evaluations of your tasks. External reminders can alert you to potential issues even when you’re not feeling strained. Scheduled reviews, progress reports, or regular feedback sessions enable you to identify and address concerns promptly."
+  },
+  {
+   "page": 8,
+   "text": "Open communication channels with colleagues and supervisors by actively inviting input on areas that need improvement. Nonverbal cues help you recognize early on signs of stress within your team, which then allows you to intervene constructively."
+  },
+  {
+   "page": 8,
+   "text": "Page 7"
+  },
+  {
+   "page": 8,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 9,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 9,
+   "text": "Big Five"
+  },
+  {
+   "page": 9,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 9,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 9,
+   "text": "Linking Neuroticism to Your TEIQue® Profile"
+  },
+  {
+   "page": 9,
+   "text": "Stress is a reflexive response to life’s changes. Since change is inevitable, stress cannot be avoided – nor should we attempt to avoid it, as doing so ultimately leads to repression and fear-driven living. The objective is not to wish for a stress-free life, but rather to come up with strategies for managing stress when it arises. These strategies should acknowledge the evolutionary value of stress as a motivator."
+  },
+  {
+   "page": 9,
+   "text": "It is also important to distinguish true resilience from complacency. Similarly, assuming that issues will resolve themselves without proactive intervention should not be mistaken for effective stress management."
+  },
+  {
+   "page": 9,
+   "text": "STRESS REPRESSION"
+  },
+  {
+   "page": 9,
+   "text": "Is there a chance you believe you are managing stress when, in fact, you are repressing it? Individuals with low Neuroticism are particularly prone to this pitfall."
+  },
+  {
+   "page": 9,
+   "text": "Stress management that relies on repression or avoidance eventually begets the opposite effects. In addition, containing stress to the point where you lose awareness of it can make you apathetic. It is important to be able to distinguish between regulation and repression and to learn to apply techniques that promote the former. Among those techniques are relaxation, deep breathing exercises, keeping a journal and, most importantly, meditation."
+  },
+  {
+   "page": 9,
+   "text": "DEALING WITH THE OVERSENSITIVE"
+  },
+  {
+   "page": 9,
+   "text": "Many people have trouble maintaining a sense of calm. If, in contrast, you find it easy, you might judge the overly sensitive as inept, feeling uneasy around them and apprehensive that they will disturb or let you down."
+  },
+  {
+   "page": 9,
+   "text": "Stress pervades modern work environments. Recognizing its indicators and mastering robust coping strategies are advantageous – not only for yourself but also for others who may seek your advice or confide in you. You will find that your interactions benefit when you cultivate empathy for colleagues who are susceptible to stress."
+  },
+  {
+   "page": 9,
+   "text": "BENEFITS OF STRESS"
+  },
+  {
+   "page": 9,
+   "text": "Emotionally stable people sometimes underestimate the motivating effects of stress. Moderate stress levels have been shown to facilitate performance and achievement (so-called “eustress”). Attempting to eliminate strain from your life could cut your drive to succeed or self-improve."
+  },
+  {
+   "page": 9,
+   "text": "New challenges and responsibilities contribute to growth and resilience. Don’t turn down opportunities solely to escape pressure. Stay active, even if certain aspects of your life create tension, in order to continue improving your circumstances. Remember that discomfort is a precursor to evolution; learning to work with your stress rather than against it can transform obstacles into stepping stones."
+  },
+  {
+   "page": 9,
+   "text": "Page 8"
+  },
+  {
+   "page": 9,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 10,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 10,
+   "text": "Big Five"
+  },
+  {
+   "page": 10,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 10,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 10,
+   "text": "Extraversion I"
+  },
+  {
+   "page": 10,
+   "text": "Definition"
+  },
+  {
+   "page": 10,
+   "text": "Extraversion reflects a person’s tendency to look out for and gain energy from interaction and external stimulation."
+  },
+  {
+   "page": 10,
+   "text": "Extraverts typically enjoy being around company, readily start conversations, and feel energized by gatherings. They think out loud, crave excitement and new experiences, and strongly prefer engaging with the world. Their sociability helps them build wide networks, and their enthusiasm draws others in, though they may miss deeper insights by prioritizing breadth over depth. They also face challenges when having to operate independently for long periods or persist in tasks requiring solitary focus."
+  },
+  {
+   "page": 10,
+   "text": "Introverts, on the other hand, are internally focused, deriving energy from reflection and deeper one-on-one connections. They typically need solitude to recharge and process their thoughts thoroughly before sharing them. Their tendency toward observation and analysis yields valuable insights and lasting relationships. However, they must push themselves to join communal activities and tend to miss spontaneous opportunities that demand impromptu engagement."
+  },
+  {
+   "page": 10,
+   "text": "Score and Interpretation"
+  },
+  {
+   "page": 10,
+   "text": "25%"
+  },
+  {
+   "page": 10,
+   "text": "Average"
+  },
+  {
+   "page": 10,
+   "text": "Your total score on Extraversion places you in the 64th percentile, meaning that you scored higher than 64% and lower than 36% of the normative population. This score is deemed to be Average."
+  },
+  {
+   "page": 10,
+   "text": "Your results suggest that you are an “ambivert”. While you can be outgoing and join in on conversations when the context is right, you don’t seek the spotlight or actively vie for attention. Instead, you navigate between contributing to group discussions and observing from the sidelines, adapting your behavior to what the circumstances require."
+  },
+  {
+   "page": 10,
+   "text": "Because your level of Extraversion sits in the middle (known as “ambiversion”), you’re able to interact well with a variety of people and situations. When warranted, you strike a balance between people-oriented and more reflective activities, unburdened by any compulsion to perform. You come across as personable and composed in your collaborations."
+  },
+  {
+   "page": 10,
+   "text": "Page 9"
+  },
+  {
+   "page": 10,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 11,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 11,
+   "text": "Big Five"
+  },
+  {
+   "page": 11,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 11,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 11,
+   "text": "Extraversion II"
+  },
+  {
+   "page": 11,
+   "text": "General Strengths"
+  },
+  {
+   "page": 11,
+   "text": "You engage naturally with others, neither actively seeking nor avoiding company. Ambiversion sets you at ease in a variety of settings as you feel no pressure to be the center of attention. You transition smoothly from vivacious group events to private, one-on-one conversations."
+  },
+  {
+   "page": 11,
+   "text": "You understand that social engagement has its place alongside necessary periods of reflection and independence. You value both teamwork and quiet effort alike. Such balance fosters self-improvement and also facilitates smoother transitions between different types of activities."
+  },
+  {
+   "page": 11,
+   "text": "General Weaknesses"
+  },
+  {
+   "page": 11,
+   "text": "There are situations where you are less inclined to take the social initiative. You might hesitate to stand out when a setting rewards boldness and active participation, or to fully capitalize on opportunities that necessitate outgoing behavior."
+  },
+  {
+   "page": 11,
+   "text": "Additionally, because you are neither markedly extraverted nor markedly introverted, you sometimes struggle with relational consistency. On some days you find gatherings enjoyable, yet on others, tedious, making it harder to fulfil expectations. With time, contradictions could create inner uncertainty about how best to apply your soft strengths in different contexts."
+  },
+  {
+   "page": 11,
+   "text": "Personal Development Tips"
+  },
+  {
+   "page": 11,
+   "text": "Determine which environments energize you and which drain you. A surer understanding of your preferences will inform your choices about when to mingle and when to withdraw. Experimenting with novel communication styles, such as mindful reception and structured conversation techniques, can maximize the quality of your encounters."
+  },
+  {
+   "page": 11,
+   "text": "Page 10"
+  },
+  {
+   "page": 11,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 12,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 12,
+   "text": "Big Five"
+  },
+  {
+   "page": 12,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 12,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 12,
+   "text": "Extraversion III"
+  },
+  {
+   "page": 12,
+   "text": "Workplace-Specific Strengths"
+  },
+  {
+   "page": 12,
+   "text": "Your behavioural skillset allows you to collaborate without overshadowing your team members. You readily engage in group discussions, offer input, and build rapport with colleagues, granting space for everyone to contribute."
+  },
+  {
+   "page": 12,
+   "text": "Furthermore, your versatility in operating alone or with others ensures you can handle both collaborative projects and tasks that demand quiet focus. This versatility is of great value to an organization, as you are hindered neither by a desire for constant interaction nor by total aversion to it."
+  },
+  {
+   "page": 12,
+   "text": "Workplace-Specific Weaknesses"
+  },
+  {
+   "page": 12,
+   "text": "Occasionally, Ambiversion will limit your ability to expand your networks. In settings where relationship-building is valued, a restrained approach could mean that you do not fully leverage available networks or establish as many professional connections as you could. You participate skilfully when you want to, but hesitate to push beyond your comfort zone. Deliberate effort is periodically necessary, or else you risk missing chances to influence, lead, and innovate through dynamic collaboration."
+  },
+  {
+   "page": 12,
+   "text": "Workplace-Specific Development Tips"
+  },
+  {
+   "page": 12,
+   "text": "Aim to attend industry events at multiple points throughout the year and actively engage in conversations with new colleagues. Setting targeted objectives keeps your mode of engagement anticipatory rather than passive. Look for a rhythm that alternates between collaborative and independent tasks to maintain variety in your daily patterns, support steady performance, and prevent burnout. Over time, this planned alternation leads to sharper instincts about when to be outgoing and when to operate quietly behind the scenes."
+  },
+  {
+   "page": 12,
+   "text": "Page 11"
+  },
+  {
+   "page": 12,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 13,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 13,
+   "text": "Big Five"
+  },
+  {
+   "page": 13,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 13,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 13,
+   "text": "Linking Extraversion to Your TEIQue® Profile"
+  },
+  {
+   "page": 13,
+   "text": "Social awareness is about connecting with others, not necessarily deeply, but at least at a surface level. It makes us conscious of those around us and encourages us to interact with them or seek their company. This awareness is naturally important to humans and serves as a valuable tool for building networks, which can be highly beneficial in many areas of life, especially in the workplace. However, left unchecked, it may eventually make it difficult for someone to focus or work independently in relative isolation as exigencies arise."
+  },
+  {
+   "page": 13,
+   "text": "Your score suggests that while you enjoy socializing and connecting with others in some instances, you may find it difficult in others. The first two sections below describe periods when your Extraversion is relatively high, and the next two sections describe periods when it is relatively low."
+  },
+  {
+   "page": 13,
+   "text": "ALIENATING INTROVERTS"
+  },
+  {
+   "page": 13,
+   "text": "During highly extraverted periods, your outgoing behavior can overwhelm the reticent and introverted, unintentionally alienating peers who prefer quieter, more reserved interactions."
+  },
+  {
+   "page": 13,
+   "text": "Social awareness should not be misconstrued as gregariousness or intrusiveness, nor should your behavior inadvertently overshadow reserved or less socially confident colleagues. Accommodating introverts helps you build positive relationships with a broad range of personalities. This happens when you remain sensitive to those around you and consciously adjust your behavior according to their boundaries, which occasionally calls for a reserved or quiet manner. If they recognize you are considerate of their needs, even introverts will come to embrace your outgoing nature."
+  },
+  {
+   "page": 13,
+   "text": "DEPENDENCE"
+  },
+  {
+   "page": 13,
+   "text": "Periods of heightened Extraversion can fuel dependencies. If you become hooked on company during a particularly sociable phase, you’ll notice solitary activities becoming increasingly irritating."
+  },
+  {
+   "page": 13,
+   "text": "To regain a sense of autonomy, away from other people’s opinions and presence, actively create the required conditions. Start with short periods of working without guidance or reassurance. This practice strengthens your ability to function with reduced external input and mitigates reliance on others to feel accepted or motivated. When appropriate, resist the urge to request help or support from outside sources. Set your own standards of performance and evaluate yourself on that basis, rather than relying on feedback."
+  },
+  {
+   "page": 13,
+   "text": "TASK ORIENTATION"
+  },
+  {
+   "page": 13,
+   "text": "During periods when your Extraversion decreases, you may prefer a task- over a people-oriented approach or feel that social activities distract from achievement. Individuals with average Extraversion alternate between focusing on goals and engaging in group dynamics, potentially struggling to maintain balance."
+  },
+  {
+   "page": 13,
+   "text": "Group activities help you pick up transferable skills for managing complaints, conflicts, and other challenging situations. Avoiding them during less extraverted phases conveys an impression of aloofness or indifference, particularly among those less familiar with you. Active listening is key to successful interactions; using verbal and nonverbal signals reassures your interlocutors that you are engaged. Limiting prolonged solitary activities at home or work helps prevent isolation."
+  },
+  {
+   "page": 13,
+   "text": "Page 12"
+  },
+  {
+   "page": 13,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 14,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 14,
+   "text": "Big Five"
+  },
+  {
+   "page": 14,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 14,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 14,
+   "text": "Linking Extraversion to Your TEIQue® Profile"
+  },
+  {
+   "page": 14,
+   "text": "LOW SOCIAL SELF-CONFIDENCE"
+  },
+  {
+   "page": 14,
+   "text": "During more introverted periods, group gatherings may make you anxious and insecure. Ambiverts sometimes lack confidence in unfamiliar settings."
+  },
+  {
+   "page": 14,
+   "text": "There are many ways to build social confidence. People are generally not scrutinizing or evaluating your performance as if it were a competition. View engagements as opportunities for enjoyment and knowledge-sharing. Pay attention to your thoughts during these moments, especially those that shake your self-assurance. Reflect on them critically and try to understand their origins."
+  },
+  {
+   "page": 14,
+   "text": "Page 13"
+  },
+  {
+   "page": 14,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 15,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 15,
+   "text": "Big Five"
+  },
+  {
+   "page": 15,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 15,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 15,
+   "text": "Openness to Experience I"
+  },
+  {
+   "page": 15,
+   "text": "Definition"
+  },
+  {
+   "page": 15,
+   "text": "Openness to Experience reflects a person’s tendency to seek out and appreciate new ideas and experiences."
+  },
+  {
+   "page": 15,
+   "text": "People higher in Openness are typically curious and imaginative, savoring abstract concepts and creative pursuits. They engage with different perspectives, and appreciate art, music, and cultural diversity. Their natural inclination toward exploration leads to innovative solutions and broad knowledge, though they sometimes struggle to focus on routine tasks or practical details that call for conventionality."
+  },
+  {
+   "page": 15,
+   "text": "In contrast, those closed to experience tend to be practical and grounded, preferring familiar and concrete ways of thinking and doing things. They thrive within established systems and traditions, deriving satisfaction from mastering specific skills or areas of expertise. Their preference for the tried-and-true can provide valuable stability and reliability, though they occasionally miss opportunities that entail challenging established methods or stepping outside their safe space."
+  },
+  {
+   "page": 15,
+   "text": "Score and Interpretation"
+  },
+  {
+   "page": 15,
+   "text": "25%"
+  },
+  {
+   "page": 15,
+   "text": "Average"
+  },
+  {
+   "page": 15,
+   "text": "Your total score on Openness to Experience places you in the 47th percentile, meaning that you scored higher than 47% and lower than 53% of the normative population. This score is deemed to be Average."
+  },
+  {
+   "page": 15,
+   "text": "Your results suggest that you strike a middle ground between new experiences and the comfort of the familiar. You show curiosity, new ways of thinking and alternative outlooks, yet remain equally comfortable operating within known parameters. This allows you to adapt reasonably well to changes, provided they are not too frequent or drastic, and helps you appreciate both the innovative and practical sides of problem-solving."
+  },
+  {
+   "page": 15,
+   "text": "Simultaneously, your moderate Openness indicates that you may not always actively pursue fresh insights or immerse yourself in original or abstract discussions. Sometimes you prefer to rely on established methods rather than experimenting with fresh approaches. By maintaining this flexible yet centered stance, you position yourself to benefit from new discoveries while still making steady progress in day-to-day activities."
+  },
+  {
+   "page": 15,
+   "text": "Page 13"
+  },
+  {
+   "page": 15,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 16,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 16,
+   "text": "Big Five"
+  },
+  {
+   "page": 16,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 16,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 16,
+   "text": "Openness to Experience II"
+  },
+  {
+   "page": 16,
+   "text": "General Strengths"
+  },
+  {
+   "page": 16,
+   "text": "Your mid-range Openness suggests you have an appreciation for artistic expression and imaginative ideas, though you seldom immerse yourself in them. Welcoming exposure to diverse perspectives and learning across various subjects, you also find comfort and reassurance in familiar routines and viewpoints. This balance allows you to remain receptive to new experiences without becoming overwhelmed by too much variety."
+  },
+  {
+   "page": 16,
+   "text": "You demonstrate flexibility when facing changes in your environment. By blending creative insight with practical judgment, you introduce improvements even as you preserve the stability that grounds your personal and professional life."
+  },
+  {
+   "page": 16,
+   "text": "General Weaknesses"
+  },
+  {
+   "page": 16,
+   "text": "Mid-range Openness manifests in an accepting but cautious attitude to new opportunities. Handling transition gracefully when it occurs, you rarely seek out unfamiliarity of your own accord. Bear in mind that a lukewarm attitude hinders advancement, particularly in fields where self-directed exploration yields the richest rewards."
+  },
+  {
+   "page": 16,
+   "text": "Additionally, because you are not strongly inclined toward abstraction or novelty, you might be challenged by experimental or unconventional proposals. Although you are open to modernizations, you insist they be grounded in practical relevance before investing significant energy in them."
+  },
+  {
+   "page": 16,
+   "text": "Personal Development Tips"
+  },
+  {
+   "page": 16,
+   "text": "Pick one or two areas each quarter where you deliberately deepen your knowledge—say, a short course in a niche topic you’ve always found intriguing or a weekend trip to a new cultural venue. Because you are neither rigid nor constantly chasing the next shiny object, you’re well placed to translate these focused ventures into lasting skills. After each new experience, jot down the one insight you want to carry forward; this simple habit turns casual curiosity into growth."
+  },
+  {
+   "page": 16,
+   "text": "Page 14"
+  },
+  {
+   "page": 16,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 17,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 17,
+   "text": "Big Five"
+  },
+  {
+   "page": 17,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 17,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 17,
+   "text": "Openness to Experience III"
+  },
+  {
+   "page": 17,
+   "text": "Workplace-Specific Strengths"
+  },
+  {
+   "page": 17,
+   "text": "In professional contexts, moderate Openness serves you well. You value various problem-solving methodologies and integrate new strategies as needed, without feeling burdened. This mindset helps you navigate evolving job requirements and institutional structures. A steady temperament means you can collaborate with people who have varied levels of Openness. You are flexible enough to understand those who value originality yet grounded enough to collaborate with those who prefer traditional methods, which is conducive to team cohesion and productivity."
+  },
+  {
+   "page": 17,
+   "text": "Workplace-Specific Weaknesses"
+  },
+  {
+   "page": 17,
+   "text": "Gravitating toward the familiar, you typically avoid bold, groundbreaking positions in team discussions. If others rely on you solely for steady execution rather than advancement, your influence on strategic direction may diminish."
+  },
+  {
+   "page": 17,
+   "text": "Rapid or radical transformations within the organization might feel uncomfortable for you. Although you are well positioned to handle moderate shifts, abrupt transitions could temporarily unsettle you until you regain your footing. Drawing up coping plans for major transitions will protect your peace of mind and momentum."
+  },
+  {
+   "page": 17,
+   "text": "Workplace-Specific Development Tips"
+  },
+  {
+   "page": 17,
+   "text": "When fresh ideas surface, draw on your pragmatism: map how the proposal links to existing workflows and then identify one small pilot you’d enjoy sponsoring. Colleagues count on you to bridge vision and reality, so present your assessment in language both innovators and implementers understand. If a concept still feels vague, invite a more radical thinker to co‑brainstorm constraints rather than just possibilities, an exercise that often reveals a feasible middle path and showcases your well-balanced disposition."
+  },
+  {
+   "page": 17,
+   "text": "Page 15"
+  },
+  {
+   "page": 17,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 18,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 18,
+   "text": "Big Five"
+  },
+  {
+   "page": 18,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 18,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 18,
+   "text": "Linking Openness to Experience to Your TEIQue® Profile"
+  },
+  {
+   "page": 18,
+   "text": "Adaptability measures the degree of flexibility in your approach to work and life. To what extent are you willing and able to adapt to new environments, conditions and persons? High scores indicate openness to change, while low scores indicate resistance to change. Awareness of your score on this TEIQue facet equips you to deal with changes in your personal (marriage, children, separation), social (aging, friendships, relocation), and work (acquisition, merger, restructuring) life."
+  },
+  {
+   "page": 18,
+   "text": "Your score suggests that while you are adaptable and open to flexibility in some instances, you may prefer a more structured and rigid approach in others. The first two entries below describe periods when you experience relatively higher Openness, and the third entry describes periods when your Openness is relatively lower."
+  },
+  {
+   "page": 18,
+   "text": "ACQUIESCENCE & COMPLIANCE"
+  },
+  {
+   "page": 18,
+   "text": "Periods of increased adaptability can turn into a liability if you are seen as someone who yields readily in order to fit in."
+  },
+  {
+   "page": 18,
+   "text": "Adaptability is a strength, provided it is functional (done in the right way) and adaptive (done for the right reasons). As Jiddu Krishnamurti put it, “It is no measure of health to be well adjusted to a profoundly sick society.” When adaptability veers into acquiescence, others may use you or criticize you as unable to stand up for what is right (for your own or the common good). Do you sometimes prefer to remain silent simply so that you can “go with the flow,” even though you have constructive critical feedback to offer? If so, try to overcome this tendency. Seeking to fit for its own sake results in misguided conformity and passivity. Ask ‘why’ questions to deepen your involvement in discussions and be prepared to stand firm on your core values."
+  },
+  {
+   "page": 18,
+   "text": "LOOKING DOWN ON ROUTINE"
+  },
+  {
+   "page": 18,
+   "text": "During phases when your Openness and flexibility are relatively high, avoid hastily labeling those who are less adaptable as stiff, boring, or predictable, and resist dismissing their opinions outright. Individuals experiencing higher Openness to Experience should take care to respect those who value stability and order. Hold back judgment and reject silent assumptions. This not only reduces misunderstandings but also allows for proper consideration before pursuing change."
+  },
+  {
+   "page": 18,
+   "text": "OVER-RELIANCE ON TRADITIONS AND HABITS"
+  },
+  {
+   "page": 18,
+   "text": "During periods when your Openness to Experience is relatively low, you will have a preference for familiar routines and established methods, sometimes at the expense of versatility. However, relying on a presumption that previously effective approaches will continue to work in the future is perilous."
+  },
+  {
+   "page": 18,
+   "text": "Although in many respects it is sensible to continue depending on attitudes and behaviors that have served you well in the past, this can make it difficult for you to spot threats, seize opportunities, or adapt to new conditions. Systematic analysis of the past to prepare for the future is prudent and typically effective. Unfortunately, when it fails, it often does so with devastating effects for the unsuspecting (perhaps complacent) individual and even society as a whole. Less importantly, strict adherence to established ways of doing things attracts perceptions of narrow-mindedness or being “old-school”. Allow space for last-minute plans, unexpected disruptions, and sudden changes. Adopt an objective perspective toward traditions and habits, accepting that they may occasionally have to be adjusted, or just dropped, to accommodate evolution. Remember that transitions to new responsibilities tend to come with obstacles. Flexibility opens the door to curiosity and creativity."
+  },
+  {
+   "page": 18,
+   "text": "Page 16"
+  },
+  {
+   "page": 18,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 19,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 19,
+   "text": "Big Five"
+  },
+  {
+   "page": 19,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 19,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 19,
+   "text": "Agreeableness I"
+  },
+  {
+   "page": 19,
+   "text": "Definition"
+  },
+  {
+   "page": 19,
+   "text": "Agreeableness reflects a tendency to prioritize welfare beyond self-interest."
+  },
+  {
+   "page": 19,
+   "text": "Agreeable people typically form connections with warmth, empathy, and a desire for harmony. They favor compromise, give others the benefit of the doubt, and readily offer assistance to those in need. Their compassion engenders strong bonds and teamwork, though they sometimes find it challenging to advocate for themselves or make difficult choices that cause disappointment."
+  },
+  {
+   "page": 19,
+   "text": "Those lower in Agreeableness are direct and task-focused in their relationships. They prioritize objective criteria over interpersonal accord and appear comfortable expressing disagreement or criticism when warranted. Their skepticism and readiness to engage in constructive conflict can be conducive to progress and decision-making, though they may struggle to build the rapport and goodwill for long-term collaboration."
+  },
+  {
+   "page": 19,
+   "text": "Score and Interpretation"
+  },
+  {
+   "page": 19,
+   "text": "25%"
+  },
+  {
+   "page": 19,
+   "text": "Average"
+  },
+  {
+   "page": 19,
+   "text": "Your total score on Agreeableness places you in the 55th percentile, meaning that you scored higher than 55% and lower than 45% of the normative population. This score is deemed to be Average."
+  },
+  {
+   "page": 19,
+   "text": "Your results suggest that you temper your own interests with concern for the well-being of others. Though you won’t bend over backwards to cater to everyone’s needs, you treat people with fairness and respect. In most situations, you neither shy away from cooperation nor seek out conflict, preferring a level-headed and approachable demeanor."
+  },
+  {
+   "page": 19,
+   "text": "Mid-range Agreeableness potentially empowers you to stand your ground when necessary but remain non-antagonistic to those around you. You excel at situations that simultaneously depend on sensitivity and assertiveness, as you are neither excessively sceptical nor overly obliging. This enables you to collaborate with a variety of personality types, upholding fairness and consideration while still advocating for your own perspective."
+  },
+  {
+   "page": 19,
+   "text": "Page 18"
+  },
+  {
+   "page": 19,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 20,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 20,
+   "text": "Big Five"
+  },
+  {
+   "page": 20,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 20,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 20,
+   "text": "Agreeableness II"
+  },
+  {
+   "page": 20,
+   "text": "General Strengths"
+  },
+  {
+   "page": 20,
+   "text": "An average level of Agreeableness is conducive to interpersonal relations. You are pleasant and considerate, but stand firm when warranted. This nurtures healthy exchanges as you balance your own priorities with those of others. You understand the worth of empathy and cooperation and recognize the importance of setting limits."
+  },
+  {
+   "page": 20,
+   "text": "General Weaknesses"
+  },
+  {
+   "page": 20,
+   "text": "With moderate Agreeableness, you occasionally struggle to determine when to emphasize harmony and when to stand your ground. Are you uncertain about whether to play up unity or speak openly about concerns? If so, that is likely to produce tension or mixed signals. Because you don’t lean steadily toward either extreme, outside observers might find it challenging to predict your responses. If your willingness to accommodate fluctuates, it could cause misunderstandings among those who expect patterned behavior."
+  },
+  {
+   "page": 20,
+   "text": "Personal Development Tips"
+  },
+  {
+   "page": 20,
+   "text": "Periodically reassess and, if necessary, reestablish your values and boundaries. When you’re certain about what you stand for, you can respond with greater conviction. Active listening and clear communication can also strengthen your relationships. By taking into account others’ perspectives and articulating your own priorities openly, you create a receptive environment for everyone involved."
+  },
+  {
+   "page": 20,
+   "text": "Page 19"
+  },
+  {
+   "page": 20,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 21,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 21,
+   "text": "Big Five"
+  },
+  {
+   "page": 21,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 21,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 21,
+   "text": "Agreeableness III"
+  },
+  {
+   "page": 21,
+   "text": "Workplace-Specific Strengths"
+  },
+  {
+   "page": 21,
+   "text": "In professional settings, your moderate Agreeableness equips you to collaborate effectively and maintain visibility. Approachable and capable of providing honest and constructive feedback, you pitch in meaningfully to team efforts and foster positive rapport with colleagues, clients, and managers. Because you are not driven solely by a desire to please, you are not averse to tackling problems head on. This shapes decision-making processes and allows teams to tackle issues before they escalate."
+  },
+  {
+   "page": 21,
+   "text": "Workplace-Specific Weaknesses"
+  },
+  {
+   "page": 21,
+   "text": "You might hesitate when faced with tough interpersonal dynamics – such as addressing any associate’s poor performance or pushing back on an unreasonable request. You get on top of these situations eventually, yet a tendency to second-guess yourself delays action and increases unease. Average Agreeableness means you won’t always stand out in group settings and risk being overlooked in scenarios where either strong compliance or decisive leadership is warranted."
+  },
+  {
+   "page": 21,
+   "text": "Workplace-Specific Development Tips"
+  },
+  {
+   "page": 21,
+   "text": "Identifying your core priorities and aligning your actions to them will enhance the clarity and efficiency of your decision-making. When you are lucid about your fundamental values, it’s much easier to discern when to compromise and when to stand firm."
+  },
+  {
+   "page": 21,
+   "text": "Pursuing mentorship or training in conflict resolution and negotiation could further empower you to navigate challenging interpersonal situations confidently. This will help ensure that your inherent Agreeableness serves as a strength, rather than a source of uncertainty."
+  },
+  {
+   "page": 21,
+   "text": "Page 20"
+  },
+  {
+   "page": 21,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 22,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 22,
+   "text": "Big Five"
+  },
+  {
+   "page": 22,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 22,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 22,
+   "text": "Linking Agreeableness to Your TEIQue® Profile"
+  },
+  {
+   "page": 22,
+   "text": "The Relationships facet of the TEIQue primarily concerns one’s personal connections, whereas the Social Awareness facet emphasizes interactions in a broader context. Relationships are built on love, support, and trust. They play a crucial role in our mental and even physical well-being, contributing to the meaning we create in our lives. They are also a primary area of attachment, meaning they have the potential to bring both great joy and deep suffering. Carefully observing how we relate to our close ones reveals many hidden aspects of ourselves."
+  },
+  {
+   "page": 22,
+   "text": "Your score indicates that, although you feel highly satisfied in some relationships, you face unmet needs and misalignments in others. The first two sections below describe periods when your Agreeableness is relatively high, and the next two sections describe periods when your Agreeableness is relatively low."
+  },
+  {
+   "page": 22,
+   "text": "RELATIONSHIPS CREATE CONSTRAINTS"
+  },
+  {
+   "page": 22,
+   "text": "Relationship maintenance calls for attention and effort, which gets withheld from career or private interests. During periods when your Agreeableness is relatively high, you may place a strong emphasis on harmony and cooperation, at the expense of your own priorities. Dealing with multiple affectionate, possibly conflicting friendships can also bring you under pressure."
+  },
+  {
+   "page": 22,
+   "text": "Take a realistic look at the commitment required to maintain existing relationships before forming new ones. Establishing a stable balance between associations and key aspects of your life (e.g., career and health) is conducive to well-being. When your schedule is full, consider trimming your networks – doing so relieves tension and frees up energy for other pursuits. Lastly, be prepared to accept that some close links may prove incompatible or become a source of distress."
+  },
+  {
+   "page": 22,
+   "text": "DEPENDENCY"
+  },
+  {
+   "page": 22,
+   "text": "During highly agreeable phases, a strong desire to belong to particular groups might reflect dependency, potentially weakening your self-confidence and independent functioning. At these times, you probably prioritize positivity and harmony at the expense of your own priorities."
+  },
+  {
+   "page": 22,
+   "text": "To determine if dependency is a factor in a relationship, check if you can function freely independent of its influence. At the simplest level, this entails monitoring yourself during periods when, for any reason, the relationship becomes unavailable. There could be a sense of reliance on the attention, approval, advice, or presence of familiar associates for support. If that seems to be the case, or if you seek feedback, advice, and reassurance to confirm your acceptability and correctness, resolve to enhance your autonomy, including managing any withdrawal-like symptoms."
+  },
+  {
+   "page": 22,
+   "text": "DEVALUING RELATIONSHIPS"
+  },
+  {
+   "page": 22,
+   "text": "In times of lower Agreeableness, do you place a low priority on relationships due to over-investment in your career? Or perhaps past negative experiences lead you to conclude that they are not worth the effort? In general, periods of reduced Agreeableness create uncertainty about how much energy to invest in preserving personal connections."
+  },
+  {
+   "page": 22,
+   "text": "Meaningful connections are essential for a full life and severing some of them inevitably brings experiences of loss and grief. Just as it is unwise to hold on needlessly, whimsically distancing yourself from close ones during these times can be harmful in the long term. A stable balance between social ties and key aspects of life (e.g., career, health, and quiet time) contributes to your overall well-being. As with anything of value, human connections necessitate care to yield lasting benefits, making it important not to take those close to you for granted or let past experiences dictate your future in this area."
+  },
+  {
+   "page": 22,
+   "text": "Page 21"
+  },
+  {
+   "page": 22,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 23,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 23,
+   "text": "Big Five"
+  },
+  {
+   "page": 23,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 23,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 23,
+   "text": "Linking Agreeableness to Your TEIQue® Profile"
+  },
+  {
+   "page": 23,
+   "text": "MISGUIDED INDEPENDENCE"
+  },
+  {
+   "page": 23,
+   "text": "In phases when your Agreeableness is relatively low, you may believe that you can accomplish your life goals absent significant input from others or feel that relationships infringe upon your freedom and independence. Those with average Agreeableness commonly fluctuate between valuing their independence and recognizing the benefits of interdependence."
+  },
+  {
+   "page": 23,
+   "text": "The life cycle usually moves from complete dependence to relative independence, and then back to a measure of dependence in later years. However, even during the most active adult years, strong social bonds foster stability and well-being, especially during tribulation. It is certainly possible to protect your independence without giving up valuable human connections. Be prepared to listen to those around you and to become involved in their lives. As associates come to rely on and trust you, you gradually discover that you can rely on and trust them in return. The resulting reward is emotional fulfillment, along with the companionship of close friends and relatives."
+  },
+  {
+   "page": 23,
+   "text": "Page 22"
+  },
+  {
+   "page": 23,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 24,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 24,
+   "text": "Big Five"
+  },
+  {
+   "page": 24,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 24,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 24,
+   "text": "Conscientiousness I"
+  },
+  {
+   "page": 24,
+   "text": "Definition"
+  },
+  {
+   "page": 24,
+   "text": "Conscientiousness reflects a person's tendency to be orderly, responsible, and goal-directed."
+  },
+  {
+   "page": 24,
+   "text": "People higher in Conscientiousness typically plan ahead, pay attention to details, and follow through on their commitments. They maintain well-organized schedules, follow routines, and appreciate having structure in their life. Their discipline and reliability promotes achievement, though they sometimes struggle with improvisation or become overly critical when their standards aren’t met."
+  },
+  {
+   "page": 24,
+   "text": "Those lower in Conscientiousness tend to be flexible and uninhibited in their approach to life and work. They prefer to adapt to situations as they arise rather than adhere to fixed agendas. Their adaptability sparks original solutions and helps them seize unexpected opportunities, though they may find it challenging to uphold habits and deadlines that require sustained effort."
+  },
+  {
+   "page": 24,
+   "text": "Score and Interpretation"
+  },
+  {
+   "page": 24,
+   "text": "25%"
+  },
+  {
+   "page": 24,
+   "text": "High"
+  },
+  {
+   "page": 24,
+   "text": "Your total score on Conscientiousness places you in the 74th percentile, meaning that you scored higher than 74% and lower than 26% of the normative population. This score is deemed to be High."
+  },
+  {
+   "page": 24,
+   "text": "Your high score suggests that you are reliable, organized, and driven. You likely excel at project-planning, sticking to routines, and scrutinizing specifics. This dedication enables you to follow through on commitments, make careful decisions, and demonstrate a willingness to accept responsibility when things go wrong. Diligence makes you a respected team member and leader, inspiring confidence through a formidable work ethic."
+  },
+  {
+   "page": 24,
+   "text": "However, high Conscientiousness comes with certain drawbacks. For example, you may become perfectionistic or overtaxed, due to a constant drive to achieve or plan ahead. In addition, unexpected disruptions to your carefully laid plans could seriously upset you. By occasionally allowing yourself to embrace spontaneity, you ensure that your conscientious nature remains the asset that it is rather than a source of rigidity."
+  },
+  {
+   "page": 24,
+   "text": "Page 23"
+  },
+  {
+   "page": 24,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 25,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 25,
+   "text": "Big Five"
+  },
+  {
+   "page": 25,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 25,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 25,
+   "text": "Conscientiousness II"
+  },
+  {
+   "page": 25,
+   "text": "General Strengths"
+  },
+  {
+   "page": 25,
+   "text": "High Conscientiousness suggests you are disciplined, dependable, and goal-oriented. You set clear objectives, allocate your time effectively, and follow through on commitments, allowing you to achieve steady progress and a sense of trust among those who know you."
+  },
+  {
+   "page": 25,
+   "text": "Diligence means you pursue excellence in everything you do. Whether it is fulfilling duties or managing finances, you consider the long-term implications of your actions for consistent and sustainable outcomes."
+  },
+  {
+   "page": 25,
+   "text": "General Weaknesses"
+  },
+  {
+   "page": 25,
+   "text": "Relentless drive for efficiency and order frequently results in stiffness or perfectionism. You might find it challenging to tackle abrupt changes or give yourself the freedom to experiment, potentially overlooking unforeseeable discoveries. Pressuring yourself to perform at peak levels all the time invites burnout. Striving for impeccability may leave you laboring to unwind, enjoy leisure activities, or recognize when “good enough” is actually good enough."
+  },
+  {
+   "page": 25,
+   "text": "Personal Development Tips"
+  },
+  {
+   "page": 25,
+   "text": "Recognize that different assignments need different levels of precision. Identifying which ones truly warrant perfection and which can be handled more loosely reduces pressure and frees up mental space for innovation. Mindfulness techniques and regular exercise are good for managing stress and preserving your mental resilience. Incorporating downtime into your schedule lets you stay energized and perform at your best."
+  },
+  {
+   "page": 25,
+   "text": "Page 24"
+  },
+  {
+   "page": 25,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 26,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 26,
+   "text": "Big Five"
+  },
+  {
+   "page": 26,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 26,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 26,
+   "text": "Conscientiousness III"
+  },
+  {
+   "page": 26,
+   "text": "Workplace-Specific Strengths"
+  },
+  {
+   "page": 26,
+   "text": "Conscientiousness is an asset on the job. You’re adept at meeting deadlines, maintaining accurate records, and ensuring that processes run smoothly. Peers and supervisors rely on the conscientious and dutiful to uphold quality and consistency in daily operations."
+  },
+  {
+   "page": 26,
+   "text": "Your ability to plan and execute tasks methodically positions you well for roles involving strategizing, project management, or complex problem-solving. Forward-thinking and careful consideration of details help prevent costly mistakes and boost team productivity."
+  },
+  {
+   "page": 26,
+   "text": "Workplace-Specific Weaknesses"
+  },
+  {
+   "page": 26,
+   "text": "Excessive focus on rules and procedures impedes vitality. If the environment calls for quick responsiveness to dynamic circumstances, you might grow uneasy or resistant, thus slowing progress or letting opportunities slip away. Additionally, any intolerance for mistakes – your own or those of others – could strain professional relationships. Expecting too much from yourself is a recipe for tension and discourages risk-taking."
+  },
+  {
+   "page": 26,
+   "text": "Workplace-Specific Development Tips"
+  },
+  {
+   "page": 26,
+   "text": "Embrace a growth mindset that transforms mistakes into learning opportunities. You will also benefit from sharpening your adaptive planning skills through contingency planning and scenario-based thinking. By becoming comfortable with uncertainty, you can harmonize your natural diligence with the ability to respond promptly to evolving demands."
+  },
+  {
+   "page": 26,
+   "text": "Page 25"
+  },
+  {
+   "page": 26,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 27,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 27,
+   "text": "Big Five"
+  },
+  {
+   "page": 27,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 27,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 27,
+   "text": "Linking Conscientiousness to Your TEIQue® Profile"
+  },
+  {
+   "page": 27,
+   "text": "Self-motivation is about inner drive – a hunger to achieve. Achievement is multifaceted and not perforce externally-oriented, although most people, in practice (i.e., through their actions), define it as such. Outer success is itself multifaceted, since there are numerous ways to be recognized as successful, varying by gender, age, cultural norms, etc."
+  },
+  {
+   "page": 27,
+   "text": "Motivation that arises from engaging in an activity for its own sake is known as intrinsic motivation, whereas motivation driven by tangible rewards or for the avoidance of punishment is called extrinsic motivation. The former is rooted in deep personal desires and is typically more powerful than the latter, which is useful for unpleasant or obligatory tasks in which a person has little interest."
+  },
+  {
+   "page": 27,
+   "text": "BEING CRITICAL OR JUDGMENTAL"
+  },
+  {
+   "page": 27,
+   "text": "The conscientious set high standards for themselves and frequently harbor a critical attitude toward teammates who struggle to match their performance."
+  },
+  {
+   "page": 27,
+   "text": "People differ in their approach to work and the importance they attach to it; some live to work, others work to live, etc. Strike a balance between expectations and compassion when it comes to coworkers’ performance and personal circumstances. Show trust in them by delegating work, which also helps contain your own workload. This way, you uphold excellence without alienating colleagues."
+  },
+  {
+   "page": 27,
+   "text": "CLOSED TO FEEDBACK"
+  },
+  {
+   "page": 27,
+   "text": "High self-motivation and high Conscientiousness could predispose you to discount feedback on your performance due to unquestioning confidence in your existing methods."
+  },
+  {
+   "page": 27,
+   "text": "All of us have opportunities to learn and grow further. Your work may benefit from the input of someone who offers a fresh, independent, or simply different viewpoint. Such input often originates from colleagues who are less committed than you, and it would be a grave error to discount it solely for this reason. Being open and responsive to feedback can elevate your performance and simultaneously demonstrate that, driven though you undoubtedly are, you remain modest and receptive to alternative suggestions."
+  },
+  {
+   "page": 27,
+   "text": "NEGLECT OF LIFE DOMAINS (MONO-DIMENSIONALITY)"
+  },
+  {
+   "page": 27,
+   "text": "Conscientiousness can overcommit you to a single domain of life at the expense of others. Work-life imbalance is a common outcome of this kind of mono-dimensionality."
+  },
+  {
+   "page": 27,
+   "text": "An unchecked ambition for attainment, typically in the work-related arena, is not always easy to recognize, not least because it is socially rewarded (unlike most other forms of addiction). Do family and friends express concern about being neglected? If so, consider reflecting on your priorities and schedules, and realign them where necessary. Time management strategies have a role to play in this case, although mono-dimensionality is a strategic hazard, whose impact extends far beyond simple scheduling issues."
+  },
+  {
+   "page": 27,
+   "text": "Page 26"
+  },
+  {
+   "page": 27,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 28,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 28,
+   "text": "Big Five"
+  },
+  {
+   "page": 28,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 28,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 28,
+   "text": "Linking Conscientiousness to Your TEIQue® Profile"
+  },
+  {
+   "page": 28,
+   "text": "UNREALISTIC EXPECTATIONS OF YOURSELF"
+  },
+  {
+   "page": 28,
+   "text": "You may hold yourself to unrealistic performance standards due to your consistently high levels of Self-motivation."
+  },
+  {
+   "page": 28,
+   "text": "Effort feeds into performance, increasing the chances of success. However, it also fuels ambition, leaving one vulnerable to setbacks or disappointments down the line. Those with strong intrinsic motivation face a dual risk: first, the tendency toward overcommitment, and second, the assumption that exerting tight control over input guarantees control over outcomes. In reality, outcomes are not always within our direct influence. Therefore, it is advisable to remain aware of expectations and consciously manage them."
+  },
+  {
+   "page": 28,
+   "text": "Page 27"
+  },
+  {
+   "page": 28,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  },
+  {
+   "page": 29,
+   "text": "TEIQue®"
+  },
+  {
+   "page": 29,
+   "text": "Big Five"
+  },
+  {
+   "page": 29,
+   "text": "Morgan Hale"
+  },
+  {
+   "page": 29,
+   "text": "2026-12-14"
+  },
+  {
+   "page": 29,
+   "text": "© K. V. Petrides 2026. All rights reserved."
+  }
+ ]
+}

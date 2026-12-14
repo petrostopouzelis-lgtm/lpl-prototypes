@@ -1,0 +1,6 @@
+{
+ "report": { "product": "big-five", "date": "2026-11-20" },
+ "subject": { "name": "Li Na" },
+ "scores": { "neur": 1, "extra": 2, "open": 3, "agree": 11, "cons": 22 },
+ "source": "test case: every trait Low, the lowest scores (1st, 2nd, 3rd, 11th, 22nd), a short name"
+}

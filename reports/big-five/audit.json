@@ -1,0 +1,28 @@
+{
+ "sample_pdf": null,
+ "sample_data": "sample",
+ "note": "No sample report exists for the Big Five: reference/cards.json holds what teique_dev's PHP prints for data/sample.json (with the one key typo corrected, see text.json flags), and the audit checks the built report against it both ways.",
+ "skip": {
+  "why": "what teique_dev's page prints that the built report does not, on purpose: its header's two lines and the date the page was opened (the engine's header prints the product, the report date and the name), and the score rings' placeholder number (the engine's score wheel prints the score)",
+  "texts": [
+   "TEIQue®",
+   "Big Five",
+   "2026-12-14",
+   "25%"
+  ]
+ },
+ "labels": {
+  "why": "words in the built report that are not printed blocks of teique_dev's page: the header title and the cover title's markup, the charts' furniture (the radar chart's ring percentages and trait names, as teique_dev's chart script draws them, 'Openness' shortened as there; the score wheel's band labels)",
+  "texts": [
+   "TEIQue® Big Five",
+   "Neuroticism",
+   "Extraversion",
+   "Openness",
+   "Agreeableness",
+   "Conscientiousness",
+   "Low",
+   "Average",
+   "High"
+  ]
+ }
+}

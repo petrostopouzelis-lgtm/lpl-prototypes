@@ -1,0 +1,17 @@
+{
+ "report": {
+  "product": "big-five",
+  "date": "2026-11-20"
+ },
+ "subject": {
+  "name": "Morgan Hale"
+ },
+ "scores": {
+  "neur": 28,
+  "extra": 64,
+  "open": 47,
+  "agree": 55,
+  "cons": 74
+ },
+ "source": "a fictional test person (no sample report exists for the Big Five): the five Big Five percentiles (Neuroticism Low, Extraversion, Openness and Agreeableness Average, Conscientiousness High)"
+}
