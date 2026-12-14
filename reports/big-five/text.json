@@ -2,7 +2,7 @@
  "product": "big-five",
  "name": "Big Five",
  "source": "No sample report exists for the Big Five. All wording is teique_dev's: common/modules/big_five_report/views/default/index.php (contents, introduction, the two summary pages and the result texts, $all_texts, extracted with PHP) and its partials _neur.php, _extra.php, _open.php, _agree.php, _cons.php (each trait's definition, score sentence, page headings and the introduction of its 'Linking ... to Your TEIQue® Profile' page). reference/cards.json holds what that PHP code prints for data/sample.json.",
- "header_html": "TEIQ<i>ue</i>® Big Five",
+ "header_html": "TEIQ<i>ue</i>® Big Five <span style=\"color:#000;font-weight:200\">Report</span>",
  "cover_html": "TEIQ<i>ue</i>® Big Five Report",
  "footer": {
   "copyright": "© K. V. Petrides {year}.  All rights reserved."
@@ -32,7 +32,7 @@
   ]
  },
  "summary1": {
-  "title": "Summary of Results I",
+  "title": "Summary of Results",
   "columns": [
    "Personality Factor",
    "Percentile",
@@ -41,17 +41,17 @@
   "text": "This section summarizes your scores across the Big Five personality traits. Each score reflects your standing relative to the normative population.",
   "chart": {
    "label": "Big Five results radar chart",
-   "source": "teique_dev's radar chart (index.php, #results-chart): five axes, rings every 10%, the scores as coloured dots with their percentages, the trait names (Openness to Experience shortened to 'Openness')"
+   "source": "Drawn as LPL's Figma file draws it (results chart): a white disc with dashed rings, five axes, the scores joined as a shape tinted by each trait's colour, a round badge with the percentage on each axis, the trait names turned along their axes (Openness to Experience shortened to 'Openness', as in teique_dev and Figma)"
   }
  },
  "summary2": {
-  "title": "Summary of Results II",
+  "title": "Summary of Results",
   "order": [
-   "cons",
    "neur",
    "extra",
-   "agree",
-   "open"
+   "open",
+   "cons",
+   "agree"
   ],
   "score_label": "{level} Score:",
   "descriptions": {
@@ -63,15 +63,10 @@
   },
   "chart": {
    "label": "Big Five wheel chart",
-   "source": "teique_dev's wheel (index.php, #wheel): one sector per trait, its length in proportion to the score, the percentage on it, the trait name outside"
+   "source": "Drawn as LPL's Figma file draws it (wheel chart): one petal per trait, longer the higher the score, the percentage on it, the trait name outside, dashed rings at the band edges, the trait icons in the hub"
   }
  },
  "pages": {
-  "numerals": [
-   "I",
-   "II",
-   "III"
-  ],
   "definition": "Definition",
   "score": "Score and Interpretation",
   "strengths": "General Strengths",
@@ -686,7 +681,7 @@
    "what": "teique_dev always writes 'th' after the percentile ('1th', '22th', '43th'). The report writes 1st, 2nd, 3rd, 22nd and so on, as English needs; 'th' where it belongs."
   },
   {
-   "where": "Summary of Results II",
+   "where": "Summary of Results (cards)",
    "what": "Copied as printed: each card describes the high end of the trait whatever the score (for example 'Neuroticism / Low Score: / Anxious, irritable, temperamental, and moody'). LPL may want this reworded or labelled, e.g. 'High scorers are:'."
   },
   {
@@ -699,15 +694,27 @@
   },
   {
    "where": "Charts",
-   "what": "teique_dev draws the radar chart, the wheel and each trait's score ring with scripts in the page; the report draws the same charts in the engine's style (the trait's score ring is the TEIQue score wheel, with Low, Average and High around it, where LPL's ring shows only the level). The trait icons LPL places beside titles and on the charts are pictures we do not have and are left out."
+   "what": "teique_dev draws the radar chart, the wheel and each trait's score ring with scripts in the page; the report draws them as LPL's Figma file does (2026-12-14), from the scores. Three things differ from the Figma mock-up on purpose: (1) the chart positions follow the scores (in Figma some dots and petals are placed by hand: 94% is drawn shorter than 86%); (2) the wheel's dashed rings and their labels, and the cuts in the score ring, sit at the report's real band edges, 30 and 70 ('0-30%', '30-70%', '70-99%'), where Figma shows '0-33%', '33-66%', '66-99%', which is not how the report sorts scores; (3) in Figma's wheel hub the Openness and Extraversion icons sit beside each other's petals; the report puts each icon beside its own petal."
   },
   {
    "where": "Cover, header and back page",
-   "what": "teique_dev's cover picture, its header (TEIQue® Big Five, the name and the date the page is opened) and its last picture page are replaced by the engine's cover, header and back cover. The copyright year is the report's year (teique_dev prints the year the page is opened)."
+   "what": "teique_dev's cover picture, its header (TEIQue® Big Five, the name and the date the page is opened) and its last picture page are replaced by the engine's cover, header and back cover, styled as in Figma ('TEIQue® Big Five Report'). Figma's own cover (a chess picture with the wheel) is not built yet: covers for the products without a generated cover come later. The copyright year is the report's year (teique_dev prints the year the page is opened)."
   },
   {
    "where": "Wording",
    "what": "Copied as printed, including mixed British and American spellings (for example 'behavioural' beside 'behavior')."
+  },
+  {
+   "where": "Page titles",
+   "what": "teique_dev numbers its pages 'Summary of Results I' and 'II' and 'Neuroticism I', 'II', 'III'; LPL's Figma file drops the numbers and puts the trait's icon before its name. The report follows Figma."
+  },
+  {
+   "where": "Summary of Results (cards)",
+   "what": "teique_dev orders the five cards Conscientiousness, Neuroticism, Extraversion / Agreeableness, Openness; LPL's Figma file orders them Neuroticism, Extraversion, Openness / Conscientiousness, Agreeableness. The report follows Figma."
+  },
+  {
+   "where": "Icons",
+   "what": "The trait icons (wave, head, palette, handshake, clipboard) and the card icons (arm: general strengths, barrier: general weaknesses, arrow up: workplace strengths, arrow down: workplace weaknesses), one set in each trait's colour, are taken from LPL's Figma file (big-five/icons/). In Figma every trait's cards are named 'thumbs up/down magenda' whatever their colour; the pictures themselves are the ones used."
   }
  ]
 }

@@ -63,6 +63,9 @@ lab = sorted({key(x) for x in labels if x}, key=len, reverse=True)
 for t in lab:
     rest = rest.replace(t, ' ')
 rest = re.sub(r'\d+', ' ', rest)
+# ordinal endings set as superscripts (Big Five table: 28<sup>th</sup>) come out of the PDF on their own, often run
+# together ('ththth'); a piece made only of them is the numbers' furniture
+rest = re.sub(r'(?<![a-z])(?:st|nd|rd|th)+(?![a-z])', ' ', rest)
 for t in lab:
     rest = rest.replace(t, ' ')
 pieces = sorted({p for p in rest.split(' ') if p})

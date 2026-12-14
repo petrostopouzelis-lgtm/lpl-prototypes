@@ -1,37 +1,54 @@
-/* TEIQue® Big Five: what its pages add to the engine's styles. Units are points. */
-h1.title { font-size: 24pt; line-height: 29pt; }
-.bf-sub h4.sub { margin-bottom: 6pt; }
-.bf-sub p.lead { margin: 0 0 8pt; }
+/* TEIQue® Big Five: what its pages add to the engine's styles, after LPL's Figma file (LPL - Reports, page
+   "TEIQue Big Five"). Units are points (Figma's pixels on its 595 x 842 page). */
+h1.title { font: 400 26pt/31pt Inter, sans-serif; }
+p { font-size: 11pt; line-height: 14.5pt; hyphens: manual; }
+p + p { margin-top: 13pt; }
 
-/* Summary of Results I: the table, blue head row, each trait's name on its colour */
-.card.bf-table { padding: 0; overflow: hidden; }
-.bf-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.bf-table th { background: linear-gradient(180deg, #66BAE2, #42A2DA); color: #fff; font: 500 11pt/14pt Inter, sans-serif; padding: 8pt 10pt; text-align: center; }
-.bf-table th + th { border-left: 1pt solid #fff; }
-.bf-table td { font: 400 11pt/14pt Inter, sans-serif; padding: 6pt 10pt; text-align: center; border-top: .6pt solid #C9C9C9; }
-.bf-table td:first-child { text-align: left; font-weight: 500; border-top-color: #fff; }
-.bf-table td + td { border-left: .6pt solid #C9C9C9; }
-.bf-table tr:first-child td { border-top: none; }
-.card.bf-radar { padding: 10pt; }
-.bf-radar .chart { width: 470pt; margin: 0 auto; }
+/* a trait page's title: the trait's icon (38 x 38, the picture fitted inside), 16pt, the name */
+h1.title.bf-ti { display: flex; align-items: center; gap: 16pt; }
+h1.title.bf-ti .ic { width: 38pt; height: 38pt; object-fit: contain; flex: none; filter: drop-shadow(0 2pt 4pt rgba(0, 0, 0, .12)); }
 
-/* Summary of Results II: the trait cards and the wheel */
-.bf-sums { display: grid; gap: 12pt; }
-.bf-sums.three { grid-template-columns: repeat(3, 1fr); }
-.bf-sums.two { grid-template-columns: repeat(2, 1fr); padding: 0 40pt; }
-.bf-sum { border-radius: 15pt; padding: 12pt 13pt; }
-.bf-sum p { color: #fff; font: 400 10.5pt/13.5pt Inter, sans-serif; text-align: left; margin: 0; }
-.bf-sum p + p { margin-top: 4pt; }
-.bf-sum p.nm { font: 600 12.5pt/15pt Inter, sans-serif; margin-bottom: 6pt; }
-.chart.bf-wheel { width: 330pt; align-self: center; }
+.bf-sub h4.sub { font: 500 16pt/19pt Inter, sans-serif; margin: 0 0 16pt; }
+.bf-sub h4.sub.caps { font: 400 13pt/16pt Inter, sans-serif; margin-bottom: 8pt; }
+.bf-sub p.lead { font-weight: 500; color: var(--c); }
 
-/* trait pages: the score wheel beside the coloured score card; the two coloured cards side by side */
-.bf-score { display: flex; gap: 22pt; align-items: center; }
-.bf-score .gauge { width: 140pt; flex: none; }
-.bf-flex { border-radius: 15pt; padding: 13pt 15pt; }
-.bf-flex p { color: #fff; font-weight: 400; font-size: 11pt; line-height: 14pt; }
-.bf-score .bf-flex { flex: 1; }
-.bf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; align-items: stretch; }
-.bf-pair h5 { font: 600 13pt/16pt Inter, sans-serif; text-align: center; margin: 2pt 0 9pt; color: #fff; }
-.bf-pair p { font-size: 10.5pt; line-height: 13.6pt; text-align: left; hyphens: auto; }
-h4.sub.caps { text-transform: none; }
+/* Summary of Results (1): the table. A blue pill for the head row, 12pt under it the rows in a card, each
+   trait's icon and name on its colour (80% strength) */
+.bf-table .th, .bf-table .tr { display: grid; grid-template-columns: 186pt 1fr 1fr; }
+.bf-table .th { border-radius: 17pt; overflow: hidden; gap: .5pt; box-shadow: 0 0 10pt rgba(0, 0, 0, .15); margin-bottom: 12pt; }
+.bf-table .th span { background: linear-gradient(0deg, #42A2DA, #66BAE2 87%); color: #fff; font: 500 12pt/15pt Inter, sans-serif; height: 29pt; box-sizing: border-box; padding: 7pt 10pt; text-align: center; }
+.bf-table .tb { border-radius: 15pt; overflow: hidden; box-shadow: 0 0 10pt rgba(0, 0, 0, .15); }
+.bf-table .tr span { font: 400 12pt/15pt Inter, sans-serif; color: #000; height: 30pt; box-sizing: border-box; padding: 0 10pt; display: flex; align-items: center; justify-content: center; border: .1pt solid #9C9C9C; background: #fff; }
+.bf-table .tr span.nm { justify-content: flex-start; gap: 5pt; text-align: left; color: #fff; font-weight: 500; border-color: #fff; }
+.bf-table .tr .ic { width: 18pt; height: 16pt; object-fit: contain; flex: none; }
+.bf-table sup { font-size: 7.74pt; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; }
+p.bf-note { font-size: 12pt; }
+.card.bf-radar { padding: 16pt; border-radius: 16pt; box-shadow: 0 0 20pt rgba(0, 0, 0, .15); }
+.bf-radar .chart { width: 377pt; margin: 0 auto; }
+
+/* Summary of Results (2): the trait cards (85% strength) and the wheel */
+.bf-sums { display: flex; gap: 16pt; }
+.bf-sum { flex: 1; border-radius: 16pt; padding: 10pt; }
+.bf-sum p { color: #fff; font: 400 10pt/12pt Inter, sans-serif; text-align: left; margin: 0; }
+.bf-sum p b { font-weight: 500; }
+.bf-sum p.nm { display: flex; align-items: flex-start; gap: 10pt; font: 500 12pt/14.5pt Inter, sans-serif; margin-bottom: 10pt; }
+.bf-sum .ic { width: 18pt; height: 16pt; object-fit: contain; flex: none; }
+.chart.bf-wheel { width: 395pt; align-self: center; margin: 0 auto; }
+
+/* trait pages: the score ring beside the coloured score card; the two coloured cards side by side */
+.bf-score { display: flex; gap: 15pt; align-items: center; }
+.chart.bf-ring { width: 120pt; flex: none; }
+.bf-card { border-radius: 15pt; padding: 15pt; box-shadow: 0 0 10pt rgba(0, 0, 0, .15); }
+.bf-card p { color: #fff; font-weight: 400; font-size: 11pt; line-height: 14.5pt; }
+.bf-card p + p { margin-top: 14.5pt; }
+.bf-score .bf-card { flex: 1; }
+.bf-pair { display: flex; gap: 24pt; align-items: stretch; }
+.bf-pair .bf-card { flex: 1; }
+.bf-card .ch { display: flex; flex-direction: column; align-items: center; gap: 15pt; margin-bottom: 10pt; }
+.bf-card .ci { height: 25pt; width: 25pt; object-fit: contain; }
+.bf-card h5 { font: 500 12pt/15pt Inter, sans-serif; text-align: center; margin: 0; color: #fff; }
+.bf-pair + .bf-sub h4.sub, .bf-pair ~ .bf-sub h4.sub { font-size: 15pt; line-height: 18pt; margin-bottom: 8pt; }
+
+/* the contents page: the five trait icons in a row under the list */
+.bf-toc-icons { display: flex; justify-content: space-between; padding: 0 3pt; margin-top: 110pt; }
+.bf-toc-icons .ic { width: 50pt; height: 40pt; object-fit: contain; filter: drop-shadow(0 12pt 8pt rgba(0, 0, 0, .12)); }

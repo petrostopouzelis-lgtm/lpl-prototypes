@@ -17,7 +17,7 @@ folder here. The products and their 2025 samples (`2025/Samples/Sample Reports 2
 | `team-selection/` | TraitEI Team Selection | `TraitEI - Team Selection Report[SAMPLE].pdf`, 8 pages | Done, audited both ways; two pages named in the sample's contents exist nowhere (no wording) |
 | `group-sort/` | TraitEI Group Sort | `TraitEI - Group Sort Report[SAMPLE].pdf`, 9 pages | Done, audited both ways |
 | `cdc/` | Career Development Compass (CDC) | none: wording and logic from teique_dev's cdc_report | Done, 13 pages; the calculation ported from teique_dev and checked against it on 26,000+ birth and issue dates; audited against what teique_dev prints |
-| `big-five/` | TEIQue® Big Five | none: wording and logic from teique_dev's big_five_report | Done, 30 pages; the five percentiles come in the data (LPL's Big Five norms are in its database); audited against what teique_dev prints |
+| `big-five/` | TEIQue® Big Five | none: wording and logic from teique_dev's big_five_report | Done, 30 pages, styled as LPL's Figma file (trait icons, table, radar, wheel, score ring, cards); the five percentiles come in the data (LPL's Big Five norms are in its database); audited against what teique_dev prints |
 | `coaching-aid/` | TEIQue® Coaching Aid | none: wording and logic from teique_dev's aid_report | Done, 11 pages; the commonality calculation ported from teique_dev and checked against it on 400 test profiles; audited against what teique_dev prints; its 7,992 + 91 rare-combination texts make text.js about 10 MB |
 
 No samples exist for Big Five, Coaching Aid and CDC; their wording and logic are only in LPL's code
@@ -104,6 +104,7 @@ split across pages.
   follow the engine.
 - **Covers** (Petros, 2026-12-13): the cover generator's covers only. Products the generator has no structure for
 - **3Rs cover** (Petros, 2026-12-14): the 3Rs has no generated cover; it keeps the sample's own cover picture (`3rs/cover.jpg`, out of the sample PDF unchanged), placed as the sample places it, with the title, name and copyright set in the sample's fonts, sizes, colours and places.
+- **Big Five look** (Petros, 2026-12-14): the Big Five follows LPL's Figma file (LPL - Reports, page "TEIQue Big Five"): the trait icons beside every trait name, Figma's table, radar chart, wheel and score ring drawn from the scores, the coloured cards with their icons, page titles without numbers. The icons are Figma's pictures, in `big-five/icons/` (`tools/wrap.js` puts any `<id>/icons/*.png` into text.js as `lib.icons`). Where the Figma mock-up was placed by hand (some dots and petals; band labels 0-33/33-66/66-99) the report follows the scores and the report's real bands (30 and 70); see big-five/text.json flags.
   get a plain title page with a "Cover needed" marker until their covers are made, after the report generation.
 - **3Rs** score logic revised from teique_dev's iq module (percentile from the IQ curve, levels from the chart's
   middle band, score marked at its true place on the axis): see `3rs/text.json` flags.

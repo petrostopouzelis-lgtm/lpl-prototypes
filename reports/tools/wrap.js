@@ -1,5 +1,5 @@
 // Writes the scripts the report pages load (a page opened from disk cannot fetch JSON, but it can load a script):
-//   reports/<id>/text.js         from text.json (and cover.jpg, if any)   window.TEIQ_REPORT_TEXT['<id>']
+//   reports/<id>/text.js         from text.json (and cover.jpg, icons/*.png, if any)   window.TEIQ_REPORT_TEXT['<id>']
 //   reports/<id>/data/<n>.js     from data/<n>.json    window.TEIQ_REPORT_FILES['<id>/<n>']
 //   reports/src/products.js      the products, their data files and whether they have a style.css, for the viewer
 // Run it after changing any of those JSON files:   node reports/tools/wrap.js
@@ -14,6 +14,13 @@ for (const id of fs.readdirSync(root).sort()) {
   // text.js as a data URL, so the report carries it wherever it is opened or exported
   const cov = ['cover.jpg', 'cover.png'].find(f => fs.existsSync(path.join(dir, f)));
   if (cov) lib.cover_image = `data:image/${cov.endsWith('png') ? 'png' : 'jpeg'};base64,` + fs.readFileSync(path.join(dir, cov)).toString('base64');
+  // a product's own pictures (Big Five: the trait icons from Figma) sit in <id>/icons/*.png and go into text.js as
+  // lib.icons[name], data URLs, for the same reason
+  const icd = path.join(dir, 'icons');
+  if (fs.existsSync(icd)) {
+    lib.icons = {};
+    for (const f of fs.readdirSync(icd).filter(f => f.endsWith('.png')).sort()) lib.icons[f.replace(/\.png$/, '')] = 'data:image/png;base64,' + fs.readFileSync(path.join(icd, f)).toString('base64');
+  }
   fs.writeFileSync(path.join(dir, 'text.js'), head(`${id}/text.json`) + `(window.TEIQ_REPORT_TEXT = window.TEIQ_REPORT_TEXT || {})[${JSON.stringify(id)}] = ${JSON.stringify(lib)};\n`);
   const files = fs.existsSync(path.join(dir, 'data')) ? fs.readdirSync(path.join(dir, 'data')).filter(f => f.endsWith('.json')).sort() : [];
   for (const f of files) {
