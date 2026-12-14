@@ -82,9 +82,9 @@
       const rows = people.map((p, r) => `<tr><td class="rk${r === 0 ? ' first' : ''}">${r + 1}</td><td class="nm">${esc(p.name)}</td>` +
         `<td class="cp"><div class="in"><span>${esc(fmt(R.value, { pct: p.pct }))}</span><div class="track"><i style="width:${Math.max(0, Math.min(100, p.pct))}%"></i></div></div></td></tr>`).join('');
       add('ranking', R.title, T.BLUE, [head(R.title),
-        `<div class="card rs-over"><div class="txt"><h2>${esc(fmt(R.overview, { profile }))}</h2>${P(fmt(R.candidates, { n: people.length }))}</div>` +
+        `<div class="card rs-over${people.length > 10 ? ' dense' : ''}"><div class="txt"><h2>${esc(fmt(R.overview, { profile }))}</h2>${P(fmt(R.candidates, { n: people.length }))}</div>` +
           `<div class="folder">${folder()}<p>${esc(data.group || R.no_group)}</p></div></div>`,
-        `<div class="card rs-rank"><h2>${esc(R.table_title)}</h2><table><thead><tr>${R.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`],
+        `<div class="card rs-rank${people.length > 10 ? ' dense' : ''}"><h2>${esc(R.table_title)}</h2><table><thead><tr>${R.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`],
         { tocTitle: C.ranking, tocSubs: [{ title: fmt(C.overview, { profile }) }] });
 
       // ---- one page per candidate

@@ -14,17 +14,24 @@
 .rs-over .txt p { font: 300 14pt/18pt Inter, sans-serif; color: #000; text-align: left; margin-top: 10pt; }
 .rs-over .folder { width: 96pt; flex: none; border-radius: 7pt; box-shadow: 0 0 14pt rgba(0, 0, 0, .08); padding: 16pt 12pt 14pt; text-align: center; }
 .rs-over .folder svg { width: 68pt; height: auto; display: block; margin: 0 auto 6pt; }
-.rs-over .folder p { font: 300 12pt/15pt Inter, sans-serif; color: #000; text-align: center; overflow-wrap: anywhere; margin: 0; }
+.rs-over .folder p { font: 300 12pt/15pt Inter, sans-serif; color: #000; text-align: center; hyphens: none; overflow-wrap: anywhere; margin: 0; }
 
 /* ranking table: rank, candidate, compatibility with its bar */
 .rs-rank table { width: 100%; border-collapse: collapse; margin-top: 10pt; font: 300 11pt/14pt Inter, sans-serif; color: #000; }
 .rs-rank th { font-weight: 300; padding: 0 6pt 6pt; border-bottom: 1pt solid #EEEEEE; text-align: center; }
-.rs-rank th:first-child, .rs-rank th:nth-child(2) { width: 1%; white-space: nowrap; }
+.rs-rank th:first-child { width: 1%; white-space: nowrap; }
+.rs-rank th:nth-child(2) { width: 34%; }
 .rs-rank td { padding: 6pt 6pt; text-align: center; vertical-align: middle; }
 .rs-rank tbody tr:first-child td { padding-top: 10pt; }
 .rs-rank td.rk, .rs-rank td.nm { border-right: 1pt solid #EEEEEE; }
 .rs-rank td.rk.first { color: #48ACE8; }
-.rs-rank td.nm { white-space: nowrap; }
+.rs-rank td.nm { overflow-wrap: anywhere; }
+/* many candidates: tighter rows, so the ranking stays on one page */
+.rs-over.dense { min-height: 0; }
+.rs-rank.dense table { font-size: 10pt; line-height: 12pt; }
+.rs-rank.dense td { padding-top: 2pt; padding-bottom: 2pt; }
+.rs-rank.dense .track { height: 9pt; }
+.rs-rank.dense tbody tr:first-child td { padding-top: 7pt; }
 .rs-rank td.cp .in { display: flex; align-items: center; gap: 4pt; }
 .rs-rank td.cp span { width: 26pt; flex: none; text-align: left; color: #48ACE8; }
 .rs-rank .track { flex: 1; height: 11pt; border-radius: 4pt; background: #fff; box-shadow: inset 0 0 2.5pt .8pt #E6E6E6; overflow: hidden; }
@@ -34,7 +41,7 @@
 .rs-cand { display: flex; align-items: flex-start; gap: 14pt; }
 .rs-cand h2 { width: 150pt; flex: none; }
 .rs-cand .who { flex: 1; min-width: 0; }
-.rs-cand .who p { font: 300 13pt/18pt Inter, sans-serif; color: #000; margin: 0; }
+.rs-cand .who p { font: 300 13pt/18pt Inter, sans-serif; color: #000; text-align: left; margin: 0; }
 .rs-cand .who p.nm { color: #48ACE8; font-weight: 500; }
 .rs-cand .who b { color: #48ACE8; font-weight: 500; }
 .rs-cand .av svg { width: 60pt; height: 60pt; display: block; }
