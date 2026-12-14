@@ -1,0 +1,155 @@
+{
+ "report": {
+  "product": "scanin",
+  "date": "2026-03-02"
+ },
+ "subject": {
+  "name": "Maximiliana Alexandrovna Konstantinopoulou-Featherstonehaugh"
+ },
+ "domains": [
+  {
+   "id": "fin",
+   "name": "Financial independence",
+   "belief": 50,
+   "importance": 60,
+   "beliefPct": 10,
+   "importancePct": 12
+  },
+  {
+   "id": "fam",
+   "name": "Family",
+   "belief": 240,
+   "importance": 250,
+   "beliefPct": 48,
+   "importancePct": 50
+  },
+  {
+   "id": "health",
+   "name": "Health",
+   "belief": 440,
+   "importance": 450,
+   "beliefPct": 88,
+   "importancePct": 90
+  },
+  {
+   "id": "lei",
+   "name": "Leisure",
+   "belief": 10,
+   "importance": 60,
+   "beliefPct": 2,
+   "importancePct": 12
+  },
+  {
+   "id": "app",
+   "name": "Appearance",
+   "belief": 200,
+   "importance": 250,
+   "beliefPct": 40,
+   "importancePct": 50
+  },
+  {
+   "id": "fnd",
+   "name": "Friends",
+   "belief": 400,
+   "importance": 450,
+   "beliefPct": 80,
+   "importancePct": 90
+  },
+  {
+   "id": "work",
+   "name": "Work",
+   "belief": 5,
+   "importance": 110,
+   "beliefPct": 1,
+   "importancePct": 22
+  },
+  {
+   "id": "parent",
+   "name": "Parenting",
+   "belief": 150,
+   "importance": 300,
+   "beliefPct": 30,
+   "importancePct": 60
+  },
+  {
+   "id": "age",
+   "name": "Age",
+   "belief": 200,
+   "importance": 480,
+   "beliefPct": 40,
+   "importancePct": 96
+  },
+  {
+   "id": "spirit",
+   "name": "Spirituality",
+   "belief": 70,
+   "importance": 60,
+   "beliefPct": 14,
+   "importancePct": 12
+  },
+  {
+   "id": "relp",
+   "name": "Relationships",
+   "belief": 260,
+   "importance": 250,
+   "beliefPct": 52,
+   "importancePct": 50
+  },
+  {
+   "id": "legacy",
+   "name": "Legacy",
+   "belief": 460,
+   "importance": 450,
+   "beliefPct": 92,
+   "importancePct": 90
+  },
+  {
+   "id": "happ",
+   "name": "Happiness",
+   "belief": 110,
+   "importance": 60,
+   "beliefPct": 22,
+   "importancePct": 12
+  },
+  {
+   "id": "moti",
+   "name": "Motivation",
+   "belief": 300,
+   "importance": 250,
+   "beliefPct": 60,
+   "importancePct": 50
+  },
+  {
+   "id": "habit",
+   "name": "Habits",
+   "belief": 480,
+   "importance": 400,
+   "beliefPct": 96,
+   "importancePct": 80
+  },
+  {
+   "id": "soc",
+   "name": "Socializing",
+   "belief": 400,
+   "importance": 20,
+   "beliefPct": 80,
+   "importancePct": 4
+  },
+  {
+   "id": "succ",
+   "name": "Success",
+   "belief": 450,
+   "importance": 200,
+   "beliefPct": 90,
+   "importancePct": 40
+  }
+ ],
+ "total": {
+  "belief": 180,
+  "importance": 180,
+  "beliefPct": 31,
+  "importancePct": 22,
+  "classification": 19
+ },
+ "source": "test case: a long name, and scores chosen so the 17 domains get 17 different result classes (worked out from the scores: no classification given), most of them classes the sample does not show; the total's class is given as LPL's number (19: on the Axis of Symmetry, left)"
+}

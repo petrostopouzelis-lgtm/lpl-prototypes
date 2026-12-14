@@ -124,7 +124,8 @@
       const shape = r.id === 'total' ? S.el('rect', { x: n(cx - rad), y: n(cy - rad), width: n(rad * 2), height: n(rad * 2), rx: 1.5, fill }) : S.el('circle', { cx: n(cx), cy: n(cy), r: rad, fill, stroke: '#fff', 'stroke-width': 0.6 });
       return shape + S.text(cx, cy + rad * 0.36, ABBR[r.id], { 'text-anchor': 'middle', 'font-size': n(rad * 0.95), 'font-weight': 600, 'font-family': S.FONT_B, fill: tc });
     };
-    rows.forEach(r => { out += token(r, X(+r.d.importance), Y(+r.d.belief), 7); });
+    const inset = v => Math.max(12, Math.min(488, +v));   // a dot at the edge stays whole inside the plane
+    rows.forEach(r => { out += token(r, X(inset(r.d.importance)), Y(inset(r.d.belief)), 7); });
     const step = (sz - 6) / (rows.length - 1);
     rows.forEach((r, i) => {
       const y = y0 + 6 + i * step;

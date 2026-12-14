@@ -1,0 +1,105 @@
+{
+ "source": "the text in the sample's pictures, as printed: the introduction (page 2) and the result cards (pages 6 to 23), from cards-ocr.json with the OCR corrections in text.json 'proofreading' (checked by eye against the pictures); the chart text of pages 3 and 5 from the text layer (page 5's legend is skipped in audit.json because the report gives some domains other letters, see text.json flags)",
+ "cards": [
+  {
+   "page": 2,
+   "text": "Introduction to Your Scan-In™ Report This is your complete report on the Scan-In™ (Belief-Importance; commercialized as Scan-In™) assessment, which covers 17 distinct life-domains. The report provides crucial information about yourself and can help you gain insight into significant tendencies in your mind and personality. I have presented the details of belief-importance theory in a series of peer-reviewed scientific publications. Very briefly, the theory is based on the key understanding that our external behavior is a function of: a) our internal belief (i.e., our confidence) that we can achieve certain goals in life and b) the importance that we assign to these goals (i.e., our values). Whether we believe we can achieve fulfillment in a particular life domain (such as financial independence, family, or popularity) and how important that life domain is to us directly affects both our behavior - the primary driver of achievement - and the emotions that this life domain stirs in us. Furthermore, this principle applies not only to individual life domains but also to our general outlook on life, as indicated in the Master Scan-In™ plane. The uses of the Scan-In™ report are manifold, spanning many different areas of application, from personality analysis, behavior modification, diagnosis and prevention, to forecasting and prediction. Scan-In™ assessments and datasets can provide unparalleled and multilevel behavioral insights. Designed for practical application, the Scan-In™ system can improve both your external circumstances and psychological well-being. Whether this report is a one-off or part of a longitudinal plan, which is indeed preferable, the Scan-In™ assessment provides tangible and actionable recommendations. It's essential to understand that the Scan-In™ system requires practical action from you! Accordingly, I invite you and any qualified practitioners you may be working with to carefully consider this detailed report, with the intention of putting its insights into action. It will make a very significant contribution to your life. Sincerely, Konstantinos V. Petrides Professor of Psychology and Psychometrics www.psychometriclab.com"
+  },
+  {
+   "page": 6,
+   "text": "You have a moderate negative discrepancy in the domain of Master Scan-In™ Plane, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the middle region the Master Scan-In™ plane. Negative moderate discrepancies in the middle of the Scan-In™ plane require context in order to be interpreted. The N-M-M pattern is not threatening. It may suggest a tendency toward hubris (excessive self-confidence), or a missed opportunity to move into the territory of \"high motivation - high achievement\" (often referred to as being “in the zone\" or experiencing \"flow\"), or simply an area of ordinary significance in your life that you feel is under control."
+  },
+  {
+   "page": 7,
+   "text": "You have a large negative discrepancy in the domain of Financial independence, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the left end of the Financial independence Scan-In™ plane. Large negative discrepancies at the left of the Scan-In™ plane may be indicative of an overconfident attitude in the domain concerned (here, Financial independence) that could potentially lead to errors of judgment or complacency. You may wish to guard against such outcomes, although the N-L-L pattern only becomes problematic if it dominates the Scan-InTM profile, not when it is isolated in a few domains."
+  },
+  {
+   "page": 8,
+   "text": "You have a moderate positive discrepancy in the domain of Family, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the left end of the Family Scan-In™ plane. Positive moderate discrepancies are manageable, especially at the left end of the Scan-In™ plane. However, if they currently are - or at some point in the future, become - a dominant feature in your profile, that would indicate the need for a general confidence boost."
+  },
+  {
+   "page": 9,
+   "text": "On the Axis of Symmetry: RIGHT You have scored on the right end of the Axis of Symmetry (or Line of Convergence) in the domain of Health, which occurs in X% of cases in our norms. This result puts you “in the zone\" otherwise known as a condition of \"flow\" wherein it is possible to experience effortless achievement. Health is a domain where you are highly motivated, feeling that your skills can meet tough challenges in a fusion that consistently yields high achievement."
+  },
+  {
+   "page": 10,
+   "text": "You have a large positive discrepancy in the domain of Leisure, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the middle region the Leisure Scan-In™ plane. Large discrepancies are suggestive of underlying psychological conflicts, which may be active or latent. That is true even in the middle of the Scan-In™ plane, where low confidence tends to be the primary driver of large discrepancies. The meaning of this discrepancy for the specific domain of Leisure is straightforward; however, its meaning as regards the underlying psychological processes needs to be elucidated with reference to the master Scan-In™ plane (which is the plane that combines the results of all the life-domains you have rated). For example, a few large positive discrepancies in the middle of the Scan-In™ plane are more problematic if a large positive discrepancy is also present in the master Scan-In™ plane (especially its right end) than otherwise."
+  },
+  {
+   "page": 11,
+   "text": "You have a large negative discrepancy in the domain of Appearance, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the middle region of the Appearance Scan-In™ plane. This result suggests likely or potential overconfidence. It can be more confidently interpreted within the context of the rest of your Scan-In™ profile. Of course, overconfidence is not the only possibility here; the main alternative indication could be a currently unrealized opportunity to enter the zone of ‘flow' (high motivation/high efficacy)in the domain of Appearance."
+  },
+  {
+   "page": 12,
+   "text": "You have a large negative discrepancy in the domain of Friends, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the left end of the Friends Scan-In™ plane. Large negative discrepancies at the left of the Scan-In™ plane may be indicative of an overconfident attitude in the domain concerned (here, Friends) that could potentially lead to errors of judgment or complacency. You may wish to guard against such outcomes, although the N-L-L pattern only becomes problematic if it dominates the Scan-InTM profile, not when it is isolated in a few domains."
+  },
+  {
+   "page": 13,
+   "text": "You have a small positive discrepancy in the domain of Work, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the right end of the Work Scan-In™ plane. This result indicates that although you are highly motivated in this domain, you still feel that there is catching up to do. This perception of a gap can itself be motivating, however it can also become a source of stress, if it persists for long periods."
+  },
+  {
+   "page": 14,
+   "text": "You have a large negative discrepancy in the domain of Parenting, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the left end of the Parenting Scan-In™ plane. Large negative discrepancies at the left of the Scan-In™ plane may be indicative of an overconfident attitude in the domain concerned (here, Parenting) that could potentially lead to errors of judgment or complacency. You may wish to guard against such outcomes, although the N-L-L pattern only becomes problematic if it dominates the Scan-InTM profile, not when it is isolated in a few domains."
+  },
+  {
+   "page": 15,
+   "text": "You have a large positive discrepancy in the domain of Age, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the right end of the Age Scan-In™ plane. Large positive discrepancies at the right end of the Scan-In™ plane are clearly indicative of the presence of depressogenic (depression-causing) processes. Unless this Positive- Large-Right (P-L-R) pattern is isolated within one or at most two life-domains, it is unlikely to be domain-specific. According to Scan-In™ theory, the discrepancies observed in specific life domains are symptomatic of general conflicts and mechanisms of maladaptation operating in the individual. In the case of the P-H-R pattern, these conflicts and mechanisms are almost always active, though they may also possess latent aspects concurrently. While working on the specifics of the domain of Age may be beneficial, it is more urgent to identify any deeper psychological causes behind the observed discrepancy."
+  },
+  {
+   "page": 16,
+   "text": "You have a large negative discrepancy in the domain of Spirituality, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the left end of the Spirituality Scan-In™ plane. Large negative discrepancies at the left of the Scan-In™ plane may be indicative of an overconfident attitude in the domain concerned (here, Spirituality) that could potentially lead to errors of judgment or complacency. You may wish to guard against such outcomes, although the N-L-L pattern only becomes problematic if it dominates the Scan-InTM profile, not when it is isolated in a few domains."
+  },
+  {
+   "page": 17,
+   "text": "You have a large negative discrepancy in the domain of Relationships, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the left end of the Relationships Scan-In™ plane. Large negative discrepancies at the left of the Scan-In™ plane may be indicative of an overconfident attitude in the domain concerned (here, Relationships) that could potentially lead to errors of judgment or complacency. You may wish to guard against such outcomes, although the N-L-L pattern only becomes problematic if it dominates the Scan-InTM profile, not when it is isolated in a few domains."
+  },
+  {
+   "page": 18,
+   "text": "You have a small positive discrepancy in the domain of Legacy, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the right end of the Legacy Scan-In™ plane. This result indicates that although you are highly motivated in this domain, you still feel that there is catching up to do. This perception of a gap can itself be motivating, however it can also become a source of stress, if it persists for long periods."
+  },
+  {
+   "page": 19,
+   "text": "You have a moderate positive discrepancy in the domain of Happiness, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the middle region the Happiness Scan-In™ plane. While positive moderate discrepancies are typically manageable in the middle of a Scan-In™ plane, they might suggest the presence of underlying psychological nuances. What is more, there's a chance they could shift towards more challenging areas via a mix of heightened importance and reduced belief. Nevertheless, if these instances are not widespread throughout your profile, a few isolated cases can be overlooked."
+  },
+  {
+   "page": 20,
+   "text": "On the Axis of Symmetry: MIDDLE You have scored in the middle part of the Axis of Symmetry (or Line of Convergence) in the domain of Motivation. This occurs in X% of cases in our norms and suggests that you are content with your standing in this domain and feel it to be broadly under your control. While you recognize the domain's utility, you are unwilling to make it a primary focus in your life."
+  },
+  {
+   "page": 21,
+   "text": "You have a large positive discrepancy in the domain of Habit, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the middle region the Habit Scan-In™ plane. Large discrepancies are suggestive of underlying psychological conflicts, which may be active or latent. That is true even in the middle of the Scan-In™ plane, where low confidence tends to be the primary driver of large discrepancies. The meaning of this discrepancy for the specific domain of Habit is straightforward; however, its meaning as regards the underlying psychological processes needs to be elucidated with reference to the master Scan-In™ plane (which is the plane that combines the results of all the life- domains you have rated). For example, a few large positive discrepancies in the middle of the Scan-In™ plane are more problematic if a large positive discrepancy is also present in the master Scan-In™ plane (especially its right end) than otherwise."
+  },
+  {
+   "page": 22,
+   "text": "You have a moderate positive discrepancy in the domain of Socializing, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the middle region the Socializing Scan-In™ plane. While positive moderate discrepancies are typically manageable in the middle of a Scan-In™ plane, they might suggest the presence of underlying psychological nuances. What is more, there's a chance they could shift towards more challenging areas via a mix of heightened importance and reduced belief. Nevertheless, if these instances are not widespread throughout your profile, a few isolated cases can be overlooked."
+  },
+  {
+   "page": 23,
+   "text": "You have a small negative discrepancy in the domain of Success, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the right end of the Success Scan-In™ plane. Negative small discrepancies at the right end of the Scan-In™ plane (N-S-R pattern) are indicative of powerful possibilities for achievement in the relevant life domain (in this case, Success). This is also true for the related pattern of convergence at the right end of the Scan-In™ plane. If these patterns prevail in your profile, they suggest an achievement-oriented personality."
+  },
+  {
+   "page": 3,
+   "text": "Total Scan-In™ score"
+  },
+  {
+   "page": 5,
+   "text": "Line of Convergence"
+  },
+  {
+   "page": 5,
+   "text": "Belief"
+  },
+  {
+   "page": 5,
+   "text": "Importance"
+  },
+  {
+   "page": 5,
+   "text": "Note: Letters in parentheses indicate your standing in the relevant domain."
+  },
+  {
+   "page": 5,
+   "text": "H=Hubris, A=Apathy, D=Depression, M=Motivation"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "sample_pdf": "Scan-In™ Report [SAMPLE].pdf",
+ "sample_data": "sample",
+ "skip": {
+  "why": "text on the sample's pages the built report does not repeat as one piece: the name (the engine's header prints it), the normed-score table's columns (the text layer runs the belief column into the domain names; the report prints each row as belief, domain, importance; 'Total Scan-In™ score' is checked through reference/cards.json), and page 5, whose text layer is the chart's legend cut into pieces with the sample's letters (the report gives some domains other letters, see text.json flags; the page's title, notes and axis labels are checked through reference/cards.json)",
+  "texts": [
+   "Vlad Țepeș",
+   "95%Financial independence 1%Family 99%Health 18%Leisure 81%Appearance 20%Friends 83%Work 17%Parenting 13%Age 85%Spirituality 44%Relationships 98%Legacy 2%Happiness 23%Motivation 8%Habits 55%Socializing 92%Success",
+   "42%Total Scan-In™ score",
+   "1% 2% 99% 31% 26% 2% 76% 13% 86% 24% 3% 97% 4% 14% 16% 80% 81% 9%"
+  ],
+  "pages": [
+   5
+  ]
+ },
+ "labels": {
+  "why": "words in the built report that are not sample sentences: the master plane chart's letters (quadrant letters H, M, A, D, the dots' and legend's domain abbreviations from LPL's code, and each domain's letter in brackets; the sample's chart prints the same letters), the donut labels' 'Belief:' and 'Importance:' (the sample's chart pictures), and the cover marker, which the sample's cover word 'Report' cuts in two before the audit's own label can match it",
+  "texts": [
+   "H",
+   "M",
+   "A",
+   "D",
+   "FI",
+   "F",
+   "L",
+   "W",
+   "P",
+   "Sp",
+   "R",
+   "Le",
+   "S",
+   "T",
+   "Belief:",
+   "Importance:",
+   "Cover needed: the cover generator has no cover for this",
+   "yet"
+  ]
+ }
+}
