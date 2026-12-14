@@ -39,7 +39,7 @@
     const defs = `<filter id="${uid}-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#000" flood-opacity=".12"/></filter>` +
       S.vGrad(`${uid}-seg`, '#42A2DA', '#66BAE2');
     grid += S.text(14, 20, ch.values, { 'font-size': 8.5, fill: '#BDBDBD', 'font-family': S.FONT_B });
-    grid += S.text(W - 8, 20, ch.segments, { 'font-size': 8.5, fill: '#42A2DA', 'text-anchor': 'end', 'font-family': S.FONT_B });
+    marks += S.text(W - 8, 20, ch.segments, { 'font-size': 8.5, fill: '#42A2DA', 'text-anchor': 'end', 'font-family': S.FONT_B });
     grid += S.el('rect', { x: x0, y: top - 2, width: x1 - x0, height: base - top + 4, rx: 10, fill: '#F6F7F9', filter: `url(#${uid}-sh)` });
     grid += S.el('rect', { x: x0, y: n(Y(segs[4])), width: x1 - x0, height: n(Y(segs[3]) - Y(segs[4])), fill: '#D3E7F5' });
     for (let v = 0; v <= 100; v += 10) {
@@ -50,7 +50,7 @@
     segs.forEach(v => { grid += S.el('line', { x1: x0, x2: W - 6, y1: n(Y(v)), y2: n(Y(v)), stroke: '#7FC0E8', 'stroke-width': 0.8, 'stroke-dasharray': '5 4' }); });
     for (let i = 0; i < 7; i++) {
       const y = (Y(segs[i]) + Y(segs[i + 1])) / 2;
-      grid += S.el('circle', { cx: 262, cy: n(y), r: 8, fill: `url(#${uid}-seg)`, stroke: '#fff', 'stroke-width': 1 }) +
+      marks += S.el('circle', { cx: 262, cy: n(y), r: 8, fill: `url(#${uid}-seg)`, stroke: '#fff', 'stroke-width': 1 }) +
         S.text(262, y + 2.6, String(i + 1), { 'font-size': 7, fill: '#fff', 'text-anchor': 'middle', 'font-family': S.FONT_B });
     }
     ORDER.forEach(l => { grid += S.el('line', { x1: X[l], x2: X[l], y1: top - 2, y2: base, stroke: DIM[l].fill, 'stroke-width': 0.8, opacity: 0.9 }); });
@@ -115,15 +115,19 @@
     let out = '';
     ORDER.forEach(l => {
       const lit = on.includes(l);
-      out += `<g opacity="${lit ? 1 : 0.32}">${quad(cx, cy, R, l, R * 0.06, `url(#${uid}-${l})`)}</g>`;
-      const [sx, sy] = QUAD[l];
-      out += S.text(cx + sx * R * 0.26, cy + sy * R * 0.2 + R * 0.12, l, { 'font-size': R * 0.34, fill: '#fff', 'text-anchor': 'middle', 'font-family': S.FONT_B, 'font-weight': 500, opacity: lit ? 1 : 0.75 });
+      out += `<g opacity="${lit ? 1 : 0.32}">${quad(cx, cy, R, l, R * 0.07, `url(#${uid}-${l})`)}</g>`;
+      const [sx, sy] = QUAD[l], at = opt.centred ? 0.42 : 0.24;
+      out += S.text(cx + sx * R * at, cy + sy * R * at + R * 0.12, l, { 'font-size': R * 0.34, fill: '#fff', 'text-anchor': 'middle', 'font-family': S.FONT_B, 'font-weight': 500, opacity: lit ? 1 : 0.75 });
     });
     if (opt.arrow) {
-      // a small white notch pointing from the first quadrant toward the second, as in the sample's diagram
-      const [a, b] = opt.arrow.split(''), A = QUAD[a], B = QUAD[b];
-      const mx = cx + (A[0] + B[0]) * R * 0.03, my = cy + (A[1] + B[1]) * R * 0.03;
-      out += S.el('circle', { cx: n(mx), cy: n(my), r: R * 0.06, fill: '#fff' });
+      // the sample's small pointer: out of the second quadrant into the first, across the gap between them
+      const [a, b] = opt.arrow.split(''), A = QUAD[a], B = QUAD[b], z = R * 0.13;
+      let tip, base1, base2;
+      if (A[0] === B[0]) { const x = cx + A[0] * R * 0.55; tip = [x, cy + A[1] * z]; base1 = [x - z, cy - A[1] * z * 0.4]; base2 = [x + z, cy - A[1] * z * 0.4]; }
+      else if (A[1] === B[1]) { const y = cy + A[1] * R * 0.55; tip = [cx + A[0] * z, y]; base1 = [cx - A[0] * z * 0.4, y - z]; base2 = [cx - A[0] * z * 0.4, y + z]; }
+      else { const u = z * 0.9, dx = A[0] * Math.SQRT1_2, dy = A[1] * Math.SQRT1_2, bx = cx - dx * u * 0.3, by = cy - dy * u * 0.3;
+        tip = [cx + dx * u, cy + dy * u]; base1 = [bx - dy * u * 0.6, by + dx * u * 0.6]; base2 = [bx + dy * u * 0.6, by - dx * u * 0.6]; }
+      out += S.el('path', { d: `M${n(tip[0])},${n(tip[1])} L${n(base1[0])},${n(base1[1])} L${n(base2[0])},${n(base2[1])} Z`, fill: `url(#${uid}-${b})` });
     }
     return out;
   }
@@ -177,7 +181,7 @@
 
   // the style compatibility diagram (page 14): three columns, two pies each, the paired traits under each pie
   function compat(cp) {
-    const W = 480, H = 352, uid = S.id('dc'), colW = W / 3;
+    const W = 480, H = 362, uid = S.id('dc'), colW = W / 3;
     let out = `<defs>${gradDefs(uid)}</defs>`;
     out += S.el('line', { x1: colW, x2: colW, y1: 6, y2: H - 6, stroke: '#9A9A9A', 'stroke-width': 0.9 }) + S.el('line', { x1: 2 * colW, x2: 2 * colW, y1: 6, y2: H - 6, stroke: '#9A9A9A', 'stroke-width': 0.9 });
     const t = (x, y, s, size, col) => S.text(x, y, s, { 'font-size': size, fill: col || '#222', 'text-anchor': 'middle', 'font-family': S.FONT_B });
@@ -185,7 +189,7 @@
       const cx = colW * ci + colW / 2;
       col.title.forEach((s, i) => { out += t(cx, 18 + i * 11, s, 7.6); });
       col.pies.forEach((p, pi) => {
-        const py = 86 + pi * 160;
+        const py = 100 + pi * 156;
         out += pie(cx, py, 36, p.on, uid, { arrow: p.arrow });
         let y = py + 54;
         p.text.forEach((block, bi) => {
@@ -268,8 +272,8 @@
           return s ? `<div class="dc-tr"><div>${esc(s.label)}</div><ul>${s.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`
             : `<div class="dc-tr"><div>${esc(c)}</div><div>${k.needed('communication strategies for ' + c)}</div></div>`;
         }).join('');
-        add('style-3', Y.title, T.BLUE, [{ html: `<div class="rp-card">${sub(hd.strategies)}<div class="card dc-table"><div class="dc-tr dc-th"><div>${esc(Y.strategies_head[0])}</div><div>${esc(Y.strategies_head[1])}</div></div>${rows}</div></div>`, split: '.card' },
-          `<div>${paras(Y.strategies_after)}</div>`], { noToc: true });
+        add('style-3', Y.title, T.BLUE, [{ html: `<div class="rp-card">${sub(hd.strategies)}<div class="card dc-table can-tighten"><div class="dc-tr dc-th"><div>${esc(Y.strategies_head[0])}</div><div>${esc(Y.strategies_head[1])}</div></div>${rows}</div></div>`, split: '.card' },
+          { html: `<div><div class="dc-paras">${paras(Y.strategies_after)}</div></div>`, split: '.dc-paras' }], { noToc: true });
       }
       add('style-4', Y.title, T.BLUE, [hcard(hd.environments, paras(st.environments)), hcard(hd.decisions, paras(st.decisions)), hcard(hd.stress, paras(st.stress))], { noToc: true });
       add('style-5', Y.title, T.BLUE, [hcard(hd.compatibility, paras(st.compatibility)), `<div class="card dc-compat chart">${compat(Y.compat)}</div>`], { noToc: true });
@@ -317,7 +321,7 @@
       // ---- 8. tips: one page per dimension, HIGH when the style holds its letter, LOW when not (see flags)
       ORDER.forEach((l, i) => {
         const t = L.tips[l][has(l) ? 'high' : 'low'], D = DIM[l], uid = S.id('dt');
-        const icon = `<div class="dc-icon chart">${S.root(110, 110, `<defs>${gradDefs(uid)}</defs>${pie(55, 55, 50, [l], uid)}`, `${l}`)}</div>`;
+        const icon = `<div class="dc-icon chart">${S.root(110, 110, `<defs>${gradDefs(uid)}</defs>${pie(55, 55, 50, [l], uid, { centred: true })}`, `${l}`)}</div>`;
         const items = t.items.map(([a, b]) => `<p><b>• ${esc(a)}</b> ${esc(b)}</p>`).join('');
         add('tips-' + l.toLowerCase(), L.tips_title, T.BLUE, [i === 0 ? head(L.tips_title) : '', icon,
           `<div class="dc-tip" style="--c:${D.text}"><h4 class="sub">${esc(t.title)}</h4>${P(t.intro)}</div>`,

@@ -1,0 +1,36 @@
+{
+ "sample_pdf": "TEIQue-DISC®[SAMPLE].pdf",
+ "sample_data": "sample",
+ "skip": {
+  "why": "text on the sample's pages the built report does not repeat as one piece: the name on the cover; page 15's two style labels and two style pills, which the sample's text layer reads as two lines (they are in reference/cards.json one by one); the facet titles' text-layer pieces 'TEIQue' read apart from their pictured words",
+  "texts": [
+   "George Tsingkas",
+   "Your TEIQue-DISC® Style: Your Polar Opposite Style:",
+   "D - I S - C",
+   "TEIQue TEIQue"
+  ]
+ },
+ "labels": {
+  "why": "words in the built report that are not sample sentences: the header and cover title, the cover marker, the score wheel's labels (the engine's TEIQue chart), the word the report puts in the corrected example sentence (text.json flags), and the charts' and pills' letters (D, I, S, C, DI, D - I, S - C, vs: printed in the sample's pictures, too short to check as text)",
+  "texts": [
+   "TEIQue-DISC® Report",
+   "TEIQue DISC® Report",
+   "Report",
+   "Low",
+   "Average",
+   "High",
+   "Stediness",
+   "Values (%)",
+   "Segments",
+   "Traits",
+   "D",
+   "I",
+   "S",
+   "C",
+   "DI",
+   "vs",
+   "D - I",
+   "S - C"
+  ]
+ }
+}

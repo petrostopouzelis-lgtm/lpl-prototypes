@@ -1,0 +1,841 @@
+{
+ "source": "The text in the sample's pictures (cards, headings, charts and diagrams), page by page, as printed: read with ocr-cards.py (cards-ocr.json) and from the 150 dpi page pictures, and checked line by line against the pages by eye. Page 22's example sentence is listed in three pieces around the part the report corrects (text.json flags); page 2's page numbers and the cover's name are left out.",
+ "cards": [
+  {
+   "page": 1,
+   "text": "TEIQue DISC® Report"
+  },
+  {
+   "page": 2,
+   "text": "CONTENTS"
+  },
+  {
+   "page": 2,
+   "text": "Introduction to TEIQue-DISC® Report"
+  },
+  {
+   "page": 2,
+   "text": "The TEIQue-DISC® model"
+  },
+  {
+   "page": 2,
+   "text": "Your TEIQue-DISC® Profile"
+  },
+  {
+   "page": 2,
+   "text": "How to Read the Graph"
+  },
+  {
+   "page": 2,
+   "text": "Your TEIQue-DISC® Style"
+  },
+  {
+   "page": 2,
+   "text": "Linking your TEIQue-DISC® Style to Your TEIQue Profile"
+  },
+  {
+   "page": 2,
+   "text": "Situational Adaptation with a TEIQue-DISC® Coach(optional)"
+  },
+  {
+   "page": 2,
+   "text": "Tips For High And Low Scores in Your TEIQue-DISC® Profile"
+  },
+  {
+   "page": 3,
+   "text": "1. Introduction to Your TEIQue-DISC® Report"
+  },
+  {
+   "page": 3,
+   "text": "1. Scientific rigor: Unlike many DISC assessments lacking empirical foundation, TEIQue-DISC® is grounded in the most robust psychological research."
+  },
+  {
+   "page": 3,
+   "text": "2. Multidimensional approach: The model outclasses the traditional two-dimensional DISC representation by utilizing a 4-sphere (hypersphere) structure to identify up to 20 distinct behavioral styles."
+  },
+  {
+   "page": 3,
+   "text": "3. Comprehensive foundation: While focusing on DISC parameters, this model draws upon the super-extensive nomological network of trait emotional intelligence theory."
+  },
+  {
+   "page": 4,
+   "text": "Self-awareness: Identify and understand personal behavioral styles"
+  },
+  {
+   "page": 4,
+   "text": "Interpersonal dynamics: Recognize and adapt to colleagues' styles"
+  },
+  {
+   "page": 4,
+   "text": "Communication enhancement: Implement strategies to improve interaction"
+  },
+  {
+   "page": 4,
+   "text": "Team-building: Compose balanced units with complementary behavioral styles"
+  },
+  {
+   "page": 4,
+   "text": "Leadership advancement: Tailor practices to group member predispositions"
+  },
+  {
+   "page": 4,
+   "text": "Conflict resolution: Understand individual differences to mediate disputes"
+  },
+  {
+   "page": 4,
+   "text": "Sales and customer service: Adapt messaging to reach clients"
+  },
+  {
+   "page": 4,
+   "text": "Recruitment and selection: Match candidates’ behavioral styles to job requirements"
+  },
+  {
+   "page": 5,
+   "text": "2. The TEIQue-DISC® Model"
+  },
+  {
+   "page": 5,
+   "text": "Expansion"
+  },
+  {
+   "page": 5,
+   "text": "Protection"
+  },
+  {
+   "page": 5,
+   "text": "Closedness (Disciplined, Skeptical, Careful, and Calculating)"
+  },
+  {
+   "page": 5,
+   "text": "Openness (Flexible, Impulsive, Trusting, and Spontaneous)"
+  },
+  {
+   "page": 5,
+   "text": "Drive style spectrum"
+  },
+  {
+   "page": 5,
+   "text": "Cognitive style spectrum"
+  },
+  {
+   "page": 5,
+   "text": "Dominance"
+  },
+  {
+   "page": 5,
+   "text": "Influence"
+  },
+  {
+   "page": 5,
+   "text": "Conscientiousness via Constraint (aka Compliance or Correctness)"
+  },
+  {
+   "page": 5,
+   "text": "Steadiness via Submission (aka Stability)"
+  },
+  {
+   "page": 5,
+   "text": "Assertive Commanding Confident Decisive"
+  },
+  {
+   "page": 5,
+   "text": "Charismatic Expressive Influential Sociable"
+  },
+  {
+   "page": 5,
+   "text": "Analytical Conforming Diplomatic Guarded"
+  },
+  {
+   "page": 5,
+   "text": "Tranquil Obliging Patient Supportive"
+  },
+  {
+   "page": 5,
+   "text": "Pushy Bullish Controlling Insensitive"
+  },
+  {
+   "page": 5,
+   "text": "Chatty Disorganized Glib Inattentive"
+  },
+  {
+   "page": 5,
+   "text": "Judgmental Privately critical Reserved Taciturn"
+  },
+  {
+   "page": 5,
+   "text": "Indecisive Over-accommodating Timid Yielding"
+  },
+  {
+   "page": 6,
+   "text": "The TEIQue-DISC® model offers a sophisticated framework for understanding individuals with a revealing window into their character. Originating from leading scientific theories, it is particularly useful in institutions where sustainable success depends on recognizing and nurturing the psychological competencies of stakeholders."
+  },
+  {
+   "page": 6,
+   "text": "The 20 TEIQue-DISC® styles are independent and distinct. Pure, single-letter, styles are not considered more basic than blended, multi-letter, styles. Each style has unique characteristics with unique implications, and each comes with its own strengths, limitations, opportunities, and threats. Styles that are closer together in the TEIQue-DISC® 4-sphere (e.g., D and DI) share a greater number of characteristics than those that are further apart (e.g., I and CS). The full list of characteristics and implications of your particular style are presented in this report."
+  },
+  {
+   "page": 6,
+   "text": "The temporal stability of the TEIQue-DISC® profiles is a function of the underlying emotional currents operating deep within an individual’s character. Repeated assessments are required to ascertain the core underlying style with precision. Deviations from this core profile are entirely meaningful and interpretable within the TEIQue-DISC® model. Additionally, this core style is subject to change in response to pivotal external events, conscious effort, or the mere passage of time."
+  },
+  {
+   "page": 6,
+   "text": "Unlike ordinary models the TEIQue-DISC® captures the totality of the emotional states that shape action, easily transcending the limited and misleading semantic interdependencies found in other assessment tools. The model’s applications extend beyond organizational contexts, benefiting inner development, education, and team building."
+  },
+  {
+   "page": 7,
+   "text": "3. Your TEIQue-DISC® Profile"
+  },
+  {
+   "page": 7,
+   "text": "Below are your personalized scores on the TEIQue-DISC® assessment along with detailed guidance on how to interpret them. The TEIQue-DISC® is actually a 4-sphere rather than a two-dimensional plane. This is significant to understand because it is what enables the model to represent a far greater range of behavioral styles than conventional DISC models. In fact, up to 20 distinct styles are accommodated by TEIQue-DISC® as opposed to only 12 for the most granular of the extant DISC representations."
+  },
+  {
+   "page": 7,
+   "text": "Your TEIQue-DISC® Style:"
+  },
+  {
+   "page": 7,
+   "text": "Values (%)"
+  },
+  {
+   "page": 7,
+   "text": "Segments"
+  },
+  {
+   "page": 7,
+   "text": "Traits"
+  },
+  {
+   "page": 8,
+   "text": "The Y axis (ordinate) represents percentiles. Your D score of 92% indicates that you have scored higher on Dominance than 92% of individuals in the normative database. Your I score of 87% indicates that you have scored higher on Influence than 87% of individuals in the normative database. Your S score of 2% indicates that you have scored higher on Steadiness (via Submission) than 2% of individuals in the normative database. Your C score of 7% indicates that you have scored higher on Conscientiousness (via Constraint) than 7% of individuals in the normative database."
+  },
+  {
+   "page": 8,
+   "text": "Percentiles are divided into seven different segments indicating the intensity of each style in your style. The intensity of a TEIQue-DISC® style indicates the degree to which your conduct aligns with the characteristics of the style. High intensity (Segments 5, 6, and 7) implies that the behaviors associated with that dimension are more likely to be observed frequently and consistently. Low intensity (Segments 1, 2, and 3) implies that the behaviors are less prominent or less frequently displayed."
+  },
+  {
+   "page": 8,
+   "text": "Intensity serves as an indicator of the degree to which an individual may need to modify their natural behavioral style across various situations. This solution is doubtlessly superior to introducing bewildering and proliferating concepts such as “Adjusted” or “Adapted” DISC styles."
+  },
+  {
+   "page": 9,
+   "text": "The middle segment in the TEIQue-DISC® graph represents the average or typical range of expression of the style in the population. It is not the mathematical midpoint of the individual’s own scores nor is it to be used to interpret your profile by superficially designating traits above the line as “dominant” and traits below the line as “subordinate” or “minor.” Rather, it conveys an immediate sense of your individual standing on each of the four styles relative to the population."
+  },
+  {
+   "page": 10,
+   "text": "5. Your TEIQue-DISC® Style"
+  },
+  {
+   "page": 10,
+   "text": "Assertive"
+  },
+  {
+   "page": 10,
+   "text": "Descriptors: Direct and Imaginative"
+  },
+  {
+   "page": 10,
+   "text": "Priorities: Results and Recognition"
+  },
+  {
+   "page": 10,
+   "text": "Attracted to: Authority and Validation"
+  },
+  {
+   "page": 10,
+   "text": "Averse to: Vulnerability and Solitude"
+  },
+  {
+   "page": 10,
+   "text": "Stress reaction: Domineering or Confrontational"
+  },
+  {
+   "page": 10,
+   "text": "Attitude: Determined and Expressive"
+  },
+  {
+   "page": 10,
+   "text": "Goal: Attainment and Connections"
+  },
+  {
+   "page": 10,
+   "text": "Elevated scores in both Dominance and Influence are indicative of a fusion of assertiveness, allure, independence, and sociability. You are self-confident and active, always pushing to try new things. The DI style is frank and dynamic, with a self-assured and enthusiastic manner. It balances closedness (discipline) with openness (flexibility), whereas pure D might be rigid and a pure I might be fickle."
+  },
+  {
+   "page": 10,
+   "text": "Competitive and lively, this style excels at taking charge in groups and working toward decisive goals that hinge on pulling together. An action-oriented and charming nature allows for creating cohesive teams. Most people describe this style as bold and vibrant. It shows adeptness at nudging people while simultaneously encouraging buy-in and consensus. The ability to synthesize forcefulness with social skills makes the DI profile more tactful than pure Ds and more direct than pure Is."
+  },
+  {
+   "page": 11,
+   "text": "High energy and fast pace can burn out peers who can’t match the rhythm. Your desire for recognition and status might be seen as a weakness when ascending the corporate hierarchy. Snap judgements, swayed by an inner circle and short-term interests, may overlook long-term consequences. Personal ambitions could cause you to rush ahead without fully considering all the information."
+  },
+  {
+   "page": 11,
+   "text": "The opportunity to secure both concrete and creative outcomes strongly appeals to you. Your style exemplifies assertive leadership, often being the first to rally people around new initiatives. You actively seek out opportunities to achieve results and excel in goal-oriented situations. Accomplishment, respect, and the chance to be heard are powerful motivators. Both achievement (D) and social impact (I) are core incentives, unlike pure Ds who focus on results and pure Is who seek approval."
+  },
+  {
+   "page": 11,
+   "text": "Forthright and persuasive, you adapt through a blend of firmness and charm. D’s candor is matched with I’s enthusiasm to enable engaging exchanges. In the fervor of accomplishment, the big picture may completely overshadow subtleties. This can result in misunderstandings or missed information."
+  },
+  {
+   "page": 11,
+   "text": "Your TEIQue-DISC® Style:"
+  },
+  {
+   "page": 11,
+   "text": "Communication Styles Deserving Special Attention"
+  },
+  {
+   "page": 11,
+   "text": "(Styles you should pay attention to)"
+  },
+  {
+   "page": 11,
+   "text": "C, CS, SC, DIC, DSC"
+  },
+  {
+   "page": 11,
+   "text": "Styles That May Have Challenges Communicating with This Style"
+  },
+  {
+   "page": 11,
+   "text": "(Styles that should pay attention to you)"
+  },
+  {
+   "page": 11,
+   "text": "S, C, SC, CS, DSC, DIC"
+  },
+  {
+   "page": 12,
+   "text": "TEIQue-DISC®"
+  },
+  {
+   "page": 12,
+   "text": "Communication Strategies"
+  },
+  {
+   "page": 12,
+   "text": "Tell them “why” and “how”"
+  },
+  {
+   "page": 12,
+   "text": "Permit them to think, inquire and check before they make decisions"
+  },
+  {
+   "page": 12,
+   "text": "Provide chances for precision, thoroughness and planning for outcomes"
+  },
+  {
+   "page": 12,
+   "text": "Approach indirectly, non-threateningly"
+  },
+  {
+   "page": 12,
+   "text": "Show your reasoning, logic, give data in writing"
+  },
+  {
+   "page": 12,
+   "text": "Use targeted, patient messaging"
+  },
+  {
+   "page": 12,
+   "text": "Convey expectations in a stable environment"
+  },
+  {
+   "page": 12,
+   "text": "Offer chances for detailed, consistent work"
+  },
+  {
+   "page": 12,
+   "text": "Schedule time for scrutiny"
+  },
+  {
+   "page": 12,
+   "text": "Recognize precision and dependability"
+  },
+  {
+   "page": 12,
+   "text": "Use logical, structured explanations"
+  },
+  {
+   "page": 12,
+   "text": "Generate prospects for upholding quality and cohesion"
+  },
+  {
+   "page": 12,
+   "text": "Use serene, in-depth messaging"
+  },
+  {
+   "page": 12,
+   "text": "Provide a secure and formal environment"
+  },
+  {
+   "page": 12,
+   "text": "Offer chances for diligent, consistent work"
+  },
+  {
+   "page": 12,
+   "text": "Schedule time for consideration"
+  },
+  {
+   "page": 12,
+   "text": "Commend reliability and correctness"
+  },
+  {
+   "page": 12,
+   "text": "Use calm, logical explanations"
+  },
+  {
+   "page": 12,
+   "text": "Cultivate constancy and opportunities for precision"
+  },
+  {
+   "page": 12,
+   "text": "No-S (DIC)"
+  },
+  {
+   "page": 12,
+   "text": "Use frank, exciting, and targeted messaging"
+  },
+  {
+   "page": 12,
+   "text": "Set up a fast-paced, but formal environment"
+  },
+  {
+   "page": 12,
+   "text": "Offer chances for leadership, impact, and precision"
+  },
+  {
+   "page": 12,
+   "text": "Seek speedy decisions with attention to specifics"
+  },
+  {
+   "page": 12,
+   "text": "Praise accomplishments, social skills, and precision"
+  },
+  {
+   "page": 12,
+   "text": "Align assertiveness with charm and logic"
+  },
+  {
+   "page": 12,
+   "text": "Provide challenges, social interactions, and opportunities for inspection"
+  },
+  {
+   "page": 12,
+   "text": "No-I (DSC)"
+  },
+  {
+   "page": 12,
+   "text": "Use frank, calm, and in-depth messaging"
+  },
+  {
+   "page": 12,
+   "text": "Set up structured and secure environment"
+  },
+  {
+   "page": 12,
+   "text": "Offer chances for leadership, dependability, and exactness"
+  },
+  {
+   "page": 12,
+   "text": "Provide for firm yet careful decision-making"
+  },
+  {
+   "page": 12,
+   "text": "Praise accomplishments, reliability, and precision"
+  },
+  {
+   "page": 12,
+   "text": "Align assertiveness with tolerance and logic"
+  },
+  {
+   "page": 12,
+   "text": "Provide challenges, constancy, and opportunities for enquiry"
+  },
+  {
+   "page": 13,
+   "text": "Those that grant authority and freedom from strict rules methodologies. You favor lively conditions with frequent changes. Settings where leading others in creative and innovative pursuits are generally ideal. The single-minded urge to “make it” sparks ambition that might sit ill in contexts that prioritize long processes and extensive deliberation."
+  },
+  {
+   "page": 13,
+   "text": "Determination and calculated risks are characteristic of your style. The urge to concur goals is matched by influencing skills. However, judgment can sometimes be swayed by an inner circle or passing interests. Your approach integrates D’s quick problem-solving with I’s consideration of people, resulting in ideas that are pragmatic compared to pure Is, yet creative compared to pure Ds."
+  },
+  {
+   "page": 13,
+   "text": "Under pressure, there could be a reversion to overbearing or aggressive attitudes, especially if diverging from the desired path. Confrontation isn’t feared, and authority figures will be questioned without undue hesitation. You tend to be more argumentative than pure Is but more diplomatic than pure Ds."
+  },
+  {
+   "page": 14,
+   "text": "Your intensity and speed might overpower reserved team members. It is good to slow down and listen attentively, especially to those who are diffident or detail oriented. The mix of strong-mindedness and sociability may require adjustments when dealing with softer or guarded colleagues."
+  },
+  {
+   "page": 14,
+   "text": "Drive Style Spectrum Tension"
+  },
+  {
+   "page": 14,
+   "text": "(Expansive DI vs Protective CS)"
+  },
+  {
+   "page": 14,
+   "text": "Cognitive Style Spectrum"
+  },
+  {
+   "page": 14,
+   "text": "Tension"
+  },
+  {
+   "page": 14,
+   "text": "(Closedness DC vs. Openness IS"
+  },
+  {
+   "page": 14,
+   "text": "AND Logic DC vs Feelings IS)"
+  },
+  {
+   "page": 14,
+   "text": "Counter-Quadrant Tension"
+  },
+  {
+   "page": 14,
+   "text": "D: Ambitious, Risk-taking, Expansive"
+  },
+  {
+   "page": 14,
+   "text": "C: Cautious,  Security-seeking,"
+  },
+  {
+   "page": 14,
+   "text": "Constrained"
+  },
+  {
+   "page": 14,
+   "text": "I: Optimistic, Confident, Expressive"
+  },
+  {
+   "page": 14,
+   "text": "S: Careful,  Stability-focused,"
+  },
+  {
+   "page": 14,
+   "text": "Submissive"
+  },
+  {
+   "page": 14,
+   "text": "D:  Firm, Skeptical, Analytica"
+  },
+  {
+   "page": 14,
+   "text": "I: Flexible, Trusting, Intuitive"
+  },
+  {
+   "page": 14,
+   "text": "C: Critical, Systematic, Exacting"
+  },
+  {
+   "page": 14,
+   "text": "S: Receptive, Adaptable, Lenient"
+  },
+  {
+   "page": 14,
+   "text": "D: Action-oriented, Results-driven,"
+  },
+  {
+   "page": 14,
+   "text": "Controlling, Applies logic to win"
+  },
+  {
+   "page": 14,
+   "text": "S: Supportive, Team-oriented,"
+  },
+  {
+   "page": 14,
+   "text": "Accommodating, Seeks cooperation"
+  },
+  {
+   "page": 14,
+   "text": "through feelings"
+  },
+  {
+   "page": 14,
+   "text": "I: Expressive, People-focused,"
+  },
+  {
+   "page": 14,
+   "text": "Persuasive, Seeks to inspire through"
+  },
+  {
+   "page": 14,
+   "text": "feelings"
+  },
+  {
+   "page": 14,
+   "text": "C: Reflective, Process-focused,"
+  },
+  {
+   "page": 14,
+   "text": "Reserved, Applies  logic to meet"
+  },
+  {
+   "page": 14,
+   "text": "standards"
+  },
+  {
+   "page": 15,
+   "text": "Your TEIQue-DISC® Style:"
+  },
+  {
+   "page": 15,
+   "text": "Your Polar Opposite Style:"
+  },
+  {
+   "page": 15,
+   "text": "A key point warrants consideration. While polar opposites may conflict, they also create opportunities for synergy. If initial differences are mutually bridged, these contrasting styles evolve into complementary attributes in a well-rounded profile. A prime example is the complementarity between the D (Dominance) and S (Steadiness via Submission) profiles, which do not show involvement in your profile."
+  },
+  {
+   "page": 15,
+   "text": "As a manager you excel at seeing the big picture and having the overall vision required for success. You are a motivator, skilled at fueling collective drive toward superior results. It’d be to ensure that someone else is charged with filling in the gaps and mapping out the steps to implement ideas. Your style combines D's decisiveness with I's flair for inspiration, resulting in leadership that both guides and energizes."
+  },
+  {
+   "page": 15,
+   "text": "Cultivating patience and learning to decelerate could be good for collaboration. Listening skills and the consideration of alternative viewpoints can bring about creative and innovative solutions. Do not over-reach or over-extend in the pursuit of goals. Harmonize your ambition with consideration of long-term consequences and group dynamics for sustainable expansion."
+  },
+  {
+   "page": 16,
+   "text": "6. Linking your TEIQue-DISC® Style to Your TEIQue Profile"
+  },
+  {
+   "page": 16,
+   "text": "TEIQue-DISC®"
+  },
+  {
+   "page": 16,
+   "text": "Trait EI facets"
+  },
+  {
+   "page": 16,
+   "text": "High: Assertiveness"
+  },
+  {
+   "page": 16,
+   "text": "Low: Relationships, Empathy"
+  },
+  {
+   "page": 17,
+   "text": "Assertiveness gauges how direct and forthright you are. Under certain circumstances, it is an indicator of strength of convictions. How willing are you to stand up for what you believe to be right? Assertiveness is different from aggression, although the behavior of assertive individuals often spills over into aggression, if they are psychologically immature. All in all, assertiveness is a double-edged sword that requires wisdom and careful self-management."
+  },
+  {
+   "page": 17,
+   "text": "As a DI style, you have a predisposition toward assertiveness, tempered by a touch of gregariousness. Your strong-mindedness stems from a desire for control and results, but it’s put forth with charm. You are likely to voice your opinions confidently and persuasively."
+  },
+  {
+   "page": 17,
+   "text": "Unlike pure D styles, your assertiveness is usually diluted with a degree of social finesse. You employ interpersonal skills to soften the edge of your messaging. In negotiations or conflicts, you’re not afraid to stand your ground, but you’re also attuned to the social dynamics at play. This allows you to be emphatic without jeopardizing relationships. You push for what you want, but are also capable of using your skills to win others over if you sense resistance from them."
+  },
+  {
+   "page": 18,
+   "text": "The Relationships facet of the TEIQue is mainly concerned with the one’s personal relationships, whereas the Social awareness facet is concerned with social relationships, more broadly. Personal relationships are built on love, support, and trust. They play a key role in our mental, and even physical, well-being and contribute to the meaning we create for our life. They are also a prime area of attachment, which means they have the capacity to become a major source of joy and suffering for us. Carefully observing our behavior in our personal relationships can reveal many hidden aspects of ourselves to us."
+  },
+  {
+   "page": 18,
+   "text": "You may tend to prioritize results and attainment over connections. While your extraversion simplifies interactions, your urge for independence and control might cause you to underrate the importance of personal ties in your life. Factors contributing to this could include your focus on career goals or past experiences that have made you wary of investing too heavily in others."
+  },
+  {
+   "page": 18,
+   "text": "Your warm and enthusiastic temperament equips you to make acquaintances easily, but deepening the bonds over the long term requires extra effort. Take care to avoid a wide but shallow network of contacts marked by superficiality or opportunism. For a go-getter who is socially adept as you are, the people you get to know will open doors for you. Professional intimacy doesn’t have to compromise your independence or slow down your progress."
+  },
+  {
+   "page": 19,
+   "text": "At its core, TEIQue empathy concerns ‘perspective-taking,’ i. e., the willingness to see the world from someone else’s point of view. Can you understand other people’s opinions, needs, and desires? Empathy is the first step towards sympathy and compassion. Lack of empathy makes people self-centered and opinionated and also undermines their ability to deal effectively with others in all spheres of life. On the other hand, if empathetic thinking is left unrestrained, it may lead to a preoccupation with others’ feelings and create possibilities for psychological exploitation."
+  },
+  {
+   "page": 19,
+   "text": "Your empathy often takes a backseat to your penchant for being decisive and getting things done as per your specifications. Eagerness serves you well in social interactions, but there’s room for developing a clearer understanding of what makes people tick. You may be quick to offer solutions without adequately understanding the intentions and emotions behind your colleagues’ behaviors."
+  },
+  {
+   "page": 19,
+   "text": "Empathy doesn’t impose agreement; it’s about the willingness to recognize alternative viewpoints, which is vital for managers and team members alike. Your DI style tempts you to interject or dominate conversations. Be patient and permit others to express themselves fully. By honing perspective-taking skills, you’ll not only improve your associations but also gain a better view of opportunities and threats in your professional environment."
+  },
+  {
+   "page": 20,
+   "text": "7. Situational Adaptation with a TEIQue-DISC® Coach"
+  },
+  {
+   "page": 20,
+   "text": "The situational adaptation process involves a TEIQue-DISC® coach first comparing your natural behavioral style with the specific demands of your job or typical situations you face, and then identifying key areas where adaptation would be beneficial."
+  },
+  {
+   "page": 20,
+   "text": "Example: If you are naturally introverted (low Influence in TEIQue-DISC®) but your role requires networking and public speaking, these would be pinpointed as areas for focused adaptation"
+  },
+  {
+   "page": 21,
+   "text": "Through in-depth coaching discussions, you’ll create a Situational Profile. This is not an “adjusted” or “adapted” DISC profile. Instead, it is a context-specific reference point illustrating optimal behavioral patterns for a particular role. A major difference between the two is that a Situational Profile serves as a behavioral compass for specific contexts. It is a tool for flexibility, not a prescribed alternative persona. In contrast, an “adjusted” or “adapted” DISC profile implies a fixed alternative style that you should adopt."
+  },
+  {
+   "page": 21,
+   "text": "a. Familiarize yourself with your current DISC profile, noting the intensity percentages for each trait (Dominance, Influence, Steadiness via Submission, Conscientiousness via Constraint)."
+  },
+  {
+   "page": 21,
+   "text": "b. Have an open discussion with your coach about the specific responsibilities of your job or position."
+  },
+  {
+   "page": 21,
+   "text": "c. Be open to feedback about where adjustments may be beneficial."
+  },
+  {
+   "page": 21,
+   "text": "d. Plotting Your Situational Profile:"
+  },
+  {
+   "page": 21,
+   "text": "e. Review and Reflect: Examine the completed graph to understand the adjustments that will align your tendencies with the role requirements. Concentrate on the larger gaps between your natural style and the Situational Profile. Discrepancies of 10 or more points merit attention; smaller ones, less so."
+  },
+  {
+   "page": 21,
+   "text": "Obtain a printed copy of your watermarked DISC profile graph."
+  },
+  {
+   "page": 21,
+   "text": "Using a different color, mark the ideal intensity percentages for each DISC trait as discussed with your coach."
+  },
+  {
+   "page": 21,
+   "text": "Connect these marks with straight lines to form your Situational Profile."
+  },
+  {
+   "page": 21,
+   "text": "Use arrows or dotted lines to indicate the direction and magnitude of necessary adjustments."
+  },
+  {
+   "page": 21,
+   "text": "Label each point with the specific intensity percentage and annotate significant discrepancies."
+  },
+  {
+   "page": 22,
+   "text": "If your Stediness score is 2%, but your job calls for a score of 32%, your Situational Profile would show an arrow pointing from"
+  },
+  {
+   "page": 22,
+   "text": "to 32% on the"
+  },
+  {
+   "page": 22,
+   "text": "scale. This is a major 30-point difference presenting a central area for adaptation."
+  },
+  {
+   "page": 23,
+   "text": "Building on the Situational Profile, your coach partners with you to implement specific strategies for adjusting your responses. This might involve role-playing exercises, discussing real-life scenarios, or exploring case studies."
+  },
+  {
+   "page": 23,
+   "text": "Example: Activities consistent with a higher Influence score include small talk, presentation practice, or customer-facing roles. Remember, the goal is to encourage yourself to engage in such activities more comfortably than you currently do, in the context of a specific goal. It is not to transform yourself into a high Influence individual."
+  },
+  {
+   "page": 24,
+   "text": "Adaptation entails exertion that can be mentally and emotionally taxing. With your coach’s guidance, you’ll gain insight into the energy costs associated with different types of behavioral adjustments, notably in relation to the Situational Profile created earlier."
+  },
+  {
+   "page": 24,
+   "text": "Example: You might discover that certain activities leave you feeling drained when you’re trying to project Influence behaviors. Through coaching support, you will develop strategies to effectively address any issues related to fatigue. These could include scheduling quiet time before and after events or practicing a combination of breathing and restorative mindfulness techniques to recharge."
+  },
+  {
+   "page": 24,
+   "text": "The final step in the process involves reflecting on any past experiences with behavioral adaptation, using the Situational Profile as a reference point. Here, the coach guides you in analyzing moments where you’ve capably adjusted your style toward an ideal and those when you have struggled."
+  },
+  {
+   "page": 24,
+   "text": "Example: Recall a time when you led a team meeting despite your affinity for going it alone (indicating an effective temporary increase in your Dominance and Influence scores). The coach now helps you identify the strategies you used and how to apply them in future circumstances requiring broadly similar adaptations."
+  },
+  {
+   "page": 24,
+   "text": "Through this customized methodology, a TEIQue-DISC® coach can familiarize you with your behavioral patterns and guide you in modifying them. With this knowledge, you will better understand your workplace tendencies and make informed decisions about how to interact with associates and successfully manage any kind of professional hurdles that crop up. Keep in mind that the aim is to introduce flexibility not to impose a single, fixed “adjusted” style. Your natural style is the right one for you at this point in time."
+  },
+  {
+   "page": 24,
+   "text": "The aim is to enhance your ability to adjust when needed, always remaining authentic to your core self. By concentrating on significant discrepancies (10 points or more) between your natural style and the Situational Profile, you can prioritize the most impactful areas for personal advancement and professional development. Please understand that this is not a process you are able to accomplish on your own. We would not be offering this service if it were something that could be done independently."
+  },
+  {
+   "page": 25,
+   "text": "8. Tips For Adjusting High And Low Scores in Your TEIQue-DISC® Profile"
+  },
+  {
+   "page": 25,
+   "text": "Active listening skills: Practice attentive listening by letting folks articulate themselves fully without interruption. Utilize verbal mirroring techniques to demonstrate empathy and comprehension. Resist the urge to interpret others’ words, instead encouraging them to elucidate their positions further."
+  },
+  {
+   "page": 25,
+   "text": "Considerate decision-making: Allocate sufficient time for reflection, particularly when you’re treading new ground. Consider possible outcomes and seek advice when necessary, balancing the need for timely execution with the importance of informed choices."
+  },
+  {
+   "page": 25,
+   "text": "Task completion: ISet up a disciplined schedule, zeroing in on one task at a time. Not only will this boost productivity and time management, it will also help avert disputes that emerge from abandoned responsibilities or unmet deadlines."
+  },
+  {
+   "page": 25,
+   "text": "Relationship building: Invest in cooperation with colleagues, clients, and stakeholders. Concentrate on trust-generating activities and maintain open dialogue pathways for a foundation of long-term progress and mutual benefit."
+  },
+  {
+   "page": 25,
+   "text": "Collaborative problem-solving: Instead of immediately taking control in tough situations, reach out to peers with a willingness and proposals to pitch in together. Ask how you can best assist the team by fostering an inclusive atmosphere that recognizes and utilizes diverse skills and perspectives. Resist any urge toward self-interest that may arise, and instead channel resources into creating value for all stakeholders."
+  },
+  {
+   "page": 26,
+   "text": "Temper exuberance: Moderate your excitement in formal or serious occasions. Present information objectively without relying on charm or nudging to make your point. This helps you project credibility in professional settings that prioritize emotional restraint."
+  },
+  {
+   "page": 26,
+   "text": "Written communication: Use concise written messaging over oral exchanges when possible. This guarantees accurate conveyance and recording of important information. It also allows recipients to review content in their own time and tempo, reducing the risk of misunderstandings. Beware though: scripta manent!"
+  },
+  {
+   "page": 26,
+   "text": "Data-driven decisions: Base your conclusions on facts and figures in addition to intuition and personal experiences. This lends credibility to your initiatives, especially in data-driven environments. By substantiating your points with data, you’ll build a reputation as a reliable and objective contributor. Be wary of any temptation to manipulate data for personal gain or to pursue avaricious agendas."
+  },
+  {
+   "page": 26,
+   "text": "Respect for structure: Heeding protocols and hierarchies when getting things done heightens efficiency and fairness in organizational settings. Adhering to structure showcases professionalism and consistency."
+  },
+  {
+   "page": 27,
+   "text": "Be patient: Cultivate calmness and composure when faced with repetitive or slow-moving processes. Use mindfulness to stay present and attentive during these times. It will certainly help you raise the caliber of your deliverables as well as reduce tension."
+  },
+  {
+   "page": 27,
+   "text": "Follow through: Make a conscious effort to see projects through to completion before moving on to new initiatives. Create plans with milestones and deadlines to keep you on track. Finishing what you start every time could help you build a reputation for reliability and thoroughness."
+  },
+  {
+   "page": 27,
+   "text": "Show keenness for group initiatives: Demonstrate your organizational commitment by actively participating in collective ventures. Support your managers with your contributions, assistance, and positive attitude. A proactive involvement motivates others and promotes an inclusive dynamic."
+  },
+  {
+   "page": 27,
+   "text": "Set up orderly workflows: By incorporating structure into your work habits, you can increase your efficiency and create a sense of stability for all team members. Start with small, manageable routines and protocols and gradually expand them."
+  },
+  {
+   "page": 27,
+   "text": "Prioritize relationship building: Nurture long-term professional bonds rather than fixating solely on immediate obligations. Schedule regular check-ins with colleagues and follow up on promises. A network of strong associations reinforces the foundation of your career."
+  },
+  {
+   "page": 28,
+   "text": "Implement systematic approaches: Create and follow step-by-step procedures for duties that require precision. Use checklists and double-check to ensure accuracy. Figure out structured ways of getting things done without stifling your spontaneity."
+  },
+  {
+   "page": 28,
+   "text": "Hone your listening skills: Concentrate on absorbing and retaining information during conversations and meetings. Take notes and ask clarifying questions to confirm you’ve captured key information. Your expressiveness is an asset but tempering it with attentive listening can greatly improve your effectiveness."
+  },
+  {
+   "page": 28,
+   "text": "Streamline time management: Use digital tools or a physical planner to keep track of obligations based on a ranking system and due dates. By increasing your pace, you’ll eventually be able to fulfil urgent demands and at the same time maintain your assiduousness."
+  },
+  {
+   "page": 28,
+   "text": "Cultivate interest in detail: When reviewing tasks, push yourself to spend extra time examining their finer points. Set aside periods for in-depth activities when your energy is high. It will help you catch errors and raise the caliber of your contributions."
+  },
+  {
+   "page": 28,
+   "text": "Blend openness with discretion: Exercise discernment in sharing information or opinions. Before speaking, assess the appropriateness of your comments for the set up and audience. This enables you to demonstrate professionalism while preserving your communication style."
+  }
+ ]
+}

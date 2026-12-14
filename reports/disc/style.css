@@ -1,0 +1,104 @@
+/* TEIQue-DISC®: what its pages add to the shared report styles. Units are points (595 x 842). */
+
+h1.title sup.reg, h4.sub sup.reg { font-size: .5em; vertical-align: super; line-height: 0; }
+h4.sub i { font-style: normal; color: #E47C2D; }
+
+/* introduction: the numbered features and the application domains */
+.card p.dc-num { text-align: left; }
+.card p.dc-num + p.dc-num { margin-top: 10pt; }
+.card p.dc-dom { text-align: left; }
+.card p.dc-dom + p.dc-dom { margin-top: 5pt; }
+.card p.dc-dom b { color: #42A2DA; font-weight: 500; }
+
+/* the model diagram */
+.dc-model svg { display: block; width: 100%; }
+
+/* the profile graph */
+.card.dc-graph { padding: 10pt 12pt 4pt; }
+.card.dc-graph svg { display: block; width: 100%; }
+.dc-prow { display: flex; gap: 22pt; align-items: center; }
+.dc-prow .dc-graph { width: 270pt; flex: none; }
+.dc-prow .dc-yours { flex: 1; text-align: center; padding: 22pt 12pt; }
+.dc-yours p { text-align: center; font-weight: 500; color: #42A2DA; margin-bottom: 14pt; }
+.card.dc-graph.mid { width: 290pt; align-self: center; }
+.card.dc-graph.wide { width: 330pt; align-self: center; }
+h4.sub.dc-center { text-align: center; margin: 0; }
+
+/* a style in coloured letters in a white pill */
+.dc-pill { display: inline-block; background: #fff; border-radius: 20pt; padding: 4pt 16pt; box-shadow: 0 0 8pt rgba(0, 0, 0, .15);
+  font: 500 13pt/17pt Inter, sans-serif; white-space: nowrap; }
+.dc-pill.big { font-size: 18pt; line-height: 24pt; padding: 6pt 22pt; }
+
+/* the note under the graph */
+.dc-note h4.sub { font-size: 12.5pt; line-height: 15pt; margin: 10pt 0 6pt; }
+.dc-note h4.sub:first-child { margin-top: 0; }
+.dc-note p { font-size: 11pt; line-height: 13.6pt; }
+.dc-note p.dc-pt { text-align: left; }
+
+/* the percentile bars */
+.card.dc-bars { padding: 14pt 16pt; }
+.card.dc-bars svg { display: block; width: 100%; }
+
+/* the style card: the style, its seven descriptors and the graph */
+.card.dc-style { display: flex; gap: 14pt; align-items: center; padding: 18pt 18pt; }
+.dc-st-l { flex: 1; min-width: 0; }
+.dc-st-name { display: flex; align-items: baseline; gap: 14pt; margin-bottom: 12pt; }
+.dc-st-name .code { font: 600 30pt/34pt Manrope, sans-serif; }
+.dc-st-name span:last-child { font: 500 20pt/24pt Manrope, sans-serif; }
+.card.dc-style p { text-align: left; font-size: 11pt; line-height: 13.4pt; }
+.card.dc-style p + p { margin-top: 6pt; }
+.dc-st-r { width: 185pt; flex: none; background: #fff; border-radius: 12pt; padding: 6pt 6pt 0; }
+.dc-st-r svg { display: block; width: 100%; }
+
+/* the box of styles to watch */
+.card.dc-box { padding: 16pt 18pt; }
+.dc-box-top { display: flex; align-items: center; justify-content: center; gap: 16pt; margin-bottom: 14pt; font: 500 13pt/17pt Inter, sans-serif; color: #42A2DA; }
+.dc-box-cols { display: flex; gap: 20pt; }
+.dc-box-cols > div { flex: 1; text-align: center; }
+.dc-box-cols h5 { font: 500 12pt/14.5pt Inter, sans-serif; color: #42A2DA; margin: 0 0 4pt; }
+.dc-box-cols p.note { text-align: center; margin-bottom: 8pt; }
+.dc-list { font: 500 13pt/17pt Inter, sans-serif; color: #1F1F1F; }
+
+/* the tables: communication strategies, key facets */
+.card.dc-table { padding: 0; overflow: hidden; }
+.dc-tr { display: flex; border-top: 1px solid #E4E6EA; }
+.dc-tr > div:first-child { width: 120pt; flex: none; padding: 7pt 12pt; font: 500 11.5pt/14pt Inter, sans-serif; color: #42A2DA; display: flex; align-items: center; justify-content: center; text-align: center; }
+.dc-tr > :last-child { flex: 1; padding: 7pt 14pt 7pt 26pt; margin: 0; border-left: 1px solid #E4E6EA; font: 300 11pt/13.6pt Inter, sans-serif; }
+.dc-tr ul { font-size: 10pt; line-height: 12pt; }
+.dc-tr li + li { margin-top: 1pt; }
+.dc-tr.dc-th { border-top: 0; background: #F2F7FC; }
+.dc-tr.dc-th > div { font: 500 12pt/15pt Inter, sans-serif; color: #42A2DA; padding-left: 14pt; }
+.dc-facets .dc-tr > :last-child { padding-left: 14pt; }
+.dc-facets p { text-align: left; }
+.dc-facets .lab { color: #42A2DA; font-weight: 500; }
+
+/* the compatibility diagram */
+.card.dc-compat { padding: 12pt 12pt 6pt; }
+.card.dc-compat svg { display: block; width: 100%; }
+
+/* the polar opposite */
+.dc-opp { display: flex; align-items: center; justify-content: center; gap: 12pt; font: 500 12pt/16pt Inter, sans-serif; color: #42A2DA; }
+.dc-opp span + .dc-pill { margin-right: 14pt; }
+
+/* the facet pages */
+.row.dc-frow .gauge { margin-top: 30pt; }
+
+/* situational adaptation */
+h3.dc-h3 { font: 500 18pt/22pt Manrope, sans-serif; color: #42A2DA; margin: 0; }
+.card p.dc-ins { text-align: left; }
+.card p.dc-ins + p.dc-ins { margin-top: 6pt; }
+.card p.dc-ins.sub { padding-left: 16pt; margin-top: 3pt; }
+
+/* tips */
+.dc-icon { width: 96pt; }
+.dc-icon svg { display: block; width: 100%; }
+.dc-tip h4.sub { color: var(--c); margin-bottom: 8pt; }
+.dc-tip p { color: var(--c); font-weight: 400; }
+.card.dc-tipcard p { text-align: left; }
+.card.dc-tipcard p + p { margin-top: 9pt; }
+
+/* the strategies page when the table and the paragraphs after it need tighter type to share the page */
+.page.tight .dc-tr > div:first-child { padding: 4pt 10pt; }
+.page.tight .dc-tr > :last-child { padding-top: 4pt; padding-bottom: 4pt; }
+.page.tight .dc-tr ul { font-size: 9.2pt; line-height: 10.8pt; }
+.page.tight .dc-paras p { font-size: 11pt; line-height: 13.4pt; }
