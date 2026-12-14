@@ -1,0 +1,52 @@
+/* Career Development Compass: what its pages add to the engine's styles. Units are points. */
+
+/* section titles in capitals, as teique_dev's page sets them; subheadings blue (orange titles, blue subheadings) */
+h1.title.caps { text-transform: uppercase; font-size: 22pt; line-height: 27pt; }
+h1.title.second { margin-top: 6pt; }
+.page h4.sub { color: #42A2DA; }
+.cdc-sub h4.sub { margin-bottom: 5pt; }
+
+/* lists in cards: bullets and numbers in the brand blue */
+.cdc-list ul, .cdc-list ol { margin: 0; padding-left: 16pt; font: 300 11.5pt/14.5pt Inter, sans-serif; }
+.cdc-list li { text-align: justify; hyphens: auto; }
+.cdc-list li + li { margin-top: 6pt; }
+.cdc-list li::marker { color: #42A2DA; }
+.cdc-list b { font-weight: 600; }
+.cdc-list b.blue { color: #42A2DA; }
+.cdc-list.plain { padding: 0 4pt; }
+
+/* the coach questions */
+.cdc-q + .cdc-q { margin-top: 9pt; }
+.cdc-q p.qh { font-weight: 600; color: #42A2DA; margin: 0 0 2pt; }
+.cdc-q p.qh + p { margin-top: 0; }
+
+/* the editorial plate */
+.cdc-plate .needed { margin-bottom: 6pt; }
+.cdc-plate .chart { width: 440pt; margin: 0 auto; }
+p.cdc-caption { text-align: center; font-style: italic; font-size: 11pt; line-height: 14pt; max-width: 240pt; align-self: center; }
+.cdc-legend { text-align: center; }
+.cdc-legend hr { width: 150pt; border: none; height: 1pt; background: #ccc; margin: 0 auto 12pt; }
+.cdc-legend p { text-align: center; }
+
+/* the profile snapshot: the Global score wheel beside the three layer cards */
+.cdc-snap { display: flex; gap: 14pt; align-items: center; }
+.cdc-snap .gauge { width: 140pt; flex: none; }
+.cdc-layers { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+.cdc-layer { border-radius: 12pt; padding: 10pt 9pt 9pt; display: flex; flex-direction: column; gap: 3pt; min-height: 172pt; }
+.cdc-layer .tag { font: 700 6.5pt/9pt Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.cdc-layer .lt { font: 700 10.5pt/12.5pt Manrope, sans-serif; }
+.cdc-layer .ld { font: 400 8.5pt/11pt Inter, sans-serif; }
+.cdc-layer .pill { margin-top: auto; background: #fff; color: #1F2733; border-radius: 7pt; padding: 6pt 6pt; font: 600 8pt/10.5pt Inter, sans-serif; text-align: center; }
+.cdc-paras p { font-size: 11pt; line-height: 14pt; }
+.cdc-paras p + p { margin-top: 8pt; }
+
+/* the glossary tables */
+p.cdc-glead { text-align: left; }
+h4.sub.cdc-gh { margin: 0; }
+.card.cdc-gloss { padding: 0; overflow: hidden; }
+.cdc-gloss table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cdc-gloss th { background: linear-gradient(180deg, #42A2DA, #2B8FCB); color: #fff; font: 600 9pt/11pt Inter, sans-serif; text-align: left; padding: 6pt 7pt; }
+.cdc-gloss th:first-child { width: 17%; }
+.cdc-gloss td { font: 300 8.6pt/11pt Inter, sans-serif; padding: 6pt 7pt; vertical-align: top; border-top: .6pt solid #D5D7DB; text-align: left; }
+.cdc-gloss tr:first-child td { border-top: none; }
+.cdc-gloss td b { font-weight: 600; }

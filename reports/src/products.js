@@ -12,6 +12,14 @@ window.TEIQ_REPORT_PRODUCTS = [
   "css": false
  },
  {
+  "id": "cdc",
+  "name": "Career Development Compass",
+  "files": [
+   "sample"
+  ],
+  "css": true
+ },
+ {
   "id": "disc",
   "name": "TEIQue-DISC",
   "files": [
