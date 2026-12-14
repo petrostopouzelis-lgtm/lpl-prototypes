@@ -92,6 +92,7 @@ main{display:flex;flex-direction:column;gap:24px}
       <div class="row plain" id="shadeRow"><span>Shading</span><input type="range" id="shading" min="0" max="100" value="60"><output>60</output></div>
       <div class="row plain" id="linesRow"><span>Line texture</span><input type="range" id="lines" min="0" max="100" value="66"><output>66</output></div>
       <div class="row plain" id="detailRow" hidden><span>Detail</span><input type="range" id="detail" min="0" max="100" value="53"><output>53</output></div>
+      <div class="row plain" id="lobesRow" hidden><span>Lobes</span><input type="range" id="lobes" min="0" max="40" value="15"><output>15</output></div>
       <div class="row plain"><span>Variation</span><input type="range" id="variation" min="0" max="20" value="0"><output>0</output></div>
     </div>
     <label class="row plain" id="guideRow" style="grid-template-columns:auto 1fr"><input type="checkbox" id="guide" checked> <span>Facet spokes and spheres</span></label>
@@ -173,6 +174,9 @@ main{display:flex;flex-direction:column;gap:24px}
       // mean of the five, as for the other theories.
       id: 'bigfive', label: 'Big Five', wordmark: ['TEIQ', 'ue'],
       global: { name: 'Mean of the five traits', color: C.blue },
+      // five spokes alone give a nearly round shape: the outline dips 15% between neighbouring traits
+      // (below the lower of the two), so each trait is its own lobe (radial.js; the viewer's Lobes slider)
+      lobes: { depth: 0.15 },
       factors: [
         { id: 'neur', name: 'Neuroticism', color: BF.neur, facets: ['Neuroticism'] },
         { id: 'extra', name: 'Extraversion', color: BF.extra, facets: ['Extraversion'] },
@@ -652,8 +656,8 @@ main{display:flex;flex-direction:column;gap:24px}
 
   // Radius at angle th through every value, using periodic Catmull-Rom, blended with a
   // smoother Fourier version by `detail` (1 = passes exactly through each score).
-  function radiusFn(vals, detail) {
-    const m = vals.length, f = fourier(vals, Math.max(2, Math.floor(m / 3)));
+  function radiusFn(vals, detail, H) {
+    const m = vals.length, f = fourier(vals, H || Math.max(2, Math.floor(m / 3)));
     return th => {
       const u = ((th / TAU) % 1 + 1) % 1 * m, i = Math.floor(u), t = u - i;
       const p0 = vals[(i - 1 + m) % m], p1 = vals[i % m], p2 = vals[(i + 1) % m], p3 = vals[(i + 2) % m];
@@ -706,7 +710,13 @@ main{display:flex;flex-direction:column;gap:24px}
       innerVals = sp.map(q => q.fi >= 0 ? factorVals[q.fi] : ind);
       outerVals = facetVals;
     }
-    const inner = radiusFn(innerVals, detail), outer = radiusFn(outerVals, detail);
+    // Few spokes (Big Five has five) make a nearly round shape. A theory with `lobes` dips the outline
+    // between neighbouring spokes, to `depth` below the lower of the two, so each score reads as its own lobe.
+    // The outline still passes through every score; only the space between spokes changes.
+    const depth = opts.lobeDepth != null ? opts.lobeDepth : T.lobes ? T.lobes.depth : 0;
+    const lobed = vals => depth ? vals.flatMap((v, j) => [v, Math.min(v, vals[(j + 1) % vals.length]) * (1 - depth)]) : vals;
+    const shapeFn = vals => radiusFn(lobed(vals), detail, depth ? vals.length : 0); // lobed: enough harmonics for every lobe
+    const inner = shapeFn(innerVals), outer = shapeFn(outerVals);
     const g = avg('global');
     const swirl = 0.25 + 1.1 * g; // inner lines turn; the outermost line sits exactly on the spokes
     const split = 0.5, innerScale = T.id === 'scanin' ? 0.7 : 0.8;
@@ -724,7 +734,7 @@ main{display:flex;flex-direction:column;gap:24px}
       const ranked = people.slice().sort((a, b) => a.global - b.global), n = ranked.length;
       const step = Math.min(0.03, 0.32 / n);
       ranked.forEach((q, i) => {
-        const own = radiusFn(T.id === 'scanin' ? q.factors : q.facets, detail);
+        const own = shapeFn(T.id === 'scanin' ? q.factors : q.facets);
         const fn = th => outer(th) + 0.07 + step * i + 0.45 * (own(th) - outer(th));
         fn.dev = th => own(th) - outer(th); // how far this member is above (+) or below (-) the team here
         memberRings.push(fn);
@@ -1436,7 +1446,7 @@ const $ = id => document.getElementById(id);
 const state = { layout: 'pill', contourStyle: 'filled', shape: 'contours', theory: 'teique', type: 'individual', members: 6, colorMode: 'pair', seed: 1, data: null, original: null };
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const opts = () => ({ softness: $('softness').value / 100, grain: $('grain').value / 100, pastel: $('pastel').value / 100, variation: +$('variation').value, colorMode: state.colorMode, shape: state.shape, detail: $('detail').value / 100, guide: $('guide').checked && state.shape === 'contours', contourStyle: state.contourStyle, lines: $('lines').value / 100, blueCore: $('blueCore').value / 100, shading: $('shading').value / 100, vibrance: $('vibrance').value / 100, fit: $('fit').value / 100 });
+const opts = () => ({ softness: $('softness').value / 100, grain: $('grain').value / 100, pastel: $('pastel').value / 100, variation: +$('variation').value, colorMode: state.colorMode, shape: state.shape, detail: $('detail').value / 100, guide: $('guide').checked && state.shape === 'contours', contourStyle: state.contourStyle, lines: $('lines').value / 100, blueCore: $('blueCore').value / 100, shading: $('shading').value / 100, vibrance: $('vibrance').value / 100, fit: $('fit').value / 100, lobeDepth: L.THEORIES[state.theory].lobes ? $('lobes').value / 100 : undefined });
 
 function seg(id, key) {
   $(id).addEventListener('click', e => {
@@ -1463,6 +1473,7 @@ function setData(d) {
 function syncVis() {
   $('detailRow').hidden = state.shape === 'ribbon';
   $('guideRow').hidden = state.shape !== 'contours';
+  $('lobesRow').hidden = state.shape !== 'contours' || !L.THEORIES[state.theory].lobes;
   $('styleBox').hidden = $('fitRow').hidden = state.shape !== 'contours';
   $('linesRow').hidden = $('blueRow').hidden = $('shadeRow').hidden = $('vibRow').hidden = state.shape !== 'contours' || state.contourStyle !== 'filled';
   $('modeBox').hidden = state.theory === 'scanin' || state.shape === 'contours' || (state.type === 'group' && state.shape !== 'petals');
@@ -1519,7 +1530,7 @@ function buildScores() {
   refreshDerived();
 }
 
-['softness', 'grain', 'pastel', 'detail', 'lines', 'blueCore', 'shading', 'vibrance', 'fit', 'variation'].forEach(id => {
+['softness', 'grain', 'pastel', 'detail', 'lines', 'blueCore', 'shading', 'vibrance', 'fit', 'variation', 'lobes'].forEach(id => {
   const el = $(id); el.addEventListener('input', () => { el.nextElementSibling.value = el.value; renderMain(); });
   el.addEventListener('change', renderGrid);
 });
@@ -1585,6 +1596,7 @@ function explainRadial(T, people) {
     else if (T.factors.every(f => f.facets.length === 1)) {
       r.push(['Spokes', `one fixed spoke per trait, clockwise from the top in the report's order: ${T.factors.map(f => sw(f.color) + esc(f.name)).join(', ')}`]);
       r.push(['Lines', 'a blend from a small core out to the outline, which passes through every trait score']);
+      r.push(['Lobes', `with only five spokes the outline would be nearly round, so it dips between neighbouring traits (${$('lobes').value}% below the lower of the two) and each trait reads as its own lobe`]);
       r.push(['Colour', state.contourStyle === 'filled' ? 'the core is LPL blue, fading outwards into the colour of each trait around the circle' : 'around the circle each line takes the colour of the trait under it; inner lines paler']);
       r.push(['Swirl', 'inner lines turn more with a higher mean score; the outer line sits exactly on the spokes']);
     }

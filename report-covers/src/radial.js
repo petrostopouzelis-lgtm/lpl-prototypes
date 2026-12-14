@@ -101,8 +101,8 @@
 
   // Radius at angle th through every value, using periodic Catmull-Rom, blended with a
   // smoother Fourier version by `detail` (1 = passes exactly through each score).
-  function radiusFn(vals, detail) {
-    const m = vals.length, f = fourier(vals, Math.max(2, Math.floor(m / 3)));
+  function radiusFn(vals, detail, H) {
+    const m = vals.length, f = fourier(vals, H || Math.max(2, Math.floor(m / 3)));
     return th => {
       const u = ((th / TAU) % 1 + 1) % 1 * m, i = Math.floor(u), t = u - i;
       const p0 = vals[(i - 1 + m) % m], p1 = vals[i % m], p2 = vals[(i + 1) % m], p3 = vals[(i + 2) % m];
@@ -155,7 +155,13 @@
       innerVals = sp.map(q => q.fi >= 0 ? factorVals[q.fi] : ind);
       outerVals = facetVals;
     }
-    const inner = radiusFn(innerVals, detail), outer = radiusFn(outerVals, detail);
+    // Few spokes (Big Five has five) make a nearly round shape. A theory with `lobes` dips the outline
+    // between neighbouring spokes, to `depth` below the lower of the two, so each score reads as its own lobe.
+    // The outline still passes through every score; only the space between spokes changes.
+    const depth = opts.lobeDepth != null ? opts.lobeDepth : T.lobes ? T.lobes.depth : 0;
+    const lobed = vals => depth ? vals.flatMap((v, j) => [v, Math.min(v, vals[(j + 1) % vals.length]) * (1 - depth)]) : vals;
+    const shapeFn = vals => radiusFn(lobed(vals), detail, depth ? vals.length : 0); // lobed: enough harmonics for every lobe
+    const inner = shapeFn(innerVals), outer = shapeFn(outerVals);
     const g = avg('global');
     const swirl = 0.25 + 1.1 * g; // inner lines turn; the outermost line sits exactly on the spokes
     const split = 0.5, innerScale = T.id === 'scanin' ? 0.7 : 0.8;
@@ -173,7 +179,7 @@
       const ranked = people.slice().sort((a, b) => a.global - b.global), n = ranked.length;
       const step = Math.min(0.03, 0.32 / n);
       ranked.forEach((q, i) => {
-        const own = radiusFn(T.id === 'scanin' ? q.factors : q.facets, detail);
+        const own = shapeFn(T.id === 'scanin' ? q.factors : q.facets);
         const fn = th => outer(th) + 0.07 + step * i + 0.45 * (own(th) - outer(th));
         fn.dev = th => own(th) - outer(th); // how far this member is above (+) or below (-) the team here
         memberRings.push(fn);

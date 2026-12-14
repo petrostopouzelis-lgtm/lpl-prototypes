@@ -58,6 +58,9 @@
       // mean of the five, as for the other theories.
       id: 'bigfive', label: 'Big Five', wordmark: ['TEIQ', 'ue'],
       global: { name: 'Mean of the five traits', color: C.blue },
+      // five spokes alone give a nearly round shape: the outline dips 15% between neighbouring traits
+      // (below the lower of the two), so each trait is its own lobe (radial.js; the viewer's Lobes slider)
+      lobes: { depth: 0.15 },
       factors: [
         { id: 'neur', name: 'Neuroticism', color: BF.neur, facets: ['Neuroticism'] },
         { id: 'extra', name: 'Extraversion', color: BF.extra, facets: ['Extraversion'] },
