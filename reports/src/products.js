@@ -10,5 +10,58 @@ window.TEIQ_REPORT_PRODUCTS = [
    "sample"
   ],
   "css": false
+ },
+ {
+  "id": "disc",
+  "name": "TEIQue-DISC",
+  "files": [
+   "edge-dis-long-name",
+   "edge-extreme-high",
+   "edge-extreme-low",
+   "edge-isc-note",
+   "sample"
+  ],
+  "css": false
+ },
+ {
+  "id": "group-sort",
+  "name": "TraitEI Group Sort",
+  "files": [
+   "edge-few",
+   "edge-many",
+   "sample"
+  ],
+  "css": true
+ },
+ {
+  "id": "scanin",
+  "name": "Scan-In™",
+  "files": [
+   "edge-classes",
+   "edge-extreme",
+   "sample"
+  ],
+  "css": true
+ },
+ {
+  "id": "team",
+  "name": "TraitEI Team",
+  "files": [
+   "edge-high",
+   "edge-low",
+   "edge-mid",
+   "sample"
+  ],
+  "css": true
+ },
+ {
+  "id": "team-selection",
+  "name": "TraitEI Team Selection",
+  "files": [
+   "edge-few",
+   "edge-many",
+   "sample"
+  ],
+  "css": true
  }
 ];

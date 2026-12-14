@@ -1,0 +1,8 @@
+{
+ "report": { "product": "disc", "date": "2026-01-15", "form": "TEIQue-DISC" },
+ "subject": { "name": "Test High" },
+ "style": "C",
+ "disc": { "d": 99, "i": 99, "s": 99, "c": 99 },
+ "teique": { "emotion_management": 99, "emotion_expression": 99, "relationships": 99 },
+ "source": "test case: every percentile at 99 (no dimension under 70, so the example uses the lowest one and moves it down), a single-letter style"
+}
