@@ -10,7 +10,7 @@ folder here. The products and their 2025 samples (`2025/Samples/Sample Reports 2
 |---|---|---|---|
 | `3rs/` | 3Rs (Rapid Reasoning Response Test) | `3Rs Report[SAMPLE].pdf`, 8 pages | Done, audited both ways |
 | `scanin/` | Scan-In™ | `Scan-InΓäó Report [SAMPLE].pdf`, 24 pages | Done, audited both ways; 10 of 21 domain results and 20 of 21 master-plane results have no wording in the sample (Text needed); the result rules are estimated from the sample, to confirm (see flags) |
-| `disc/` | TEIQue-DISC® | `TEIQue-DISC®[SAMPLE].pdf`, 30 pages | In progress |
+| `disc/` | TEIQue-DISC® | `TEIQue-DISC®[SAMPLE].pdf`, 30 pages | Done, audited both ways (29 pages: the sample prints its back cover twice); example and tips logic revised from teique_dev, see flags |
 | `rolesync/` | TraitEI RoleSync | `TraitEI - RoleSync Report [SAMPLE].pdf`, 12 pages | In progress |
 | `compatibility/` | TraitEI Compatibility | `TraitEI - Compatibility report[SAMPLE].pdf`, 10 pages | In progress |
 | `team/` | TraitEI Team Report | `TraitEI - Team Report[SAMPLE].pdf`, 9 pages | Done, audited both ways; the indices come in the data (LPL's team norms are in its database) |

@@ -1,0 +1,400 @@
+{
+ "source": "TraitEI - RoleSync Report [SAMPLE].pdf",
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    {
+     "text": "Admin Test",
+     "top": 523.3,
+     "x": 262.1,
+     "font": "Inter-ThinBETA",
+     "size": 12.8
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "2",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "blocks": [
+    {
+     "text": "Introduction to the TraitEI RoleSync™",
+     "top": 714.9,
+     "x": 105.2,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Have you ever hired a square peg for a round hole? Different people have diverse characteristics and different jobs come with diverse requirements. When a person’s characteristics are not in sync with the requirements of a job, it could lead to decreased enjoyment and suboptimal performance. Understanding the individual as well as the job is key to a successful pairing.",
+     "top": 676.5,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "The TraitEI RoleSync™ report is designed to answer this specific question: Does the emotional constitution of the candidate match the emotional requirements of the role? Emotions, of course, are not the sole dimension in the matching process since there are so many other ingredients entering the mix. They are, however, pivotal in determining a candidate’s suitability for emotionally demanding positions.",
+     "top": 606.8,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Like all LPL Ltd. products, this one requires a solid understanding from its users. Specifically, as a hiring manager, you’re expected to have genuine, real-life expertise, especially in completing the TraitEI Job Profiler. This expertise, integral to the interpretation report you’re now reading, cannot be mimicked or replaced by so-called artificial “intelligence.”",
+     "top": 537.7,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "The report comprises two distinct sections: Candidate Ranking and Individual Analysis. The Candidate Ranking is derived from a formula that evaluates each candidate’s TEIQue profile against the set requirement (benchmark). This formula produces a percentage-based score, which is then used to rank the candidates in order.",
+     "top": 479.4,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "The Individual Analysis is the second section of the report. It begins with a recap of the candidate’s compatibility score and their relative ranking. At its core, this section details the alignment of each of the 15 TEIQue facets. The facets are categorized under three headings: “Undersupply,” “Benchmark Level,” or “Oversupply.” They are further divided across three tiers of importance: Very Important, Moderately Important, and Unimportant.",
+     "top": 421.1,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "We trust you will find this information helpful and wish you the best of luck with your recruitment efforts.",
+     "top": 351.4,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Sincerely",
+     "top": 316.6,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Konstantinos V. Petrides",
+     "top": 293.1,
+     "x": 48.1,
+     "font": "Inter-LightBETA",
+     "size": 9.6
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "3",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "blocks": [
+    {
+     "text": "Candidate Ranking",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "4",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "blocks": [
+    {
+     "text": "Individual Analysis",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "5",
+     "top": 28.8,
+     "x": 281.7,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "blocks": [
+    {
+     "text": "Individual Analysis",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "6",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    {
+     "text": "Individual Analysis",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "7",
+     "top": 28.8,
+     "x": 281.9,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "blocks": [
+    {
+     "text": "Individual Analysis",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "8",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": [
+    {
+     "text": "Individual Analysis",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "9",
+     "top": 28.8,
+     "x": 281.6,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "blocks": [
+    {
+     "text": "Individual Analysis",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "10",
+     "top": 28.8,
+     "x": 279.4,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "blocks": [
+    {
+     "text": "Individual Analysis",
+     "top": 714.9,
+     "x": 48.1,
+     "font": "Inter-Medium",
+     "size": 20.8
+    },
+    {
+     "text": "Page",
+     "top": 28.8,
+     "x": 280.1,
+     "font": "Inter-ThinBETA",
+     "size": 8.8
+    },
+    {
+     "text": "11",
+     "top": 28.8,
+     "x": 280.1,
+     "font": "Inter-LightBETA",
+     "size": 8.8
+    },
+    {
+     "text": "© K. V. Petrides 2025. All rights reserved.",
+     "top": 9.6,
+     "x": 204.8,
+     "font": "Inter-LightBETA",
+     "size": 8.0
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "blocks": []
+  }
+ ]
+}

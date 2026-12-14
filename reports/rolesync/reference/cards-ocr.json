@@ -1,0 +1,105 @@
+{
+ "source": "TraitEI - RoleSync Report [SAMPLE].pdf",
+ "pages": {
+  "2": [
+   [
+    "[?]",
+    "Introduction to the TraitEl RoleSyncTM3",
+    "Overview -Logistic Position Group Relative Ranking [?] [?]",
+    "Individual AnalysisRelative Ranking Victoria Chen15 George Tsingkas26 uosuour Kwir Joe Smith 48 Wei Bo59 MariaGreen61o Greg Roll711"
+   ]
+  ],
+  "3": [],
+  "4": [
+   [
+    "Candidate Ranking",
+    "Relative RankingCandidateCompatibility"
+   ]
+  ],
+  "5": [
+   [
+    "Individual Relative Ranking",
+    "ImportanceFacetSupply"
+   ]
+  ],
+  "6": [
+   [
+    "Individual Relative Ranking",
+    "ImportanceFacetSupply"
+   ]
+  ],
+  "7": [
+   [
+    "Individual Relative Ranking",
+    "ImportanceFacetSupply"
+   ]
+  ],
+  "8": [
+   [
+    "Individual Relative Ranking",
+    "ImportanceFacetSupply"
+   ]
+  ],
+  "9": [
+   [
+    "Individual Relative Ranking",
+    "ImportanceFacetSupply"
+   ]
+  ],
+  "10": [
+   [
+    "Individual Relative Ranking",
+    "ImportanceFacetSupply"
+   ]
+  ],
+  "11": [
+   [
+    "Individual Relative Ranking",
+    "ImportanceFacetSupply"
+   ]
+  ],
+  "12": []
+ },
+ "review": [
+  {
+   "top": 21,
+   "bottom": 86,
+   "ocr": "[?]",
+   "conf": 0,
+   "image": "000.png",
+   "page": 2
+  },
+  {
+   "top": 477,
+   "bottom": 527,
+   "ocr": "Relative Ranking [?] [?]",
+   "conf": 0,
+   "image": "001.png",
+   "page": 2
+  },
+  {
+   "top": 795,
+   "bottom": 845,
+   "ocr": "uosuour Kwir",
+   "conf": 0.653,
+   "image": "002.png",
+   "page": 2
+  },
+  {
+   "top": 857,
+   "bottom": 897,
+   "ocr": "Joe Smith 48",
+   "conf": 0.795,
+   "image": "003.png",
+   "page": 2
+  },
+  {
+   "top": 922,
+   "bottom": 962,
+   "ocr": "Wei Bo59",
+   "conf": 0.765,
+   "image": "004.png",
+   "page": 2
+  }
+ ]
+}

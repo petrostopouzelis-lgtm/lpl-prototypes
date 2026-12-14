@@ -1,0 +1,12 @@
+{
+ "report": {
+  "product": "cdc",
+  "date": "2025-11-21"
+ },
+ "subject": {
+  "name": "Jordan Avery",
+  "birth_date": "1985-11-22"
+ },
+ "global": 64,
+ "source": "a fictional test person (no sample report exists for CDC): born 22 November 1985 (the example date in teique_dev's CDC code), report issued 21 November 2025, Global trait EI 64 (Average)"
+}
