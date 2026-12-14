@@ -1,0 +1,35 @@
+/* Scan-In™ report: what its pages add to the shared styles (reports/src/reports.css). Units are points. */
+
+/* introduction: the two points a) and b) with the "and" between them, the sign-off, the web address */
+.si-list p { text-align: left; }
+.si-list p + p { margin-top: 6pt; }
+p.si-url { font-size: 10pt; text-align: left; }
+
+/* normed scores: belief bar | % | domain | % | importance bar */
+.si-bars { display: flex; flex-direction: column; gap: 4.6pt; }
+.si-bars .h, .si-bars .r { display: grid; grid-template-columns: 122pt 30pt 1fr 30pt 122pt; align-items: center; column-gap: 4pt; }
+.si-bars .h { font: 700 10.5pt/13pt Inter, sans-serif; margin-bottom: 3pt; }
+.si-bars .h span { text-align: center; }
+.si-bars .h span:first-child { grid-column: 1 / 3; }
+.si-bars .h span:nth-child(2) { grid-column: 3; }
+.si-bars .h span:last-child { grid-column: 4 / 6; }
+.si-bars .r { font: 300 10.5pt/12pt Inter, sans-serif; }
+.si-bars .r.tot { margin-top: 6pt; }
+.si-bars .nm { text-align: center; letter-spacing: .02em; }
+.si-bars .pc:nth-child(2) { text-align: left; }
+.si-bars .pc:nth-child(4) { text-align: right; }
+.si-bars .trk { position: relative; height: 12pt; border-radius: 6pt; background: #fff; box-shadow: inset 0 0 2.5pt rgba(0, 0, 0, .14); overflow: hidden; }
+.si-bars .trk i { position: absolute; top: 0; bottom: 0; border-radius: 6pt; }
+.si-bars .trk.l i { right: 0; }
+.si-bars .trk.r i { left: 0; }
+
+/* the master plane chart and the notes under it */
+.card.si-master { padding: 14pt 12pt 8pt; }
+.si-notes p { text-align: center; font-size: 11pt; }
+
+/* a result page: the card, then the domain's plane beside its donut */
+p.si-axis { text-align: left; }
+.si-row { display: flex; align-items: center; justify-content: space-between; gap: 24pt; }
+.si-row .si-plot { width: 248pt; padding: 10pt 8pt 4pt; flex: none; }
+.si-row .si-donut { width: 222pt; flex: none; }
+.si-row svg { display: block; width: 100%; height: auto; max-width: none !important; }

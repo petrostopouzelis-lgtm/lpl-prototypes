@@ -1,0 +1,414 @@
+{
+ "product": "scanin",
+ "name": "Scan-In™",
+ "source": "2025 sample 'Scan-In™ Report [SAMPLE].pdf' (Sample Reports 28-11-2025): titles, the normed-scores and feedback-counts pages and the class labels from its text layer; the introduction and every result card are pictures, read by OCR (reference/cards-ocr.json) and checked by eye against the pictures. LPL's code (teique_dev common/models/RcBlocks.php, RcBlocksContent.php, BelimpReport.php) gives the domain names, the placeholders the texts are filled from and the quadrant rule; the result texts themselves live in LPL's database, which we do not have, so only the results the sample shows have wording",
+ "header_html": "Scan-In™ Report",
+ "cover_html": "Scan-In™ Report",
+ "footer": {
+  "copyright": "© K. V. Petrides {year}. All rights reserved."
+ },
+ "intro": {
+  "title": "Introduction to Your Scan-In™ Report",
+  "paragraphs": [
+   "This is your complete report on the Scan-In™ (Belief-Importance; commercialized as Scan-In™) assessment, which covers 17 distinct life-domains. The report provides crucial information about yourself and can help you gain insight into significant tendencies in your mind and personality.",
+   "I have presented the details of belief-importance theory in a series of peer-reviewed scientific publications. Very briefly, the theory is based on the key understanding that our external behavior is a function of:"
+  ],
+  "list": [
+   "a) our internal belief (i.e., our confidence) that we can achieve certain goals in life",
+   "and",
+   "b) the importance that we assign to these goals (i.e., our values)."
+  ],
+  "paragraphs2": [
+   "Whether we believe we can achieve fulfillment in a particular life domain (such as financial independence, family, or popularity) and how important that life domain is to us directly affects both our behavior – the primary driver of achievement – and the emotions that this life domain stirs in us. Furthermore, this principle applies not only to individual life domains but also to our general outlook on life, as indicated in the Master Scan-In™ plane.",
+   "The uses of the Scan-In™ report are manifold, spanning many different areas of application, from personality analysis, behavior modification, diagnosis and prevention, to forecasting and prediction. Scan-In™ assessments and datasets can provide unparalleled and multilevel behavioral insights.",
+   "Designed for practical application, the Scan-In™ system can improve both your external circumstances and psychological well-being. Whether this report is a one-off or part of a longitudinal plan, which is indeed preferable, the Scan-In™ assessment provides tangible and actionable recommendations.",
+   "It’s essential to understand that the Scan-In™ system requires practical action from you! Accordingly, I invite you and any qualified practitioners you may be working with to carefully consider this detailed report, with the intention of putting its insights into action. It will make a very significant contribution to your life."
+  ],
+  "signoff": [
+   "Sincerely,",
+   "Konstantinos V. Petrides",
+   "Professor of Psychology and Psychometrics"
+  ],
+  "url": "www.psychometriclab.com"
+ },
+ "normed": {
+  "title": "Normed scores",
+  "paragraphs": [
+   "The table below shows the belief and importance percentile scores for each domain you rated. For example, your belief score in the life domain of financial independence was {bel_fin}, indicating you scored higher than {bel_fin_pct} of people in our norms. The higher your belief percentile score, the greater your confidence in the concerned domain relative to other people.",
+   "Similarly, your total importance score in the life domain of financial independence was {imp_fin}, indicating you scored higher than {imp_fin_pct} of people in our norms. The higher your importance percentile score, the greater the significance you assign to the concerned domain relative to other people.",
+   "Overall, your total belief score across all life domains you rated was {bel_total}, meaning you ranked above {bel_total_pct} of people in our norms. Your respective total importance score was {imp_total}, indicating you scored higher than {imp_total_pct} of people in our norms."
+  ],
+  "table": {
+   "belief": "Belief",
+   "domain": "Domain",
+   "importance": "Importance",
+   "total": "Total Scan-In™ score"
+  },
+  "source": "text layer, page 3; the placeholders are the code's %bel_fin%, %bel_fin_percent%, %imp_fin%, %imp_fin_percent%, %bel_mean%, %bel_mean_percent%, %imp_mean%, %imp_mean_percent% (RcBlocksContent::convertTags)"
+ },
+ "counts": {
+  "title": "Feedback counts and position on Master Scan-In™ Plane",
+  "paragraphs": [
+   "Your scores have been classified a total of {a} times ({a_pct}) in the Apathy quadrant of the Scan-In™ plane, {h} times ({h_pct}) in the Hubris quadrant, {d} times ({d_pct}) in the Depression quadrant, and {m} times ({m_pct}) in the Motivation quadrant. The stability of these classifications may well vary over time, which is why regular testing (every 12-24 months) is recommended.",
+   "If you currently have a predominance of Apathy classifications, then you may exhibit a tendency towards passivity or indifference. Alternatively, this might indicate that your life is focused on a few specific domains, which could be justified by your current circumstances",
+   "If you have a predominance of Hubris classifications, this may suggest a tendency towards complacency or self-satisfaction. It’s also possible that success in certain life domains may have helped instil in you a sense of overconfidence.",
+   "With a predominance of Depression classifications, there might be tendencies towards negative thinking and self-doubt. It is important to identify the causes of any such tendencies, if you haven’t already, and work to overcome them. A significant advantage of D quadrant predominance is its potential to act as a catalyst for resilience and psychological growth.",
+   "If Motivation classifications predominate, it suggests general adaptability and adjustment. However, it's important to be vigilant for any pockets of severe maladaptation. Ditto for any tendencies towards relentless achievement-chasing or unwarranted optimism, especially if life has so far been relatively challenge-free."
+  ],
+  "source": "text layer, page 4; the counts and shares are the code's %a_quadrant%, %a_quadrant_percent% and so on (count of the 17 domains in each quadrant, share = count / 17, rounded)"
+ },
+ "plane": {
+  "title": "Feedback counts and position on Master Scan-In™ Plane",
+  "belief": "Belief",
+  "importance": "Importance",
+  "convergence": "Line of Convergence",
+  "quadrants": {
+   "H": "H",
+   "M": "M",
+   "A": "A",
+   "D": "D"
+  },
+  "total": "Total Scan-In score",
+  "notes": [
+   "Note: Letters in parentheses indicate your standing in the relevant domain.",
+   "H=Hubris, A=Apathy, D=Depression, M=Motivation"
+  ],
+  "source": "the chart on page 5 (axis labels, quadrant letters, legend with each domain's letter, the two notes from the text layer); the legend abbreviations are the code's (RcBlocksContent::drawBelimp)"
+ },
+ "master": {
+  "title": "Master Scan-In™ Plane",
+  "texts": {
+   "N-M-M": [
+    "You have a moderate negative discrepancy in the domain of Master Scan-In™ Plane, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the middle region the Master Scan-In™ Plane.",
+    "Negative moderate discrepancies in the middle of the Scan-In™ plane require context in order to be interpreted. The N-M-M pattern is not threatening. It may suggest a tendency toward hubris (excessive self-confidence), or a missed opportunity to move into the territory of “high motivation – high achievement” (often referred to as being “in the zone” or experiencing “flow”), or simply an area of ordinary significance in your life that you feel is under control."
+   ]
+  },
+  "source": "the result card on page 6 (a picture, OCR checked by eye). The master plane has its own texts (they name the plane, not a domain); the sample shows only the N-M-M one"
+ },
+ "domains": {
+  "list": [
+   {
+    "id": "fin",
+    "title": "Financial independence",
+    "text": "Financial independence"
+   },
+   {
+    "id": "fam",
+    "title": "Family",
+    "text": "Family"
+   },
+   {
+    "id": "health",
+    "title": "Health",
+    "text": "Health"
+   },
+   {
+    "id": "lei",
+    "title": "Leisure",
+    "text": "Leisure"
+   },
+   {
+    "id": "app",
+    "title": "Appearance",
+    "text": "Appearance"
+   },
+   {
+    "id": "fnd",
+    "title": "Friends",
+    "text": "Friends"
+   },
+   {
+    "id": "work",
+    "title": "Work",
+    "text": "Work"
+   },
+   {
+    "id": "parent",
+    "title": "Parenting",
+    "text": "Parenting"
+   },
+   {
+    "id": "age",
+    "title": "Age",
+    "text": "Age"
+   },
+   {
+    "id": "spirit",
+    "title": "Spirituality",
+    "text": "Spirituality"
+   },
+   {
+    "id": "relp",
+    "title": "Relationships",
+    "text": "Relationships"
+   },
+   {
+    "id": "legacy",
+    "title": "Legacy",
+    "text": "Legacy"
+   },
+   {
+    "id": "happ",
+    "title": "Happiness",
+    "text": "Happiness"
+   },
+   {
+    "id": "moti",
+    "title": "Motivation",
+    "text": "Motivation"
+   },
+   {
+    "id": "habit",
+    "title": "Habits",
+    "text": "Habit"
+   },
+   {
+    "id": "soc",
+    "title": "Socializing",
+    "text": "Socializing"
+   },
+   {
+    "id": "succ",
+    "title": "Success",
+    "text": "Success"
+   }
+  ],
+  "texts": {
+   "P-S-R": [
+    "You have a small positive discrepancy in the domain of {domain}, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the right end of the {domain} Scan-In™ plane.",
+    "This result indicates that although you are highly motivated in this domain, you still feel that there is catching up to do. This perception of a gap can itself be motivating, however it can also become a source of stress, if it persists for long periods."
+   ],
+   "P-M-L": [
+    "You have a moderate positive discrepancy in the domain of {domain}, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the left end of the {domain} Scan-In™ plane.",
+    "Positive moderate discrepancies are manageable, especially at the left end of the Scan-In™ plane. However, if they currently are – or at some point in the future, become – a dominant feature in your profile, that would indicate the need for a general confidence boost."
+   ],
+   "P-M-M": [
+    "You have a moderate positive discrepancy in the domain of {domain}, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the middle region the {domain} Scan-In™ plane.",
+    "While positive moderate discrepancies are typically manageable in the middle of a Scan-In™ plane, they might suggest the presence of underlying psychological nuances. What is more, there’s a chance they could shift towards more challenging areas via a mix of heightened importance and reduced belief. Nevertheless, if these instances are not widespread throughout your profile, a few isolated cases can be overlooked."
+   ],
+   "P-L-M": [
+    "You have a large positive discrepancy in the domain of {domain}, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the middle region the {domain} Scan-In™ plane.",
+    "Large discrepancies are suggestive of underlying psychological conflicts, which may be active or latent. That is true even in the middle of the Scan-In™ plane, where low confidence tends to be the primary driver of large discrepancies. The meaning of this discrepancy for the specific domain of {domain} is straightforward; however, its meaning as regards the underlying psychological processes needs to be elucidated with reference to the master Scan-In™ plane (which is the plane that combines the results of all the life-domains you have rated). For example, a few large positive discrepancies in the middle of the Scan-In™ plane are more problematic if a large positive discrepancy is also present in the master Scan-In™ plane (especially its right end) than otherwise."
+   ],
+   "P-L-R": [
+    "You have a large positive discrepancy in the domain of {domain}, which indicates that this domain is more important to you than your confidence to succeed in it. The discrepancy is located at the right end of the {domain} Scan-In™ plane.",
+    "Large positive discrepancies at the right end of the Scan-In™ plane are clearly indicative of the presence of depressogenic (depression-causing) processes. Unless this Positive-Large-Right (P-L-R) pattern is isolated within one or at most two life-domains, it is unlikely to be domain-specific. According to Scan-In™ theory, the discrepancies observed in specific life domains are symptomatic of general conflicts and mechanisms of maladaptation operating in the individual. In the case of the P-H-R pattern, these conflicts and mechanisms are almost always active, though they may also possess latent aspects concurrently. While working on the specifics of the domain of {domain} may be beneficial, it is more urgent to identify any deeper psychological causes behind the observed discrepancy."
+   ],
+   "N-S-R": [
+    "You have a small negative discrepancy in the domain of {domain}, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the right end of the {domain} Scan-In™ plane.",
+    "Negative small discrepancies at the right end of the Scan-In™ plane (N-S-R pattern) are indicative of powerful possibilities for achievement in the relevant life domain (in this case, {domain}). This is also true for the related pattern of convergence at the right end of the Scan-In™ plane. If these patterns prevail in your profile, they suggest an achievement-oriented personality."
+   ],
+   "N-L-L": [
+    "You have a large negative discrepancy in the domain of {domain}, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the left end of the {domain} Scan-In™ plane.",
+    "Large negative discrepancies at the left of the Scan-In™ plane may be indicative of an overconfident attitude in the domain concerned (here, {domain}) that could potentially lead to errors of judgment or complacency. You may wish to guard against such outcomes, although the N-L-L pattern only becomes problematic if it dominates the Scan-InTM profile, not when it is isolated in a few domains."
+   ],
+   "N-L-M": [
+    "You have a large negative discrepancy in the domain of {domain}, which indicates that this domain is less important to you than your confidence to succeed in it. The discrepancy is located at the middle region of the {domain} Scan-In™ plane.",
+    "This result suggests likely or potential overconfidence. It can be more confidently interpreted within the context of the rest of your Scan-In™ profile. Of course, overconfidence is not the only possibility here; the main alternative indication could be a currently unrealized opportunity to enter the zone of ‘flow’ (high motivation/high efficacy) in the domain of {domain}."
+   ],
+   "AX-M": [
+    "On the Axis of Symmetry: MIDDLE",
+    "You have scored in the middle part of the Axis of Symmetry (or Line of Convergence) in the domain of {domain}. This occurs in {share} of cases in our norms and suggests that you are content with your standing in this domain and feel it to be broadly under your control. While you recognize the domain’s utility, you are unwilling to make it a primary focus in your life."
+   ],
+   "AX-R": [
+    "On the Axis of Symmetry: RIGHT",
+    "You have scored on the right end of the Axis of Symmetry (or Line of Convergence) in the domain of {domain}, which occurs in {share} of cases in our norms. This result puts you “in the zone” otherwise known as a condition of “flow” wherein it is possible to experience effortless achievement. {domain} is a domain where you are highly motivated, feeling that your skills can meet tough challenges in a fusion that consistently yields high achievement."
+   ]
+  },
+  "seen": {
+   "P-S-R": "Work, Legacy",
+   "P-M-L": "Family",
+   "P-M-M": "Happiness, Socializing",
+   "P-L-M": "Leisure, Habits",
+   "P-L-R": "Age",
+   "N-S-R": "Success",
+   "N-L-L": "Financial independence, Friends, Parenting, Spirituality, Relationships",
+   "N-L-M": "Appearance",
+   "AX-M": "Motivation",
+   "AX-R": "Health"
+  },
+  "share_default": "X%",
+  "source": "the result cards on pages 7 to 23 (pictures, OCR checked by eye). Each card is the text for the domain's result class with the domain's name filled in where LPL's database text has %domain%; cards of the same class in the sample differ only in that name, so the class's text is used for every domain that gets it. 'title' is the page title (RcBlocks::$belimp_params and the sample), 'text' the name the cards use. {share} is printed 'X%' in the sample (an unfilled placeholder)"
+ },
+ "labels": {
+  "classes": {
+   "P-S-L": "POSITIVE-SMALL-LEFT",
+   "P-S-M": "POSITIVE-SMALL-MIDDLE",
+   "P-S-R": "POSITIVE-SMALL-RIGHT",
+   "P-M-L": "POSITIVE-MODERATE-LEFT",
+   "P-M-M": "POSITIVE-MODERATE-MIDDLE",
+   "P-M-R": "POSITIVE-MODERATE-RIGHT",
+   "P-L-L": "POSITIVE-LARGE-LEFT",
+   "P-L-M": "POSITIVE-LARGE-MIDDLE",
+   "P-L-R": "POSITIVE-LARGE-RIGHT",
+   "N-S-L": "NEGATIVE-SMALL-LEFT",
+   "N-S-M": "NEGATIVE-SMALL-MIDDLE",
+   "N-S-R": "NEGATIVE-SMALL-RIGHT",
+   "N-M-L": "NEGATIVE-MODERATE-LEFT",
+   "N-M-M": "NEGATIVE-MODERATE-MIDDLE",
+   "N-M-R": "NEGATIVE-MODERATE-RIGHT",
+   "N-L-L": "NEGATIVE-LARGE-LEFT",
+   "N-L-M": "NEGATIVE-LARGE-MIDDLE",
+   "N-L-R": "NEGATIVE-LARGE-RIGHT",
+   "AX-L": "On the Axis of Symmetry LEFT",
+   "AX-M": "On the Axis of Symmetry MIDDLE",
+   "AX-R": "On the Axis of Symmetry RIGHT"
+  },
+  "belief": "Belief: {pct}",
+  "importance": "Importance: {pct}",
+  "source": "the donut's centre label (text layer, pages 6 to 23) and its curved labels (pictures); the classes the sample does not show follow the code's labels (RcBlocksContent 'graph_belimp_new': Positive/Negtive, Small/Moderate/Large, Left/Middle/Right; On the Axis of Symmetry Left/Middle/Right), set in capitals as the sample prints them"
+ },
+ "codes": {
+  "source": "LPL's classification numbers (belimp_report.*_classification, RcBlocksContent 'graph_belimp_new') and our short codes",
+  "map": {
+   "1": "P-S-L",
+   "2": "P-S-M",
+   "3": "P-S-R",
+   "4": "P-M-L",
+   "5": "P-M-M",
+   "6": "P-M-R",
+   "7": "P-L-L",
+   "8": "P-L-M",
+   "9": "P-L-R",
+   "10": "N-S-L",
+   "11": "N-S-M",
+   "12": "N-S-R",
+   "13": "N-M-L",
+   "14": "N-M-M",
+   "15": "N-M-R",
+   "16": "N-L-L",
+   "17": "N-L-M",
+   "18": "N-L-R",
+   "19": "AX-L",
+   "20": "AX-M",
+   "21": "AX-R"
+  }
+ },
+ "scoring": {
+  "quadrant": {
+   "source": "BelimpReport::$param_quadrant_data_imp and _bel: a domain is in the H, M, A or D quadrant by whether its importance and belief are above the norm average for that domain (BelimpReport::getQuadrant): importance at or below and belief at or below = A (Apathy), importance above and belief at or below = D (Depression), importance at or below and belief above = H (Hubris), both above = M (Motivation)",
+   "imp": {
+    "fin": 388.04,
+    "fam": 384.56,
+    "health": 402.41,
+    "lei": 379.48,
+    "app": 277.37,
+    "fnd": 367.59,
+    "work": 393.78,
+    "parent": 377.09,
+    "age": 385.77,
+    "spirit": 234.33,
+    "relp": 412.76,
+    "legacy": 243.61,
+    "happ": 420.88,
+    "moti": 379.19,
+    "habit": 352.73,
+    "soc": 216.45,
+    "succ": 327.09,
+    "total": 349.615
+   },
+   "bel": {
+    "fin": 305.88,
+    "fam": 365.91,
+    "health": 350.64,
+    "lei": 310.45,
+    "app": 254.43,
+    "fnd": 342.21,
+    "work": 366.85,
+    "parent": 329.0,
+    "age": 316.02,
+    "spirit": 205.63,
+    "relp": 352.8,
+    "legacy": 194.67,
+    "happ": 343.54,
+    "moti": 333.06,
+    "habit": 284.18,
+    "soc": 243.58,
+    "succ": 283.07,
+    "total": 304.833
+   }
+  },
+  "estimate": {
+   "source": "used only when a data file has no classification for a domain (LPL's system computes it with formulas kept in its database, which we do not have). Worked out from the sample's 18 results, which it reproduces: difference = importance minus belief; equal scores = on the Axis of Symmetry; positive when importance is higher, negative when lower; small under 20 points, moderate under 100, large from 100; left when importance is under 125, middle up to 375, right above 375. To confirm with LPL.",
+   "small": 20,
+   "moderate": 100,
+   "left": 125,
+   "right": 375
+  },
+  "plot_clamp": [
+   10,
+   490
+  ],
+  "plot_clamp_source": "the domain charts draw a score below 10 at 10 and above 490 at 490, as LPL's code does (RcBlocksContent 'graph_belimp_new')"
+ },
+ "proofreading": [
+  "OCR read the trademark sign in 'Scan-In™' as 'TM', 'Tm', 'rM', ' M' or 'lnTM' (and 'In' as 'ln') throughout the introduction and the cards; the pictures print 'Scan-In™' everywhere except in the N-L-L card's 'Scan-InTM profile' (see flags)",
+  "OCR ran words together ('thatyoufeel', 'highachievement', 'observeddiscrepancy', 'inyour', 'theAxis of Symmetry:RIGHT', 'Symmetry:MIDDLE') and read '）'/'（' for brackets; the pictures have the words and brackets as above",
+  "OCR missed the introduction's 'and' between points a) and b) and read 'Sincerely,' as 'in'; the picture prints 'and' and 'Sincerely,'",
+  "OCR read dashes as hyphens: the pictures print en dashes in 'both our behavior – the primary driver of achievement – and', 'high motivation – high achievement' and 'if they currently are – or at some point in the future, become – a'",
+  "OCR read the curly quotes and apostrophes as straight ones in places; the pictures print curly ones (“in the zone”, ‘flow’, It’s, there’s, domain’s)",
+  "The cards' double spaces after full stops (e.g. 'succeed in it.  The discrepancy') are printed as single spaces"
+ ],
+ "flags": [
+  {
+   "where": "Feedback counts (page 4) and the master plane chart (page 5)",
+   "what": "The sample contradicts itself: page 4 counts 7 Apathy, 4 Hubris, 1 Depression and 5 Motivation results, but the letters in the chart's legend on page 5 add up to 4, 2, 5 and 6. Page 4 follows LPL's rule (each domain compared with the norm average for that domain, BelimpReport::getQuadrant). Page 5's letters follow where each dot sits on the chart, and its chart has its two axes the wrong way round for its quadrant letters: it puts belief along the bottom and importance up the side, so 'H' (Hubris: high belief, low importance) sits where low belief and high importance are. The report draws the master plane like the domain charts (importance along the bottom, belief up the side, as LPL's current code labels it), so the quadrant letters sit in the right corners, and gives each domain the letter LPL's rule gives it, so the chart and page 4 agree. For the sample's person this changes the legend letters of Financial independence, Leisure, Appearance, Friends, Age, Spirituality, Relationships, Motivation and the Total score. To confirm with LPL."
+  },
+  {
+   "where": "Master plane chart (page 5)",
+   "what": "A domain's letter compares it with the norm average for that domain, not with the middle of the chart, so a dot can sit in one corner of the chart and carry another corner's letter (the sample's own Total score: belief 295, importance 244 is an 'A', although 295 is right of the middle line). This is how LPL's rule works; to confirm with LPL that the chart should keep the plain 250 middle lines."
+  },
+  {
+   "where": "Result classes (pages 6 to 23)",
+   "what": "LPL's system gives each domain one of 21 result classes (positive or negative, small, moderate or large, left, middle or right, or on the Axis of Symmetry at the left, middle or right). The formulas that decide the class are kept in LPL's database, which we do not have, so the report takes the class from the data file. When a data file has no class (our test files), it works one out with cut points read off the sample (see 'scoring', 'estimate'): they reproduce all 18 of the sample's classes, but they are our estimate. To confirm with LPL."
+  },
+  {
+   "where": "Result texts (pages 6 to 23)",
+   "what": "The sample shows 10 of the 21 domain result classes and 1 of the 21 master plane classes. The others have no wording here (it is in LPL's database): the report shows the 'Text needed' marker for them. Missing domain classes: P-S-L, P-S-M, P-M-R, P-L-L, N-S-L, N-S-M, N-M-L, N-M-R, N-L-R and On the Axis of Symmetry LEFT; missing master plane classes: all but N-M-M. The N-M-M domain text cannot simply reuse the master plane's N-M-M text, because the master's names the plane, not a domain."
+  },
+  {
+   "where": "Axis of Symmetry cards (Health, Motivation)",
+   "what": "The sample prints 'which occurs in X% of cases in our norms' with 'X%' left unfilled; LPL's code has the line that would fill it switched off, and we have no norms to work it out. The report prints 'X%' as the sample does, unless a data file gives the share (a domain's 'axisShare'). To fill with LPL."
+  },
+  {
+   "where": "Donut labels",
+   "what": "The sample prints a share under 10 with a leading zero ('Importance: 09%', 'Importance: 01%'), a side effect of LPL's code splitting the number into two digits. The report prints '9%', '1%'."
+  },
+  {
+   "where": "Habits page",
+   "what": "The page title says 'Habits' but its card says 'the domain of Habit' and 'the Habit Scan-In™ plane'. Copied as printed (the card's name for the domain is 'Habit')."
+  },
+  {
+   "where": "N-L-L card (Financial independence, Friends, Parenting, Spirituality, Relationships)",
+   "what": "The card prints 'the Scan-InTM profile' with 'TM' as two letters, where every other place prints 'Scan-In™'. Copied as printed."
+  },
+  {
+   "where": "P-L-R card (Age)",
+   "what": "The card names the pattern 'Positive-Large-Right (P-L-R)' and then 'the P-H-R pattern'. Copied as printed."
+  },
+  {
+   "where": "P-L-M, P-M-M and master N-M-M cards",
+   "what": "These cards say 'located at the middle region the ... plane' (no 'of'), where the N-L-M card says 'the middle region of the'. Copied as printed."
+  },
+  {
+   "where": "Master plane card (page 6)",
+   "what": "It says 'the domain of Master Scan-In™ Plane' and ends 'the Master Scan-In™ Plane.' with a capital P, where the domain cards say 'Scan-In™ plane'. Copied as printed."
+  },
+  {
+   "where": "Feedback counts (page 4)",
+   "what": "'1 times (6%)': the sentence prints 'times' after any number, 1 included. The second paragraph ends without a full stop ('...justified by your current circumstances'). Both copied as printed."
+  },
+  {
+   "where": "Normed scores (page 3)",
+   "what": "The second paragraph calls the domain score a 'total importance score' ('your total importance score in the life domain of financial independence'). Copied as printed. The 'total' scores are the average of the 17 domains (the sample's 295 and 244 match its domain scores); a data file that gives no total gets that average."
+  },
+  {
+   "where": "Domain colours",
+   "what": "The domain page titles, the normed-score bars and the domain charts use the domain colours of LPL's code and the sample (RcBlocks::$belimp_colors), including the very light yellow of Health, as the sample does. The master plane's dots use the second set of colours the sample uses on that chart."
+  },
+  {
+   "where": "Page titles",
+   "what": "The sample centres the titles of pages 2 to 5; the report sets every title on the left, as the engine does for all LPL reports."
+  }
+ ]
+}
