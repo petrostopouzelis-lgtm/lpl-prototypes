@@ -73,7 +73,14 @@
    "Note: Letters in parentheses indicate your standing in the relevant domain.",
    "H=Hubris, A=Apathy, D=Depression, M=Motivation"
   ],
-  "source": "the chart on page 5 (axis labels, quadrant letters, legend with each domain's letter, the two notes from the text layer); the legend abbreviations are the code's (RcBlocksContent::drawBelimp)"
+  "quadrant_names": {
+   "H": "Hubris",
+   "A": "Apathy",
+   "D": "Depression",
+   "M": "Motivation"
+  },
+  "quarter": "{name} Quarter",
+  "source": "the chart on page 5 (axis labels, quadrant letters, legend with each domain's letter, the two notes from the text layer); the legend abbreviations are the code's (RcBlocksContent::drawBelimp); quadrant_names: the names in the second note; quarter: the line under the plane on LPL's Figma (LPL - Reports, Scan In, page 6: 'Motivation Quarter'), which the sample does not have"
  },
  "master": {
   "title": "Master Scan-In™ Plane",
@@ -352,7 +359,7 @@
  "flags": [
   {
    "where": "Feedback counts (page 4) and the master plane chart (page 5)",
-   "what": "The sample contradicts itself: page 4 counts 7 Apathy, 4 Hubris, 1 Depression and 5 Motivation results, but the letters in the chart's legend on page 5 add up to 4, 2, 5 and 6. Page 4 follows LPL's rule (each domain compared with the norm average for that domain, BelimpReport::getQuadrant). Page 5's letters follow where each dot sits on the chart, and its chart has its two axes the wrong way round for its quadrant letters: it puts belief along the bottom and importance up the side, so 'H' (Hubris: high belief, low importance) sits where low belief and high importance are. The report draws the master plane like the domain charts (importance along the bottom, belief up the side, as LPL's current code labels it), so the quadrant letters sit in the right corners, and gives each domain the letter LPL's rule gives it, so the chart and page 4 agree. For the sample's person this changes the legend letters of Financial independence, Leisure, Appearance, Friends, Age, Spirituality, Relationships, Motivation and the Total score. To confirm with LPL."
+   "what": "The sample contradicts itself: page 4 counts 7 Apathy, 4 Hubris, 1 Depression and 5 Motivation results, but the letters in the chart's legend on page 5 add up to 4, 2, 5 and 6. Page 4 follows LPL's rule (each domain compared with the norm average for that domain, BelimpReport::getQuadrant). Page 5's letters follow where each dot sits on the chart, and its chart has its two axes the wrong way round for its quadrant letters: it puts belief along the bottom and importance up the side, so 'H' (Hubris: high belief, low importance) sits where low belief and high importance are. The report draws the master plane like the domain charts (importance along the bottom, belief up the side, as LPL's current code labels it), so the quadrant letters sit in the right corners, and gives each domain the letter LPL's rule gives it, so the chart and page 4 agree. For the sample's person this changes the legend letters of Financial independence, Leisure, Appearance, Friends, Age, Spirituality, Relationships, Motivation and the Total score. To confirm with LPL. LPL's Figma (LPL - Reports, Scan In) draws its planes the same way as the sample's page 5 (belief along the bottom, 'H' top left), so it has the same mismatch; the report keeps the sample's domain-chart axes."
   },
   {
    "where": "Master plane chart (page 5)",
@@ -404,7 +411,19 @@
   },
   {
    "where": "Domain colours",
-   "what": "The domain page titles, the normed-score bars and the domain charts use the domain colours of LPL's code and the sample (RcBlocks::$belimp_colors), including the very light yellow of Health, as the sample does. The master plane's dots use the second set of colours the sample uses on that chart."
+   "what": "The charts follow LPL's Figma (LPL - Reports, Scan In) in the current report style: each domain has a light and a full shade (Figma's normed-scores bars), the bars run light to full, and the full shade colours the page title, the plane token and the quadrant line. The report uses this one set everywhere. The sample used LPL's code colours (RcBlocks::$belimp_colors, with a very light yellow for Health) and a second set for the master plane's dots, and Figma still draws the master plane's dots in that second set (Appearance violet, where its bar is blue). To confirm with LPL that one set is right."
+  },
+  {
+   "where": "Normed scores (page 3)",
+   "what": "LPL's Figma puts Importance in the left column and Belief in the right. The sample and the page's own paragraphs put belief first, so the report keeps Belief on the left. To confirm with LPL which order is meant."
+  },
+  {
+   "where": "Result pages (pages 6 to 23), under the plane",
+   "what": "LPL's Figma prints the quadrant the result falls in under the plane ('Motivation Quarter'); the sample has no such line. The report adds it from Figma, with the quadrant names of page 5's note (Hubris, Apathy, Depression, Motivation) and the domain's quadrant from LPL's rule (the letter in page 5's legend). To confirm the wording 'Quarter' (page 5's note calls them by letter only)."
+  },
+  {
+   "where": "Donut (pages 6 to 23)",
+   "what": "Drawn after LPL's Figma: wider rings that run light to full, the ring labels in white on the ring, the result in the middle in title case one word to a line ('Negative / Large / Left'), where the sample prints capitals. Figma's example reads 'Positive Right Moderate'; the report keeps the order of LPL's labels (Positive-Moderate-Right). Our addition: a pale track under each ring, so a short arc's label (for example 'Importance: 1%') sits just after the arc in the ring's colour instead of running off the ring; Figma shows no track. To review."
   },
   {
    "where": "Page titles",

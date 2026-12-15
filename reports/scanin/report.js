@@ -13,16 +13,17 @@
 //   from the scores when absent. name: the cover generator's domain name (report-covers/src/theories.js scanin).
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports;
-  // the domains' colours (RcBlocks::$belimp_colors: the sample's titles, bars and domain charts) and the second set
-  // the sample's master plane chart uses for its dots (RcBlocksContent::drawBelimp facetTokens; Appearance has none
-  // there and the sample draws it in the chart's fallback violet)
-  const COL = { fin: '#ff8000', fam: '#8080c0', health: '#ffff00', lei: '#00cc66', app: '#0080ff', fnd: '#0000a0', work: '#fc03b1',
-    parent: '#feb723', age: '#804000', spirit: '#4c2795', relp: '#2aafa0', legacy: '#00cc66', happ: '#85878b', moti: '#c79a69',
-    habit: '#a22564', soc: '#372017', succ: '#c6dd75', total: '#ff2e17' };
-  const DOT = { fin: '#e47c2d', fam: '#8080c0', health: '#f9e000', lei: '#3ba139', app: '#7c3aed', fnd: '#0000a0', work: '#fc03b1',
-    parent: '#feb723', age: '#804000', spirit: '#8639a1', relp: '#03d9c1', legacy: '#00cc66', happ: '#f2917b', moti: '#c79a69',
-    habit: '#a22564', soc: '#bc299c', succ: '#c6dd75', total: '#e42d2d' };
-  // the legend abbreviations (drawBelimp) and the tokens whose letters are dark (light colours)
+  // The domains' colours, from LPL's Figma (LPL - Reports, Scan In, "results graph"): each is a light and a full shade.
+  // Bars run light to full top to bottom; the full shade colours the page titles and the plane dots. The report
+  // uses this one set everywhere (the older sample used one set for the bars and titles, RcBlocks::$belimp_colors,
+  // and another for the master plane's dots, which Figma still shows; see text.json flags).
+  const PAL = { fin: ['#E9B796', '#E4945E'], fam: ['#AAA7D3', '#8988C1'], health: ['#F0CE77', '#ECBE49'], lei: ['#7FC791', '#50BA6C'],
+    app: ['#67B9E1', '#2DA0D6'], fnd: ['#505CA8', '#2F358E'], work: ['#DC69A7', '#E04096'], parent: ['#FFCE6C', '#FDB92D'],
+    age: ['#C48646', '#87471E'], spirit: ['#7B6AAE', '#6556A3'], relp: ['#82CEC7', '#32B2A4'], legacy: ['#69C292', '#49B869'],
+    happ: ['#F7C4B9', '#F29682'], moti: ['#E2CAAF', '#CA9F71'], habit: ['#CD8EAE', '#A52F6B'], soc: ['#C99ABE', '#B476A7'],
+    succ: ['#DFEBB4', '#CADE7E'], total: ['#EA5959', '#E42D2D'] };
+  const COL = Object.fromEntries(Object.entries(PAL).map(([k, v]) => [k, v[1]]));
+  // the legend abbreviations (drawBelimp) and the tokens whose letters are dark (light colours; Figma's #434343)
   const ABBR = { fin: 'FI', fam: 'F', health: 'H', lei: 'L', app: 'A', fnd: 'F', work: 'W', parent: 'P', age: 'A', spirit: 'Sp',
     relp: 'R', legacy: 'Le', happ: 'H', moti: 'M', habit: 'H', soc: 'S', succ: 'S', total: 'T' };
   const DARK = new Set(['health', 'parent', 'relp', 'succ']);
@@ -50,98 +51,101 @@
     return hiImp ? (hiBel ? 'M' : 'D') : (hiBel ? 'H' : 'A');
   }
 
-  // ---- charts
-  // A domain's plane (pages 6 to 23): importance along the bottom, belief up the side, the line of convergence, the
-  // domain's dot (drawn between 10 and 490, as LPL's code does).
-  function plane(d, color, lib) {
-    const W = 250, H = 232, x0 = 64, y0 = 18, sz = 156, lo = lib.scoring.plot_clamp[0], hi = lib.scoring.plot_clamp[1];
-    const X = v => x0 + v / 500 * sz, Y = v => y0 + sz - v / 500 * sz, id = S.id('si-dot'), grey = '#9A9A9A';
-    let out = `<defs><radialGradient id="${id}" cx="0.35" cy="0.35" r="0.75"><stop offset="0" stop-color="${S.mix(color, '#ffffff', 0.45)}"/><stop offset="1" stop-color="${color}"/></radialGradient></defs>`;
-    out += S.el('line', { x1: x0, y1: Y(0), x2: n(X(540)), y2: n(Y(540)), stroke: '#CFCFCF', 'stroke-width': 0.8 });
-    out += S.el('path', { d: `M${x0},${y0} L${x0},${n(Y(0))} L${n(X(500))},${n(Y(0))}`, fill: 'none', stroke: '#C8C8C8', 'stroke-width': 0.8 });
-    for (let v = 0; v <= 500; v += 125) {
-      out += S.el('line', { x1: x0 - 3, x2: x0, y1: n(Y(v)), y2: n(Y(v)), stroke: '#C8C8C8', 'stroke-width': 0.8 }) +
-        S.text(x0 - 6, Y(v) + 3.2, String(v), { 'text-anchor': 'end', 'font-size': 9, 'font-family': S.FONT_B, fill: grey });
-      out += S.el('line', { x1: n(X(v)), x2: n(X(v)), y1: n(Y(0)), y2: n(Y(0) + 3), stroke: '#C8C8C8', 'stroke-width': 0.8 }) +
-        S.text(X(v), Y(0) + 15, String(v), { 'text-anchor': 'middle', 'font-size': 9, 'font-family': S.FONT_B, fill: grey });
+  // ---- charts (LPL's Figma, Scan In page: "Scan In Plane Graph", "facet plane graph", "donut", "results graph";
+  // drawn with the current report styles: Inter and Manrope, the light-to-full shades, white cards with our shadow)
+  const GRID = '#DBDBDB';
+  // A domain's token: a circle that fades from its full colour (lower left) to 30% (upper right), its letters in the
+  // middle; the total is a rounded square that runs light to full, top to bottom (Figma's tokens).
+  function token(id, cx, cy, size) {
+    const g = S.id('si-g'), c = COL[id], fs = n(size * 0.6);
+    let out;
+    if (id === 'total') out = `<defs>${S.vGrad(g, '#F19090', c)}</defs>` + S.el('rect', { x: n(cx - size / 2), y: n(cy - size / 2), width: n(size), height: n(size), rx: n(size * 0.1), fill: `url(#${g})` });
+    else out = `<defs><linearGradient id="${g}" x1="0.22" y1="0.87" x2="1.25" y2="0"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0.3"/></linearGradient></defs>` +
+      S.el('circle', { cx: n(cx), cy: n(cy), r: n(size / 2), fill: `url(#${g})` });
+    return out + S.text(cx, cy + fs * 0.36, ABBR[id], { 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, 'font-family': S.FONT_B, fill: DARK.has(id) ? '#434343' : '#fff' });
+  }
+  const tokenSvg = (id, size) => `<svg class="tk" viewBox="0 0 ${size} ${size}" style="width:${size}pt;height:${size}pt">${token(id, size / 2, size / 2, size)}</svg>`;
+
+  // The plane: a white square with a soft inner shadow (the HTML box), the line of convergence and, on the master
+  // plane, the quarter lines, the middle lines and the quadrant letters. Importance runs along the bottom, belief up
+  // the side, as on the sample's domain charts (see text.json flags for the master plane's axes).
+  function planeBox(sz, items, opt, lib) {
+    const P = lib.plane, X = v => v / 500 * sz, Y = v => sz - v / 500 * sz, k = sz / 330;
+    let svg = '';
+    if (opt.grid) {
+      [125, 375].forEach(v => { svg += S.el('line', { x1: n(X(v)), x2: n(X(v)), y1: 0, y2: sz, stroke: GRID, 'stroke-width': 0.6 }) + S.el('line', { x1: 0, x2: sz, y1: n(Y(v)), y2: n(Y(v)), stroke: GRID, 'stroke-width': 0.6 }); });
+      svg += S.el('line', { x1: n(X(250)), x2: n(X(250)), y1: 0, y2: sz, stroke: GRID, 'stroke-width': 1.2 }) + S.el('line', { x1: 0, x2: sz, y1: n(Y(250)), y2: n(Y(250)), stroke: GRID, 'stroke-width': 1.2 });
+      // H (low importance, high belief) top left, M top right, A bottom left, D bottom right
+      [['H', 125, 375], ['M', 375, 375], ['A', 125, 125], ['D', 375, 125]].forEach(([q, i, b]) => {
+        svg += S.text(X(i), Y(b) + 6.5 * k * 1.6, P.quadrants[q], { 'text-anchor': 'middle', 'font-size': n(19 * k * 1.6), 'font-weight': 500, 'font-family': S.FONT_B, fill: GRID });
+      });
     }
-    out += S.text(28, y0 + 22, lib.plane.belief, { 'text-anchor': 'middle', 'font-size': 9, 'font-family': S.FONT_B, fill: '#666', transform: `rotate(-90 28 ${y0 + 22})` });
-    out += S.text(X(320), Y(0) + 33, lib.plane.importance, { 'text-anchor': 'middle', 'font-size': 9, 'font-family': S.FONT_B, fill: '#666' });
-    const cl = v => Math.max(lo, Math.min(hi, +v));
-    out += S.el('circle', { cx: n(X(cl(d.importance))), cy: n(Y(cl(d.belief))), r: 4.6, fill: `url(#${id})` });
-    return S.root(W, H, out, `${lib.plane.belief} ${Math.round(d.belief)}, ${lib.plane.importance} ${Math.round(d.importance)}`);
+    const e = 7 * k;
+    svg += S.el('line', { x1: n(e), y1: n(sz - e), x2: n(sz - e), y2: n(e), stroke: GRID, 'stroke-width': 0.8, 'stroke-linecap': 'round', 'stroke-dasharray': `${n(4.4 * k * 1.4)} ${n(5 * k * 1.4)}` });
+    const lx = sz * 0.156, ly = sz * 0.768;
+    svg += S.text(lx, ly, P.convergence, { 'text-anchor': 'middle', 'font-size': opt.small, 'font-weight': 300, 'font-family': S.FONT_B, fill: '#B7B6B7', transform: `rotate(-45 ${n(lx)} ${n(ly)})` });
+    items.forEach(t => { svg += token(t.id, X(t.x), Y(t.y), t.size); });
+    return `<div class="si-pbox" style="width:${n(sz)}pt;height:${n(sz)}pt;border-radius:${n(15 * k)}pt"><svg viewBox="0 0 ${n(sz)} ${n(sz)}" style="width:${n(sz)}pt;height:${n(sz)}pt">${svg}</svg></div>`;
+  }
+  // the plane with its scale and axis names around it
+  function planeChart(sz, items, opt, lib) {
+    const P = lib.plane, ticks = a => a.map(v => `<span>${v}</span>`).join('');
+    return `<div class="si-plane" style="--sz:${n(sz)}pt;--fs:${opt.fs}pt"><span class="yt">${S.esc(P.belief)}</span><span class="yn">${ticks([500, 250, 0])}</span>` +
+      planeBox(sz, items, opt, lib) + `<span class="xn">${ticks([0, 250, 500])}</span><span class="xt">${S.esc(P.importance)}</span></div>`;
+  }
+
+  // A domain's plane (pages 6 to 23): the domain's token, drawn between 10 and 490 as LPL's code does.
+  function plane(id, d, lib) {
+    const lo = lib.scoring.plot_clamp[0], hi = lib.scoring.plot_clamp[1], cl = v => Math.max(lo, Math.min(hi, +v));
+    const sz = 168, size = 13, inset = v => Math.max(size / 2 / sz * 500 + 2, Math.min(500 - size / 2 / sz * 500 - 2, v));
+    return planeChart(sz, [{ id, x: inset(cl(d.importance)), y: inset(cl(d.belief)), size }], { fs: 7.5, small: 6.6 }, lib);
+  }
+
+  // The master plane (page 5): every domain and the total, the quadrant letters, and the legend with each domain's
+  // quadrant letter.
+  function masterPlane(rows, lib) {
+    const sz = 300, size = 12, inset = v => Math.max(12, Math.min(488, +v));   // a token at the edge stays whole inside the plane
+    const items = rows.map(r => ({ id: r.id, x: inset(r.d.importance), y: inset(r.d.belief), size }));
+    const legend = rows.map(r => `<div class="li">${tokenSvg(r.id, 11)}<span>${S.esc(r.label)} (${r.q})</span></div>`).join('');
+    return `<div class="si-mp">${planeChart(sz, items, { grid: true, fs: 7.5, small: 7 }, lib)}<div class="si-leg" style="height:${sz}pt">${legend}</div></div>`;
   }
 
   // The donut (pages 6 to 23): importance percentile on the outer ring, belief on the inner ring, both from 12 o'clock
-  // clockwise, each labelled along its ring; the result class in the middle.
+  // clockwise and running light to full along their length, each named along its ring (in white on the ring; in
+  // the ring's colour on its pale track, just after the arc, when the arc is too short to hold it); the result class in the middle.
   function donut(d, label, lib) {
-    const W = 232, c = W / 2, R = 113, r2 = 82, r1 = 52, id = S.id('si-arc');
-    const imp = Math.max(0, Math.min(100, +d.importancePct)), bel = Math.max(0, Math.min(100, +d.beliefPct));
-    let out = S.el('circle', { cx: c, cy: c, r: R + 1.5, fill: '#F1F1F1' }) + S.el('circle', { cx: c, cy: c, r: R, fill: '#F7F7F7' }) +
-      S.el('circle', { cx: c, cy: c, r: r2 - 0.5, fill: '#FBFBFB' }) + S.el('circle', { cx: c, cy: c, r: r1, fill: '#fff' });
-    const a0 = 1.2;
-    out += S.arcGrad(c, c, r2, R, a0, a0 + imp * 3.576, '#FBC9A2', '#E8742E');
-    out += S.arcGrad(c, c, r1, r2 - 1, a0, a0 + bel * 3.576, '#BFE5F8', '#1F8DD6');
-    // curved labels along each ring
-    const lab = (r, txt, key) => `<path id="${id}-${key}" d="${S.arc(c, c, r, 3, 300)}" fill="none"/>` +
-      `<text font-family="${S.FONT_B}" font-size="8.6" letter-spacing="1.1" fill="#1F1F1F"><textPath href="#${id}-${key}" startOffset="0">${S.esc(txt)}</textPath></text>`;
-    out += lab((R + r2) / 2 - 3, k_fmt(lib.labels.importance, { pct: pct(imp) }), 'i') + lab((r2 + r1) / 2 - 3, k_fmt(lib.labels.belief, { pct: pct(bel) }), 'b');
-    // the class in the middle, one word group per line ("NEGATIVE-", "LARGE-", "LEFT"; "On the Axis of", "Symmetry", "RIGHT")
-    const lines = /^On the Axis of Symmetry /.test(label) ? ['On the Axis of', 'Symmetry', label.replace(/^On the Axis of Symmetry /, '')] : label.split('-').map((w, i, a) => w + (i < a.length - 1 ? '-' : ''));
-    lines.forEach((t, i) => { out += S.text(c, c + (i - (lines.length - 1) / 2) * 12 + 3.5, t, { 'text-anchor': 'middle', 'font-size': 9.6, 'font-family': S.FONT_B, 'letter-spacing': 0.4, fill: '#1F1F1F' }); });
-    return S.root(W, W, out, `${k_fmt(lib.labels.importance, { pct: pct(imp) })}, ${k_fmt(lib.labels.belief, { pct: pct(bel) })}, ${label}`);
+    const W = 250, c = W / 2, id = S.id('si-arc');
+    const rings = [
+      { key: 'i', r0: 92.5, r1: 125, v: +d.importancePct, txt: k_fmt(lib.labels.importance, { pct: pct(d.importancePct) }), c0: '#EBA97C', c1: '#E47C2D' },
+      { key: 'b', r0: 58.5, r1: 91, v: +d.beliefPct, txt: k_fmt(lib.labels.belief, { pct: pct(d.beliefPct) }), c0: '#6CBDE4', c1: '#2F9DD5' }];
+    let out = '';
+    rings.forEach(g => {
+      const v = Math.max(0, Math.min(100, g.v)), sweep = v * 3.6, fs = 12.4, ls = 1.6;
+      out += S.el('path', { d: S.ring(c, c, g.r0, g.r1, 0, 360), fill: S.mix(g.c0, '#ffffff', 0.78) });
+      out += S.arcGrad(c, c, g.r0, g.r1, 0, sweep, g.c0, g.c1);
+      const rt = (g.r0 + g.r1) / 2 - fs * 0.36, need = (g.txt.length * (fs * 0.6 + ls)) / rt * 180 / Math.PI + 4;
+      const fits = sweep >= need, a0 = fits ? 2.5 : Math.min(sweep + 3, 357 - need);
+      out += `<path id="${id}-${g.key}" d="${S.arc(c, c, rt, a0, Math.min(a0 + need + 20, 359))}" fill="none"/>` +
+        `<text font-family="${S.FONT_B}" font-weight="500" font-size="${fs}" letter-spacing="${ls}" fill="${fits ? '#fff' : g.c1}"><textPath href="#${id}-${g.key}">${S.esc(g.txt)}</textPath></text>`;
+    });
+    // the class in the middle, one word group a line, in Figma's title case ("Negative" / "Large" / "Left";
+    // "On the Axis" / "of Symmetry" / "Right")
+    const tc = w => (w === w.toUpperCase() ? w[0] + w.slice(1).toLowerCase() : w);
+    const ax = /^On the Axis of Symmetry /.test(label);
+    const lines = (ax ? ['On the Axis', 'of Symmetry', label.replace(/^On the Axis of Symmetry /, '')] : label.split('-')).map(tc);
+    lines.forEach((t, i) => { out += S.text(c, c + (i - (lines.length - 1) / 2) * 18.5 + 5, t, { 'text-anchor': 'middle', 'font-size': 14.6, 'font-family': S.FONT_T, fill: '#000' }); });
+    return S.root(W, W, out, `${rings[0].txt}, ${rings[1].txt}, ${label}`);
   }
   const k_fmt = (t, vars) => String(t).replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
 
-  // The master plane (page 5): every domain and the total on one plane, quadrant letters in their corners, a legend
-  // with each domain's quadrant letter.
-  function masterPlane(rows, lib) {
-    const W = 515, H = 352, x0 = 40, y0 = 10, sz = 300, P = lib.plane, lx = 362;
-    const X = v => x0 + Math.max(0, Math.min(500, v)) / 500 * sz, Y = v => y0 + sz - Math.max(0, Math.min(500, v)) / 500 * sz;
-    const gid = S.id('si-t');
-    let out = `<defs>${S.vGrad(gid, '#EE8F8F', DOT.total)}</defs>`;
-    out += S.el('rect', { x: x0, y: y0, width: sz, height: sz, rx: 9, fill: '#fff', stroke: '#E4E4E4', 'stroke-width': 0.8 });
-    [125, 250, 375].forEach(v => {
-      const st = v === 250 ? '#CFCFCF' : '#ECECEC';
-      out += S.el('line', { x1: n(X(v)), x2: n(X(v)), y1: y0, y2: y0 + sz, stroke: st, 'stroke-width': 0.8 }) + S.el('line', { x1: x0, x2: x0 + sz, y1: n(Y(v)), y2: n(Y(v)), stroke: st, 'stroke-width': 0.8 });
-    });
-    out += S.el('line', { x1: x0, y1: y0 + sz, x2: x0 + sz, y2: y0, stroke: '#9B9B9B', 'stroke-width': 0.8, 'stroke-dasharray': '4 4' });
-    out += S.text(X(62), Y(62) - 4, P.convergence, { 'text-anchor': 'middle', 'font-size': 7.5, 'font-family': S.FONT_B, fill: '#B7B6B7', transform: `rotate(-45 ${n(X(62))} ${n(Y(62) - 4)})` });
-    // quadrant letters: H (low importance, high belief) top left, M top right, A bottom left, D bottom right
-    [['H', 125, 375], ['M', 375, 375], ['A', 125, 125], ['D', 375, 125]].forEach(([q, i, b]) => {
-      out += S.text(X(i), Y(b) + 7, P.quadrants[q], { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600, 'font-family': S.FONT_B, fill: '#DBDBDB' });
-    });
-    // axes
-    out += S.text(x0 - 6, y0 + 7, '500', { 'text-anchor': 'end', 'font-size': 8.5, 'font-family': S.FONT_B }) + S.text(x0 - 6, Y(250) + 3, '250', { 'text-anchor': 'end', 'font-size': 8.5, 'font-family': S.FONT_B }) +
-      S.text(x0 - 6, y0 + sz, '0', { 'text-anchor': 'end', 'font-size': 8.5, 'font-family': S.FONT_B });
-    out += S.text(x0, y0 + sz + 13, '0', { 'text-anchor': 'start', 'font-size': 8.5, 'font-family': S.FONT_B }) + S.text(X(250), y0 + sz + 13, '250', { 'text-anchor': 'middle', 'font-size': 8.5, 'font-family': S.FONT_B }) +
-      S.text(x0 + sz, y0 + sz + 13, '500', { 'text-anchor': 'end', 'font-size': 8.5, 'font-family': S.FONT_B });
-    out += S.text(10, Y(250), P.belief, { 'text-anchor': 'middle', 'font-size': 8, 'font-family': S.FONT_B, fill: '#9C9C9C', transform: `rotate(-90 10 ${n(Y(250))})` });
-    out += S.text(X(250), y0 + sz + 30, P.importance, { 'text-anchor': 'middle', 'font-size': 8, 'font-family': S.FONT_B, fill: '#9C9C9C' });
-    // the dots (the total as a square), then the legend
-    const token = (r, cx, cy, rad) => {
-      const fill = r.id === 'total' ? `url(#${gid})` : DOT[r.id], tc = DARK.has(r.id) ? '#333' : '#fff';
-      const shape = r.id === 'total' ? S.el('rect', { x: n(cx - rad), y: n(cy - rad), width: n(rad * 2), height: n(rad * 2), rx: 1.5, fill }) : S.el('circle', { cx: n(cx), cy: n(cy), r: rad, fill, stroke: '#fff', 'stroke-width': 0.6 });
-      return shape + S.text(cx, cy + rad * 0.36, ABBR[r.id], { 'text-anchor': 'middle', 'font-size': n(rad * 0.95), 'font-weight': 600, 'font-family': S.FONT_B, fill: tc });
-    };
-    const inset = v => Math.max(12, Math.min(488, +v));   // a dot at the edge stays whole inside the plane
-    rows.forEach(r => { out += token(r, X(inset(r.d.importance)), Y(inset(r.d.belief)), 7); });
-    const step = (sz - 6) / (rows.length - 1);
-    rows.forEach((r, i) => {
-      const y = y0 + 6 + i * step;
-      out += token(r, lx + 7, y, 6.5);
-      out += S.el('text', { x: lx + 18, y: n(y + 3), 'font-size': 7.6, 'font-family': S.FONT_B, fill: '#1F1F1F' }, `${S.esc(r.label)} <tspan fill="#8C8C8C">(${r.q})</tspan>`);
-    });
-    return S.root(W, H, out, P.title);
-  }
-
-  // The normed scores (page 3): belief percentile bars growing towards the domain names, importance bars away from them.
+  // The normed scores (page 3): belief percentile bars growing towards the domain names, importance bars away from
+  // them; each bar runs light to full, top to bottom, in a white track with a soft inner shadow.
   function bars(rows, lib) {
     const t = lib.normed.table;
-    const bar = (v, c, side) => `<span class="trk ${side}"><i style="width:${Math.max(1.2, Math.min(100, +v))}%;background:linear-gradient(90deg, ${side === 'l' ? c + '80, ' + c : c + ', ' + c + '80'})"></i></span>`;
+    const bar = (v, id, side) => `<span class="trk ${side}"><i style="width:${Math.max(0, Math.min(100, +v))}%;background:linear-gradient(180deg, ${PAL[id][0]}, ${PAL[id][1]})"></i></span>`;
     return `<div class="si-bars"><div class="h"><span>${S.esc(t.belief)}</span><span>${S.esc(t.domain)}</span><span>${S.esc(t.importance)}</span></div>` +
-      rows.map(r => `<div class="r${r.id === 'total' ? ' tot' : ''}">${bar(r.d.beliefPct, COL[r.id], 'l')}<span class="pc">${pct(r.d.beliefPct)}</span>` +
-        `<span class="nm">${S.esc(r.label)}</span><span class="pc">${pct(r.d.importancePct)}</span>${bar(r.d.importancePct, COL[r.id], 'r')}</div>`).join('') + '</div>';
+      rows.map(r => `<div class="r${r.id === 'total' ? ' tot' : ''}">${bar(r.d.beliefPct, r.id, 'l')}<span class="pc">${pct(r.d.beliefPct)}</span>` +
+        `<span class="nm">${S.esc(r.label)}</span><span class="pc">${pct(r.d.importancePct)}</span>${bar(r.d.importancePct, r.id, 'r')}</div>`).join('') + '</div>';
   }
 
   RP.register('scanin', {
@@ -193,19 +197,21 @@
 
       // the master plane chart
       const PL = lib.plane;
-      add('plane', PL.title, T.BLUE, [head(PL.title), `<div class="card si-master"><div class="chart">${masterPlane(rows.concat([Object.assign({}, totalRow, { label: PL.total })]), lib)}</div></div>`,
+      add('plane', PL.title, T.BLUE, [head(PL.title), `<div class="card si-master">${masterPlane(rows.concat([Object.assign({}, totalRow, { label: PL.total })]), lib)}</div>`,
         `<div class="si-notes">${PL.notes.map(t => P(t)).join('')}</div>`], { noToc: true });
 
       // a result page: the class's text, the plane and the donut
-      const resultPage = (id, title, color, d, texts, name, what) => {
-        const c = classOf(d, lib), label = lib.labels.classes[c.code], tx = texts[c.code];
+      const resultPage = (id, key, q, title, d, texts, name, what) => {
+        const c = classOf(d, lib), label = lib.labels.classes[c.code], tx = texts[c.code], color = COL[key];
         const vars = { domain: name, share: d.axisShare != null && d.axisShare !== '' ? pct(d.axisShare) : lib.domains.share_default };
         const body = tx ? tx.map((t, i) => P(fmt(t, vars), c.code.startsWith('AX') && i === 0 ? 'si-axis' : '')).join('')
           : k.needed(`the ${what} text for the ${label} result (${c.code}); the sample does not show this result`, 2);
-        add(id, title, color, [head(title), card(body), `<div class="si-row"><div class="card si-plot">${plane(d, color, lib)}</div><div class="si-donut">${donut(d, label, lib)}</div></div>`]);
+        // under the plane, the quadrant the result falls in, in the domain's colour (Figma: "Motivation Quarter")
+        const quarter = `<p class="si-quarter" style="color:${color}">${esc(fmt(PL.quarter, { name: PL.quadrant_names[q] }))}</p>`;
+        add(id, title, color, [head(title), card(body), `<div class="si-row"><div class="si-pcol"><div class="card si-plot">${plane(key, d, lib)}</div>${quarter}</div><div class="si-donut">${donut(d, label, lib)}</div></div>`]);
       };
-      resultPage('master', lib.master.title, COL.total, total, lib.master.texts, '', 'master plane');
-      rows.forEach(r => resultPage('d-' + r.id, r.label, COL[r.id], r.d, lib.domains.texts, r.text, `${r.label} page`));
+      resultPage('master', 'total', totalRow.q, lib.master.title, total, lib.master.texts, '', 'master plane');
+      rows.forEach(r => resultPage('d-' + r.id, r.id, r.q, r.label, r.d, lib.domains.texts, r.text, `${r.label} page`));
       return k.finish();
     }
   });
