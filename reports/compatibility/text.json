@@ -145,7 +145,7 @@
   },
   {
    "where": "cover",
-   "what": "The sample's cover shows the two people's names under the title. The plain stand-in cover shows the title and the report owner's name only; the cover generator's cover comes later."
+   "what": "The sample's cover shows the two people's names under the title. Our cover comes from the cover generator: both people's shapes overlaid, under \"TEIQue Compatibility Report\", with the two names joined by \"&\" and the date in the name pill (the person who ordered the report is not named on the cover)."
   },
   {
    "where": "back page",

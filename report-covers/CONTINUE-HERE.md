@@ -2,6 +2,8 @@
 
 **Where it stopped (2026-11-28):** the contour illustration is the chosen direction, with facet spokes and 3D spheres, and two brand cover layouts (`pill`, `plain`) follow the reference cover's design language (the magazine layouts were rejected as too far from the brand). The viewer is published at https://claude.ai/artifact/G1ERB6wRVNkfsLBo8THYmt (rebuild with `python report-covers/viewer/build.py`, publish `viewer/viewer.html`).
 
+**2026-12-17:** compatibility (two-person) covers: `type: 'pair'` overlays both people's contour shapes on one scale (README, Decisions). Viewer Version 39 has a Compatibility type button and an Overlay slider; the Compatibility report uses it.
+
 **Files**
 
 - `src/theories.js`: factors, facets, domains, colours (TSIQue proposed; Scan-In domain colours from Figma frame 648:1440)

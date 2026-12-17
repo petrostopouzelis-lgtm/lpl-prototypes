@@ -48,6 +48,13 @@
 
   RP.register('compatibility', {
     name: 'TraitEI Compatibility',
+    // the cover generator's two-person cover: both people's shapes from their facet percentiles, overlaid on one
+    // scale; the name line reads "First & Second"
+    cover(data) {
+      const pair = (data.members || []).slice(0, 2);
+      if (pair.length < 2) return null;
+      return { reportTitle: 'Compatibility Report', subtitle: '', theory: 'teique', people: pair.map(m => ({ name: m.name, scores: m.facets || {} })) };
+    },
     build(data, lib, k) {
       const { P, esc, fmt, add, head } = k, Ct = lib.contents, Sm = lib.summary, X = lib.indices, sc = lib.scoring;
       const pair = (data.members || []).slice(0, 2);

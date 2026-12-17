@@ -25,12 +25,12 @@
 
   NS.sample = function (theory, type, members, seed, opts) {
     const T = NS.THEORIES[theory], r = NS._internal.rng(seed >>> 0);
-    const n = type === 'group' ? Math.max(2, members || 6) : 1;
+    const n = type === 'group' ? Math.max(2, members || 6) : type === 'pair' ? 2 : 1;
     const people = Array.from({ length: n }, () => person(T, r, opts));
     const day = 1 + Math.floor(r() * 28), mon = 1 + Math.floor(r() * 12);
     return {
       theory, type, people,
-      name: type === 'group' ? 'Sample team ' + (1 + Math.floor(r() * 90)) : people[0].name,
+      name: type === 'group' ? 'Sample team ' + (1 + Math.floor(r() * 90)) : type === 'pair' ? people[0].name + ' & ' + people[1].name : people[0].name,
       date: `${String(day).padStart(2, '0')}/${String(mon).padStart(2, '0')}/2026`,
     };
   };

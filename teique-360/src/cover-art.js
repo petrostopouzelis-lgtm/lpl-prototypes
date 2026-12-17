@@ -14,6 +14,9 @@
 //     theory    the generator's structure: teique (default), tsique, scanin
 //     person    the generator's own person data, for a structure not on the TEIQue scales
 //               (Scan-In: { belief: { domain: percentile }, importance: { ... }, global })
+//     people    for a two-person cover (the Compatibility report): [{ name, scores }, { name, scores }] in the
+//               report's scale ids; the generator overlays the two people's shapes on one shared scale, and the
+//               name line reads "First & Second"
 // The covers' look (contours with facet spokes and spheres, the saved finish) is the generator's own default.
 (function (root) {
   const T = root.TEIQ, CA = (T.coverArt = T.coverArt || {});
@@ -57,14 +60,20 @@
   const dmy = iso => { const d = String(iso || '').split('-'); return d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : String(iso || ''); };
 
   const cache = new Map();
-  CA.render = async (data, opt = {}) => {
+  CA.render = async (data, opt) => {
+    opt = opt || {};
     await CA.load();
     const L = root.LPLCovers;
     await L.ready();
     const scores = opt.scores || data.self || {};
     const theory = opt.theory || 'teique';   // tsique: the cover generator's TSIQue structure
-    const d = { theory, type: 'individual', name: data.subject.name, date: dmy(data.report.date),
-      reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [opt.person ? Object.assign({ name: data.subject.name }, opt.person) : { name: data.subject.name, facets: facetsOf(scores, theory), factors: factorsOf(scores) }] };
+    const one = (name, sc) => ({ name, facets: facetsOf(sc, theory), factors: factorsOf(sc) });
+    const pair = Array.isArray(opt.people) && opt.people.length === 2;
+    const d = pair
+      ? { theory, type: 'pair', name: opt.people.map(p => p.name).join(' & '), date: dmy(data.report.date),
+        reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: opt.people.map(p => one(p.name, p.scores || {})) }
+      : { theory, type: 'individual', name: data.subject.name, date: dmy(data.report.date),
+        reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [opt.person ? Object.assign({ name: data.subject.name }, opt.person) : one(data.subject.name, scores)] };
     const o = { shape: 'contours', guide: true, layout: opt.layout || 'pill', scale: opt.scale || 300 / 72 };
     const key = JSON.stringify([d, o]);
     if (cache.has(key)) return cache.get(key);

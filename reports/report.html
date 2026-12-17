@@ -129,7 +129,7 @@
     let coverImage = null;
     if (def && def.cover) {
       $('v-status').textContent = 'Drawing the cover…';
-      try { coverImage = await T.coverArt.render(data, def.cover(data, window.TEIQ_REPORT_TEXT[id])); }
+      try { const co = def.cover(data, window.TEIQ_REPORT_TEXT[id]); if (co) coverImage = await T.coverArt.render(data, co); }
       catch (e) { console.warn('Cover generator unavailable:', e); }
     }
     const built = T.reports.build(data, { fill: q.get('fill') || 'typical', watermark: q.get('watermark') === '1', coverImage });

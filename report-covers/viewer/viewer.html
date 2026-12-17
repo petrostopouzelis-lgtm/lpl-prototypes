@@ -78,7 +78,7 @@ main{display:flex;flex-direction:column;gap:24px}
     <div hidden><span class="lab">Shape</span><div class="seg" id="shape"><button data-v="contours" class="on">Contours</button><button data-v="blob">Blob</button><button data-v="petals">Petals</button><button data-v="ribbon">Ribbon</button></div></div>
     <div id="styleBox"><span class="lab">Contour style</span><div class="seg" id="contourStyle"><button data-v="filled" class="on">Blended</button><button data-v="lines">Lines</button></div></div>
     <div><span class="lab">Theory</span><div class="seg" id="theory"><button data-v="teique" class="on">TEIQue</button><button data-v="tsique">TSIQue</button><button data-v="scanin">Scan-In</button><button data-v="bigfive">Big Five</button></div></div>
-    <div><span class="lab">Report</span><div class="seg" id="type"><button data-v="individual" class="on">Individual</button><button data-v="group">Group</button></div></div>
+    <div><span class="lab">Report</span><div class="seg" id="type"><button data-v="individual" class="on">Individual</button><button data-v="pair" id="pairBtn">Compatibility</button><button data-v="group">Group</button></div></div>
     <div id="membersBox" hidden><span class="lab">Group members</span><div class="row plain"><span>Members</span><input type="range" id="members" min="2" max="20" value="6"><output id="membersOut">6</output></div></div>
     <div id="modeBox"><span class="lab">Colours</span><div class="seg" id="colorMode"><button data-v="pair" class="on">Top two factors</button><button data-v="all">Every factor</button></div></div>
     <div id="scores"></div>
@@ -92,6 +92,7 @@ main{display:flex;flex-direction:column;gap:24px}
       <div class="row plain" id="shadeRow"><span>Shading</span><input type="range" id="shading" min="0" max="100" value="60"><output>60</output></div>
       <div class="row plain" id="linesRow"><span>Line texture</span><input type="range" id="lines" min="0" max="100" value="66"><output>66</output></div>
       <div class="row plain" id="detailRow" hidden><span>Detail</span><input type="range" id="detail" min="0" max="100" value="53"><output>53</output></div>
+      <div class="row plain" id="overlayRow" hidden><span>Overlay</span><input type="range" id="overlay" min="30" max="100" value="85"><output>85</output></div>
       <div class="row plain" id="lobesRow" hidden><span>Lobes</span><input type="range" id="lobes" min="0" max="40" value="15"><output>15</output></div>
       <div class="row plain"><span>Variation</span><input type="range" id="variation" min="0" max="20" value="0"><output>0</output></div>
     </div>
@@ -562,7 +563,8 @@ main{display:flex;flex-direction:column;gap:24px}
 //                'petals'    one translucent lobe per factor, overlapping
 //                'contours'  thin outlines blending from a small core out to the score shape
 //   opts.detail  0..1, how closely the outline follows individual scores
-// A group report overlays one outline per member around a shared centre.
+// A group report overlays one outline per member around a shared centre. A compatibility report (type 'pair')
+// draws both people's own shapes at one shared scale, the second multiplied over the first.
 (function (root) {
   const NS = root.LPLCovers = root.LPLCovers || {};
   const TAU = Math.PI * 2, M = 360; // samples around the outline
@@ -750,12 +752,15 @@ main{display:flex;flex-direction:column;gap:24px}
       const take = pts => pts.forEach(p => { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; reach = Math.max(reach, Math.hypot(p[0] - cx, p[1] - cy)); });
       for (let i = 1; i <= 60; i++) { const t = i / 60, [fn, R0] = shapeAt(t); take(ring(fn, R0 * Math.min(1, t * 4), Rmax * span, rotAt(t), cx, cy)); }
       memberRings.forEach(fn => take(ring(fn, Rmax * core, Rmax * span, rot0, cx, cy))); // a group's rings fit too
+      // a compatibility cover measures both people first (opts._measure), then draws each at the shared fit (opts._fixed)
+      if (opts._measure) { opts._measure.push({ x0, y0, x1, y1, reach, cx, cy, Rmax }); return; }
       const { W: PW, H: PH } = I();
       const box = PW * (opts.fit != null ? opts.fit : 0.64);
       const kf = box / Math.max(x1 - x0, y1 - y0);
       const tx = PW * (opts.centreX != null ? opts.centreX : 0.5), ty = PH * (opts.centreY != null ? opts.centreY : 0.5);
       // new centre: the old centre's position relative to the box middle, scaled
-      cx = tx + (cx - (x0 + x1) / 2) * kf; cy = ty + (cy - (y0 + y1) / 2) * kf; Rmax *= kf;
+      if (opts._fixed) { ({ cx, cy, Rmax } = opts._fixed); reach *= opts._fixed.kf / kf; }
+      else { cx = tx + (cx - (x0 + x1) / 2) * kf; cy = ty + (cy - (y0 + y1) / 2) * kf; Rmax *= kf; }
       fitted.cx = cx; fitted.cy = cy; fitted.Rmax = Rmax;
       fitted.spokes = { rot0, vals: outerVals, factorVals, reach: reach * kf }; // for the spokes overlay; reach = furthest point from the centre
     }
@@ -782,6 +787,7 @@ main{display:flex;flex-direction:column;gap:24px}
         const t = i / steps, rot = rotAt(t), [fn, R0] = shapeAt(t);
         const pts = ring(fn, R0 * Math.min(1, t * 4), Rmax * span, rot, cx, cy);
         rings.push([t, pts]);
+        if (i === steps) fitted.edge = pts;
         const b = Math.pow(1 - smoothstep(0.0, 0.62, t), 1.7) * (opts.blueCore != null ? opts.blueCore * 2 : 1); // how blue this layer is
         const g = cx2.createConicGradient(-Math.PI / 2 + rot, cx * s, cy * s);
         for (let j = 0; j <= sp.length; j++) {
@@ -930,7 +936,8 @@ main{display:flex;flex-direction:column;gap:24px}
       const a = q.a + S.rot0, dx = Math.sin(a), dy = -Math.cos(a), v = S.vals[j];
       return { q, j, dx, dy, v };
     });
-    if (opts.safe && opts.leaders) { drawLeaders(ctx, at, S, cx, cy, Rmax, opts); }
+    if (opts.spheresOnly) { /* a second person's spheres: the spokes and labels are drawn once */ }
+    else if (opts.safe && opts.leaders) { drawLeaders(ctx, at, S, cx, cy, Rmax, opts); }
     else at.forEach(({ q, dx, dy, v }) => {
       ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 0.4;
       // spokes stop just beyond the shape's furthest point, so the chart stays compact
@@ -969,6 +976,7 @@ main{display:flex;flex-direction:column;gap:24px}
       ctx.fillStyle = '#6b7380'; ctx.textAlign = 'left'; ctx.fillText(label, lx, lyy);
     });
     ctx.restore();
+    if (opts.noSpheres) return;
 
     // Spheres, treated exactly like the blob: pastel and vibrance on the colours, colours
     // softened inside but cut back to a sharp silhouette, soft-light + overlay relief, a
@@ -979,7 +987,7 @@ main{display:flex;flex-direction:column;gap:24px}
     const balls = at.map(({ q, dx, dy, v }) => {
       const r = Rmax * (0.22 + 0.78 * v);
       const fv = T.id === 'scanin' ? v : (q.fi >= 0 ? S.factorVals[q.fi] : v);
-      return { x: (cx + dx * r) * s, y: (cy + dy * r) * s, R: (3 + 3.6 * fv) * s, full: tone(q.color.full), light: tone(q.color.light) };
+      return { x: (cx + dx * r) * s, y: (cy + dy * r) * s, R: (3 + 3.6 * fv) * (opts.sphereScale || 1) * s, full: tone(q.color.full), light: tone(q.color.light) };
     });
     const col = mk(W2, H2), c2 = col.getContext('2d');
     balls.forEach(b => {
@@ -1138,7 +1146,40 @@ main{display:flex;flex-direction:column;gap:24px}
 
     const shape = opts.shape;
     const fitted = { cx, cy, Rmax };
-    if (shape === 'contours') { paintContours(x, T, people, group, opts, s, { cx, cy, Rmax, P, mixColor, css, mix, mean, fitted }); }
+    const pair = data.type === 'pair' && people.length > 1 && shape === 'contours';
+    const pairFits = [];
+    if (pair) {
+      // Compatibility: each person's own shape, at one shared scale (the two measured together, so the
+      // stronger profile is the bigger shape), laid over each other like two inks: the second multiplies over
+      // the first, so where the shapes overlap the colours deepen. A thin white edge keeps both outlines readable.
+      const kit = { cx, cy, Rmax, P, mixColor, css, mix, mean };
+      const two = people.slice(0, 2), boxes = [];
+      two.forEach(p => paintContours(null, T, [p], false, Object.assign({}, opts, { _measure: boxes }), s, Object.assign({}, kit)));
+      const u = boxes.reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }));
+      const kf = W * (opts.fit != null ? opts.fit : 0.64) / Math.max(u.x1 - u.x0, u.y1 - u.y0);
+      const tx = W * (opts.centreX != null ? opts.centreX : 0.5), ty = H * (opts.centreY != null ? opts.centreY : 0.5);
+      const fixed = { cx: tx + (cx - (u.x0 + u.x1) / 2) * kf, cy: ty + (cy - (u.y0 + u.y1) / 2) * kf, Rmax: Rmax * kf, kf };
+      const layers = two.map(p => {
+        const c = X.mk(w, h), f = {};
+        paintContours(c.getContext('2d'), T, [p], false, Object.assign({}, opts, { _fixed: fixed }), s, Object.assign({ fitted: f }, kit));
+        pairFits.push(f); return c;
+      });
+      x.drawImage(layers[0], 0, 0);
+      x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = opts.overlay != null ? opts.overlay : 0.85; x.drawImage(layers[1], 0, 0); x.restore();
+      if (opts.contourStyle !== 'lines') pairFits.forEach(f => {
+        if (!f.edge) return;
+        x.beginPath(); f.edge.forEach((q, i) => i ? x.lineTo(q[0] * s, q[1] * s) : x.moveTo(q[0] * s, q[1] * s)); x.closePath();
+        x.lineWidth = 1.1 * s; x.strokeStyle = 'rgba(255,255,255,0.85)'; x.stroke();
+      });
+      Object.assign(fitted, { cx: fixed.cx, cy: fixed.cy, Rmax: fixed.Rmax });
+      if (pairFits[0].spokes) {
+        // the spokes and labels once, reaching past both shapes; each person's spheres at their own scores
+        const a = pairFits[0].spokes, b = pairFits[1].spokes;
+        fitted.spokes = Object.assign({}, a, { vals: a.vals.map((v, j) => Math.max(v, b.vals[j])), reach: Math.max(a.reach, b.reach) });
+        fitted.pairSpokes = [a, b];
+      }
+    }
+    else if (shape === 'contours') { paintContours(x, T, people, group, opts, s, { cx, cy, Rmax, P, mixColor, css, mix, mean, fitted }); }
     else if (shape === 'petals') {
       // One lobe per factor, pointing at that factor's facets, reaching out by its score.
       const list = group ? people : [people[0]];
@@ -1205,7 +1246,11 @@ main{display:flex;flex-direction:column;gap:24px}
     // contours handle their own softness (filled: inside only, so the edge stays sharp)
     const fo = shape === 'contours' ? Object.assign({}, opts, { softness: opts.contourStyle === 'lines' ? (opts.softness || 0) * 0.3 : 0 }) : opts;
     ctx.drawImage(X.finish(layer, fo, s), 0, 0);
-    if (opts.guide && shape === 'contours' && fitted.spokes) drawGuide(ctx, T, fitted.spokes, s, fitted.cx, fitted.cy, fitted.Rmax, opts);
+    if (opts.guide && shape === 'contours' && fitted.pairSpokes) {
+      drawGuide(ctx, T, fitted.spokes, s, fitted.cx, fitted.cy, fitted.Rmax, Object.assign({}, opts, { noSpheres: true }));
+      fitted.pairSpokes.forEach(sp => drawGuide(ctx, T, sp, s, fitted.cx, fitted.cy, fitted.Rmax, Object.assign({}, opts, { spheresOnly: true, sphereScale: 0.8 })));
+    }
+    else if (opts.guide && shape === 'contours' && fitted.spokes) drawGuide(ctx, T, fitted.spokes, s, fitted.cx, fitted.cy, fitted.Rmax, opts);
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1271,7 +1316,7 @@ main{display:flex;flex-direction:column;gap:24px}
     const h = w * logo.height / logo.width, lx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
     ctx.drawImage(logo, lx, y, w, h); return h;
   }
-  const titleOf = d => d.reportTitle || (d.type === 'group' ? 'Team Report' : 'Personal Report');
+  const titleOf = d => d.reportTitle || (d.type === 'group' ? 'Team Report' : d.type === 'pair' ? 'Compatibility Report' : 'Personal Report');
   const yearOf = d => { const m = String(d.date || '').match(/(\d{4})/); return m ? m[1] : new Date().getFullYear(); };
 
   // wordmark sized to fill a width
@@ -1426,12 +1471,12 @@ main{display:flex;flex-direction:column;gap:24px}
 
   NS.sample = function (theory, type, members, seed, opts) {
     const T = NS.THEORIES[theory], r = NS._internal.rng(seed >>> 0);
-    const n = type === 'group' ? Math.max(2, members || 6) : 1;
+    const n = type === 'group' ? Math.max(2, members || 6) : type === 'pair' ? 2 : 1;
     const people = Array.from({ length: n }, () => person(T, r, opts));
     const day = 1 + Math.floor(r() * 28), mon = 1 + Math.floor(r() * 12);
     return {
       theory, type, people,
-      name: type === 'group' ? 'Sample team ' + (1 + Math.floor(r() * 90)) : people[0].name,
+      name: type === 'group' ? 'Sample team ' + (1 + Math.floor(r() * 90)) : type === 'pair' ? people[0].name + ' & ' + people[1].name : people[0].name,
       date: `${String(day).padStart(2, '0')}/${String(mon).padStart(2, '0')}/2026`,
     };
   };
@@ -1446,13 +1491,15 @@ const $ = id => document.getElementById(id);
 const state = { layout: 'pill', contourStyle: 'filled', shape: 'contours', theory: 'teique', type: 'individual', members: 6, colorMode: 'pair', seed: 1, data: null, original: null };
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const opts = () => ({ softness: $('softness').value / 100, grain: $('grain').value / 100, pastel: $('pastel').value / 100, variation: +$('variation').value, colorMode: state.colorMode, shape: state.shape, detail: $('detail').value / 100, guide: $('guide').checked && state.shape === 'contours', contourStyle: state.contourStyle, lines: $('lines').value / 100, blueCore: $('blueCore').value / 100, shading: $('shading').value / 100, vibrance: $('vibrance').value / 100, fit: $('fit').value / 100, lobeDepth: L.THEORIES[state.theory].lobes ? $('lobes').value / 100 : undefined });
+const opts = () => ({ softness: $('softness').value / 100, grain: $('grain').value / 100, pastel: $('pastel').value / 100, variation: +$('variation').value, colorMode: state.colorMode, shape: state.shape, detail: $('detail').value / 100, guide: $('guide').checked && state.shape === 'contours', contourStyle: state.contourStyle, lines: $('lines').value / 100, blueCore: $('blueCore').value / 100, shading: $('shading').value / 100, vibrance: $('vibrance').value / 100, fit: $('fit').value / 100, overlay: $('overlay').value / 100, lobeDepth: L.THEORIES[state.theory].lobes ? $('lobes').value / 100 : undefined });
 
 function seg(id, key) {
   $(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     [...$(id).children].forEach(x => x.classList.toggle('on', x === b));
     state[key] = b.dataset.v;
+    // Scan-In has no compatibility report: back to an individual cover
+    if (key === 'theory' && state.theory === 'scanin' && state.type === 'pair') { state.type = 'individual'; [...$('type').children].forEach(x => x.classList.toggle('on', x.dataset.v === 'individual')); }
     if (key === 'shape') buildScores();
     if (key !== 'colorMode' && key !== 'shape' && key !== 'contourStyle' && key !== 'layout') newData();
     syncVis();
@@ -1464,6 +1511,7 @@ seg('layout', 'layout'); seg('shape', 'shape'); seg('contourStyle', 'contourStyl
 function setData(d) {
   if (d.theory === 'teique' && !d.subtitle) d.subtitle = 'Full Form';
   if (d.theory === 'bigfive' && !d.reportTitle) d.reportTitle = 'Big Five Report';
+  if (d.type === 'pair') { d.reportTitle = 'Compatibility Report'; delete d.subtitle; }
   state.data = d; state.original = clone(d);
   $('nameIn').value = d.name || ''; $('dateIn').value = d.date || '';
   $('membersBox').hidden = state.type !== 'group';
@@ -1474,6 +1522,8 @@ function syncVis() {
   $('detailRow').hidden = state.shape === 'ribbon';
   $('guideRow').hidden = state.shape !== 'contours';
   $('lobesRow').hidden = state.shape !== 'contours' || !L.THEORIES[state.theory].lobes;
+  $('overlayRow').hidden = state.type !== 'pair' || state.shape !== 'contours';
+  $('pairBtn').hidden = state.theory === 'scanin';
   $('styleBox').hidden = $('fitRow').hidden = state.shape !== 'contours';
   $('linesRow').hidden = $('blueRow').hidden = $('shadeRow').hidden = $('vibRow').hidden = state.shape !== 'contours' || state.contourStyle !== 'filled';
   $('modeBox').hidden = state.theory === 'scanin' || state.shape === 'contours' || (state.type === 'group' && state.shape !== 'petals');
@@ -1521,16 +1571,19 @@ function refreshDerived() {
 function buildScores() {
   const T = L.THEORIES[state.theory], d = state.data; binds.length = 0;
   let h = '';
-  if (state.type === 'group') {
+  if (state.type === 'pair') {
+    h += `<span class="lab">The two people's scores</span><p class="note">Open a person to change their ${T.factors.every(f => f.facets.length === 1) ? 'trait' : 'facet'} scores.</p>`;
+    d.people.forEach((p, i) => h += `<details${i ? '' : ' open'}><summary>${i ? 'Second' : 'First'} person: ${esc(p.name)}</summary>${personRows(T, p, i)}</details>`);
+  } else if (state.type === 'group') {
     h += `<span class="lab">Members' scores</span><p class="note">Open a member to change their ${T.id === 'scanin' ? 'domain' : T.factors.every(f => f.facets.length === 1) ? 'trait' : 'facet'} scores.</p>`;
     d.people.forEach((p, i) => h += `<details><summary>${i + 1}. ${esc(p.name)}</summary>${personRows(T, p, i)}</details>`);
   } else h = personRows(T, d.people[0]);
-  $('scores').innerHTML = (T.id === 'scanin' || state.type === 'group' ? '' : (T.factors.every(f => f.facets.length === 1) ? `<span class="lab">Scores <span class="note">one per trait; the overall size follows their mean</span></span>` : `<span class="lab">Scores <span class="note">move the facets; factor and global scores follow (mean of facets)</span></span>`)) + h;
+  $('scores').innerHTML = (T.id === 'scanin' || state.type !== 'individual' ? '' : (T.factors.every(f => f.facets.length === 1) ? `<span class="lab">Scores <span class="note">one per trait; the overall size follows their mean</span></span>` : `<span class="lab">Scores <span class="note">move the facets; factor and global scores follow (mean of facets)</span></span>`)) + h;
   binds.forEach(b => b());
   refreshDerived();
 }
 
-['softness', 'grain', 'pastel', 'detail', 'lines', 'blueCore', 'shading', 'vibrance', 'fit', 'variation', 'lobes'].forEach(id => {
+['softness', 'grain', 'pastel', 'detail', 'lines', 'blueCore', 'shading', 'vibrance', 'fit', 'variation', 'lobes', 'overlay'].forEach(id => {
   const el = $(id); el.addEventListener('input', () => { el.nextElementSibling.value = el.value; renderMain(); });
   el.addEventListener('change', renderGrid);
 });
@@ -1580,7 +1633,7 @@ const noteFor = T => T.proposed ? `<b>Proposed colours.</b> The design system on
   : T.id === 'scanin' ? 'Colours: Scan-In domain colours from the Reports Figma file (results graph).'
   : T.id === 'bigfive' ? 'Colours: the Big Five trait colours from the Reports Figma file (the Big Five report).' : 'Colours: the design system\'s TEIQue factor palette.';
 function explainRadial(T, people) {
-  const r = [], around = T.id === 'scanin' ? 'belief per life domain' : T.factors.every(f => f.facets.length === 1) ? `the ${T.factors.length} trait scores` : `the ${people[0].facets.length} facet scores, in factor order`;
+  const pct = v => Math.round(v * 100), r = [], around = T.id === 'scanin' ? 'belief per life domain' : T.factors.every(f => f.facets.length === 1) ? `the ${T.factors.length} trait scores` : `the ${people[0].facets.length} facet scores, in factor order`;
   const group = state.type === 'group';
   r.push(['Layout', 'a radial chart: scores sit around a circle and push the outline outwards, smoothed into one shape']);
   r.push(['Around the circle', around]);
@@ -1610,6 +1663,11 @@ function explainRadial(T, people) {
   }
   if (T.id === 'scanin' && state.shape === 'blob') r.push(['Inner shape', 'importance per domain, in orange']);
   if (state.shape !== 'contours') r.push(['Size', 'the global score; the outline\'s shape comes from how the scores differ from the person\'s own average']);
+  if (state.type === 'pair' && state.shape === 'contours') {
+    r.push(['Compatibility', `each person's own shape, drawn at one shared scale so the stronger profile is the bigger shape (${esc(people[0].name)} ${pct(people[0].global)}, ${esc(people[1].name)} ${pct(people[1].global)})`]);
+    r.push(['Overlay', `the second shape is printed over the first like a second ink (multiply, ${$('overlay').value}%): where the two overlap the colours deepen, so the shared area reads at a glance; a thin white edge keeps both outlines readable`]);
+    r.push(['Spheres', 'both people\'s scores on every spoke, slightly smaller than on a personal cover']);
+  }
   if (group) r.push(['Group', state.shape === 'contours' ? 'members nested from lowest to highest global score, each blending into the next' : 'one translucent outline per member, overlaid']);
   if (state.shape === 'contours') r.push(['Size and place', `always centred on the page, scaled so its widest side is ${$('fit').value}% of the page width`]);
   r.push(['Detail', state.shape === 'contours' ? 'at 100 the outline passes exactly through every score; lower is smoother' : 'how closely the outline follows single scores (more harmonics)']);
@@ -1626,6 +1684,7 @@ function renderGrid() {
     f.addEventListener('click', () => { setData(d); renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     if (d.theory === 'teique') d.subtitle = 'Full Form';
     if (d.theory === 'bigfive') d.reportTitle = 'Big Five Report';
+    if (d.type === 'pair') { d.reportTitle = 'Compatibility Report'; delete d.subtitle; }
     setTimeout(() => paint(c, d, 0.55), 40 * i);
   }
 }
@@ -1636,7 +1695,7 @@ function paint(c, d, scale) {
 function renderAll() { renderMain(); renderGrid(); }
 // ---- saved settings: shape, style and every finish slider, kept in the page's db
 // (settings/finish) so they load for everyone who opens it, and Claude can read them.
-const SLIDERS = ['softness', 'pastel', 'vibrance', 'grain', 'shading', 'blueCore', 'lines', 'detail', 'fit', 'variation'];
+const SLIDERS = ['softness', 'pastel', 'vibrance', 'grain', 'shading', 'blueCore', 'lines', 'detail', 'fit', 'variation', 'overlay'];
 const SEGS = ['layout', 'shape', 'contourStyle', 'colorMode'];
 function currentSettings() {
   const o = {}; SLIDERS.forEach(id => o[id] = +$(id).value); SEGS.forEach(k => o[k] = state[k]); o.guide = $('guide').checked; return o;

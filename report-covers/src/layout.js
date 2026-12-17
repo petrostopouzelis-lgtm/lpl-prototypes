@@ -60,7 +60,7 @@
     const h = w * logo.height / logo.width, lx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
     ctx.drawImage(logo, lx, y, w, h); return h;
   }
-  const titleOf = d => d.reportTitle || (d.type === 'group' ? 'Team Report' : 'Personal Report');
+  const titleOf = d => d.reportTitle || (d.type === 'group' ? 'Team Report' : d.type === 'pair' ? 'Compatibility Report' : 'Personal Report');
   const yearOf = d => { const m = String(d.date || '').match(/(\d{4})/); return m ? m[1] : new Date().getFullYear(); };
 
   // wordmark sized to fill a width

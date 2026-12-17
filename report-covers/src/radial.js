@@ -7,7 +7,8 @@
 //                'petals'    one translucent lobe per factor, overlapping
 //                'contours'  thin outlines blending from a small core out to the score shape
 //   opts.detail  0..1, how closely the outline follows individual scores
-// A group report overlays one outline per member around a shared centre.
+// A group report overlays one outline per member around a shared centre. A compatibility report (type 'pair')
+// draws both people's own shapes at one shared scale, the second multiplied over the first.
 (function (root) {
   const NS = root.LPLCovers = root.LPLCovers || {};
   const TAU = Math.PI * 2, M = 360; // samples around the outline
@@ -195,12 +196,15 @@
       const take = pts => pts.forEach(p => { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; reach = Math.max(reach, Math.hypot(p[0] - cx, p[1] - cy)); });
       for (let i = 1; i <= 60; i++) { const t = i / 60, [fn, R0] = shapeAt(t); take(ring(fn, R0 * Math.min(1, t * 4), Rmax * span, rotAt(t), cx, cy)); }
       memberRings.forEach(fn => take(ring(fn, Rmax * core, Rmax * span, rot0, cx, cy))); // a group's rings fit too
+      // a compatibility cover measures both people first (opts._measure), then draws each at the shared fit (opts._fixed)
+      if (opts._measure) { opts._measure.push({ x0, y0, x1, y1, reach, cx, cy, Rmax }); return; }
       const { W: PW, H: PH } = I();
       const box = PW * (opts.fit != null ? opts.fit : 0.64);
       const kf = box / Math.max(x1 - x0, y1 - y0);
       const tx = PW * (opts.centreX != null ? opts.centreX : 0.5), ty = PH * (opts.centreY != null ? opts.centreY : 0.5);
       // new centre: the old centre's position relative to the box middle, scaled
-      cx = tx + (cx - (x0 + x1) / 2) * kf; cy = ty + (cy - (y0 + y1) / 2) * kf; Rmax *= kf;
+      if (opts._fixed) { ({ cx, cy, Rmax } = opts._fixed); reach *= opts._fixed.kf / kf; }
+      else { cx = tx + (cx - (x0 + x1) / 2) * kf; cy = ty + (cy - (y0 + y1) / 2) * kf; Rmax *= kf; }
       fitted.cx = cx; fitted.cy = cy; fitted.Rmax = Rmax;
       fitted.spokes = { rot0, vals: outerVals, factorVals, reach: reach * kf }; // for the spokes overlay; reach = furthest point from the centre
     }
@@ -227,6 +231,7 @@
         const t = i / steps, rot = rotAt(t), [fn, R0] = shapeAt(t);
         const pts = ring(fn, R0 * Math.min(1, t * 4), Rmax * span, rot, cx, cy);
         rings.push([t, pts]);
+        if (i === steps) fitted.edge = pts;
         const b = Math.pow(1 - smoothstep(0.0, 0.62, t), 1.7) * (opts.blueCore != null ? opts.blueCore * 2 : 1); // how blue this layer is
         const g = cx2.createConicGradient(-Math.PI / 2 + rot, cx * s, cy * s);
         for (let j = 0; j <= sp.length; j++) {
@@ -375,7 +380,8 @@
       const a = q.a + S.rot0, dx = Math.sin(a), dy = -Math.cos(a), v = S.vals[j];
       return { q, j, dx, dy, v };
     });
-    if (opts.safe && opts.leaders) { drawLeaders(ctx, at, S, cx, cy, Rmax, opts); }
+    if (opts.spheresOnly) { /* a second person's spheres: the spokes and labels are drawn once */ }
+    else if (opts.safe && opts.leaders) { drawLeaders(ctx, at, S, cx, cy, Rmax, opts); }
     else at.forEach(({ q, dx, dy, v }) => {
       ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 0.4;
       // spokes stop just beyond the shape's furthest point, so the chart stays compact
@@ -414,6 +420,7 @@
       ctx.fillStyle = '#6b7380'; ctx.textAlign = 'left'; ctx.fillText(label, lx, lyy);
     });
     ctx.restore();
+    if (opts.noSpheres) return;
 
     // Spheres, treated exactly like the blob: pastel and vibrance on the colours, colours
     // softened inside but cut back to a sharp silhouette, soft-light + overlay relief, a
@@ -424,7 +431,7 @@
     const balls = at.map(({ q, dx, dy, v }) => {
       const r = Rmax * (0.22 + 0.78 * v);
       const fv = T.id === 'scanin' ? v : (q.fi >= 0 ? S.factorVals[q.fi] : v);
-      return { x: (cx + dx * r) * s, y: (cy + dy * r) * s, R: (3 + 3.6 * fv) * s, full: tone(q.color.full), light: tone(q.color.light) };
+      return { x: (cx + dx * r) * s, y: (cy + dy * r) * s, R: (3 + 3.6 * fv) * (opts.sphereScale || 1) * s, full: tone(q.color.full), light: tone(q.color.light) };
     });
     const col = mk(W2, H2), c2 = col.getContext('2d');
     balls.forEach(b => {
@@ -583,7 +590,40 @@
 
     const shape = opts.shape;
     const fitted = { cx, cy, Rmax };
-    if (shape === 'contours') { paintContours(x, T, people, group, opts, s, { cx, cy, Rmax, P, mixColor, css, mix, mean, fitted }); }
+    const pair = data.type === 'pair' && people.length > 1 && shape === 'contours';
+    const pairFits = [];
+    if (pair) {
+      // Compatibility: each person's own shape, at one shared scale (the two measured together, so the
+      // stronger profile is the bigger shape), laid over each other like two inks: the second multiplies over
+      // the first, so where the shapes overlap the colours deepen. A thin white edge keeps both outlines readable.
+      const kit = { cx, cy, Rmax, P, mixColor, css, mix, mean };
+      const two = people.slice(0, 2), boxes = [];
+      two.forEach(p => paintContours(null, T, [p], false, Object.assign({}, opts, { _measure: boxes }), s, Object.assign({}, kit)));
+      const u = boxes.reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }));
+      const kf = W * (opts.fit != null ? opts.fit : 0.64) / Math.max(u.x1 - u.x0, u.y1 - u.y0);
+      const tx = W * (opts.centreX != null ? opts.centreX : 0.5), ty = H * (opts.centreY != null ? opts.centreY : 0.5);
+      const fixed = { cx: tx + (cx - (u.x0 + u.x1) / 2) * kf, cy: ty + (cy - (u.y0 + u.y1) / 2) * kf, Rmax: Rmax * kf, kf };
+      const layers = two.map(p => {
+        const c = X.mk(w, h), f = {};
+        paintContours(c.getContext('2d'), T, [p], false, Object.assign({}, opts, { _fixed: fixed }), s, Object.assign({ fitted: f }, kit));
+        pairFits.push(f); return c;
+      });
+      x.drawImage(layers[0], 0, 0);
+      x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = opts.overlay != null ? opts.overlay : 0.85; x.drawImage(layers[1], 0, 0); x.restore();
+      if (opts.contourStyle !== 'lines') pairFits.forEach(f => {
+        if (!f.edge) return;
+        x.beginPath(); f.edge.forEach((q, i) => i ? x.lineTo(q[0] * s, q[1] * s) : x.moveTo(q[0] * s, q[1] * s)); x.closePath();
+        x.lineWidth = 1.1 * s; x.strokeStyle = 'rgba(255,255,255,0.85)'; x.stroke();
+      });
+      Object.assign(fitted, { cx: fixed.cx, cy: fixed.cy, Rmax: fixed.Rmax });
+      if (pairFits[0].spokes) {
+        // the spokes and labels once, reaching past both shapes; each person's spheres at their own scores
+        const a = pairFits[0].spokes, b = pairFits[1].spokes;
+        fitted.spokes = Object.assign({}, a, { vals: a.vals.map((v, j) => Math.max(v, b.vals[j])), reach: Math.max(a.reach, b.reach) });
+        fitted.pairSpokes = [a, b];
+      }
+    }
+    else if (shape === 'contours') { paintContours(x, T, people, group, opts, s, { cx, cy, Rmax, P, mixColor, css, mix, mean, fitted }); }
     else if (shape === 'petals') {
       // One lobe per factor, pointing at that factor's facets, reaching out by its score.
       const list = group ? people : [people[0]];
@@ -650,6 +690,10 @@
     // contours handle their own softness (filled: inside only, so the edge stays sharp)
     const fo = shape === 'contours' ? Object.assign({}, opts, { softness: opts.contourStyle === 'lines' ? (opts.softness || 0) * 0.3 : 0 }) : opts;
     ctx.drawImage(X.finish(layer, fo, s), 0, 0);
-    if (opts.guide && shape === 'contours' && fitted.spokes) drawGuide(ctx, T, fitted.spokes, s, fitted.cx, fitted.cy, fitted.Rmax, opts);
+    if (opts.guide && shape === 'contours' && fitted.pairSpokes) {
+      drawGuide(ctx, T, fitted.spokes, s, fitted.cx, fitted.cy, fitted.Rmax, Object.assign({}, opts, { noSpheres: true }));
+      fitted.pairSpokes.forEach(sp => drawGuide(ctx, T, sp, s, fitted.cx, fitted.cy, fitted.Rmax, Object.assign({}, opts, { spheresOnly: true, sphereScale: 0.8 })));
+    }
+    else if (opts.guide && shape === 'contours' && fitted.spokes) drawGuide(ctx, T, fitted.spokes, s, fitted.cx, fitted.cy, fitted.Rmax, opts);
   };
 })(typeof window !== 'undefined' ? window : globalThis);
