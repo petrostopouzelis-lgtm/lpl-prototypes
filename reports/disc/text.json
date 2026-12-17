@@ -4,6 +4,7 @@
  "source": "2025 sample 'TEIQue-DISC®[SAMPLE].pdf' (Sample Reports 28-11-2025, 30 pages): running text from its text layer; its cards, headings, charts and diagrams are pictures, read by OCR and by eye and checked against teique_dev common/modules/disc/views/default/report.php, which prints the same words. The sample shows one style (D - I); the other 19 styles' texts, the other facets and the tips for the other scores are teique_dev's (each entry's 'source' says so).",
  "header_html": "TEIQ<i>ue</i>-DISC<sup style=\"font-size:.55em\">®</sup> <span style=\"color:#1F1F1F;font-weight:300\">Report</span>",
  "cover_html": "<span style=\"color:#42A2DA;font-weight:500\">TEIQ<span style=\"color:#E47C2D\">ue</span> DISC<sup style=\"font-size:.55em\">®</sup></span> Report",
+ "cover_top": "A product of London Psychometric Laboratory Ltd.",
  "footer": {
   "copyright": "© K. V. Petrides {year}. All rights reserved."
  },
@@ -3175,7 +3176,7 @@
   },
   {
    "where": "Cover",
-   "what": "The sample's cover reads 'TEIQue DISC® Report' (no hyphen), the rest of the report 'TEIQue-DISC®'. The plain title page copies the cover as printed."
+   "what": "The sample's cover reads 'TEIQue DISC® Report' (no hyphen), the rest of the report 'TEIQue-DISC®'. The plain title page copies the cover as printed. The cover picture is LPL's clean export of the design system's DISC cover (Petros, 2026-12-17); the report sets the top line, the name box and the copyright on it where the design system's cover has them, with the sample's wording (the design system's cover reads 'TEIQue DISC Report' without '®', 'Laboratory Ltd' without the full stop and 'Copyright (c) K. V. Petrides/LPL 1998 – 2021'; the sample reads 'TEIQue DISC® Report', 'Laboratory Ltd.' and '© K. V. Petrides 2025'). A long name is set smaller so it stays on one line in the box."
   },
   {
    "where": "Profile graph",

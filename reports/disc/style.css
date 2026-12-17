@@ -102,3 +102,15 @@ h3.dc-h3 { font: 500 18pt/22pt Manrope, sans-serif; color: #42A2DA; margin: 0; }
 .page.tight .dc-tr > :last-child { padding-top: 4pt; padding-bottom: 4pt; }
 .page.tight .dc-tr ul { font-size: 9.2pt; line-height: 10.8pt; }
 .page.tight .dc-paras p { font-size: 11pt; line-height: 13.4pt; }
+
+/* the cover: LPL's picture (disc/cover.jpg) with the top line, the name box and the copyright set where the design
+   system's DISC cover has them; the box is a white card with the report cards' drop shadow */
+.dc-cover { position: absolute; inset: 0; }
+.dc-cover > div { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; line-height: 1; }
+.dc-cover .top { top: 8.6pt; font: 400 12pt/1 Inter, sans-serif; color: #B7B6B7; }
+.dc-cover .box { top: 269pt; left: 126pt; right: auto; width: 343pt; height: 75pt; background: #fff; border-radius: 14pt;
+  box-shadow: 0 0 10pt rgba(0, 0, 0, .15); }
+.dc-cover .box .t { position: absolute; left: 0; right: 0; top: 12.7pt; font: 400 22.3pt/1 Inter, sans-serif; letter-spacing: .027em; color: #000; }
+.dc-cover .box .t sup { line-height: 0; }
+.dc-cover .box .n { position: absolute; left: 8pt; right: 8pt; top: 44.5pt; height: 16pt; font: 300 16pt/16pt Inter, sans-serif; color: #000; overflow: hidden; }
+.dc-cover .c { top: 818pt; font: 300 9pt/1 Inter, sans-serif; color: #B7B6B7; }

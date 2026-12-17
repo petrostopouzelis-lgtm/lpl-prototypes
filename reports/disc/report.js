@@ -218,7 +218,13 @@
       const pill = (c, cls) => `<span class="dc-pill${cls ? ' ' + cls : ''}">${letters(c, ' - ')}</span>`;
       const CT = L.contents.entries;
 
-      k.cover(L.cover_html, 'TEIQue DISC Report');
+      // LPL's own cover picture (disc/cover.jpg: a clean export of the design system's DISC cover, Petros 2026-12-17)
+      // with the top line, the name box and the copyright set on it, where the design system's cover has them; the name
+      // shrinks to fit the box. DISC has no generated cover.
+      const nm = String(data.subject.name || ''), nfs = Math.min(16, 16 * 34 / Math.max(34, nm.length));
+      k.cover(L.cover_html, 'TEIQue DISC Report', `<div class="dc-cover"><div class="top">${esc(L.cover_top)}</div>` +
+        `<div class="box"><div class="t">${L.cover_html}</div><div class="n" style="font-size:${n(nfs)}pt">${esc(nm)}</div></div>` +
+        `<div class="c">${esc(fmt(L.footer.copyright, { year: k.year }))}</div></div>`);
       k.sections.push({ id: 'toc', kind: 'contents', title: L.contents.title, color: T.BLUE, headHtml: k.head(esc(L.contents.title), true) });
 
       // ---- 1. introduction (pages 3 and 4)
