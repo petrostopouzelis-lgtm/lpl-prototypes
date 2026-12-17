@@ -93,6 +93,7 @@ h3.dc-h3 { font: 500 18pt/22pt Manrope, sans-serif; color: #42A2DA; margin: 0; }
 .dc-icon { width: 96pt; }
 .dc-icon svg { display: block; width: 100%; }
 .dc-tip h4.sub { color: var(--c); margin-bottom: 8pt; }
+.dc-tip h4.sub i { color: inherit; }   /* "TEIQue" in a DISC colour: one colour, the "ue" is orange only when the word is blue */
 .dc-tip p { color: var(--c); font-weight: 400; }
 .card.dc-tipcard p { text-align: left; }
 .card.dc-tipcard p + p { margin-top: 9pt; }

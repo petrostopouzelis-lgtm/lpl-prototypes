@@ -98,7 +98,7 @@
   },
   "signature": {
    "title": "TEIQue® Signature Match Score",
-   "title_html": "<span style=\"color:#F08A34\">TEIQ</span><span style=\"color:#2B9CD6\">ue</span><span style=\"color:#F08A34\">® Signature Match Score</span>",
+   "title_html": "<span style=\"color:#E47C2D\">TEIQue® Signature Match Score</span>",
    "text": "This index is represented as a percentage, ranging from 1% to 100%. It aims to integrate information about profile elevation, variability, and shape into a single coherent index of overall profile similarity. Profile shape, as the most critical element in assessing profile similarity, contributes significantly to this index. However, shape alone is not always an adequate indicator of similarity. For instance, two profiles could have the same configuration, but differ significantly in their facet score levels. Combining the three profile elements of shape, elevation, and scatter offers simplicity – a key benefit of the TEIQue® Signature Match Score – but comes at the cost of reduced nuance. Thus, for a comprehensive understanding of profile similarity, it is advisable to consider all three elements with emphasis on shape compatibility. Bearing these caveats in mind, the question that the TEIQue® Signature Match Score seeks to address is: How similar are the two TEIQue profiles overall?"
   },
   "value": "{pct}%",
@@ -133,7 +133,7 @@
   },
   {
    "where": "index charts",
-   "what": "The sample draws each index as a six-sided ring that fills clockwise from the bottom. The report draws the same shape."
+   "what": "The sample draws each index as a six-sided ring that fills clockwise from the bottom. The report draws each index with the same score wheel as the TEIQue reports (Petros, 2026-12-17: \"instead of hexagon use a standard wheel like the rest\"), in the design system's blue, the Signature Match Score in orange as in the sample, without the wheel's low/average/high marks (the indices have no such bands)."
   },
   {
    "where": "contents and index titles",

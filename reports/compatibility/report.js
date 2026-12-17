@@ -1,7 +1,7 @@
 // TraitEI Compatibility report, after the 2025 sample "TraitEI - Compatibility report[SAMPLE].pdf": cover,
 // contents, introduction with sign-off, three summary pages (the two candidates, then both people's 15 facet
 // scores side by side, factor by factor), the summary graph (each person's TEIQue wheel), the four compatibility
-// indices (elevation and scatter, shape and the Signature Match Score), back cover. Wording: text.json.
+// indices (elevation and scatter, shape and the Signature Match Score, each as a score wheel), back cover. Wording: text.json.
 //
 // Data: { report: { product: 'compatibility', date }, subject: { name },          the person who ordered the report
 //         members: [{ name, global, facets: { <facet>: 0-100 } }, { ... }],      the two people, in order
@@ -9,7 +9,6 @@
 //   them out (percentiles against its table of 9,880 pairs of profiles, which is not in the code; see text.json)
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports, C = T.charts;
-  const BLUE = '#209CD6', OR = '#F2832C';
   const n = S.n;
   const rgb = hex => { const h = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).join(', '); };
 
@@ -22,24 +21,10 @@
     return `<div class="cp-bar">${[30, 40, 30].map((w, i) => `<span style="flex:${w}"><i style="width:${n(fill[i])}%;background:linear-gradient(180deg, rgba(${c}, ${grad[i][0]}) 0%, rgba(${c}, ${grad[i][1]}) 100%)"></i></span>`).join('')}</div>`;
   }
 
-  // an index as the sample draws it: a six-sided ring (points left and right) that fills clockwise from the
-  // bottom, the percentage in the middle
-  function hexRing(v, colour, label) {
-    const W = 160, cx = 80, cy = 80, R = 74, r = 38, id = S.id('hex'), t = Math.max(0, Math.min(100, v)) / 100;
-    const hex = (rad) => [0, 60, 120, 180, 240, 300].map(a => S.pt(cx, cy, rad, a + 90)).map(p => `${n(p[0])},${n(p[1])}`);
-    // S.pt measures angles clockwise from 12 o'clock; +90 puts the points left and right
-    const ring = `M${hex(R).join(' L')} Z M${hex(r).join(' L')} Z`;
-    let wedge = `M${cx},${cy}`;
-    for (let a = 0; a <= t * 360 + 1e-9; a += 2) { const p = S.pt(cx, cy, R + 20, 180 + a); wedge += ` L${n(p[0])},${n(p[1])}`; }
-    const pe = S.pt(cx, cy, R + 20, 180 + t * 360); wedge += ` L${n(pe[0])},${n(pe[1])} Z`;
-    const body = `<defs><clipPath id="${id}"><path d="${ring}" clip-rule="evenodd"/></clipPath></defs>` +
-      S.el('path', { d: `M${hex(R + 3).join(' L')} Z`, fill: '#000', 'fill-opacity': 0.04, stroke: '#000', 'stroke-opacity': 0.04, 'stroke-width': 6, 'stroke-linejoin': 'round' }) +
-      S.el('path', { d: ring, fill: '#F2F2F2', 'fill-rule': 'evenodd', stroke: '#F2F2F2', 'stroke-width': 4, 'stroke-linejoin': 'round' }) +
-      (t > 0 ? S.el('path', { d: wedge, fill: colour, 'clip-path': `url(#${id})` }) : '') +
-      S.el('path', { d: `M${hex(r).join(' L')} Z`, fill: '#fff', stroke: '#fff', 'stroke-width': 4, 'stroke-linejoin': 'round' }) +
-      S.text(cx, cy + 8, label, { 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: '#000', 'font-family': S.FONT_B });
-    return S.root(W, W, body, label);
-  }
+  // an index as a score wheel, the same wheel as the TEIQue reports' scores (C.gauge), in the design system's blue
+  // (the Signature Match Score in orange, as in the sample); no low/average/high bands, which the indices do not have
+  const INDEX_COLOURS = { blue: { fill: '#259DD5', light: '#66BAE2', text: '#259DD5' }, orange: { fill: '#E47C2D', light: '#EBA97C', text: '#E47C2D' } };
+  const indexWheel = (v, colour, name) => C.gauge({ self: { [name]: v }, others: { [name]: v } }, name, { single: true, compact: true, bands: false, group: INDEX_COLOURS[colour], name });
 
   // the grey person picture report.php shows when a person has no photo
   const avatar = () => S.root(60, 60, S.el('circle', { cx: 30, cy: 30, r: 30, fill: '#CFCFCF' }) +
@@ -93,13 +78,13 @@
       // ---- the four indices: two to a page; the chart beside its text, sides alternating as in the sample
       const block = (id, colour, rev, titleInside) => {
         const x = X[id], title = x.title_html ? head(x.title_html, true) : head(x.title);
-        const chart = `<div class="hex">${hexRing(shown(ix[id]), colour, fmt(X.value, { pct: shown(ix[id]) }))}</div>`;
+        const chart = `<div class="wheel chart">${indexWheel(shown(ix[id]), colour, x.title)}</div>`;
         return `<div>${titleInside ? '' : title}<div class="cp-index${rev ? ' rev' : ''}"><div class="txt">${titleInside ? title : ''}${P(x.text)}</div>${chart}</div></div>`;
       };
-      add('elevation', X.elevation.title, T.BLUE, [block('elevation', BLUE, false, true)], { tocTitle: Ct.elevation, mergeNext: true });
-      add('scatter', X.scatter.title, T.BLUE, [block('scatter', BLUE, true, true)], { tocTitle: Ct.scatter });
-      add('shape', X.shape.title, T.BLUE, [block('shape', BLUE, true, true)], { tocTitle: Ct.shape, mergeNext: true });
-      add('signature', X.signature.title, T.BLUE, [block('signature', OR, false, false)], { tocTitle: Ct.signature });
+      add('elevation', X.elevation.title, T.BLUE, [block('elevation', 'blue', false, true)], { tocTitle: Ct.elevation, mergeNext: true });
+      add('scatter', X.scatter.title, T.BLUE, [block('scatter', 'blue', true, true)], { tocTitle: Ct.scatter });
+      add('shape', X.shape.title, T.BLUE, [block('shape', 'blue', true, true)], { tocTitle: Ct.shape, mergeNext: true });
+      add('signature', X.signature.title, T.BLUE, [block('signature', 'orange', false, false)], { tocTitle: Ct.signature });
       return k.finish();
     }
   });

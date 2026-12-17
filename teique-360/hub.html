@@ -69,7 +69,7 @@ input[type=number] { background-image: none; padding-right: 11px; }
 .rtype:hover { border-color: var(--blue-line); }
 .rtype[aria-checked=true] { border-color: var(--blue); background: var(--blue-soft); }
 .rtype b { display: block; font: 700 15px/1.2 var(--title); }
-.rtype b i { font-style: normal; color: var(--orange); }
+.rtype b i { font-style: normal; }   /* the word is dark here, so "ue" stays dark: it is orange only when TEIQue is blue */
 .rtype span { color: var(--muted); font-size: 12.5px; }
 .rtype .dot { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--faint); background: #fff; }
 .rtype[aria-checked=true] .dot { border: 5px solid var(--blue); }

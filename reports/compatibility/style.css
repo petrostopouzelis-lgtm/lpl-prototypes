@@ -9,7 +9,7 @@
 .cp-person { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8pt; padding: 12pt 14pt; }
 .cp-person p { margin: 0; text-align: left; }
 .cp-person p.lab { font: 300 15pt/19pt Inter, sans-serif; color: #42A2DA; }
-.cp-person.two p.lab { color: #F2832C; }
+.cp-person.two p.lab { color: #E47C2D; }
 .cp-person p.nm { font: 300 11.5pt/15pt Inter, sans-serif; color: #000; }
 .cp-person .av svg { width: 40pt; height: 40pt; display: block; }
 hr.cp-rule { border: none; height: 1.5pt; background: #EDEDED; margin: 4pt 0 0; }
@@ -35,11 +35,11 @@ table.cp-group { width: 100%; border-collapse: collapse; font: 300 10.5pt/13pt I
 .cp-wheel .chart svg { display: block; width: 100%; height: auto; }
 .cp-wheel p { flex: 1; text-align: center; font: 300 13pt/17pt Inter, sans-serif; color: #000; }
 
-/* an index: its text and its six-sided chart side by side */
+/* an index: its text and its score wheel side by side */
 .cp-index { display: flex; align-items: center; gap: 26pt; }
 .cp-index.rev { flex-direction: row-reverse; }
 .cp-index .txt { flex: 1; }
 .cp-index .txt h1.title { margin-bottom: 10pt; }
 h1.title + .cp-index { margin-top: 10pt; }
-.cp-index .hex { width: 150pt; flex: none; }
-.cp-index .hex svg { display: block; width: 100%; height: auto; }
+.cp-index .wheel { width: 150pt; flex: none; }
+.cp-index .wheel svg { display: block; width: 100%; height: auto; }

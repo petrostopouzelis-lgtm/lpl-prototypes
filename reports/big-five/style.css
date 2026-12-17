@@ -6,6 +6,8 @@ p + p { margin-top: 13pt; }
 
 /* a trait page's title: the trait's icon (38 x 38, the picture fitted inside), 16pt, the name */
 h1.title.bf-ti { display: flex; align-items: center; gap: 16pt; }
+/* "TEIQue" in a trait-coloured title: one colour, the "ue" is orange only when the word is blue */
+h1.title.bf-ti i { color: inherit; }
 h1.title.bf-ti .ic { width: 38pt; height: 38pt; object-fit: contain; flex: none; filter: drop-shadow(0 2pt 4pt rgba(0, 0, 0, .12)); }
 
 .bf-sub h4.sub { font: 500 16pt/19pt Inter, sans-serif; margin: 0 0 16pt; }

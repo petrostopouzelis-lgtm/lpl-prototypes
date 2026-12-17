@@ -193,16 +193,18 @@
   //   F  ring with a score chip: the ring is others, a white chip sitting on it is you
   //   S  (opt.single) one score: the Figma score wheel, a single ring with the score in the centre (TEIQue report)
   // opt.compact: no band labels and a tighter frame, for the small wheel next to each scale's strip.
+  // opt.group: { fill, light, text } colours instead of the scale's own (a score that is not a TEIQue scale,
+  //   e.g. a Compatibility index); opt.bands === false: no 30% / 70% dividers (a score without low/high bands).
   C.gauge = (v, id, opt = {}) => {
     // D picked by Petros, 2026-11-11
-    const variant = opt.single ? 'S' : 'DEF'.includes(opt.variant) ? opt.variant : 'D', g = id === 'global' ? T.GLOBAL : T.groupOf(id), Y = T.youStyle(opt.you, g);
+    const variant = opt.single ? 'S' : 'DEF'.includes(opt.variant) ? opt.variant : 'D', g = opt.group || (id === 'global' ? T.GLOBAL : T.groupOf(id)), Y = T.youStyle(opt.you, g);
     const self = v.self[id], oth = v.others[id];
     const compact = !!opt.compact, W = compact ? 196 : 240, H = W, cx = W / 2, cy = compact ? 98 : 116, uid = S.id('gauge');
     const ang = s => T.clamp(s, 0, 100) * 3.6, aS = ang(self), aO = ang(oth);
     const defs = shadow(`${uid}-sh`, 6, 0.14);
     const rIn = variant === 'D' ? 53 : 50, rOut = 92;
     let body = S.el('circle', { cx, cy, r: (rIn + rOut) / 2, fill: 'none', stroke: '#fff', 'stroke-width': rOut - rIn, filter: `url(#${uid}-sh)` });
-    const dividers = (r0, r1) => [108, 252].map(d => { const p0 = S.pt(cx, cy, r0, d), p1 = S.pt(cx, cy, r1, d); return S.el('line', { x1: n(p0[0]), y1: n(p0[1]), x2: n(p1[0]), y2: n(p1[1]), stroke: '#fff', 'stroke-width': 1.3 }) + S.el('line', { x1: n(p0[0]), y1: n(p0[1]), x2: n(p1[0]), y2: n(p1[1]), stroke: '#00000014', 'stroke-width': 0.5 }); }).join('');
+    const dividers = (r0, r1) => opt.bands === false ? '' : [108, 252].map(d => { const p0 = S.pt(cx, cy, r0, d), p1 = S.pt(cx, cy, r1, d); return S.el('line', { x1: n(p0[0]), y1: n(p0[1]), x2: n(p1[0]), y2: n(p1[1]), stroke: '#fff', 'stroke-width': 1.3 }) + S.el('line', { x1: n(p0[0]), y1: n(p0[1]), x2: n(p1[0]), y2: n(p1[1]), stroke: '#00000014', 'stroke-width': 0.5 }); }).join('');
 
     if (variant === 'S') {
       body += S.arcGrad(cx, cy, rIn, rOut, 0, Math.max(aS, 0.5), g.light, g.fill) + dividers(rIn, rOut);
@@ -226,7 +228,8 @@
       const e = S.pt(cx, cy, (rIn + rOut) / 2, aS);
       body += chip(e[0], e[1], 14.5, Y, self, 12);
     }
-    body += S.el('title', {}, variant === 'S' ? `${T.nameOf(id)}: ${self}` : `${T.nameOf(id)}: others ${oth}, you ${self}`);
+    const nm = opt.name || T.nameOf(id);
+    body += S.el('title', {}, variant === 'S' ? `${nm}: ${self}` : `${T.nameOf(id)}: others ${oth}, you ${self}`);
 
     // centre. D: both scores at the same size, each in its ring's colour. E and F: others is the
     // headline number, you sits beneath it.
@@ -241,7 +244,7 @@
       body += `<text x="${cx}" y="${cy + 9}" text-anchor="middle" font-family="${S.FONT_T}" font-size="28" font-weight="600" fill="${g.text}">${oth}<tspan font-weight="300">%</tspan></text>`;
       body += S.text(cx, cy + 25, `You ${self}%`, { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: Y.text, 'font-family': S.FONT_B });
     }
-    const label = variant === 'S' ? `${T.nameOf(id)} score wheel: ${self}` : `${T.nameOf(id)} score wheel: others ${oth}, you ${self}`;
+    const label = variant === 'S' ? `${nm} score wheel: ${self}` : `${T.nameOf(id)} score wheel: others ${oth}, you ${self}`;
     if (compact) return S.root(W, H, `<defs>${defs}</defs>${body}`, label);
 
     // band labels, placed as in Figma
