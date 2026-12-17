@@ -92,7 +92,7 @@ main{display:flex;flex-direction:column;gap:24px}
       <div class="row plain" id="shadeRow"><span>Shading</span><input type="range" id="shading" min="0" max="100" value="60"><output>60</output></div>
       <div class="row plain" id="linesRow"><span>Line texture</span><input type="range" id="lines" min="0" max="100" value="66"><output>66</output></div>
       <div class="row plain" id="detailRow" hidden><span>Detail</span><input type="range" id="detail" min="0" max="100" value="53"><output>53</output></div>
-      <div class="row plain" id="overlayRow" hidden><span>Overlay</span><input type="range" id="overlay" min="30" max="100" value="85"><output>85</output></div>
+      <div class="row plain" id="overlayRow" hidden><span>Overlay</span><input type="range" id="overlay" min="30" max="100" value="75"><output>75</output></div>
       <div class="row plain" id="lobesRow" hidden><span>Lobes</span><input type="range" id="lobes" min="0" max="40" value="15"><output>15</output></div>
       <div class="row plain"><span>Variation</span><input type="range" id="variation" min="0" max="20" value="0"><output>0</output></div>
     </div>
@@ -564,7 +564,7 @@ main{display:flex;flex-direction:column;gap:24px}
 //                'contours'  thin outlines blending from a small core out to the score shape
 //   opts.detail  0..1, how closely the outline follows individual scores
 // A group report overlays one outline per member around a shared centre. A compatibility report (type 'pair')
-// draws both people's own shapes at one shared scale, the second multiplied over the first.
+// draws both people's own shapes at one shared scale, both see-through, multiplied over each other.
 (function (root) {
   const NS = root.LPLCovers = root.LPLCovers || {};
   const TAU = Math.PI * 2, M = 360; // samples around the outline
@@ -1150,8 +1150,8 @@ main{display:flex;flex-direction:column;gap:24px}
     const pairFits = [];
     if (pair) {
       // Compatibility: each person's own shape, at one shared scale (the two measured together, so the
-      // stronger profile is the bigger shape), laid over each other like two inks: the second multiplies over
-      // the first, so where the shapes overlap the colours deepen. A thin white edge keeps both outlines readable.
+      // stronger profile is the bigger shape), laid over each other like two inks: both multiply, at opts.overlay,
+      // so the shapes show through each other, so where the shapes overlap the colours deepen. Both are see-through, with no outline.
       const kit = { cx, cy, Rmax, P, mixColor, css, mix, mean };
       const two = people.slice(0, 2), boxes = [];
       two.forEach(p => paintContours(null, T, [p], false, Object.assign({}, opts, { _measure: boxes }), s, Object.assign({}, kit)));
@@ -1164,13 +1164,9 @@ main{display:flex;flex-direction:column;gap:24px}
         paintContours(c.getContext('2d'), T, [p], false, Object.assign({}, opts, { _fixed: fixed }), s, Object.assign({ fitted: f }, kit));
         pairFits.push(f); return c;
       });
-      x.drawImage(layers[0], 0, 0);
-      x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = opts.overlay != null ? opts.overlay : 0.85; x.drawImage(layers[1], 0, 0); x.restore();
-      if (opts.contourStyle !== 'lines') pairFits.forEach(f => {
-        if (!f.edge) return;
-        x.beginPath(); f.edge.forEach((q, i) => i ? x.lineTo(q[0] * s, q[1] * s) : x.moveTo(q[0] * s, q[1] * s)); x.closePath();
-        x.lineWidth = 1.1 * s; x.strokeStyle = 'rgba(255,255,255,0.85)'; x.stroke();
-      });
+      // both shapes see-through, printed like two inks (multiply): each is lighter on its own and the overlap deepens
+      x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = opts.overlay != null ? opts.overlay : 0.75;
+      layers.forEach(c => x.drawImage(c, 0, 0)); x.restore();
       Object.assign(fitted, { cx: fixed.cx, cy: fixed.cy, Rmax: fixed.Rmax });
       if (pairFits[0].spokes) {
         // the spokes and labels once, reaching past both shapes; each person's spheres at their own scores
@@ -1665,7 +1661,7 @@ function explainRadial(T, people) {
   if (state.shape !== 'contours') r.push(['Size', 'the global score; the outline\'s shape comes from how the scores differ from the person\'s own average']);
   if (state.type === 'pair' && state.shape === 'contours') {
     r.push(['Compatibility', `each person's own shape, drawn at one shared scale so the stronger profile is the bigger shape (${esc(people[0].name)} ${pct(people[0].global)}, ${esc(people[1].name)} ${pct(people[1].global)})`]);
-    r.push(['Overlay', `the second shape is printed over the first like a second ink (multiply, ${$('overlay').value}%): where the two overlap the colours deepen, so the shared area reads at a glance; a thin white edge keeps both outlines readable`]);
+    r.push(['Overlay', `both shapes are see-through and printed over each other like two inks (multiply, ${$('overlay').value}% strength): where the two overlap the colours deepen, so the shared area reads at a glance; no outlines`]);
     r.push(['Spheres', 'both people\'s scores on every spoke, slightly smaller than on a personal cover']);
   }
   if (group) r.push(['Group', state.shape === 'contours' ? 'members nested from lowest to highest global score, each blending into the next' : 'one translucent outline per member, overlaid']);

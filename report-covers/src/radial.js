@@ -8,7 +8,7 @@
 //                'contours'  thin outlines blending from a small core out to the score shape
 //   opts.detail  0..1, how closely the outline follows individual scores
 // A group report overlays one outline per member around a shared centre. A compatibility report (type 'pair')
-// draws both people's own shapes at one shared scale, the second multiplied over the first.
+// draws both people's own shapes at one shared scale, both see-through, multiplied over each other.
 (function (root) {
   const NS = root.LPLCovers = root.LPLCovers || {};
   const TAU = Math.PI * 2, M = 360; // samples around the outline
@@ -594,8 +594,8 @@
     const pairFits = [];
     if (pair) {
       // Compatibility: each person's own shape, at one shared scale (the two measured together, so the
-      // stronger profile is the bigger shape), laid over each other like two inks: the second multiplies over
-      // the first, so where the shapes overlap the colours deepen. A thin white edge keeps both outlines readable.
+      // stronger profile is the bigger shape), laid over each other like two inks: both multiply, at opts.overlay,
+      // so the shapes show through each other, so where the shapes overlap the colours deepen. Both are see-through, with no outline.
       const kit = { cx, cy, Rmax, P, mixColor, css, mix, mean };
       const two = people.slice(0, 2), boxes = [];
       two.forEach(p => paintContours(null, T, [p], false, Object.assign({}, opts, { _measure: boxes }), s, Object.assign({}, kit)));
@@ -608,13 +608,9 @@
         paintContours(c.getContext('2d'), T, [p], false, Object.assign({}, opts, { _fixed: fixed }), s, Object.assign({ fitted: f }, kit));
         pairFits.push(f); return c;
       });
-      x.drawImage(layers[0], 0, 0);
-      x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = opts.overlay != null ? opts.overlay : 0.85; x.drawImage(layers[1], 0, 0); x.restore();
-      if (opts.contourStyle !== 'lines') pairFits.forEach(f => {
-        if (!f.edge) return;
-        x.beginPath(); f.edge.forEach((q, i) => i ? x.lineTo(q[0] * s, q[1] * s) : x.moveTo(q[0] * s, q[1] * s)); x.closePath();
-        x.lineWidth = 1.1 * s; x.strokeStyle = 'rgba(255,255,255,0.85)'; x.stroke();
-      });
+      // both shapes see-through, printed like two inks (multiply): each is lighter on its own and the overlap deepens
+      x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = opts.overlay != null ? opts.overlay : 0.75;
+      layers.forEach(c => x.drawImage(c, 0, 0)); x.restore();
       Object.assign(fitted, { cx: fixed.cx, cy: fixed.cy, Rmax: fixed.Rmax });
       if (pairFits[0].spokes) {
         // the spokes and labels once, reaching past both shapes; each person's spheres at their own scores

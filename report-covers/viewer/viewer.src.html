@@ -92,7 +92,7 @@ main{display:flex;flex-direction:column;gap:24px}
       <div class="row plain" id="shadeRow"><span>Shading</span><input type="range" id="shading" min="0" max="100" value="60"><output>60</output></div>
       <div class="row plain" id="linesRow"><span>Line texture</span><input type="range" id="lines" min="0" max="100" value="66"><output>66</output></div>
       <div class="row plain" id="detailRow" hidden><span>Detail</span><input type="range" id="detail" min="0" max="100" value="53"><output>53</output></div>
-      <div class="row plain" id="overlayRow" hidden><span>Overlay</span><input type="range" id="overlay" min="30" max="100" value="85"><output>85</output></div>
+      <div class="row plain" id="overlayRow" hidden><span>Overlay</span><input type="range" id="overlay" min="30" max="100" value="75"><output>75</output></div>
       <div class="row plain" id="lobesRow" hidden><span>Lobes</span><input type="range" id="lobes" min="0" max="40" value="15"><output>15</output></div>
       <div class="row plain"><span>Variation</span><input type="range" id="variation" min="0" max="20" value="0"><output>0</output></div>
     </div>
@@ -297,7 +297,7 @@ function explainRadial(T, people) {
   if (state.shape !== 'contours') r.push(['Size', 'the global score; the outline\'s shape comes from how the scores differ from the person\'s own average']);
   if (state.type === 'pair' && state.shape === 'contours') {
     r.push(['Compatibility', `each person's own shape, drawn at one shared scale so the stronger profile is the bigger shape (${esc(people[0].name)} ${pct(people[0].global)}, ${esc(people[1].name)} ${pct(people[1].global)})`]);
-    r.push(['Overlay', `the second shape is printed over the first like a second ink (multiply, ${$('overlay').value}%): where the two overlap the colours deepen, so the shared area reads at a glance; a thin white edge keeps both outlines readable`]);
+    r.push(['Overlay', `both shapes are see-through and printed over each other like two inks (multiply, ${$('overlay').value}% strength): where the two overlap the colours deepen, so the shared area reads at a glance; no outlines`]);
     r.push(['Spheres', 'both people\'s scores on every spoke, slightly smaller than on a personal cover']);
   }
   if (group) r.push(['Group', state.shape === 'contours' ? 'members nested from lowest to highest global score, each blending into the next' : 'one translucent outline per member, overlaid']);
