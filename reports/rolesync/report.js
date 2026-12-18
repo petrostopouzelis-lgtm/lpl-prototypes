@@ -13,7 +13,9 @@
 //   compatibility: as LPL's system printed it (optional); otherwise worked out from supply and importance.
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports;
-  const BLUE = '#48ACE8', OR = '#F2832C';
+  // the tick colours (the design system's blue and orange); tables and bars in the current report style (RP.table,
+  // RP.scoreBar, RP.avatar in src/common.js), not the 2025 sample's (Petros, 2026-12-18)
+  const BLUE = '#259DD5', OR = '#F3792A';
   const FACETS = ['happiness', 'optimism', 'self_esteem', 'emotion_regulation', 'impulse_control', 'stress_management', 'empathy',
     'emotion_perception', 'emotion_expression', 'relationships', 'emotion_management', 'assertiveness', 'social_awareness',
     'adaptability', 'self_motivation'];
@@ -26,17 +28,15 @@
     return m && vars[m[1]] != null ? `<b>${esc(vars[m[1]] + m[2])}</b>` : esc(p);
   }).join('');
 
-  // a tick box: a rounded square, ticked blue (undersupply, oversupply) or orange (desired level), as view.php's
-  // tick_blue.svg and tick.svg
+  // a tick box as the design system's checkbox: an empty rounded square, or filled with the colour's gradient and a
+  // white tick (blue: undersupply, oversupply; orange: the desired level, as view.php's tick_blue.svg and tick.svg)
   function box(on, colour) {
-    let out = S.el('rect', { x: 0.6, y: 0.6, width: 14.8, height: 14.8, rx: 4, fill: '#fff', stroke: '#D1D1D1', 'stroke-width': 0.8 });
-    if (on) out += S.el('path', { d: 'M3.2,8.2 L6.6,11.6 L13,3.6', fill: 'none', stroke: colour, 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const id = S.id('rsbox'), light = colour === OR ? '#EBA97C' : '#66BAE2';
+    const out = on ? S.vGrad(id, colour, light) + S.el('rect', { x: 0.5, y: 0.5, width: 15, height: 15, rx: 4, fill: `url(#${id})` }) +
+        S.el('path', { d: 'M4.2,8.3 L6.9,11 L11.9,5.2', fill: 'none', stroke: '#fff', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+      : S.el('rect', { x: 0.75, y: 0.75, width: 14.5, height: 14.5, rx: 4, fill: '#fff', stroke: '#D9D9D9', 'stroke-width': 1 });
     return S.root(16, 16, out, on ? 'ticked' : '');
   }
-  // the grey person picture view.php shows when a candidate has no photo
-  const avatar = () => S.root(60, 60, S.el('circle', { cx: 30, cy: 30, r: 30, fill: '#CFCFCF' }) +
-    S.el('circle', { cx: 30, cy: 23, r: 8.5, fill: 'none', stroke: '#fff', 'stroke-width': 2.6 }) +
-    S.el('path', { d: 'M15.5,45.5 C16.5,37 22.5,33 30,33 C37.5,33 43.5,37 44.5,45.5 Z', fill: 'none', stroke: '#fff', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }), '');
 
   RP.register('rolesync', {
     name: 'TraitEI RoleSync',
@@ -78,12 +78,11 @@
         `<div class="signoff rs-signoff">${it.signoff.map(t => P(t)).join('')}</div>`], { tocTitle: C.intro });
 
       // ---- candidate ranking
-      const rows = people.map((p, r) => `<tr><td class="rk${r === 0 ? ' first' : ''}">${r + 1}</td><td class="nm">${esc(p.name)}</td>` +
-        `<td class="cp"><div class="in"><span>${esc(fmt(R.value, { pct: p.pct }))}</span><div class="track"><i style="width:${Math.max(0, Math.min(100, p.pct))}%"></i></div></div></td></tr>`).join('');
+      const rows = people.map((p, r) => [`${r + 1}`, esc(p.name), RP.scoreBar(p.pct, 'blue', fmt(R.value, { pct: p.pct }))]);
       add('ranking', R.title, T.BLUE, [head(R.title),
         RP.groupCard({ name: data.group || R.no_group, none: !data.group, color: data.group_color, count: fmt(R.candidates, { n: people.length }),
           body: `<h2 class="rs-otitle">${esc(fmt(R.overview, { profile }))}</h2>`, names: people.map(p => p.name) }),
-        `<div class="card rs-rank${people.length > 10 ? ' dense' : ''}"><h2>${esc(R.table_title)}</h2><table><thead><tr>${R.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`],
+        RP.table(R.columns.map(c => esc(c)), rows, { title: esc(R.table_title), cols: ['c w', 'w', 'fill'], cls: 'rs-rank' + (people.length > 10 ? ' dense' : '') })],
         { tocTitle: C.ranking, tocSubs: [{ title: fmt(C.overview, { profile }) }] });
 
       // ---- one page per candidate
@@ -91,11 +90,11 @@
         const groups = TIERS.map(t => ({ t, facets: FACETS.filter(f => pf[f].importance === t) })).filter(g => g.facets.length);
         const body = groups.map(g => `<tbody>${g.facets.map((f, j) => `<tr>${j === 0 ? `<td class="tier" rowspan="${g.facets.length}"><span>${esc(A.tiers[g.t])}</span></td>` : ''}` +
           `<td class="fc">${esc(lib.facets[f])}</td>${SUPPLY.map(s => `<td class="bx">${box(p.supply[f] === s, s === 'desired' ? OR : BLUE)}</td>`).join('')}</tr>`).join('')}</tbody>`).join('');
-        const table = `<div class="card rs-ind"><h2>${esc(A.table_title)}</h2><table><thead>` +
+        const table = `<div class="rp-table rs-ind" style="--tc:#259DD5"><h4 class="rp-ttitle">${esc(A.table_title)}</h4><table><thead>` +
           `<tr><th class="tier">${esc(A.columns[0])}</th><th class="fc">${esc(A.columns[1])}</th><th colspan="3">${esc(A.columns[2])}</th></tr>` +
           `<tr class="sub"><th></th><th></th>${SUPPLY.map(s => `<th>${esc(A.supply[s])}</th>`).join('')}</tr></thead>${body}</table></div>`;
-        const card = `<div class="card rs-cand"><h2>${esc(A.candidate)}</h2><div class="who"><p class="nm">${esc(p.name)}</p>` +
-          `<p>${hot(A.compatibility, { pct: p.pct }, esc)}</p><p>${hot(A.rank, { rank: r + 1 }, esc)}</p></div><div class="av">${avatar()}</div></div>`;
+        const card = `<div class="card rs-cand">${RP.avatar(p.name)}<div class="who"><h4 class="rp-ctitle">${esc(A.candidate)}</h4><p class="nm">${esc(p.name)}</p>` +
+          `<p>${hot(A.compatibility, { pct: p.pct }, esc)}</p><p>${hot(A.rank, { rank: r + 1 }, esc)}</p></div></div>`;
         const extra = r === 0 ? { tocTitle: C.analysis, tocSubs: [{ title: p.name, numbered: true }] } : { parent: 'analysis', tocTitle: p.name };
         add(r === 0 ? 'analysis' : 'cand-' + (r + 1), A.title, T.BLUE, [head(A.title), card, table], extra);
       });

@@ -30,3 +30,34 @@ h1.title, .chart svg text { font-variant-ligatures: none; }
   background: linear-gradient(180deg, #259DD5 0%, #66BAE2 100%); color: #fff; font: 700 9.5pt/1 Manrope, sans-serif; letter-spacing: -.02em; display: flex; align-items: center; justify-content: center; }
 .grp-avs .av:first-child { margin-left: 0; }
 .grp-avs .av.more { background: #EDEFF2; color: #6B7380; }
+
+/* ---- the current report style (design system) for the products ported from the 2025 samples ---- */
+/* a table (RP.table): the design system's table card */
+.rp-table { background: #fff; border-radius: 15pt; box-shadow: 0 0 10pt rgba(0, 0, 0, .15); overflow: hidden; break-inside: avoid; }
+.rp-table h4.rp-ttitle { font: 600 14pt/18pt Manrope, sans-serif; color: #1E1E1E; margin: 0; padding: 14pt 16pt 2pt; }
+.rp-table table { width: 100%; border-collapse: collapse; }
+.rp-table th { position: relative; font: 600 10.5pt/13pt Manrope, sans-serif; color: var(--tc); text-align: left; padding: 10pt 14pt 9pt; vertical-align: bottom; }
+.rp-table th::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 7pt; background: linear-gradient(rgba(0, 0, 0, .08), rgba(0, 0, 0, 0)); pointer-events: none; }
+.rp-table td { font: 400 11pt/14pt Inter, sans-serif; color: #1E1E1E; padding: 7.5pt 14pt; border-top: .75pt solid #E6E8EB; vertical-align: middle; }
+.rp-table tbody tr:first-child td { border-top: none; padding-top: 10pt; }
+.rp-table tbody tr:last-child td { padding-bottom: 11pt; }
+.rp-table .num { font-family: Manrope, sans-serif; font-weight: 600; text-align: right; white-space: nowrap; }
+.rp-table .c { text-align: center; }
+.rp-table .w { width: 1%; white-space: nowrap; }
+.rp-table .fill { width: 99%; }
+.rp-table td.hi { color: var(--tc); font-weight: 600; }
+/* a score bar (RP.scoreBar): the value, then the track with the colour's gradient */
+.rp-score { display: flex; align-items: center; gap: 8pt; }
+.rp-score b { width: 30pt; flex: none; text-align: right; font: 600 10.5pt/13pt Manrope, sans-serif; color: var(--bt); }
+.rp-bar { flex: 1; min-width: 40pt; height: 8pt; border-radius: 4pt; background: #EEF0F3; box-shadow: inset 0 0 2.5pt rgba(0, 0, 0, .12); overflow: hidden; }
+.rp-bar i { display: block; height: 100%; min-width: 4pt; border-radius: 4pt; background: linear-gradient(90deg, var(--bl) 0%, var(--bf) 100%); }
+/* a score wheel with its name under it (RP.wheel) */
+.rp-wheel { display: flex; flex-direction: column; align-items: center; }
+.rp-wheel .chart { width: 100%; }
+.rp-wheel p.cap { font: 600 11pt/13.5pt Manrope, sans-serif; color: #1E1E1E; text-align: center; hyphens: none; margin: 2pt 0 0; max-width: 130pt; }
+/* a person's initials (RP.avatar) */
+.rp-av { width: 40pt; height: 40pt; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #259DD5 0%, #66BAE2 100%); color: #fff; font: 700 14pt/1 Manrope, sans-serif; }
+.rp-av.orange { background: linear-gradient(180deg, #F3792A 0%, #EBA97C 100%); }
+/* a heading inside a card */
+.card h4.rp-ctitle { font: 600 14pt/18pt Manrope, sans-serif; color: #1E1E1E; margin: 0 0 10pt; }

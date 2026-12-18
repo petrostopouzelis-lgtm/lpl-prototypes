@@ -228,7 +228,7 @@
       const e = S.pt(cx, cy, (rIn + rOut) / 2, aS);
       body += chip(e[0], e[1], 14.5, Y, self, 12);
     }
-    const nm = opt.name || T.nameOf(id);
+    const nm = opt.name != null ? opt.name : T.nameOf(id);
     body += S.el('title', {}, variant === 'S' ? `${nm}: ${self}` : `${T.nameOf(id)}: others ${oth}, you ${self}`);
 
     // centre. D: both scores at the same size, each in its ring's colour. E and F: others is the

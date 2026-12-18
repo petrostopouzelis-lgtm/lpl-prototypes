@@ -8,124 +8,68 @@
 //         (the indices come from LPL's team norms tables, so the data gives them; see text.json flags)
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports;
-  const BLUE = '#2B9CD6', OR = '#F08A34', GREY = '#C9CCD1';
+  // section colours: the report blue and the design system's orange; charts in the current report style (the
+  // TEIQue reports' score wheel, RP.scoreBar in src/common.js), not the 2025 sample's (Petros, 2026-12-18)
+  const BLUE = T.BLUE, OR = '#E47C2D', C = T.charts;
   const n = S.n;
-
-  // ---- small helpers (kept in this module: each product folder loads on its own)
-  // a label in lines of at most max characters, broken at spaces
-  const wrap = (t, max) => String(t).split(' ').reduce((ls, w) => {
-    const last = ls[ls.length - 1];
-    if (last && (last + ' ' + w).length <= max) ls[ls.length - 1] = last + ' ' + w; else ls.push(w);
-    return ls;
-  }, []);
   const pct = v => Math.round(+v) + '%';
-  // a ring arc from 12 o'clock clockwise to the value, its colour running from light to full, with round ends
-  // (teique_dev's circleProgress rings)
-  function arc(cx, cy, r, t, value, colour) {
-    const v = Math.max(0, Math.min(100, +value || 0)), light = S.mix(colour, '#ffffff', 0.62);
-    if (v <= 0) return '';
-    const a1 = v >= 100 ? 359.99 : v * 3.6, mid = r - t / 2;
-    let out = S.arcGrad(cx, cy, r - t, r, 0, a1, light, colour);
-    if (v < 100) {
-      const [x0, y0] = S.pt(cx, cy, mid, 0), [x1, y1] = S.pt(cx, cy, mid, a1);
-      out = S.el('circle', { cx: n(x0), cy: n(y0), r: n(t / 2), fill: light }) + out + S.el('circle', { cx: n(x1), cy: n(y1), r: n(t / 2), fill: colour });
-    }
-    return out;
+  const colourOf = id => (id === 'elevation' ? 'blue' : 'orange');
+  // a wheel (the TEIQue reports' score wheel, C.gauge) placed in the overview at (cx, cy), its ring radius r
+  function wheel(cx, cy, r, value, colour) {
+    const box = r * 196 / 92, svg = C.gauge({ self: { x: Math.round(+value) }, others: { x: Math.round(+value) } }, 'x',
+      { single: true, compact: true, bands: false, group: RP.COLOURS[colour], name: '' });
+    return svg.replace('<svg ', `<svg x="${n(cx - box / 2)}" y="${n(cy - box / 2)}" width="${n(box)}" height="${n(box)}" `);
   }
-  // a white disc with a soft grey edge (the samples' shadowed circles, drawn without SVG filters)
-  const disc = (cx, cy, r) => [[3, '#F1F2F4'], [1.6, '#E9EBEE'], [0, '#FFFFFF']]
-    .map(([d, c]) => S.el('circle', { cx: n(cx), cy: n(cy), r: n(r + d), fill: c })).join('');
-  // the overview's circle: ring, the value and the index name in the middle
-  function circle(cx, cy, r, value, ring, ink, label, big) {
-    const t = big ? 24 : 21, lines = wrap(label, big ? 18 : 15), fs = big ? 11 : 10.5, lh = fs * 1.2;
-    const y0 = cy - (lines.length * lh) / 2 + (big ? 14 : 12);
-    let out = disc(cx, cy, r) + arc(cx, cy, r, t, value, ring) + disc(cx, cy, r - t - 4);
-    out += S.text(cx, y0 - (big ? 20 : 17), pct(value), { 'text-anchor': 'middle', 'font-family': S.FONT_B, 'font-size': big ? 17 : 15, 'font-weight': 600, fill: ink });
-    lines.forEach((l, i) => { out += S.text(cx, y0 + i * lh, l, { 'text-anchor': 'middle', 'font-family': S.FONT_B, 'font-size': fs, 'font-weight': 600, fill: '#000' }); });
-    return out;
-  }
-  // a blue arrow from (x0, y0) to (x1, y1) (the overview's arrows into the conflict circle)
+  // an index's name in lines of at most max characters, centred at (cx, y)
+  const caption = (cx, y, t, max, anchor = 'middle') => String(t).split(' ').reduce((ls, w) => { const l = ls[ls.length - 1]; if (l && (l + ' ' + w).length <= max) ls[ls.length - 1] = l + ' ' + w; else ls.push(w); return ls; }, [])
+    .map((l, i) => S.text(cx, y + i * 13.5, l, { 'text-anchor': anchor, 'font-family': S.FONT_T, 'font-size': 11, 'font-weight': 600, fill: '#1E1E1E' })).join('');
+  // an arrow from (x0, y0) to (x1, y1) in the design system's blue, rounded
   function arrow(x0, y0, x1, y1) {
-    const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0), w = 4.5, hw = 11, hl = 15;
+    const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0), hl = 11, hw = 8;
     const P = (d, o) => `${n(x0 + d * Math.cos(a) - o * Math.sin(a))},${n(y0 + d * Math.sin(a) + o * Math.cos(a))}`;
-    return S.el('polygon', { points: [P(0, -w), P(L - hl, -w), P(L - hl, -hw), P(L, 0), P(L - hl, hw), P(L - hl, w), P(0, w)].join(' '), fill: BLUE });
-  }
-  // the bars' three tracks (30%, 40%, 30% of the width, as teique_dev's progress bars) filled up to the value
-  function bar3(x0, y, w, h, value, fills) {
-    const v = Math.max(0, Math.min(100, +value || 0)), gap = 5, parts = [[0, 30], [30, 70], [70, 100]], inner = w - 2 * gap;
-    let x = x0, out = '';
-    parts.forEach(([a, b], i) => {
-      const tw = inner * (b - a) / 100, f = Math.max(0, Math.min(1, (v - a) / (b - a)));
-      [[0, '#E2E4E8'], [0.7, '#EFF0F2'], [1.4, '#FFFFFF']].forEach(([d, c]) => { out += S.el('rect', { x: n(x + d), y: n(y + d), width: n(tw - 2 * d), height: n(h - 2 * d), rx: n(h / 2 - d), fill: c }); });
-      if (f > 0) out += S.el('rect', { x: n(x), y: n(y), width: n(Math.max(h, tw * f)), height: h, rx: h / 2, fill: fills[i] });
-      x += tw + gap;
-    });
-    return out;
+    return S.el('line', { x1: n(x0), y1: n(y0), x2: P(L - hl + 2, 0).split(',')[0], y2: P(L - hl + 2, 0).split(',')[1], stroke: '#66BAE2', 'stroke-width': 3, 'stroke-linecap': 'round' }) +
+      S.el('polygon', { points: [P(L - hl, -hw), P(L, 0), P(L - hl, hw)].join(' '), fill: '#259DD5', stroke: '#259DD5', 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
   }
 
   // The overview (sample page 4): Team Emotional Elevation and Top 5%ers above, arrows into Potential for
-  // Emotional Conflict in the middle, Team Emotional Heterogeneity below with its arrow up.
+  // Emotional Conflict in the middle, Team Emotional Heterogeneity below with its arrow up. Each wheel's name sits
+  // under it; Potential for Emotional Conflict's beside it, clear of the three arrows.
   function overview(ix, I) {
-    const W = 515, H = 486, E = [100, 70, 66], P5 = [415, 70, 66], C = [257.5, 200, 76], Ht = [257.5, 414, 66];
-    // an arrow along the line between two circles, clear of both
-    const join = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d, s = a[2] + 10, e = d - b[2] - 8;
+    const W = 515, H = 500, E = [100, 62, 52], P5 = [415, 62, 52], Cf = [257.5, 228, 64], Ht = [257.5, 412, 52];
+    const join = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d, s = a[2] + 14, e = d - b[2] - 12;
       return arrow(a[0] + ux * s, a[1] + uy * s, a[0] + ux * e, a[1] + uy * e); };
-    const out = [join(E, C), join(P5, C), join(Ht, C),
-      circle(E[0], E[1], E[2], ix.elevation, BLUE, BLUE, I.elevation.name),
-      circle(P5[0], P5[1], P5[2], ix.top5, OR, BLUE, I.top5.name),
-      circle(C[0], C[1], C[2], ix.conflict, OR, OR, I.conflict.name, true),
-      circle(Ht[0], Ht[1], Ht[2], ix.heterogeneity, OR, BLUE, I.heterogeneity.name)];
+    const out = [join(E, Cf), join(P5, Cf), join(Ht, Cf),
+      wheel(E[0], E[1], E[2], ix.elevation, 'blue'), caption(E[0], E[1] + E[2] + 22, I.elevation.name, 18),
+      wheel(P5[0], P5[1], P5[2], ix.top5, 'orange'), caption(P5[0], P5[1] + P5[2] + 22, I.top5.name, 18),
+      wheel(Cf[0], Cf[1], Cf[2], ix.conflict, 'orange'), caption(Cf[0] + Cf[2] + 18, Cf[1] - 2, I.conflict.name, 13, 'start'),
+      wheel(Ht[0], Ht[1], Ht[2], ix.heterogeneity, 'orange'), caption(Ht[0], Ht[1] + Ht[2] + 22, I.heterogeneity.name, 34)];
     return S.root(W, H, out.join(''), I.order.map(id => `${I[id].name} ${pct(ix[id])}`).join(', '));
   }
-  // The four bars under the overview: name, value, the three tracks (Team Emotional Elevation blue, the others
+  // The four bars under the overview: name, then the value and its bar (Team Emotional Elevation blue, the others
   // orange, as in the sample)
-  function bars(ix, I) {
-    const W = 515, row = 27, H = row * 4 + 4;
-    let out = '';
-    I.order.forEach((id, i) => {
-      const y = 4 + i * row, c = id === 'elevation' ? BLUE : OR;
-      out += S.text(196, y + 10, I[id].name, { 'text-anchor': 'end', 'font-family': S.FONT_B, 'font-size': 11.5, 'font-weight': 300, fill: '#000' });
-      out += S.text(204, y + 10, pct(ix[id]), { 'font-family': S.FONT_B, 'font-size': 11.5, 'font-weight': 300, fill: '#000' });
-      out += bar3(244, y + 1, 271, 9, ix[id], [c, c, c]);
-    });
-    return S.root(W, H, out, 'Summary graphs');
-  }
-  // The index pages' ring (sample pages 5 to 8): 0% at the top, the colour running clockwise to the value through
-  // Low (top right), Average (bottom) and High (top left); grey marks at 0%, 30% and 70%.
-  function gauge(value, colour, G, name) {
-    const W = 240, H = 230, cx = 120, cy = 112, r = 82, t = 30;
-    let out = S.el('circle', { cx, cy, r: r + 1.5, fill: S.mix(colour, '#ffffff', 0.78) }) + S.el('circle', { cx, cy, r, fill: '#fff' });
-    out += arc(cx, cy, r, t, value, colour).replace(/<circle[^>]*>/g, '');   // squared ends here, as in the sample
-    out += S.el('circle', { cx, cy, r: r - t, fill: S.mix(colour, '#ffffff', 0.85) }) + S.el('circle', { cx, cy, r: r - t - 1.2, fill: '#fff' });
-    [0, 108, 252].forEach(a => { const [x0, y0] = S.pt(cx, cy, r - t - 2, a), [x1, y1] = S.pt(cx, cy, r + 4, a); out += S.el('line', { x1: n(x0), y1: n(y0), x2: n(x1), y2: n(y1), stroke: GREY, 'stroke-width': 1.4 }); });
-    const lab = (a, txt, rot) => { const [x, y] = S.pt(cx, cy, r + 11, a); return S.text(x, y, txt, { 'text-anchor': 'middle', 'font-family': S.FONT_B, 'font-size': 9.5, 'font-weight': 300, fill: '#000', transform: `rotate(${rot} ${n(x)} ${n(y)})` }); };
-    out += lab(45, G.low, 45) + lab(-45, G.high, -45);
-    out += S.text(cx, cy + r + 22, G.average, { 'text-anchor': 'middle', 'font-family': S.FONT_B, 'font-size': 11, 'font-weight': 300, fill: '#000' });
-    out += S.text(cx, cy + 12, pct(value), { 'text-anchor': 'middle', 'font-family': S.FONT_B, 'font-size': 33, 'font-weight': 600, fill: colour });
-    return S.root(W, H, out, `${name}: ${pct(value)}`);
-  }
+  const bars = (ix, I) => `<div class="card tm-bars">${I.order.map(id => `<div class="r"><span>${S.esc(I[id].name)}</span>${RP.scoreBar(ix[id], colourOf(id))}</div>`).join('')}</div>`;
 
   RP.register('team', {
     name: 'TraitEI Team',
     build(data, lib, k) {
-      const { P, esc, add, head } = k, I = lib.indices, C = lib.contents, ix = data.indices || {};
+      const { P, esc, add, head } = k, I = lib.indices, Ct = lib.contents, ix = data.indices || {};
       I.order.forEach(id => { if (!isFinite(+ix[id])) throw new Error(`The Team Report data file has no "${id}" index.`); });
       k.cover(lib.cover_html, 'TEIQue Team Report');
-      k.sections.push({ id: 'toc', kind: 'contents', title: C.title, color: BLUE, headHtml: head(C.title) });
+      k.sections.push({ id: 'toc', kind: 'contents', title: Ct.title, color: BLUE, headHtml: head(Ct.title) });
 
       const it = lib.intro;
       add('intro', it.title, BLUE, [head(it.title_html, true), `<div>${it.paragraphs.map(t => P(t)).join('')}</div>`,
-        `<div class="signoff tm-signoff">${it.signoff.map(t => P(t)).join('')}</div>`], { tocTitle: C.intro });
+        `<div class="signoff tm-signoff">${it.signoff.map(t => P(t)).join('')}</div>`], { tocTitle: Ct.intro });
 
       // the overview page: the circles (contents: Group Overview) and the bars (contents: Summary graphs)
-      add('overview', C.overview, BLUE, [`<div class="chart tm-overview">${overview(ix, I)}</div>`], { mergeNext: true });
-      add('summary', C.summary, BLUE, [`<div class="chart tm-bars">${bars(ix, I)}</div>`]);
+      add('overview', Ct.overview, BLUE, [`<div class="chart tm-overview">${overview(ix, I)}</div>`], { mergeNext: true });
+      add('summary', Ct.summary, BLUE, [bars(ix, I)]);
 
-      // one page per index: Team Emotional Elevation in blue, the others in orange, as in the sample; the ring on
-      // the left for the first two, on the right for the last two
+      // one page per index: Team Emotional Elevation in blue, the others in orange, as in the sample; the wheel (with
+      // the Low / Average / High bands, as in the sample) on the left for the first two, on the right for the last two
       I.order.forEach((id, i) => {
-        const c = id === 'elevation' ? BLUE : OR, g = `<div class="chart tm-gauge">${gauge(ix[id], c, lib.gauge, I[id].name)}</div>`, txt = `<div class="tm-txt">${P(I[id].text)}</div>`;
-        add(id, I[id].name, c, [head(I[id].name), `<div class="tm-row">${i < 2 ? g + txt : txt + g}</div>`], { tocTitle: C[id] });
+        const c = id === 'elevation' ? BLUE : OR, g = RP.wheel(ix[id], colourOf(id), { bands: true, labels: true, name: I[id].name, cls: 'tm-gauge' }), txt = `<div class="tm-txt">${P(I[id].text)}</div>`;
+        add(id, I[id].name, c, [head(I[id].name), `<div class="tm-row">${i < 2 ? g + txt : txt + g}</div>`], { tocTitle: Ct[id] });
       });
       return k.finish();
     }

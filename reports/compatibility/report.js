@@ -10,26 +10,11 @@
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports, C = T.charts;
   const n = S.n;
-  const rgb = hex => { const h = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).join(', '); };
-
-  // a facet score as report.php draws it: three tracks (30%, 40%, 30% of the width: low, average, high), each
-  // filled in the factor's colour, lighter in the first track and full in the last
-  function bar(v, colour) {
-    const c = rgb(colour), s = Math.max(0, Math.min(100, +v || 0));
-    const fill = [Math.min(100, s * 100 / 30), Math.max(0, Math.min(100, (s - 30) * 100 / 40)), Math.max(0, Math.min(100, (s - 70) * 100 / 30))];
-    const grad = [[0.265, 0.5], [0.3975, 0.75], [0.53, 1]];
-    return `<div class="cp-bar">${[30, 40, 30].map((w, i) => `<span style="flex:${w}"><i style="width:${n(fill[i])}%;background:linear-gradient(180deg, rgba(${c}, ${grad[i][0]}) 0%, rgba(${c}, ${grad[i][1]}) 100%)"></i></span>`).join('')}</div>`;
-  }
 
   // an index as a score wheel, the same wheel as the TEIQue reports' scores (C.gauge), in the design system's blue
   // (the Signature Match Score in orange, as in the sample); no low/average/high bands, which the indices do not have
   const INDEX_COLOURS = { blue: { fill: '#259DD5', light: '#66BAE2', text: '#259DD5' }, orange: { fill: '#E47C2D', light: '#EBA97C', text: '#E47C2D' } };
   const indexWheel = (v, colour, name) => C.gauge({ self: { [name]: v }, others: { [name]: v } }, name, { single: true, compact: true, bands: false, group: INDEX_COLOURS[colour], name });
-
-  // the grey person picture report.php shows when a person has no photo
-  const avatar = () => S.root(60, 60, S.el('circle', { cx: 30, cy: 30, r: 30, fill: '#CFCFCF' }) +
-    S.el('circle', { cx: 30, cy: 23, r: 8.5, fill: 'none', stroke: '#fff', 'stroke-width': 2.6 }) +
-    S.el('path', { d: 'M15.5,45.5 C16.5,37 22.5,33 30,33 C37.5,33 43.5,37 44.5,45.5 Z', fill: 'none', stroke: '#fff', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }), '');
 
   RP.register('compatibility', {
     name: 'TraitEI Compatibility',
@@ -57,12 +42,16 @@
         `<div class="signoff cp-signoff">${it.signoff.map(t => P(t)).join('')}</div>`], { tocTitle: Ct.intro });
 
       // ---- summary: the two people, then their facet scores factor by factor, over three pages as in the sample
-      const people = `<div class="cp-people">${pair.map((m, i) => `<div class="card cp-person${i ? ' two' : ''}"><div><p class="lab">${esc(Sm.candidate[i])}</p><p class="nm">${esc(m.name)}</p></div><div class="av">${avatar()}</div></div>`).join('')}</div><hr class="cp-rule">`;
+      // the current report style (RP.avatar, RP.scoreBar in src/common.js), not the 2025 sample's (Petros, 2026-12-18):
+      // each person's initials, the first in blue and the second in orange, as the sample's candidate labels
+      const who = ['', 'orange'];
+      const people = `<div class="cp-people">${pair.map((m, i) => `<div class="card cp-person${i ? ' two' : ''}">${RP.avatar(m.name, who[i])}<div><p class="lab">${esc(Sm.candidate[i])}</p><p class="nm">${esc(m.name)}</p></div></div>`).join('')}</div>`;
+      // a factor in a card: its name in its colour, then each facet with both people's scores as bars in that colour
       const group = gid => {
-        const g = T.GROUPS.find(x => x.id === gid);
-        const rows = g.facets.map(f => `<tr class="fc"><td style="color:${g.text}">${esc(lib.facets[f])}</td><td></td></tr>` +
-          pair.map(m => `<tr><td class="nm">${esc(m.name)}</td><td><div class="in"><span style="color:${g.text}">${esc(fmt(Sm.value, { pct: Math.round(+m.facets[f]) }))}</span>${bar(m.facets[f], g.fill)}</div></td></tr>`).join('')).join('');
-        return `<table class="cp-group"><thead><tr><th style="color:${g.text}">${esc(Sm.groups[gid])}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+        const g = T.GROUPS.find(x => x.id === gid), col = { fill: g.fill, light: g.light, text: g.text };
+        const facets = g.facets.map(f => `<div class="fc"><p class="fn" style="color:${g.text}">${esc(lib.facets[f])}</p>` +
+          pair.map((m, i) => `<div class="r">${RP.avatar(m.name, 'sm ' + who[i])}<span class="nm">${esc(m.name)}</span>${RP.scoreBar(m.facets[f], col, fmt(Sm.value, { pct: Math.round(+m.facets[f]) }))}</div>`).join('') + '</div>').join('');
+        return `<div class="card cp-group"><h4 class="rp-ctitle" style="color:${g.text}">${esc(Sm.groups[gid])}</h4>${facets}</div>`;
       };
       Sm.pages.forEach((gids, i) => {
         const blocks = [head(Sm.title)].concat(i === 0 ? [people] : [], [`<h2 class="cp-sub">${Sm.comparison_html}</h2>`], gids.map(group));

@@ -3,15 +3,16 @@
 /* the sign-off under the introduction */
 .tm-signoff p + p { margin-top: 10pt; }
 
-/* overview page: the circles, then the bars */
-.chart.tm-overview { width: 515pt; align-self: center; margin-top: 8pt; }
-.chart.tm-bars { width: 515pt; align-self: center; margin-top: 18pt; }
+/* overview page: the wheels joined by arrows, then the bars in a card (the shared current report style) */
+.chart.tm-overview { width: 470pt; align-self: center; margin-top: 4pt; }
+.card.tm-bars { display: flex; flex-direction: column; gap: 9pt; padding: 16pt 18pt; margin-top: 6pt; }
+.tm-bars .r { display: grid; grid-template-columns: 190pt 1fr; align-items: center; gap: 6pt; }
+.tm-bars .r > span { font: 400 11pt/14pt Inter, sans-serif; color: #1E1E1E; }
 
-/* index pages: the ring beside the explanation, the explanation in the index's colour, large, as in the sample */
-.tm-row { display: flex; gap: 24pt; align-items: flex-start; }
-.tm-row .tm-gauge { width: 236pt; flex: none; }
+/* index pages: the wheel beside the explanation */
+.tm-row { display: flex; gap: 28pt; align-items: center; }
+.tm-row .tm-gauge { width: 210pt; flex: none; }
 .tm-row .tm-txt { flex: 1; min-width: 0; }
-.tm-txt p { font: 400 14.5pt/19pt Inter, sans-serif; color: var(--c); text-align: left; hyphens: manual; }
 
 /* titles and chart text without ligatures, so "fl" in "Conflict" stays two letters in the PDF's text (the
    wording check reads it) */

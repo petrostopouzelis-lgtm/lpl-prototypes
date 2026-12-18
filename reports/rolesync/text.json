@@ -158,11 +158,15 @@
   },
   {
    "where": "candidate pages",
-   "what": "The sample shows a grey person picture beside each candidate (teique_dev's stand-in when there is no photo). The report draws the same stand-in."
+   "what": "The sample shows a grey person picture beside each candidate (teique_dev's stand-in when there is no photo). The report shows the candidate's initials in a blue circle instead, as the platforms do when there is no photo."
   },
   {
    "where": "group card",
    "what": "The sample shows the candidates' group as a grey folder with the group's name. The report shows it as the platforms show a group (the coach account's group card: the group's colour, its name and the number of candidates in the head, the candidates' initials below), since group reports are made from platform groups (Petros, 2026-12-18). The data can give the group's platform colour (group_color); without it the card is the brand blue, and grey when the candidates are in no group, as the platform's 'No group'."
+  },
+  {
+   "where": "whole report (style)",
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
   }
  ]
 }

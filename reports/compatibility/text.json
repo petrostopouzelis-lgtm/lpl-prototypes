@@ -154,6 +154,10 @@
   {
    "where": "index charts",
    "what": "teique_dev cuts the decimals off each index (69.8 shows as 69). The data file gives whole numbers."
+  },
+  {
+   "where": "whole report (style)",
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
   }
  ]
 }

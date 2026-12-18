@@ -41,6 +41,37 @@
       `<div class="grp-body">${o.body || ''}${names.length ? `<div class="grp-avs">${av}</div>` : ''}</div></div>`;
   };
 
+  // ---- the current report style (design system), shared by the products ported from the 2025 samples, so their
+  // tables, bars and score wheels look like the TEIQue reports rather than the old samples (Petros, 2026-12-18)
+  // colours: the design system's gradients (light to full) and text colours
+  RP.COLOURS = {
+    blue: { fill: '#259DD5', light: '#66BAE2', text: '#259DD5' },
+    orange: { fill: '#F3792A', light: '#EBA97C', text: '#E47C2D' },
+    red: { fill: '#EC1C24', light: '#F26065', text: '#EC1C24' }
+  };
+  const colourOf = c => (typeof c === 'string' ? RP.COLOURS[c] : c) || RP.COLOURS.blue;
+  // a score wheel: the TEIQue reports' wheel (C.gauge), one score, in a colour, with its name under it (o.caption);
+  // o.bands: keep the low / average / high marks (off by default: most of these indices have no bands);
+  // o.labels: the Low / Average / High words around it
+  RP.wheel = (v, colour, o = {}) => `<div class="rp-wheel${o.cls ? ' ' + o.cls : ''}"><div class="chart">${T.charts.gauge({ self: { x: Math.round(+v) }, others: { x: Math.round(+v) } }, 'x',
+    { single: true, compact: !o.labels, bands: !!o.bands, group: colourOf(colour), name: o.name || o.caption || '' })}</div>${o.caption ? `<p class="cap">${esc(o.caption)}</p>` : ''}</div>`;
+  // a score as a bar: the value, then a rounded track filled with the colour's gradient
+  RP.scoreBar = (v, colour, label) => {
+    const c = colourOf(colour), w = Math.max(0, Math.min(100, +v || 0));
+    return `<div class="rp-score" style="--bf:${c.fill};--bl:${c.light};--bt:${c.text}"><b>${esc(label != null ? label : Math.round(w) + '%')}</b><div class="rp-bar"><i style="width:${S.n(w)}%"></i></div></div>`;
+  };
+  // a table as the design system draws it: a white card, the column names in Manrope in the colour, a soft shadow
+  // under them, rows split by hairlines. heads and cells are HTML; o.title: a title inside the card; o.cols: a class
+  // per column (num: a number, right; c: centred; w: as narrow as its content); o.colour: the heads' colour
+  RP.table = (heads, rows, o = {}) => {
+    const cl = i => (o.cols && o.cols[i] ? ` class="${o.cols[i]}"` : '');
+    return `<div class="rp-table${o.cls ? ' ' + o.cls : ''}" style="--tc:${colourOf(o.colour).text}">${o.title ? `<h4 class="rp-ttitle">${o.title}</h4>` : ''}` +
+      `<table><thead><tr>${heads.map((h, i) => `<th${cl(i)}>${h}</th>`).join('')}</tr></thead>` +
+      `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${cl(i)}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  };
+  // a person's initials in a blue gradient circle (the platforms' avatars), for people without a photo
+  RP.avatar = (nm, cls) => `<span class="rp-av${cls ? ' ' + cls : ''}">${esc(initials(nm))}</span>`;
+
   RP.kit = (data, lib, opt = {}) => {
     const ASSETS = opt.assets || '../teique-360/assets/', fill = opt.fill || 'typical', st = data.settings || {};
     const year = String((data.report || {}).date || '').slice(0, 4) || new Date().getFullYear();

@@ -22,7 +22,16 @@
    "For this application, we calculate the index across all possible combinations of participants to identify the most suitable group of the desired size based on your specifications and optimized for emotional harmony. We also provide two additional, near-optimal groupings for further flexibility.",
    "Example areas of application for this TEIQue report include:"
   ],
-  "areas": ["Assessment", "Brainstorming", "Development", "Innovation", "Networking", "Performance", "Team-building", "Training"],
+  "areas": [
+   "Assessment",
+   "Brainstorming",
+   "Development",
+   "Innovation",
+   "Networking",
+   "Performance",
+   "Team-building",
+   "Training"
+  ],
   "closing": "Thank you again for your trust in LPL Ltd. We look forward to supporting your organization`s growth and success.",
   "signoff": [
    "Sincerely,",
@@ -32,7 +41,12 @@
  "teams": {
   "ideal": "Ideal Team Overview",
   "alternative": "Alternative {n} Overview",
-  "order": ["conflict", "elevation", "top5", "heterogeneity"],
+  "order": [
+   "conflict",
+   "elevation",
+   "top5",
+   "heterogeneity"
+  ],
   "names": {
    "conflict": "Potential for Emotional Conflict",
    "elevation": "Team Emotional Elevation",
@@ -78,7 +92,7 @@
   },
   {
    "where": "circles",
-   "what": "As in the sample, the Potential for Emotional Conflict circle is orange with its number in black (teique_dev's colour for it is mistyped, so the number falls back to black), and the other three circles are blue."
+   "what": "The sample's Potential for Emotional Conflict circle is orange with its number in black (teique_dev's colour for it is mistyped, so the number falls back to black), and the other three circles are blue. The report keeps the colours but prints the orange circle's number in orange, as the other circles print theirs in their own colour."
   },
   {
    "where": "candidate names",
@@ -87,6 +101,10 @@
   {
    "where": "back cover",
    "what": "The sample's back cover is the TEIQue back cover; the report uses the engine's back cover, as every product does."
+  },
+  {
+   "where": "whole report (style)",
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
   }
  ]
 }

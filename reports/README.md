@@ -122,6 +122,17 @@ split across pages.
 
 The orange "ue" belongs to the blue wordmark only. Wherever "TEIQue" is set in any other colour (a trait or DISC colour, orange, dark text), the whole word is one colour: "ue" is not recoloured. Fixed in the Compatibility Signature Match Score title, the Big Five "Linking ... to Your TEIQue® Profile" titles, the DISC tip headings and the hub's report cards. A scan of every report in the hub finds no other case.
 
+### Current report style, not the old samples' (Petros, 2026-12-18)
+
+"pls dont follow the old designs for styling": the samples are in LPL's older report style (plain grid tables, three-colour bars, flat circles and hexagons, grey person pictures). The reports copy the samples' words, numbers and order, but draw everything in the current design-system style. The shared pieces are in `src/common.js` and `src/reports.css`:
+
+- `RP.table(heads, rows, {title, cols, colour, cls})`: the design-system table as a white card (radius 15pt, our drop shadow `0 0 10pt rgba(0,0,0,.15)`), headings in Manrope in the brand colour with the soft header shadow, rows in Inter with thin light-grey lines.
+- `RP.scoreBar(value, colour, label)`: a score bar with a gradient fill (light to full colour) on a light-grey track, the number beside it. Colours: `blue`, `orange`, `red` (`RP.COLOURS`), or a facet's own colours.
+- `RP.wheel(value, colour, {caption, bands, labels})`: every circle is the same score wheel as the TEIQue reports (`T.charts.gauge`), with its name underneath (inside the ring it was too small to read).
+- `RP.avatar(name, cls)`: a person is shown by their initials in a gradient circle (blue, or `orange` for the second person), as the platforms do when there is no photo.
+
+Used by Group Sort, Team Selection, Team, RoleSync and Compatibility. The products redrawn earlier from Figma (Big Five, CDC, Scan-In, DISC, 3Rs, Coaching Aid) already use the same cards, fonts and gradients. Each restyled report has a "whole report (style)" flag that says so.
+
 ### Group cards (Petros, 2026-12-18)
 
 Group reports are made from groups in the platforms, so where a report shows the candidates' group (Group Sort's Dataset Overview, RoleSync's Candidate Ranking) it is drawn like the coach account's group card: a card in the group's colour with a gradient head (white dot, group name, number of candidates) and the candidates' initials below (up to 10, then "+N"). It replaces the old grey folder. Shared: `RP.groupCard` in `src/common.js`, styles `.grp-*` in `src/reports.css`. The data may give the group's platform colour (`group_color`); otherwise brand blue, or the platform's grey for "Without group".

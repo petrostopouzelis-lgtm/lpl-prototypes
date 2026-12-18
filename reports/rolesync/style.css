@@ -4,53 +4,38 @@
 .rs-intro p + p { margin-top: 9pt; }
 .rs-signoff p + p { margin-top: 12pt; }
 
-/* the cards' own headings (the sample's "Candidate Ranking", "Individual Relative Ranking", "Candidate") */
-.rs-over h2, .rs-rank h2, .rs-ind h2, .rs-cand h2 { font: 300 16pt/20pt Inter, sans-serif; color: #000; margin: 0; }
-.rs-over, .rs-rank, .rs-ind, .rs-cand { padding: 16pt 18pt 18pt; }
+/* tables, bars, the candidate card and the tick boxes in the current report style (RP.table, RP.scoreBar, RP.avatar
+   in src/common.js), not the 2025 sample's */
 
 /* ranking page: the candidates' group as the platforms show it (RP.groupCard), the job profile inside */
-.rs-otitle { font: 300 15pt/19pt Inter, sans-serif; color: #000; margin: 0 0 11pt; }
-
-/* ranking table: rank, candidate, compatibility with its bar */
-.rs-rank table { width: 100%; border-collapse: collapse; margin-top: 10pt; font: 300 11pt/14pt Inter, sans-serif; color: #000; }
-.rs-rank th { font-weight: 300; padding: 0 6pt 6pt; border-bottom: 1pt solid #EEEEEE; text-align: center; }
-.rs-rank th:first-child { width: 1%; white-space: nowrap; }
-.rs-rank th:nth-child(2) { width: 34%; }
-.rs-rank td { padding: 6pt 6pt; text-align: center; vertical-align: middle; }
-.rs-rank tbody tr:first-child td { padding-top: 10pt; }
-.rs-rank td.rk, .rs-rank td.nm { border-right: 1pt solid #EEEEEE; }
-.rs-rank td.rk.first { color: #48ACE8; }
-.rs-rank td.nm { overflow-wrap: anywhere; }
+.rs-otitle { font: 600 14pt/18pt Manrope, sans-serif; color: #1E1E1E; margin: 0 0 11pt; }
+.rp-table.rs-rank tbody tr:first-child td:first-child { color: #259DD5; font-weight: 600; }
 /* many candidates: tighter rows, so the ranking stays on one page */
-.rs-rank.dense table { font-size: 10pt; line-height: 12pt; }
-.rs-rank.dense td { padding-top: 2pt; padding-bottom: 2pt; }
-.rs-rank.dense .track { height: 9pt; }
-.rs-rank.dense tbody tr:first-child td { padding-top: 7pt; }
-.rs-rank td.cp .in { display: flex; align-items: center; gap: 4pt; }
-.rs-rank td.cp span { width: 26pt; flex: none; text-align: left; color: #48ACE8; }
-.rs-rank .track { flex: 1; height: 11pt; border-radius: 4pt; background: #fff; box-shadow: inset 0 0 2.5pt .8pt #E6E6E6; overflow: hidden; }
-.rs-rank .track i { display: block; height: 100%; min-width: 3pt; border-radius: 4pt; background: linear-gradient(28deg, #48ACE8 0%, rgba(72, 172, 232, .72) 100%); }
+.rp-table.rs-rank.dense td { padding-top: 3.5pt; padding-bottom: 3.5pt; font-size: 10pt; line-height: 12pt; }
+.rp-table.rs-rank.dense .rp-bar { height: 7pt; }
 
-/* candidate page: the recap card */
-.rs-cand { display: flex; align-items: flex-start; gap: 14pt; }
-.rs-cand h2 { width: 150pt; flex: none; }
+/* candidate page: the recap card (initials, then the name, compatibility and rank) */
+.card.rs-cand { display: flex; align-items: center; gap: 16pt; padding: 16pt 18pt; }
+.rs-cand .rp-av { width: 54pt; height: 54pt; font-size: 18pt; }
 .rs-cand .who { flex: 1; min-width: 0; }
-.rs-cand .who p { font: 300 13pt/18pt Inter, sans-serif; color: #000; text-align: left; margin: 0; }
-.rs-cand .who p.nm { color: #48ACE8; font-weight: 500; }
-.rs-cand .who b { color: #48ACE8; font-weight: 500; }
-.rs-cand .av svg { width: 60pt; height: 60pt; display: block; }
+.rs-cand h4.rp-ctitle { margin-bottom: 4pt; }
+.rs-cand .who p { font: 400 12pt/17pt Inter, sans-serif; color: #1E1E1E; text-align: left; margin: 0; }
+.rs-cand .who p.nm { font: 600 13pt/18pt Manrope, sans-serif; color: #259DD5; }
+.rs-cand .who b { font-family: Manrope, sans-serif; color: #259DD5; font-weight: 600; }
 
 /* candidate page: the facets by importance, each with its three supply boxes */
-.rs-ind table { width: 100%; border-collapse: collapse; margin-top: 10pt; font: 300 10.5pt/12.5pt Inter, sans-serif; color: #000; }
-.rs-ind th { font-weight: 300; text-align: center; padding: 0 2pt 6pt; }
-.rs-ind thead tr:first-child th { border-bottom: 1pt solid #EEEEEE; }
-.rs-ind thead tr.sub th { padding: 6pt 2pt; }
+.rs-ind table { font: 400 10.5pt/12.5pt Inter, sans-serif; }
+.rs-ind th { text-align: center; padding: 8pt 4pt 6pt; }
+.rs-ind thead tr:first-child th { padding-top: 10pt; }
+.rs-ind thead tr:first-child th::after { display: none; }
+.rs-ind thead tr.sub th { font: 500 9.5pt/12pt Inter, sans-serif; color: #808080; padding: 2pt 4pt 8pt; }
 .rs-ind th.tier, .rs-ind td.tier { width: 62pt; }
 .rs-ind th.fc, .rs-ind td.fc { width: 130pt; }
-.rs-ind thead tr.sub th:nth-child(-n+2), .rs-ind td.tier, .rs-ind td.fc { border-right: 1pt solid #EEEEEE; }
-.rs-ind tbody { border-top: 1pt solid #EEEEEE; }
-.rs-ind td { text-align: center; vertical-align: middle; padding: 3.6pt 2pt; }
+.rs-ind td { text-align: center; padding: 3.4pt 4pt; border-top: none; }
+.rs-ind tbody { border-top: .75pt solid #E6E8EB; }
 .rs-ind tbody tr:first-child td { padding-top: 9pt; }
 .rs-ind tbody tr:last-child td { padding-bottom: 9pt; }
-.rs-ind td.tier span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); color: #999; font-size: 10.5pt; }
+.rs-ind td.fc { text-align: left; padding-left: 10pt; }
+.rs-ind td.tier span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 10pt/12pt Manrope, sans-serif; color: #808080; }
 .rs-ind td.bx svg { width: 14pt; height: 14pt; display: block; margin: 0 auto; }
+.rs-ind thead th.fc { text-align: left; padding-left: 10pt; }

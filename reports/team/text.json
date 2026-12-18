@@ -32,7 +32,12 @@
   ]
  },
  "indices": {
-  "order": ["elevation", "top5", "heterogeneity", "conflict"],
+  "order": [
+   "elevation",
+   "top5",
+   "heterogeneity",
+   "conflict"
+  ],
   "elevation": {
    "name": "Team Emotional Elevation",
    "text": "This index is represented as a percentage, ranging from 1% to 100%. A higher score signifies higher team trait emotional intelligence. The fundamental principle of trait emotional intelligence theory that high scores are not necessarily good or desirable, and low scores are not necessarily bad or undesirable also holds true for teams. However, within a team setting, the context significantly moderates potential negative effects of high scores, such as narcissistic tendencies, hyper-assertiveness, and a sense of entitlement. Consequently, higher scores on this index typically indicate increased group cohesiveness."
@@ -83,7 +88,7 @@
   },
   {
    "where": "overview page colours",
-   "what": "As in the sample and teique_dev: the Team Emotional Elevation circle and bar in blue, the others in orange; the numbers in the circles blue except Potential for Emotional Conflict (orange)."
+   "what": "As in the sample and teique_dev: Team Emotional Elevation in blue, the other three indices in orange. The sample prints the circles' numbers blue except Potential for Emotional Conflict (orange); the report prints each number in its circle's colour. The sample's large coloured index text on the index pages is printed as normal body text, and the circle names are under the circles rather than inside them."
   },
   {
    "where": "members",
@@ -92,6 +97,10 @@
   {
    "where": "back cover",
    "what": "The sample's back cover is the TEIQue back cover ('Reflection of your essence'); the report uses the engine's back cover, as every product does."
+  },
+  {
+   "where": "whole report (style)",
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
   }
  ]
 }

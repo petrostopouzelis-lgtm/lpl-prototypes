@@ -4,36 +4,31 @@
 .cp-intro p + p { margin-top: 9pt; }
 .cp-signoff { margin-top: 10pt; }
 
-/* summary: the two people side by side, then a rule */
-.cp-people { display: flex; justify-content: space-between; gap: 30pt; }
-.cp-person { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8pt; padding: 12pt 14pt; }
+/* summary: the two people side by side (initials, label, name), then each factor in a card: the shared current
+   report style (RP.avatar, RP.scoreBar), not the 2025 sample's */
+.cp-people { display: flex; justify-content: space-between; gap: 24pt; }
+.card.cp-person { flex: 1; display: flex; align-items: center; gap: 12pt; padding: 13pt 15pt; }
 .cp-person p { margin: 0; text-align: left; }
-.cp-person p.lab { font: 300 15pt/19pt Inter, sans-serif; color: #42A2DA; }
+.cp-person p.lab { font: 600 14pt/18pt Manrope, sans-serif; color: #259DD5; }
 .cp-person.two p.lab { color: #E47C2D; }
-.cp-person p.nm { font: 300 11.5pt/15pt Inter, sans-serif; color: #000; }
-.cp-person .av svg { width: 40pt; height: 40pt; display: block; }
-hr.cp-rule { border: none; height: 1.5pt; background: #EDEDED; margin: 4pt 0 0; }
-h2.cp-sub { font: 300 14pt/18pt Inter, sans-serif; color: #000; margin: 0; }
-h2.cp-sub .cp-teique { font-weight: 600; font-size: 16pt; color: #42A2DA; }
-h2.cp-sub .cp-teique i { font-style: normal; font-weight: 300; color: #E47C2D; }
-
-/* a factor: its name, then each facet with both people's scores and bars */
-table.cp-group { width: 100%; border-collapse: collapse; font: 300 10.5pt/13pt Inter, sans-serif; color: #000; }
-.cp-group th { font: 600 13pt/16pt Inter, sans-serif; text-align: right; padding: 0 0 2pt; }
-.cp-group td { padding: 1.2pt 0; vertical-align: middle; }
-.cp-group td:first-child, .cp-group th:first-child { width: 150pt; text-align: right; padding-right: 8pt; }
-.cp-group tr.fc td { padding-top: 7pt; font-weight: 400; }
-.cp-group .in { display: flex; align-items: center; gap: 6pt; }
-.cp-group .in span { width: 26pt; flex: none; font-weight: 400; }
-.cp-bar { flex: 1; display: flex; gap: 5pt; height: 9pt; max-width: 300pt; }
-.cp-bar span { display: block; border-radius: 3.5pt; background: #fff; box-shadow: inset 0 0 2pt .7pt #E6E6E6; overflow: hidden; }
-.cp-bar i { display: block; height: 100%; border-radius: 3.5pt; }
+.cp-person p.nm { font: 400 12pt/15pt Inter, sans-serif; color: #1E1E1E; }
+h2.cp-sub { font: 500 15pt/19pt Manrope, sans-serif; color: #1E1E1E; margin: 4pt 0 0; }
+h2.cp-sub .cp-teique { font-weight: 700; color: #42A2DA; }
+h2.cp-sub .cp-teique i { font-style: normal; color: #E47C2D; }
+.card.cp-group { padding: 14pt 18pt 16pt; }
+.cp-group .fc + .fc { margin-top: 9pt; }
+.cp-group p.fn { font: 600 11pt/14pt Manrope, sans-serif; text-align: left; margin: 0 0 4pt; }
+.cp-group .r { display: flex; align-items: center; gap: 7pt; }
+.cp-group .r + .r { margin-top: 4pt; }
+.cp-group .r .nm { width: 120pt; flex: none; font: 400 10.5pt/13pt Inter, sans-serif; color: #1E1E1E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-group .r .rp-score { flex: 1; }
+.rp-av.sm { width: 16pt; height: 16pt; font-size: 6.5pt; }
 
 /* summary graph: a wheel with the person's name beside it */
 .cp-wheel { display: flex; align-items: center; gap: 20pt; }
 .cp-wheel .chart { width: 330pt; flex: none; }
 .cp-wheel .chart svg { display: block; width: 100%; height: auto; }
-.cp-wheel p { flex: 1; text-align: center; font: 300 13pt/17pt Inter, sans-serif; color: #000; }
+.cp-wheel p { flex: 1; text-align: center; font: 600 14pt/18pt Manrope, sans-serif; color: #1E1E1E; }
 
 /* an index: its text and its score wheel side by side */
 .cp-index { display: flex; align-items: center; gap: 26pt; }
