@@ -53,8 +53,8 @@
  "indices": {
   "elevation": 0,
   "scatter": 100,
-  "shape": -5,
+  "shape": 0,
   "signature": 0.4
  },
- "source": "test case: opposite extremes (every facet 100 against every facet 0), long names, indices outside 1 to 99 (shown as 1% and 99%, as teique_dev keeps them)"
+ "source": "test case: opposite extremes (every facet 100 against every facet 0), long names, indices at 0, 100 and 0.4, outside 1 to 99 (shown as 1% and 99%, as teique_dev keeps them); a negative index is refused as invalid data"
 }

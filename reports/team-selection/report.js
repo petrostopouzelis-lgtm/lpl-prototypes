@@ -25,17 +25,20 @@
       if (!m) throw new Error(`A team lists "${nm}", who is not among the candidates (members).`);
       return [esc(m.name), RP.scoreBar(m.score, 'red')];
     });
-    return RP.table([esc(Tm.candidate), esc(Tm.score)], rows, { title: esc(Tm.list_title), cols: ['w', 'fill'], cls: 'ts-list' });
+    return RP.table([esc(Tm.candidate), esc(Tm.score)], rows, { title: esc(Tm.list_title), cols: ['w', 'fill'], cls: 'ts-list', split: true });
   }
 
   RP.register('team-selection', {
     name: 'TraitEI Team Selection',
     cover: data => RP.groupCover(data, 'Team Selection Report'),
+    coverWhy: () => RP.GROUP_COVER_WHY,
     build(data, lib, k) {
       const { P, esc, fmt, add, head } = k, C = lib.contents, Tm = lib.teams, it = lib.intro;
       const members = data.members || [], teams = (data.teams || []).slice();
       if (!teams.length) throw new Error('The Team Selection data file has no teams.');
-      teams.forEach((t, i) => Tm.order.forEach(id => { if (!isFinite(+(t.indices || {})[id])) throw new Error(`Team ${i + 1} has no "${id}" index.`); }));
+      teams.forEach((t, i) => Tm.order.forEach(id => RP.num((t.indices || {})[id], `Team ${i + 1}'s "${id}" index`)));
+      RP.uniqueNames(members, 'Candidate');
+      members.forEach(m => { RP.num(m.score, `${m.name}'s Global TraitEI Score (score)`); Object.keys(m.facets || {}).forEach(f => RP.num(m.facets[f], `${m.name}'s "${f}" score`)); });
       // the ideal team first: the lowest Potential for Emotional Conflict (as teique_dev's pickTeams), ties in data order
       teams.sort((a, b) => a.indices.conflict - b.indices.conflict);
 

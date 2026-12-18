@@ -63,6 +63,20 @@ The **Report Hub** (`../teique-360/hub.html`) makes this report too: pick "TEIQu
 
 Scale ids are the 360's: `global`, the factors `wellbeing`, `self_control`, `emotionality`, `sociability`, and the 15 facets.
 
+**Checked before any page is made** (`T.ff.versionOf`, `T.ff.check` in `src/content.js`, 2026-12-18). A problem stops the
+report with a message naming the field (the PDF builder prints it and exits 1); nothing is guessed:
+- The version is `--version` (or the viewer's or hub's Version), else `report.version`, else the first version of
+  `report.form` (Personal; SF Personal for `TEIQue-SF`). An unknown version or `report.form`, or a `report.version` its
+  `report.form` cannot make, is an error. A version is never picked from which scores happen to be there (before, a Full
+  Form file missing one score was quietly made as a Short Form report).
+- A `TEIQue-FF` file makes the Full Form versions and the Short Form ones (its global and factor scores); a `TEIQue-SF`
+  file only the Short Form ones; a `TSIQue` file only the TSIQue. Asking the PDF builder or the viewer for one its form
+  cannot make is an error; the hub's Version buttons instead switch to that form's version (Corporate -> SF Corporate).
+- Every score the version needs (`T.ff.needs`): present, a number, 1 to 99. `subject.name`: not empty.
+  `report.date`: required, a real date written YYYY-MM-DD (it is printed on the cover and every page).
+- Platform data (`src/platform.js`): an empty column (null, "") is missing, not 0; scores outside 0 to 100 are refused
+  (0 and 100 still print as 1 and 99); `subject.name` and `date` are checked the same way.
+
 ## The pages (28, as in the sample)
 
 Cover (drawn from the scores by the cover generator) · Contents · Introduction · Structure of the TEIQue (15-4-1 tree, "Scores" card with three example wheels) ·
@@ -108,7 +122,7 @@ sample's 28 pages.
 5. Short Form: each sample shows the Low band only, so 10 of 15 texts per version are missing; the Personal sample has no full
    stop in "facet scores For example" (Self-Control definition, copied as printed, `flag`). The Short Form's wheel and
    summary titles reuse the Full Form's Figma titles (the samples have none; no Short Form frames in Figma yet).
-   A Short Form data file (`report.form` "TEIQue-SF", five scores) is always made as a Short Form version.
+   A Short Form data file (`report.form` "TEIQue-SF", five scores) is only made as a Short Form version (see Data file).
 6. TSIQue: the sample has text for one band per scale (34 of 51 missing). Copied as printed and flagged: "Negotating" (title and contents),
    "Communicative anxiety" in the Social acting definition and the contents (the facet is "Communicative confidence"), "Social
    Forecasting" in the contents (the page is "Social prediction"); the sample prints Perspective taking as 0% (the sample data uses 1).

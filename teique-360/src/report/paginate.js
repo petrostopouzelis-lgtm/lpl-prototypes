@@ -29,7 +29,11 @@
     const over = p => p.body.scrollHeight > p.body.clientHeight + 1;
 
     // Place one block; returns the page it ended on.
-    function place(page, section, node, splitSel, depth = 0) {
+    // keep: a splittable block that would rather move whole to the next page, and is split only when it is
+    // taller than a page on its own (the 360's raters card: the same layout as before it could split).
+    // repeat: the continuation on the next page is a full copy of the block with the split part emptied, so a
+    // table carries its column headings over (elements marked data-once, such as the table's title, are left out).
+    function place(page, section, node, splitSel, depth = 0, keep = false, repeat = false) {
       page.body.appendChild(node);
       if (!over(page)) return page;
       // a page with one large score wheel first tries the smaller wheel before anything moves; a page
@@ -39,6 +43,10 @@
         if (!over(page)) return page;
         page.el.classList.remove('tight');
       }
+      if (keep && page.body.children.length > 1) {
+        page.body.removeChild(node);
+        return place(newPage(section), section, node, splitSel, depth + 1, false, repeat);
+      }
       const inner = splitSel ? node.querySelector(splitSel) : null;
       if (inner && inner.children.length > 1) {
         const rest = [];
@@ -46,16 +54,19 @@
         // never leave just a marker or a single short line behind: keep at least two pieces together
         if (!over(page) && (inner.children.length >= 2 || rest.length === 0)) {
           // the first part fits here; the rest continues in a fresh card on the next page
-          const cont = node.cloneNode(false), shell = inner.cloneNode(false);
-          cont.appendChild(shell);
+          let cont, shell;
+          if (repeat) {
+            cont = node.cloneNode(true); shell = cont.querySelector(splitSel);
+            shell.replaceChildren(); cont.querySelectorAll('[data-once]').forEach(x => x.remove());
+          } else { cont = node.cloneNode(false); shell = inner.cloneNode(false); cont.appendChild(shell); }
           rest.forEach(k => shell.appendChild(k));
-          return place(newPage(section), section, cont, splitSel, depth + 1);
+          return place(newPage(section), section, cont, splitSel, depth + 1, false, repeat);
         }
         rest.forEach(k => inner.appendChild(k)); // nothing fits here: put it back and move the whole block
       }
       if (page.body.children.length > 1 && depth < 6) {
         page.body.removeChild(node);
-        return place(newPage(section), section, node, splitSel, depth + 1);
+        return place(newPage(section), section, node, splitSel, depth + 1, false, repeat);
       }
       warnings.push(`Block taller than a page in section "${section.id}"`);
       return page;
@@ -76,7 +87,8 @@
       section.page = page;
       section.blocks.forEach(b => {
         const html = typeof b === 'string' ? b : b.html, node = el(html);
-        page = place(page, section, node, typeof b === 'string' ? null : b.split);
+        page = place(page, section, node, typeof b === 'string' ? null : b.split, 0, typeof b !== 'string' && !!b.keep,
+          typeof b !== 'string' && !!b.repeat);
       });
       current = page; carry = !!section.mergeNext;
     });

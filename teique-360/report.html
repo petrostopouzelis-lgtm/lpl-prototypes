@@ -150,6 +150,8 @@
     let data;
     if (q.get('data')) data = await (await fetch(q.get('data'))).json();
     else { await script('data/' + file + '.js?v=' + Date.now()); data = window.TEIQ_FILES[file]; }
+    // refuse a broken data file before anything is drawn (T.checkData in src/model.js): build-pdf.js prints the list
+    const dataCheck = T.assertData(data);
     const images = ['assets/back-cover.jpg', 'assets/logo-monogram.png'].map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; }));
     await Promise.all([document.fonts.load('300 12pt Inter'), document.fonts.load('500 26pt Manrope'), ...images]);
     await document.fonts.ready;
@@ -162,14 +164,21 @@
     document.title = 'TEIQue 360° Report: ' + data.subject.name;
     window.__REPORT_NAME = data.subject.name;
     const r = window.__REPORT = T.report.paginate(built, mount);   // measured at 100%, before any zoom
+    r.dataWarnings = dataCheck.warnings;
     const missing = mount.querySelectorAll('.needed').length;
     $('v-status').textContent = `${r.pages} pages` + (missing ? ` · ${missing} texts missing` : '') + (r.warnings.length ? ` · ${r.warnings.length} layout warning${r.warnings.length > 1 ? 's' : ''}: ${r.warnings[0]}` : '');
     $('v-status').classList.toggle('warn', r.warnings.length > 0);
     applyView();
     if (q.get('print') === '1') setTimeout(() => window.print(), 300);
   } catch (e) {
-    window.__REPORT = { error: String(e && e.stack || e) };
-    mount.textContent = 'Report failed: ' + e;
+    if (e && e.problems) {
+      // a data file that fails the check: say what is wrong with it, field by field, and nothing else
+      window.__REPORT = { error: e.message, problems: e.problems };
+      mount.innerHTML = `<div style="max-width:600pt;margin:24pt auto;padding:0 16pt;font:400 12pt/1.5 Inter,sans-serif"><h1 style="font-size:18pt">The report data has ${e.problems.length} problem${e.problems.length > 1 ? 's' : ''}</h1><ul>${e.problems.map(t => `<li>${T.svg.esc(t)}</li>`).join('')}</ul></div>`;
+    } else {
+      window.__REPORT = { error: String(e && e.stack || e) };
+      mount.textContent = 'Report failed: ' + e;
+    }
     $('v-status').textContent = 'Failed';
   }
   document.documentElement.dataset.ready = '1';

@@ -119,8 +119,7 @@
     build(data, lib, k) {
       const { P, add, head, fmt } = k, sc = {}, lv = {}, Pg = lib.pages, IC = lib.icons || {};
       lib.order.forEach(id => {
-        const v = Math.round(+((data.scores || {})[id]));
-        if (!isFinite(v)) throw new Error(`The Big Five data file has no "${id}" score.`);
+        const v = Math.round(RP.num((data.scores || {})[id], `The Big Five "${id}" percentile (scores.${id})`));
         sc[id] = T.clamp(v, 0, 100); lv[id] = levelOf(sc[id], lib.scoring.levels);
       });
       const icon = (key, cls) => (IC[key] ? `<img class="${cls}" src="${IC[key]}" alt="">` : '');

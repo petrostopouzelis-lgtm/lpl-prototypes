@@ -28,10 +28,11 @@
     build(data, lib, k) {
       const { P, esc, fmt, add, head } = k, Ct = lib.contents, Sm = lib.summary, X = lib.indices, sc = lib.scoring;
       const pair = (data.members || []).slice(0, 2);
-      if (pair.length < 2) throw new Error('The Compatibility data file needs two people (members).');
-      pair.forEach(m => T.FACET_ORDER.forEach(f => { if (!isFinite(+(m.facets || {})[f])) throw new Error(`${m.name} has no score for "${f}".`); }));
+      if ((data.members || []).length !== 2) throw new Error(`The Compatibility report is about exactly two people; the data file has ${(data.members || []).length} (members).`);
+      RP.uniqueNames(pair, 'Person');
+      pair.forEach(m => T.FACET_ORDER.forEach(f => RP.num((m.facets || {})[f], `${m.name}'s "${f}" score`)));
       const ix = data.indices || {};
-      ['elevation', 'scatter', 'shape', 'signature'].forEach(id => { if (!isFinite(+ix[id])) throw new Error(`The data file has no "${id}" index.`); });
+      ['elevation', 'scatter', 'shape', 'signature'].forEach(id => RP.num(ix[id], `The "${id}" index (indices.${id})`));
       const shown = v => Math.max(sc.min, Math.min(sc.max, Math.round(+v)));
 
       k.cover(lib.cover_html, 'TEIQue® Compatibility Report');

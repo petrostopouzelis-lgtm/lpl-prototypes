@@ -141,8 +141,11 @@
     $('v-status').classList.toggle('warn', r.warnings.length > 0);
     applyView();
   } catch (e) {
-    window.__REPORT = { error: String(e && e.stack || e) };
-    mount.textContent = 'Report failed: ' + e;
+    // the products' data checks throw a plain Error with a message for people (RP.num, RP.validate, ...): the PDF tool
+    // prints it as the data file's problem; any other error (a bug) keeps its stack for whoever fixes it
+    const refused = e && e.constructor === Error;
+    window.__REPORT = refused ? { error: e.message, problems: [e.message] } : { error: String(e && e.stack || e) };
+    mount.textContent = (refused ? 'This report cannot be made from this data file: ' : 'Report failed: ') + (refused ? e.message : e);
     $('v-status').textContent = 'Failed';
   }
   document.documentElement.dataset.ready = '1';

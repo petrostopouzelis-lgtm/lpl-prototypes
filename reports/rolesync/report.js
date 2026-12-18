@@ -43,6 +43,7 @@
     name: 'TraitEI RoleSync',
     // the cover: the candidates' average shape with the job profile's ideal shape over it as a white outline (each
     // desired level at the middle of its band: low 15, average 50, high 85); the results outside it whitened
+    coverWhy: () => "the RoleSync cover needs the candidates' facet scores (members[].scores)",
     cover(data) {
       const pf = (data.profile || {}).facets || {}, ms = (data.members || []).filter(m => m.scores);
       if (!ms.length || !FACETS.every(f => pf[f] && pf[f].desired in MID)) return null;
@@ -63,17 +64,21 @@
         const supply = {};
         FACETS.forEach(f => {
           if (m.supply && SUPPLY.includes(m.supply[f])) { supply[f] = m.supply[f]; return; }
-          const v = +((m.scores || {})[f]), want = LEVEL[pf[f].desired];
-          if (!isFinite(v)) throw new Error(`${m.name} has no supply or score for "${f}".`);
+          const want = LEVEL[pf[f].desired];
+          if ((m.scores || {})[f] == null) throw new Error(`${m.name} has no supply or score for "${f}".`);
+          const v = RP.num(m.scores[f], `${m.name}'s "${f}" score`);
           if (want == null) throw new Error(`The job profile has no desired level for "${f}" (low, average or high).`);
           const l = level(v);
           supply[f] = l === want ? 'desired' : l > want ? 'over' : 'under';
         });
+        // scores given beside the ticks feed the cover: they must be real percentiles too
+        Object.keys(m.scores || {}).forEach(f => RP.num(m.scores[f], `${m.name}'s "${f}" score`));
         let total = 0, earned = 0;
         FACETS.forEach(f => { const w = sc.weights[pf[f].importance]; total += w; earned += w * sc.credit[supply[f]]; });
         const worked = total ? (100 * earned / total) * sc.scale.times - sc.scale.minus : 0;
-        const res = isFinite(+m.compatibility) && m.compatibility !== null && m.compatibility !== '' ? +m.compatibility : worked;
-        return { name: m.name, supply, res, pct: Math.round(res), i };
+        // the compatibility as LPL's system printed it, when the data gives it; otherwise worked out here
+        const res = m.compatibility == null || m.compatibility === '' ? worked : RP.num(m.compatibility, `${m.name}'s compatibility`);
+        return { name: m.name, supply, res, pct: RP.round(res), i };
       });
       if (!people.length) throw new Error('The RoleSync data file has no candidates (members).');
       // highest compatibility first; equal ones keep their order in the data
@@ -92,7 +97,7 @@
       add('ranking', R.title, T.BLUE, [head(R.title),
         RP.groupCard({ name: data.group || R.no_group, none: !data.group, color: data.group_color, count: fmt(R.candidates, { n: people.length }),
           body: `<h2 class="rs-otitle">${esc(fmt(R.overview, { profile }))}</h2>`, names: people.map(p => p.name) }),
-        RP.table(R.columns.map(c => esc(c)), rows, { title: esc(R.table_title), cols: ['c w', 'w', 'fill'], cls: 'rs-rank' + (people.length > 10 ? ' dense' : '') })],
+        RP.table(R.columns.map(c => esc(c)), rows, { title: esc(R.table_title), cols: ['c w', 'w', 'fill'], cls: 'rs-rank' + (people.length > 10 ? ' dense' : ''), split: true })],
         { tocTitle: C.ranking, tocSubs: [{ title: fmt(C.overview, { profile }) }] });
 
       // ---- one page per candidate

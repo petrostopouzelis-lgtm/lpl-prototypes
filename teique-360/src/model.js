@@ -152,11 +152,99 @@
   // Linear scale, used by the gauge and the wheel.
   T.lin = (s, a, b) => a + (T.clamp(s, 0, 100) / 100) * (b - a);
 
+  // ---- Data check for a 360 report file (data/DATA-FORMAT.md). Without it a missing or broken score
+  // printed straight into the report ("Empathy 24undefined", "You -5%"). Returns { errors, warnings }:
+  // errors stop the report, warnings are shown and the report still builds. Every message is plain
+  // text, starts with the field it is about (so the hub can make that bold) and quotes the value found.
+  // Used by report.html, web.html and the hub (and by T.view below, as a safety net), so all of them refuse
+  // the same files. The scales are always TEIQue's, whatever T.useModel last switched the charts to.
+  const show = v => v === undefined ? 'missing' : v === null ? 'null' : typeof v === 'string' ? JSON.stringify(v)
+    : typeof v === 'object' ? (Array.isArray(v) ? 'a list' : 'an object') : String(v);
+  const has = v => v !== undefined && v !== null && v !== '';
+  const wholeAtLeast = (v, min) => typeof v === 'number' && Number.isInteger(v) && v >= min;
+  T.checkData = d => {
+    const errors = [], warnings = [], M = T.MODELS.teique;
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return { errors: ['The file does not hold a report: expected an object with subject, report, self, others and groups.'], warnings };
+    const keys = ['global'].concat(M.GROUPS.filter(g => g.scored).map(g => g.id), M.GROUPS.flatMap(g => g.facets));
+    const label = k => (M.FACETS[k] || M.GROUPS.find(g => g.id === k) || M.GLOBAL).name;
+    // all 20 scores, each a percentile from 1 to 99 (a number, not text)
+    const scores = (obj, where) => {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) { errors.push(`${where} is ${show(obj)}; it must hold the ${keys.length} scores.`); return; }
+      keys.forEach(k => {
+        const v = obj[k], f = `${where}.${k} (${label(k)})`;
+        if (v === undefined) errors.push(`${f} is missing; every score must be a percentile from 1 to 99.`);
+        else if (typeof v !== 'number' || !isFinite(v)) errors.push(`${f} is ${show(v)}; it must be a number, a percentile from 1 to 99.`);
+        else if (v < 1 || v > 99) errors.push(`${f} is ${v}; scores are percentiles from 1 to 99.`);
+        else if (!Number.isInteger(v)) warnings.push(`${f} is ${v}, not a whole number; the report prints it as given.`);
+      });
+    };
+    // the person's name: on the cover and every page
+    const sub = d.subject;
+    if (!sub || typeof sub !== 'object') errors.push(`subject is ${show(sub)}; it must hold at least the person's name.`);
+    else if (typeof sub.name !== 'string' || !sub.name.trim()) errors.push(`subject.name is ${show(sub.name)}; it must be the person's name as text (it goes on the cover and every page).`);
+    // the date: on the cover and every page header; a real calendar date, so 2025-13-45 is refused
+    const rep = d.report;
+    if (!rep || typeof rep !== 'object') errors.push(`report is ${show(rep)}; it must hold at least the report date.`);
+    else {
+      const m = typeof rep.date === 'string' && rep.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const dt = m && new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+      if (!m || dt.getUTCFullYear() !== +m[1] || dt.getUTCMonth() !== +m[2] - 1 || dt.getUTCDate() !== +m[3])
+        errors.push(`report.date is ${show(rep.date)}; it must be a real date written YYYY-MM-DD, for example 2026-10-14.`);
+    }
+    scores(d.self, 'self');
+    if (has(d.self_raw) && (typeof d.self_raw !== 'object' || Array.isArray(d.self_raw))) errors.push(`self_raw is ${show(d.self_raw)}; leave it out or give the raw scores by scale.`);
+    else if (d.self_raw) Object.keys(d.self_raw).forEach(k => {
+      const v = d.self_raw[k];
+      if (v != null && (typeof v !== 'number' || !isFinite(v))) errors.push(`self_raw.${k} is ${show(v)}; a raw score must be a number.`);
+    });
+    // the raters' average: scores and counts
+    const o = d.others;
+    if (!o || typeof o !== 'object' || Array.isArray(o)) errors.push(`others is ${show(o)}; it must hold the raters' average scores and counts.`);
+    else {
+      scores(o.scores, 'others.scores');
+      if (!wholeAtLeast(o.responded, 1)) errors.push(`others.responded is ${show(o.responded)}; it must be the number of raters who responded, at least 1.`);
+      if (has(o.invited) && !wholeAtLeast(o.invited, 0)) errors.push(`others.invited is ${show(o.invited)}; leave it out or give the number of raters invited.`);
+      else if (wholeAtLeast(o.responded, 1) && has(o.invited) && o.responded > o.invited) warnings.push(`others: ${o.responded} responded but only ${o.invited} invited.`);
+    }
+    // rater groups: optional, but each one given needs a name and counts, and scores once anyone in it responded
+    if (d.groups === undefined || (Array.isArray(d.groups) && !d.groups.length)) warnings.push('groups is empty; the rater-group charts will show you and all others only.');
+    else if (!Array.isArray(d.groups)) errors.push(`groups is ${show(d.groups)}; it must be a list of rater groups.`);
+    else {
+      d.groups.forEach((g, i) => {
+        const where = `groups[${i}]`;
+        if (!g || typeof g !== 'object' || Array.isArray(g)) { errors.push(`${where} is ${show(g)}; it must be a rater group with an id, a label and counts.`); return; }
+        ['id', 'label'].forEach(k => { if (typeof g[k] !== 'string' || !g[k].trim()) errors.push(`${where}.${k} is ${show(g[k])}; every rater group needs an id and a label as text.`); });
+        const named = `${where}${typeof g.label === 'string' && g.label.trim() ? ` (${g.label})` : ''}`;
+        if (!wholeAtLeast(g.responded, 0)) errors.push(`${where}.responded is ${show(g.responded)}; it must be the number of raters in ${named} who responded (0 or more).`);
+        else if (g.responded > 0) scores(g.scores, where + '.scores');
+        if (has(g.invited) && !wholeAtLeast(g.invited, 0)) errors.push(`${where}.invited is ${show(g.invited)}; leave it out or give the number of raters invited.`);
+        else if (wholeAtLeast(g.responded, 0) && has(g.invited) && g.responded > g.invited) warnings.push(`${named}: ${g.responded} responded but only ${g.invited} invited.`);
+        if (has(g.raters) && !Array.isArray(g.raters)) errors.push(`${where}.raters is ${show(g.raters)}; leave it out or give a list of raters.`);
+        else (g.raters || []).forEach((r, j) => {   // printed on the Rater Groups page
+          if (!r || typeof r !== 'object' || typeof r.name !== 'string' || !r.name.trim()) errors.push(`${where}.raters[${j}].name is ${show(r && typeof r === 'object' ? r.name : r)}; every rater listed needs a name as text.`);
+        });
+      });
+      const sum = d.groups.reduce((s, g) => s + ((g && typeof g.responded === 'number' && g.responded) || 0), 0);
+      if (o && wholeAtLeast(o.responded, 1) && sum !== o.responded) warnings.push(`The groups add up to ${sum} raters, but others.responded says ${o.responded}.`);
+    }
+    return { errors, warnings };
+  };
+  // Throws when the data cannot make a report. The error carries the list (e.problems) for the page to show.
+  T.assertData = d => {
+    const c = T.checkData(d);
+    if (!c.errors.length) return c;
+    const e = new Error(`The report data has ${c.errors.length} problem${c.errors.length > 1 ? 's' : ''}:\n` + c.errors.map(t => '- ' + t).join('\n'));
+    e.name = 'DataError'; e.problems = c.errors; e.warnings = c.warnings;
+    throw e;
+  };
+
   // One normalised view of a report data file, so charts never touch the raw shape.
   // Applies the anonymity rule: a group with fewer raters than minGroupSize is not
   // shown on its own unless it is listed in alwaysShowGroups.
   // opt.hideGroups: group ids the reader has switched off (web view).
+  // A file that fails the data check above stops here, so no page can print a broken score.
   T.view = (data, opt) => {
+    T.assertData(data);
     const st = data.settings || {}, hide = (opt && opt.hideGroups) || [];
     const min = st.minGroupSize || 1, keep = st.alwaysShowGroups || [];
     const groups = (data.groups || []).map(g => ({ ...g, shown: (g.responded >= min || keep.includes(g.id)) && !hide.includes(g.id) }));

@@ -106,7 +106,7 @@
   },
   {
    "where": "summary statistics",
-   "what": "As teique_dev does: the average is rounded to a whole number, the standard deviation has two decimals, and the minimum and maximum are printed unrounded (94.2, 98.16), while the team circles round them (94%, 98%). Each group's value is first kept between 1% and 99%. The sample's middle group value is not printed; 96 gives the sample's average (96) and standard deviation (1.98)."
+   "what": "As teique_dev does: the average is rounded to a whole number, the standard deviation has two decimals, and the minimum and maximum are printed unrounded (94.2, 98.16), while the team circles round them (94%, 98%). Each group's value is first kept between 1% and 99%. The sample's middle group value is not printed; 96 gives the sample's average (96) and standard deviation (1.98). Rounding follows teique_dev's (halves go up: 95.5 becomes 96); the minimum and maximum keep at most 14 significant digits, so a value such as 94.2 never prints as 94.20000000000002. In very rare half-way cases the standard deviation's second decimal can differ from teique_dev by one (teique_dev's number_format rounds the stored binary value)."
   },
   {
    "where": "group values",

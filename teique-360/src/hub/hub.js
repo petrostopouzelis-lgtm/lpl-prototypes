@@ -135,30 +135,15 @@
   function check(d) {
     if (isFF()) return checkFF(d);
     if (isMore()) return checkMore(d);
-    const errors = [], warnings = [], scores = scoresCheck(errors, warnings);
-    if (!d || typeof d !== 'object' || Array.isArray(d)) return { errors: ['The file does not hold a report: expected an object with <b>subject</b>, <b>self</b>, <b>others</b> and <b>groups</b>.'], warnings };
-    const rep = checkCommon(d, errors, warnings);
+    // the 360's own check lives in src/model.js (T.checkData), shared with report.html and web.html, so the
+    // hub, the page viewer and the PDF tool refuse the same files; here its plain text gets its field in bold
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return { errors: ['The file does not hold a report: expected an object with <b>subject</b>, <b>self</b>, <b>others</b> and <b>groups</b>.'], warnings: [] };
+    const c = T.checkData(d), bold = t => esc(t).replace(/^([a-z_]+(?:\[\d+\])?(?:\.[a-z_]+(?:\[\d+\])?)*)/, '<b>$1</b>');
+    const errors = c.errors.map(bold), warnings = [];
+    if (d.schema !== R().schema) warnings.push(`<b>schema</b> is ${d.schema ? `"${esc(String(d.schema))}"` : 'missing'}; this report reads "${R().schema}".`);
+    const rep = d.report || {};
     if (rep.form && rep.form !== 'TEIQue-360') warnings.push(`<b>report.form</b> is "${esc(String(rep.form))}"; only the full form (TEIQue-360) is built so far.`);
-    scores(d.self, 'self');
-    const o = d.others;
-    if (!o || typeof o !== 'object') errors.push('<b>others</b> is missing: the raters\' average scores and counts.');
-    else {
-      scores(o.scores, 'others.scores');
-      if (!(o.responded >= 1)) errors.push('<b>others.responded</b> must be at least 1.');
-      if (o.invited != null && o.responded > o.invited) warnings.push(`<b>others</b>: ${o.responded} responded but only ${o.invited} invited.`);
-    }
-    if (!Array.isArray(d.groups) || !d.groups.length) warnings.push('<b>groups</b> is empty; the rater-group charts will show you and all others only.');
-    else {
-      d.groups.forEach((g, i) => {
-        const where = `groups[${i}]${g && g.label ? ` (${esc(String(g.label))})` : ''}`;
-        if (!g || !g.id || !g.label) errors.push(`<b>${where}</b> needs an <b>id</b> and a <b>label</b>.`);
-        if (!g) return;
-        if (g.responded > 0) scores(g.scores, where + '.scores');
-        if (g.invited != null && g.responded > g.invited) warnings.push(`<b>${where}</b>: ${g.responded} responded but only ${g.invited} invited.`);
-      });
-      const sum = d.groups.reduce((s, g) => s + ((g && g.responded) || 0), 0);
-      if (o && o.responded != null && sum !== o.responded) warnings.push(`The groups add up to ${sum} raters, but <b>others.responded</b> says ${o.responded}.`);
-    }
+    warnings.push(...c.warnings.map(bold));
     return { errors, warnings };
   }
   const list = a => a.length <= 3 ? a.join(', ') : `${a.slice(0, 3).join(', ')} and ${a.length - 3} more`;
@@ -502,7 +487,15 @@
       setStatus(state.issues.errors.length ? '<span class="w">The data file has problems</span>' : 'No data');
       return;
     }
-    if (report) await buildReport(); else renderCharts();
+    if (!report) return renderCharts();
+    // the report modules refuse data they cannot print correctly (a missing or out-of-range score, a bad date,
+    // two people with one name): say why here instead of leaving the page on "Drawing the cover…"
+    try { await buildReport(); }
+    catch (e) {
+      console.error(e); mount.innerHTML = ''; lastReport = null;
+      $('x-pdf').disabled = $('x-html').disabled = $('x-zip').disabled = true;
+      setStatus(`<span class="w">This report cannot be made from this file: ${esc(e && e.message || String(e))}</span>`);
+    }
   }
 
   // ---------------------------------------------------------------- wiring

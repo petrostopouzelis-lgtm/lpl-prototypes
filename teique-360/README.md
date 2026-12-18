@@ -38,7 +38,7 @@ Petros asked for better readability throughout, larger chart text, larger Low/Hi
 ### Wording audit and "Added" tags (2026-11-14, later still)
 
 - `AUDIT-2010.md`: the report's wording checked against the 2010 sample report, both ways. All running text is the 2010 wording; nothing from it is missing except the listed differences (names, cover, footer, chart furniture). `node tools/audit-text.js` re-runs the check.
-- What is wholly new compared with the 2010 report carries a small blue **"+ Added"** tag: the three extra pages, the raters cards and the score wheel on each factor and facet page. Charts the 2010 report already had and that were only redrawn (petal chart, Global score, rater-group strip) are not tagged. Off with "Mark additions" in the viewer, `marks=0`, `--no-marks`, or `marks: false` in `T.report.build`. **Switch them off for a finished report.**
+- What is wholly new compared with the 2010 report carries a small blue **"+ Added"** tag: the three extra pages, the raters cards and the score wheel on each factor and facet page. Charts the 2010 report already had and that were only redrawn (petal chart, Global score, rater-group strip) are not tagged. Off with "Mark additions" in the viewer, `marks=0`, or `marks: false` in `T.report.build`. **Switch them off for a finished report.** `build-pdf.js` leaves them out unless given `--marks` (2026-12-18; `--no-marks` is still accepted and changes nothing).
 - The profile legend now uses the 2010 wording; the coach table's "Scale" heading is gone.
 
 ### New cover (2026-11-14, evening)
@@ -86,7 +86,7 @@ The 360° results also appear in the coach account prototype (`../user platforms
 ## Commands
 
 ```
-node tools/build-pdf.js [data.json] [out.pdf] [--fill=none|typical|long] [--watermark] [--no-extras] [--scales=pair] [--no-marks] [--png]
+node tools/build-pdf.js <data.json> [out.pdf] [--fill=none|typical|long] [--watermark] [--no-extras] [--scales=pair] [--marks] [--strict] [--png]
 node tools/check-charts.js       # draw every chart from every data file; exit 1 on broken output
 node tools/audit-text.js         # compare the report's wording with the 2010 report, both ways
 node tools/make-sample.js        # rebuild data/sample-360.json
@@ -95,7 +95,7 @@ node tools/wrap-json.js          # after editing text/library.json or any data f
 node tools/seed-old-report-text.js   # how the 2010 wording got into the library (safe to re-run)
 ```
 
-`--fill` controls the grey filler shown where text is missing. `--no-extras` leaves out the three pages the 2010 report did not have. `--png` also saves one image per page.
+`build-pdf.js` makes a finished report by default: no grey filler where text is missing and no "+ Added" tags. `--fill=typical` or `--fill=long` adds the filler (for judging layouts), `--marks` the tags. `--no-extras` leaves out the three pages the 2010 report did not have. `--strict` still writes the PDF but exits with code 3 if any "Text needed" or "Cover needed" marker is left in it, and lists them. `--png` also saves one image per page. A data file that breaks `data/DATA-FORMAT.md` (a missing, empty or out-of-range score, no name, a date that is not YYYY-MM-DD) makes no PDF: each problem is printed and the exit code is 1. Exit codes are listed in `INTEGRATION.md`. (The page viewer and the hub keep their own on-screen defaults: filler and tags on.)
 
 ## Layout
 

@@ -157,8 +157,10 @@ p.note.mid { text-align: center; font-style: italic; }
 
 /* rater groups */
 .rg + .rg { margin-top: 14pt; }
+.rg + .rg.more { margin-top: 0; }   /* a long group's next four raters: part of the same list */
 .rg h5 { font: 500 12.5pt/16pt Inter, sans-serif; color: var(--c); margin: 0 0 4pt; }
 .rl { display: grid; grid-template-columns: 140pt 1fr; gap: 10pt; font: 300 11.5pt/17.5pt Inter, sans-serif; }
+.rl > span { min-width: 0; overflow-wrap: anywhere; }   /* a very long name wraps inside its column */
 
 /* low scorers / high scorers */
 .scorers { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; align-items: stretch; }

@@ -150,7 +150,7 @@
   },
   {
    "where": "ranking page",
-   "what": "Candidates with the same compatibility (Joe Smith and Wei Bo at 8%, Maria Green and Greg Roll at 1%) keep the order they have in the data, as in the sample; teique_dev's sort leaves their order to chance."
+   "what": "Candidates with the same compatibility (Joe Smith and Wei Bo at 8%, Maria Green and Greg Roll at 1%) keep the order they have in the data, as in the sample and as teique_dev does (its sort keeps equal candidates in the order it reads them)."
   },
   {
    "where": "introduction",
@@ -171,6 +171,14 @@
   {
    "where": "cover",
    "what": "The sample's cover is the same picture as the Team report's (a hand holding a TEIQue wheel), with the title in a white box. The report uses a cover from the cover generator made for RoleSync (Petros, 2026-12-18): the candidates' average shape, the job profile's ideal shape over it as a white outline (each desired level at the middle of its band: low 15, average 50, high 85), and the parts of the shape outside the outline whitened. The sample's candidates have only ticks, so the sample data's facet scores are made up inside the band each tick shows; the report itself still reads the ticks."
+  },
+  {
+   "where": "ranking page",
+   "what": "teique_dev's ranking page stops after 19 candidates: from the 20th on, candidates are left out of the ranking (their own pages are still made). The report ranks every candidate; a long ranking table continues on the next page with its column headings repeated. To confirm with LPL that the limit is not wanted."
+  },
+  {
+   "where": "compatibility",
+   "what": "Percentages are rounded as teique_dev rounds them (halves go up: 30.5 becomes 31). Scores in the data must be whole numbers: teique_dev cuts decimals off (30.9 counts as 30), the report would round them, so a decimal score could change a result by one point."
   }
  ]
 }

@@ -48,25 +48,38 @@
   // the short form (TEIQue-SF) scores global trait EI and the four factors only
   F.PLATFORM_SHORT_KEYS = ['tot_tei', 'welbeing', 'selfcon', 'emotion', 'sociabil'];
 
+  // a problem with the platform data: shown in these words, without a stack trace, by the page (report.html),
+  // so the PDF builder stops with it
+  const fail = message => Object.assign(new Error(message), { dataError: true });
   F.fromPlatform = (p, lib) => {
-    if (!p || typeof p !== 'object') throw new Error('No platform data');
-    if (p.schema && p.schema !== 'teique-platform/1') throw new Error(`Unknown platform data "${p.schema}"`);
+    if (!p || typeof p !== 'object') throw fail('No platform data');
+    if (p.schema && p.schema !== 'teique-platform/1') throw fail(`Unknown platform data "${p.schema}"`);
     const version = F.PLATFORM_PRODUCTS[p.product];
-    if (!version) throw new Error(`The platform product "${p.product}" is not built by this generator yet`);
+    if (!version) throw fail(`The platform product "${p.product}" is not built by this generator yet`);
     if (lib && !lib.versions[version]) throw new Error(`The text library has no "${version}" version`);
-    const self = {}, missing = [];
+    const self = {}, missing = [], bad = [];
     const short = F.PLATFORM_SHORT_KEYS && /^sf_/.test(version), tsique = version === 'tsique';
     Object.entries(tsique ? F.PLATFORM_TSIQUE_KEYS : F.PLATFORM_KEYS).filter(([code]) => !short || F.PLATFORM_SHORT_KEYS.includes(code)).forEach(([code, id]) => {
-      const v = p.scores ? Number(p.scores[code]) : NaN;
-      if (Number.isFinite(v)) self[id] = Math.max(1, Math.min(99, Math.round(v)));
-      else missing.push(code);
+      // a column may come as a number or as its text ("8"); an empty column (null, "") is missing, not 0
+      const raw = p.scores && typeof p.scores === 'object' ? p.scores[code] : undefined;
+      const v = typeof raw === 'number' ? raw : typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN;
+      if (raw == null || raw === '') missing.push(code);
+      // percentiles: the platform's 0 and 100 print as the report's 1 and 99; anything else is not a score
+      else if (Number.isFinite(v) && v >= 0 && v <= 100) self[id] = Math.max(1, Math.min(99, Math.round(v)));
+      else bad.push(`${code} (${JSON.stringify(raw)})`);
     });
-    if (missing.length) throw new Error('Scores missing from the platform data: ' + missing.join(', '));
+    const problems = [];
+    if (missing.length) problems.push('scores missing: ' + missing.join(', '));
+    if (bad.length) problems.push('not a percentile from 0 to 100: ' + bad.join(', '));
+    const name = p.subject && typeof p.subject === 'object' ? p.subject.name : undefined;
+    if (typeof name !== 'string' || !name.trim()) problems.push('subject.name is missing');
+    if (!(typeof p.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.date))) problems.push(p.date == null || p.date === '' ? 'date is missing (write it YYYY-MM-DD)' : `date ${JSON.stringify(p.date)} is not in the form YYYY-MM-DD`);
+    if (problems.length) throw fail('The platform data cannot make this report: ' + problems.join('; ') + '.');
     const data = {
       schema: 'teique-ff/1',
       report: { form: tsique ? 'TSIQue' : short ? 'TEIQue-SF' : 'TEIQue-FF', version, language: p.lang_id === 3 || p.lang_id == null ? 'en' : String(p.lang_id),
         date: p.date || '', id: p.report_id != null ? String(p.report_id) : '', platform_product: p.product },
-      subject: { name: (p.subject && p.subject.name) || '' },
+      subject: { name },
       settings: { watermark: !!p.watermark, central_responding: !!p.central_responding },
       self,
     };

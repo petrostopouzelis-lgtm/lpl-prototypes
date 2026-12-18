@@ -152,12 +152,21 @@
     const images = ['back-cover.jpg', 'logo-monogram.png'].map(src => '../teique-360/assets/' + src).map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; }));
     await Promise.all([document.fonts.load('300 12pt Inter'), document.fonts.load('500 26pt Manrope'), ...images]);
     await document.fonts.ready;
+    // Which version, and whether the file can make it: stops here, with the problem by field, before any drawing.
+    // A version asked for (--version on the PDF builder, the Version menu) is made exactly or not at all: a file of
+    // another questionnaire (report.form) is not quietly made as a different version.
+    const version = T.ff.versionOf(data, window.TEIQ_FF_TEXT, q.get('version'));
+    if (q.get('version') && version !== q.get('version')) {
+      const L = window.TEIQ_FF_TEXT.versions, asked = L[q.get('version')], form = T.ff.formOf(L[version]);
+      throw Object.assign(new Error(`The version asked for cannot be made: ${asked.name} is made from a ${T.ff.formOf(asked)} file, but this data file is a ${form} file; its versions: ${Object.keys(L).filter(k => T.ff.canMake(form, L[k])).join(', ')}.`), { dataError: true });
+    }
+    T.ff.check(data, window.TEIQ_FF_TEXT, version);
     // the cover, drawn from the person's scores by the cover generator
     let coverImage = null;
     $('v-status').textContent = 'Drawing the cover…';
-    try { coverImage = await T.coverArt.render(data, T.ff.coverTitles(data, window.TEIQ_FF_TEXT, q.get('version'))); }
+    try { coverImage = await T.coverArt.render(data, T.ff.coverTitles(data, window.TEIQ_FF_TEXT, version)); }
     catch (e) { console.warn('Cover generator unavailable:', e); }
-    const built = T.ff.build(data, window.TEIQ_FF_TEXT, { fill: q.get('fill') || 'typical', watermark: q.get('watermark') === '1', version: q.get('version'), coverImage });
+    const built = T.ff.build(data, window.TEIQ_FF_TEXT, { fill: q.get('fill') || 'typical', watermark: q.get('watermark') === '1', version, coverImage });
     if ($('v-version')) $('v-version').value = built.version;
     window.__REPORT_VERSION = window.TEIQ_FF_TEXT.versions[built.version].name;
     document.title = `TEIQue ${window.__REPORT_VERSION} Report: ` + data.subject.name;
@@ -170,8 +179,10 @@
     applyView();
     if (q.get('print') === '1') setTimeout(() => window.print(), 300);
   } catch (e) {
-    window.__REPORT = { error: String(e && e.stack || e) };
-    mount.textContent = 'Report failed: ' + e;
+    // a problem with the data file is reported in its own plain words (the PDF builder prints it and stops);
+    // anything else with its stack, for whoever fixes the code
+    window.__REPORT = { error: e && e.dataError ? e.message : String(e && e.stack || e) };
+    mount.textContent = 'Report failed: ' + (e && e.dataError ? e.message : e);
     $('v-status').textContent = 'Failed';
   }
   document.documentElement.dataset.ready = '1';

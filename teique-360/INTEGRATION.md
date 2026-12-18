@@ -30,13 +30,34 @@ report.html?data=/api/reports/123/360.json
 ## Making PDFs
 
 ```
-node tools/build-pdf.js <data.json> <out.pdf> [--fill=none] [--watermark] [--scales=pair] [--png]
+node tools/build-pdf.js <data.json> [out.pdf] [--strict] [--watermark] [--scales=pair] [--png=<dir>]
 ```
 
 - Needs Node 22 or newer and Chrome, Chromium or Edge on the machine. Set `CHROME_PATH` if the browser is somewhere unusual.
-- It starts a local server on a free port, loads `report.html`, waits until the page reports it has finished laying out, and prints with zero margins at A4.
-- Exit code 0 means success, 1 a failure, 2 a PDF that was written but has layout warnings (for example a block taller than a page).
+- It starts a local server on a free port, loads `report.html`, waits until the page reports it has finished laying out (at most 120 seconds), and prints with zero margins at A4.
+- **The defaults make a finished report:** no grey filler where wording is still missing, and no "+ Added" design-review tags. For layout reviews, `--fill=typical` (or `long`) adds the filler and `--marks` the tags. `--no-marks` is still accepted and changes nothing. The page viewer (`report.html` on screen) and the hub keep their own defaults (filler and tags on).
+- **`--strict`** is for production: the PDF is still written, but if any yellow "Text needed" or "Cover needed" marker is left in it the tool lists them and exits with code 3, so the job can hold the PDF back.
+- **The data is checked before anything is drawn** (`T.checkData` in `src/model.js`, also used by `web.html` and the hub). A missing field, a score that is null, empty, text or outside 1 to 99, a missing name or a report date that is not a real `YYYY-MM-DD` date stops the build: no PDF, every problem printed on its own line with the field and the value found, exit code 1. For example:
+
+  ```
+  Failed: The data file 360-123.json has 1 problem:
+    - self.empathy (Empathy) is -5; scores are percentiles from 1 to 99.
+  ```
+
+  Smaller oddities (a group that adds up differently from `others.responded`, a score that is not a whole number) are printed as `data note:` lines and the PDF is still made.
 - A few seconds and about 5 MB per report on a laptop (not timed precisely). Most of the size is card and header shadows, which Chrome stores as images.
+- A data file that is missing or not valid JSON gives one line (`Data file not found: <file>` or `Not valid JSON: <file>: <parser message>`) and exit code 1.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | PDF written, nothing to report |
+| 1 | Failed, no PDF: the data file is missing, not valid JSON or breaks the data format; the browser crashed; or the page took longer than 120 seconds |
+| 2 | PDF written, with layout warnings (for example a block taller than a page) |
+| 3 | PDF written with `--strict`, and "Text needed" or "Cover needed" markers are left in it (wins over 2) |
+| 64 | Usage error: no data file, an unknown option (a typo such as `--strcit` is never ignored) or a bad option value |
+
+The same tool builds the TEIQue Full Form (`../teique-ff/tools/build-pdf.js`, which also takes `--version=`) and the other report products (`../reports/tools/build-pdf.js`), with the same defaults, `--strict` and exit codes (except that the Full Form's builder, given no data file, builds its sample). The data check above is the 360's; the other reports have their own.
+
 
 **Server or browser?** The generator is built for a server or a job queue. Making the PDF in the user's browser would need either the print dialog (already wired to the Download button as a fallback) or a different library, and would not guarantee identical output. If the dashboard already runs Playwright or Puppeteer, replace the small protocol client in `build-pdf.js` with it; the page it loads stays the same.
 

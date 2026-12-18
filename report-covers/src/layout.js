@@ -107,15 +107,23 @@
   // name and date in the design system's blue gradient pill, centred
   function pillAt(ctx, d, py) {
     const name = d.name || '', date = d.date || '';
-    const nf = fit(ctx, name, f => MANROPE(400, f), 16, 380, 10);
-    ctx.font = MANROPE(400, nf); const nw = ctx.measureText(name).width, dw = ctx.measureText(date).width;
-    const ph = 40, pw = nw + dw + 74, px = W / 2 - pw / 2;
+    // the name gets whatever width the page leaves beside the date (30pt margins);
+    // a name too long for one line at 10pt wraps onto two lines and the pill grows
+    ctx.font = MANROPE(400, 16); const maxW = Math.min(380, W - 60 - 74 - ctx.measureText(date).width);
+    let nf = fit(ctx, name, f => MANROPE(400, f), 16, maxW, 10), lines = [name];
+    ctx.font = MANROPE(400, nf);
+    if (ctx.measureText(name).width > maxW) { const w2 = wrap2(ctx, name, f => MANROPE(400, f), 10, maxW, 7); nf = w2.f; lines = w2.lines; ctx.font = MANROPE(400, nf); const lw = Math.max(...lines.map(l => ctx.measureText(l).width)); if (lw > maxW) nf = Math.max(5, nf * maxW / lw); }
+    ctx.font = MANROPE(400, nf);
+    const nw = Math.max(...lines.map(l => ctx.measureText(l).width)), dw = ctx.measureText(date).width;
+    const lh = nf * 1.25, ph = 40 + (lines.length - 1) * lh, pw = nw + dw + 74, px = W / 2 - pw / 2;
+    const top = py - (lines.length - 1) * lh / 2;
     const g = ctx.createLinearGradient(px, 0, px + pw, 0); g.addColorStop(0, BLUE); g.addColorStop(1, '#66BAE2');
     ctx.save(); ctx.shadowColor = 'rgba(37,157,213,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
-    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 14); ctx.fill(); ctx.restore();
-    text(ctx, name, px + 22, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 22 + nw + 14, py + ph / 2, 3.2, 0, Math.PI * 2); ctx.fill();
-    text(ctx, date, px + 22 + nw + 28, py + ph / 2 + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(px, top, pw, ph, 14); ctx.fill(); ctx.restore();
+    const mid = top + ph / 2, y0 = mid - (lines.length - 1) * lh / 2;
+    lines.forEach((l, i) => text(ctx, l, px + 22, y0 + i * lh + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle'));
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px + 22 + nw + 14, mid, 3.2, 0, Math.PI * 2); ctx.fill();
+    text(ctx, date, px + 22 + nw + 28, mid + 0.5, MANROPE(400, nf), '#fff', 'left', 'middle');
   }
   // Title and person as ONE label: a blue gradient card, the report title on the first line
   // and name • date on the second, both in white.

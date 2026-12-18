@@ -65,9 +65,16 @@
   // per column (num: a number, right; c: centred; w: as narrow as its content); o.colour: the heads' colour
   RP.table = (heads, rows, o = {}) => {
     const cl = i => (o.cols && o.cols[i] ? ` class="${o.cols[i]}"` : '');
-    return `<div class="rp-table${o.cls ? ' ' + o.cls : ''}" style="--tc:${colourOf(o.colour).text}">${o.title ? `<h4 class="rp-ttitle">${o.title}</h4>` : ''}` +
+    // a narrow column (w) keeps its words on one line, but a very long entry (a long name) may wrap, so it cannot push
+    // the other columns out of the card
+    const tl = c => String(c).replace(/<[^>]*>/g, '').replace(/&\w+;/g, '_').length;
+    const cd = (c, i) => (o.cols && /(^| )w( |$)/.test(o.cols[i] || '') && tl(c) > 34 ? ` class="${o.cols[i]} wrap"` : cl(i));
+    const html = `<div class="rp-table${o.cls ? ' ' + o.cls : ''}" style="--tc:${colourOf(o.colour).text}">${o.title ? `<h4 class="rp-ttitle" data-once>${o.title}</h4>` : ''}` +
       `<table><thead><tr>${heads.map((h, i) => `<th${cl(i)}>${h}</th>`).join('')}</tr></thead>` +
-      `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${cl(i)}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      `<tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${cd(c, i)}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    // o.split: a section block that may continue on the next page between rows, in a new card with the column
+    // headings repeated (a long ranking or candidate list)
+    return o.split ? { html, split: 'tbody', repeat: true } : html;
   };
   // a person's initials in a blue gradient circle (the platforms' avatars), for people without a photo
   RP.avatar = (nm, cls) => `<span class="rp-av${cls ? ' ' + cls : ''}">${esc(initials(nm))}</span>`;
@@ -76,6 +83,7 @@
   // ring around the team's shape, from the members' facet scores (members: [{ name, facets: { id: 0-100 } }]).
   // The name on the cover is the platform group's (report.group), else the person who ordered the report. No
   // cover (the "Cover needed" page) when fewer than two members have facet scores.
+  RP.GROUP_COVER_WHY = 'the group cover needs the facet scores of at least two members';
   RP.groupCover = (data, title) => {
     const ms = (data.members || []).filter(m => m.facets && Object.keys(m.facets).length);
     if (ms.length < 2) return null;
@@ -83,10 +91,45 @@
       people: ms.map(m => ({ name: m.name, scores: m.facets })) };
   };
 
+  // ---- data checks shared by the products. A report must never print a wrong value: a missing, empty, non-numeric
+  // or out-of-range number stops the build with a message naming the field (the PDF tool then exits with 1), instead
+  // of reading as 0 or being clamped quietly (fuzz test, 2026-12-18).
+  RP.num = (v, what, lo = 0, hi = 100) => {
+    const bad = v === null || v === undefined || v === '' || typeof v === 'boolean' || typeof v === 'object' || !isFinite(+v);
+    if (bad) throw new Error(`${what} must be a number from ${lo} to ${hi}; the data file has ${v === undefined ? 'nothing' : JSON.stringify(v)}.`);
+    if (+v < lo || +v > hi) throw new Error(`${what} must be from ${lo} to ${hi}; the data file has ${v}.`);
+    return +v;
+  };
+  // every report: a person or account name to print, and the report date as YYYY-MM-DD (it gives the header date and
+  // the copyright year, so a missing date would change the report from day to day)
+  RP.validate = data => {
+    if (!data || typeof data !== 'object') throw new Error('The data file is empty or not an object.');
+    const nm = (data.subject || {}).name;
+    if (typeof nm !== 'string' || !nm.trim()) throw new Error('The data file has no name to print (subject.name).');
+    const d = String((data.report || {}).date || ''), m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const ok = m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
+    if (!ok) throw new Error(`The report date (report.date) must be a real date written YYYY-MM-DD; the data file has ${d ? JSON.stringify(d) : 'nothing'}.`);
+  };
+  // people are matched by name (a team lists its members by name), so two people with one name would share one score
+  RP.uniqueNames = (list, what) => {
+    const seen = new Set();
+    (list || []).forEach((m, i) => {
+      const nm = m && m.name;
+      if (typeof nm !== 'string' || !nm.trim()) throw new Error(`${what} ${i + 1} has no name.`);
+      if (seen.has(nm)) throw new Error(`Two ${what.toLowerCase()}s are called "${nm}". Names must be different (add an initial), because teams and groups list people by name.`);
+      seen.add(nm);
+    });
+  };
+  // rounding as LPL's PHP does: round() first cuts the value to 15 significant digits, so a sum that floating point
+  // leaves at 28.499999999999986 rounds to 29 there, not 28 (RoleSync compatibility, Group Sort average)
+  RP.round = v => Math.round(+(+v).toPrecision(15));
+
   RP.kit = (data, lib, opt = {}) => {
     const ASSETS = opt.assets || '../teique-360/assets/', fill = opt.fill || 'typical', st = data.settings || {};
     const year = String((data.report || {}).date || '').slice(0, 4) || new Date().getFullYear();
     const sections = [];
+    // why a product that has a generated cover has none for this data (its coverWhy), for the "Cover needed" page
+    const pdef = RP.products[(data.report || {}).product], coverWhy = pdef && pdef.coverWhy ? pdef.coverWhy(data) : '';
     const k = {
       data, lib, opt, esc, fmt, sections, year,
       P: (t, cls) => `<p${cls ? ` class="${cls}"` : ''}>${esc(t)}</p>`,
@@ -110,7 +153,7 @@
       cover: (titleHtml, alt, overlay) => sections.push({ id: 'cover', kind: 'cover', title: 'Cover', html: opt.coverImage
         ? `<img class="bg" src="${opt.coverImage}" alt="${esc(alt + ': ' + data.subject.name)}">`
         : lib.cover_image ? `<img class="bg own" src="${lib.cover_image}" alt="">${overlay || ''}`
-        : `<div class="rp-cover"><div class="needed">Cover needed: the cover generator has no cover for this report yet</div>
+        : `<div class="rp-cover"><div class="needed">Cover needed: ${esc(coverWhy || 'the cover generator has no cover for this report yet')}</div>
             <div class="t">${titleHtml}</div><div class="n">${esc(data.subject.name)}</div></div>` }),
       // the end of every report: the back cover, then the running header and footer
       finish: (extra = {}) => {
@@ -130,6 +173,7 @@
     const lib = (root.TEIQ_REPORT_TEXT || {})[id];
     if (!lib) throw new Error(`The wording for "${id}" is not loaded (reports/${id}/text.js).`);
     if (T.useModel) T.useModel('teique');
+    RP.validate(data);
     const built = def.build(data, lib, RP.kit(data, lib, opt));
     built.product = id;
     return built;

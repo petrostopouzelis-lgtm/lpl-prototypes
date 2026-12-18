@@ -55,16 +55,76 @@
   }
 
   // The version (Personal, Corporate, Leadership...) picks the wording: opt.version, else the data file's
-  // report.version, else Personal. Each version's pages, definitions and interpretations are in
-  // lib.versions[version]; the page design is the same.
-  // A Short Form data file has five scores only (global and the factors), so it cannot fill a Full Form version:
-  // it is then made as its own version.
-  // Likewise a version is only made from a data file that has all its scores (a TSIQue file makes the TSIQue).
+  // report.version, else the base version of the data file's form (Personal; SF Personal for a Short Form file).
+  // Each version's pages, definitions and interpretations are in lib.versions[version]; the page design is the same.
+  // The scores a version needs: global and the factors for the Short Form, and the facets too for every other version.
   F.needs = V => { const M = T.MODELS[V.model || 'teique'], ids = ['global'].concat(M.GROUPS.filter(g => g.scored).map(g => g.id));
     return V.template === 'short' ? ids : ids.concat(M.GROUPS.flatMap(g => g.facets)); };
+  // the questionnaire (report.form) a version is made from: the Short Form's five scores, the TSIQue's 17, or the Full Form's 20
+  F.FORMS = ['TEIQue-FF', 'TEIQue-SF', 'TSIQue'];
+  F.formOf = V => (V.template === 'short' ? 'TEIQue-SF' : V.model === 'tsique' ? 'TSIQue' : 'TEIQue-FF');
+  // whether a file of one form can make a version: its own form's versions, and a Full Form file the Short Form's
+  // too (its global and factor scores are the five the Short Form reports)
+  F.canMake = (form, V) => F.formOf(V) === form || (form === 'TEIQue-FF' && F.formOf(V) === 'TEIQue-SF');
+  // A problem with the data file: its message is plain English for the person who made the file, and the page
+  // shows it without a stack trace (report.html), so the PDF builder stops with it.
+  const dataError = (problems, lead = 'The data file cannot make this report: ') => Object.assign(new Error(lead + [].concat(problems).join('; ') + '.'), { dataError: true });
+  const known = (lib, x) => typeof x === 'string' && Object.prototype.hasOwnProperty.call(lib.versions, x);
+  const versionList = lib => Object.keys(lib.versions).join(', ');
+  // Which version to make. It is never guessed from which scores happen to be in the file: an unknown version, or a
+  // file that says it is one form (report.form) but names a version its form cannot make, stops the report. (Before
+  // 2026-12-18 a file missing one Full Form score was quietly made as a Short Form report instead.)
+  // A version picked in a menu (opt.version: the Report Hub's buttons) that the file's form cannot make gives way to
+  // the file's form, so a Short Form file is always made as a Short Form version: the same version of that form
+  // (Corporate -> SF Corporate), else the file's own version, else the form's first. The callers see which version was
+  // made (build().version); the page viewer and the PDF builder refuse when it is not the one asked for.
   F.versionOf = (data, lib, want) => {
-    const self = (data && data.self) || {}, fits = x => x && lib.versions[x] && F.needs(lib.versions[x]).every(id => self[id] != null);
-    return [want, data && data.report && data.report.version].concat(Object.keys(lib.versions)).find(fits) || 'personal';
+    const rep = (data && typeof data.report === 'object' && data.report) || {}, own = rep.version;
+    if (want != null && want !== '' && !known(lib, want)) throw dataError(`there is no "${want}" version (built: ${versionList(lib)})`, 'The version asked for cannot be made: ');
+    if (own != null && own !== '' && !known(lib, own) && !want) throw dataError(`report.version "${own}" is not a version of this report (built: ${versionList(lib)})`);
+    if (rep.form != null && rep.form !== '' && !F.FORMS.includes(rep.form)) throw dataError(`report.form "${rep.form}" is not a questionnaire this report is made from (${F.FORMS.join(', ')})`);
+    const form = rep.form || (known(lib, own) ? F.formOf(lib.versions[own]) : null);   // null: the file does not say
+    const ofForm = Object.keys(lib.versions).filter(k => F.formOf(lib.versions[k]) === (form || 'TEIQue-FF'));
+    if (want) {
+      if (!form || F.canMake(form, lib.versions[want])) return want;
+      return ['sf_' + want, want.replace(/^sf_/, ''), own].find(x => ofForm.includes(x)) || ofForm[0];
+    }
+    if (known(lib, own)) {
+      if (!F.canMake(form, lib.versions[own])) throw dataError(`report.version "${own}" is a ${F.formOf(lib.versions[own])} version, but report.form is "${form}"`);
+      return own;
+    }
+    return ofForm[0];
+  };
+  // Everything the pages print from the data file, checked before any page is made: the version's scores (a percentile
+  // from 1 to 99 each, data/DATA-FORMAT in README.md), the person's name and the date. Throws one message listing
+  // every problem, each by its field, so "high%" or "150%" can never reach a page.
+  F.check = (data, lib, ver) => {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw dataError('it does not hold a report (expected an object with subject, report and self)');
+    const V = lib.versions[ver], problems = [], self = data.self;
+    if (!self || typeof self !== 'object' || Array.isArray(self)) problems.push(`self (the scores) is missing; the ${V.name} report needs ${F.needs(V).join(', ')}`);
+    else {
+      const missing = [], bad = [];
+      F.needs(V).forEach(id => {
+        const x = self[id];
+        if (x == null || x === '') missing.push(`self.${id}`);
+        else if (typeof x !== 'number' || !isFinite(x) || x < 1 || x > 99) bad.push(`self.${id} (${JSON.stringify(x)})`);
+      });
+      // say which questionnaire the report is for, and why when the file does not say (no report.form or report.version)
+      const form = F.formOf(V), rep = data.report && typeof data.report === 'object' ? data.report : {};
+      const hint = !rep.form && !rep.version ? ` (the file gives neither report.form nor report.version, so it is made as ${form})` : form === 'TEIQue-FF' ? '' : ` (a ${form} file)`;
+      if (missing.length) problems.push(`the ${V.name} report${hint} needs a score for ${missing.join(', ')}`);
+      if (bad.length) problems.push(`${bad.join(', ')} ${bad.length > 1 ? 'are' : 'is'} not a percentile from 1 to 99`);
+    }
+    const name = data.subject && typeof data.subject === 'object' ? data.subject.name : undefined;
+    if (typeof name !== 'string' || !name.trim()) problems.push('subject.name is missing (the person\'s name goes on the cover and every page)');
+    const date = data.report && typeof data.report === 'object' ? data.report.date : undefined;
+    // the date is printed on the cover and every page, so it must be given, as a real YYYY-MM-DD date
+    if (date == null || date === '') problems.push('report.date is missing (the date goes on the cover and every page), write it YYYY-MM-DD');
+    else {
+      const m = typeof date === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(date), d = m && new Date(Date.UTC(+m[1], m[2] - 1, +m[3]));
+      if (!d || d.getUTCMonth() !== m[2] - 1 || d.getUTCDate() !== +m[3]) problems.push(`report.date ${JSON.stringify(date)} is not a date in the form YYYY-MM-DD`);
+    }
+    if (problems.length) throw dataError(problems);
   };
   // opt.assets: where the 360's back cover and logo images are, seen from the page (the Report Hub sits next
   // to them); opt.fill and opt.watermark as in the 360
@@ -76,9 +136,11 @@
   F.build = (data, lib, opt = {}) => {
     const ASSETS = opt.assets || '../teique-360/assets/';
     const ver = F.versionOf(data, lib, opt.version), V = lib.versions[ver], pg = V.pages, SC = V.scales, heads = lib.card_headings || [];
+    F.check(data, lib, ver);   // stops here, with the problems by field, rather than print "undefined" or "high%"
+    const rep = data.report || {};
     T.useModel(V.model || 'teique');   // TEIQue, or another instrument's structure (TSIQue)
     const fill = opt.fill || 'typical', st = data.settings || {};
-    const year = String(data.report.date || '').slice(0, 4) || new Date().getFullYear();
+    const year = String(rep.date || '').slice(0, 4) || new Date().getFullYear();
     // the charts read a "view" of the scores; the Full Form has one score per scale, the person's own
     const v = { data, self: data.self, others: data.self, groups: [], shownGroups: [], responded: 0, gap: () => 0 };
     const sections = [];
@@ -167,7 +229,7 @@
       return {
       sections,
       version: ver,
-      meta: { product: `${brand(V.brand || 'TEIQue')} ${esc(V.header)}`, name: data.subject.name, date: data.report.date, copyright: fmt(lib.footer.copyright, { year }),
+      meta: { product: `${brand(V.brand || 'TEIQue')} ${esc(V.header)}`, name: data.subject.name, date: rep.date, copyright: fmt(lib.footer.copyright, { year }),
         logo: ASSETS + 'logo-monogram.png', tocSubNumbers: false,
         watermark: !!st.watermark || opt.watermark, watermarkText: 'London Psychometric Laboratory Sample' }
       };

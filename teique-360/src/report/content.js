@@ -100,13 +100,21 @@
     const sub = data.subject, yrs = sub.time_in_role_years;
     const you = [sub.role ? `${pg.raters.role}: ${sub.role}` : '', yrs != null ? `${pg.raters.time}: ${yrs} ${yrs === 1 ? 'year' : 'years'}` : ''].filter(Boolean);
     const withRaters = v.groups.filter(g => g.responded > 0);
-    const groupList = withRaters.map(g => `<div class="rg"><h5>${esc(g.label)} (${g.responded})</h5>${(g.raters || []).map(r =>
-      `<div class="rl"><span>${esc(r.name)}</span><span>${esc(fmt(pg.raters.line, { years: r.known_years, contact: r.contact }))}</span></div>`).join('')}</div>`).join('');
+    // The card can outgrow its page (many raters, long names). It still moves to a new page whole when it fits
+    // there (keep), and only a card taller than a page splits, like a text card: each group is one piece, and a
+    // long group is cut into runs of four raters (.rg.more, no heading of its own) so a break can also fall
+    // inside it. Up to four raters per group the card is exactly as before.
+    const raterLine = r => `<div class="rl"><span>${esc(r.name)}</span><span>${esc(fmt(pg.raters.line, { years: r.known_years, contact: r.contact }))}</span></div>`;
+    const groupList = withRaters.map(g => {
+      const rs = g.raters || [], runs = [];
+      for (let i = 4; i < rs.length; i += 4) runs.push(`<div class="rg more">${rs.slice(i, i + 4).map(raterLine).join('')}</div>`);
+      return `<div class="rg"><h5>${esc(g.label)} (${g.responded})</h5>${rs.slice(0, 4).map(raterLine).join('')}</div>` + runs.join('');
+    }).join('');
     add('raters', pg.raters.title, T.BLUE, [
       head(pg.section_intro, pg.raters.title),
       you.length ? `<div><h4 class="sub">${esc(pg.raters.you)}</h4>${you.map(t => P(t, 'tight')).join('')}</div>` : '',
       chartTag(C.raters(v), 'Added chart'),
-      `<div><h4 class="sub">${esc(fmt(pg.raters.all, { n: v.responded }))}</h4><div class="card rgs">${groupList}</div></div>`
+      { html: `<div><h4 class="sub">${esc(fmt(pg.raters.all, { n: v.responded }))}</h4><div class="card rgs">${groupList}</div></div>`, split: '.rgs', keep: true }
     ]);
 
     // ---- global score

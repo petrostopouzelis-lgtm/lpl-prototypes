@@ -165,11 +165,12 @@
       (data.domains || []).forEach(d => { const m = list.find(x => x.id === d.id || x.title === d.name); if (m) byId[m.id] = d; });
       const missing = list.filter(x => !byId[x.id]).map(x => x.title);
       if (missing.length) throw new Error('The Scan-In data file has no scores for: ' + missing.join(', '));
-      list.forEach(x => { ['belief', 'importance', 'beliefPct', 'importancePct'].forEach(f => { if (!isFinite(+byId[x.id][f]) || byId[x.id][f] === '') throw new Error(`The Scan-In data file has no ${f} for ${x.title}.`); }); });
+      list.forEach(x => { ['belief', 'importance'].forEach(f => RP.num(byId[x.id][f], `${x.title}: ${f}`, 0, 500)); ['beliefPct', 'importancePct'].forEach(f => RP.num(byId[x.id][f], `${x.title}: ${f}`, 0, 100)); });
       // the totals: the data file's, else the average of the 17 domains (the sample's totals are that average)
       const t0 = data.total || {}, avg = f => Math.round(list.reduce((s, x) => s + +byId[x.id][f], 0) / list.length);
       const total = Object.assign({}, t0, { belief: t0.belief != null ? +t0.belief : avg('belief'), importance: t0.importance != null ? +t0.importance : avg('importance') });
-      if (!isFinite(+total.beliefPct) || !isFinite(+total.importancePct)) throw new Error('The Scan-In data file has no total percentiles (total.beliefPct, total.importancePct).');
+      ['beliefPct', 'importancePct'].forEach(f => RP.num(total[f], `The total ${f} (total.${f})`, 0, 100));
+      ['belief', 'importance'].forEach(f => RP.num(total[f], `The total ${f} (total.${f})`, 0, 500));
       const rows = list.map(x => ({ id: x.id, label: x.title, text: x.text, d: byId[x.id] }));
       const totalRow = { id: 'total', label: lib.normed.table.total, d: total };
 

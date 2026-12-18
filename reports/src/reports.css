@@ -44,6 +44,7 @@ h1.title, .chart svg text { font-variant-ligatures: none; }
 .rp-table .num { font-family: Manrope, sans-serif; font-weight: 600; text-align: right; white-space: nowrap; }
 .rp-table .c { text-align: center; }
 .rp-table .w { width: 1%; white-space: nowrap; }
+.rp-table td.w.wrap { white-space: normal; min-width: 170pt; overflow-wrap: anywhere; }
 .rp-table .fill { width: 99%; }
 .rp-table td.hi { color: var(--tc); font-weight: 600; }
 /* a score bar (RP.scoreBar): the value, then the track with the colour's gradient */

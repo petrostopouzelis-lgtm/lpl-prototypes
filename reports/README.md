@@ -33,6 +33,28 @@ No samples exist for Big Five, Coaching Aid and CDC; their wording and logic are
 - After changing any `text.json` or data file: `node reports/tools/wrap.js` (writes the `.js` copies the pages load
   and `src/products.js`).
 
+## Data checks and exit codes
+
+Before a report is laid out, `RP.validate` and each product's `build` check the data, and stop with a plain
+message naming the field (e.g. "The Global trait EI score (global) must be a number from 0 to 100; the data file
+has null") instead of printing a wrong report:
+
+- `subject.name` must be given; `report.date` must be a real date written YYYY-MM-DD.
+- Every score the report prints must be a number in its range (0-100 for per-cent scores and indices; 3Rs 0-200;
+  Scan-In raw scores 0-500). Missing, empty, text, true/false or out-of-range values are refused.
+- Names must be unique within a report (two candidates or members called the same are refused: their pages and
+  rings could not be told apart). Compatibility needs exactly two people.
+- Scores should be whole numbers, as teique_dev stores them (teique_dev cuts decimals off, the report rounds).
+- RoleSync needs either each facet's supply band or the candidate's facet score; Group Sort, Team Selection and
+  Team need each member's facet scores for their cover (else the "Cover needed" page, which says what is missing).
+
+`node reports/tools/build-pdf.js` makes a finished report by default (no grey filler where wording is missing;
+`--fill=typical` adds it for judging layouts). Exit codes: 0 done; 1 the data could not be read or was refused (the
+message says why); 2 the report was made but a block did not fit on a page (see the warning); 3 with `--strict`, the
+report was made but still has "Text needed" or "Cover needed" markers (a server should not send it); 64 wrong command.
+The command uses the 360 builder (`teique-360/tools/build-pdf.js`), so its options and the rest of its exit codes
+are described in `teique-360/INTEGRATION.md`.
+
 ## Layout
 
 ```
@@ -103,22 +125,22 @@ split across pages.
   and are maintained in one place. The samples' own differences in furniture (e.g. 3Rs prints name above date)
   follow the engine.
 - **Covers** (Petros, 2026-12-13): the cover generator's covers only. Products the generator has no structure for
+  get a plain title page with a "Cover needed" marker until their covers are made, after the report generation.
 - **Team covers** (Petros, 2026-12-18: "for all the team reports use the group cover from our new cover generator"): Group Sort, Team Selection and Team use the generator's group cover (`RP.groupCover` in `src/common.js`): the team's shape with one ring per member, from the members' facet scores (`members[].facets`). Group Sort and Team Selection draw every candidate in the pool; Team draws the team's members. The name on the cover is the platform group's (`report.group`), else the person who ordered the report, as the old covers did. Without facet scores for at least two members the report shows the "Cover needed" page. The 2025 samples only print each candidate's Global score, so the sample data's facet scores are made up in line with those (each data file's `source` says so). The old covers (a hand holding a printed page) are not used.
 - **RoleSync cover** (Petros, 2026-12-18: "the outline of the ideal shape for the selected preset in white stroke, placed over the results shape, and the results shape parts that are outside the outline are a bit whited out"): the candidates' average facet scores make the shape; the job profile's desired level on each facet (the middle of its band: low 15, average 50, high 85) makes the white outline; the shape is whitened (60%) where it reaches outside the outline. The average is used because one report covers every candidate. The sample's candidates have only ticks (under, desired, over), so the sample data's facet scores are made up inside the band each tick shows. The name on the cover is the group's (`group`), else the person who ordered the report.
 - **3Rs cover** (Petros, 2026-12-14): the 3Rs has no generated cover; it keeps the sample's own cover picture (`3rs/cover.jpg`, out of the sample PDF unchanged), placed as the sample places it, with the title, name and copyright set in the sample's fonts, sizes, colours and places.
 - **Big Five look** (Petros, 2026-12-14): the Big Five follows LPL's Figma file (LPL - Reports, page "TEIQue Big Five"): the trait icons beside every trait name, Figma's table, radar chart, wheel and score ring drawn from the scores, the coloured cards with their icons, page titles without numbers. The icons are Figma's pictures, in `big-five/icons/` (`tools/wrap.js` puts any `<id>/icons/*.png` into text.js as `lib.icons`). Where the Figma mock-up was placed by hand (some dots and petals; band labels 0-33/33-66/66-99) the report follows the scores and the report's real bands (30 and 70); see big-five/text.json flags.
-  get a plain title page with a "Cover needed" marker until their covers are made, after the report generation.
 - **3Rs** score logic revised from teique_dev's iq module (percentile from the IQ curve, levels from the chart's
   middle band, score marked at its true place on the axis): see `3rs/text.json` flags.
 
 ## Open items
 
+- Going live in place of teique_dev's report pages: see `../docs/replacement-readiness.md` (wording and norm tables in LPL's database, a platform-to-generator bridge, LPL decisions).
 - 3Rs: confirm the revised percentile and level cut points with LPL (`3rs/text.json` flags).
 - Covers for the products the cover generator does not have yet (Scan-In has its generated cover since 2026-12-14).
-- Report Hub: add these products.
 - **CDC look** (Petros, 2026-12-14): the cover is LPL's Figma cover (its background picture as `cdc/cover.jpg`, the words set on it live) and the Editorial Plate is the picture from LPL's Figma file (`cdc/icons/plate.png`; teique_dev's cdc.png was not in its code). The Profile Snapshot keeps teique_dev's three layer cards although Figma's page has none, as gradient cards with the report cards' drop shadow. The rest of Figma's CDC pages follow an older draft of the wording (e.g. a 'Practical actions' section, 'Plate 1', 'TEIQue Corporate Report'), so the wording stays teique_dev's; see cdc/text.json flags.
 - **Scan-In charts** (Petros, 2026-12-15): the normed-score bars, the master plane, the domain planes and the donuts follow LPL's Figma (LPL - Reports, Scan In) in the current report style: Figma's light-and-full domain colours, used for every chart and page title; bars in white tracks with a soft inner shadow; planes as white squares with an inner shadow inside cards with the report cards' drop shadow; Figma's dot tokens; Figma's wider donut, with a pale track added so short arcs' labels stay readable; Figma's 'Motivation Quarter' line under each plane. Kept from the sample: belief on the left of the bars and importance along the bottom of the planes (Figma swaps both); see scanin/text.json flags.
-- **DISC cover** (Petros, 2026-12-17): DISC keeps its own cover picture, as the 3Rs does: `disc/cover.jpg` is LPL's clean export of the design system's DISC cover (no name box or legal lines in the picture). The report sets the top line, the name box (a white card with the report cards' drop shadow) and the copyright on it where the design system's cover has them, with the 2025 sample's wording ('TEIQue DISC® Report', '© K. V. Petrides {year}'); long names are set smaller to stay on one line.
+- **DISC cover** (Petros, 2026-12-17): DISC keeps its own cover picture, as the 3Rs does: `disc/cover.jpg` is LPL's clean export of the design system's DISC cover (no name box or legal lines in the picture). The report sets the top line, the name box (a white card with the report cards' drop shadow) and the copyright on it where the design system's cover has them, with the 2025 sample's wording ('TEIQue DISC® Report', '© K. V. Petrides {year}'); long names are set smaller, then on two lines.
 
 ### "TEIQue" colours (Petros, 2026-12-17)
 

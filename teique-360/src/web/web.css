@@ -123,6 +123,7 @@ p.note.mid { text-align: center; font-style: italic; max-width: none; }
 .items h5 { font: 500 16px/1.3 Inter, sans-serif; color: var(--c); margin: 0 0 4px; }
 .items p { font-size: 14px; }
 .rg + .rg { margin-top: 16px; }
+.rg + .rg.more { margin-top: 0; }   /* a long group's next four raters: part of the same list */
 .rg h5 { font: 500 16px/1.3 Inter, sans-serif; color: var(--c); margin: 0 0 4px; }
 .rl { display: grid; grid-template-columns: 170px 1fr; gap: 12px; font-size: 14px; }
 .scorers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }

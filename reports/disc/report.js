@@ -208,7 +208,9 @@
       const code = String(data.style || '').toUpperCase(), st = L.styles[code];
       if (!st) throw new Error(`The TEIQue-DISC data file's style "${data.style}" is not one of the 20 styles.`);
       const sc = {};
-      ORDER.forEach(l => { const v = Math.round(+((data.disc || {})[DIM[l].key])); if (!isFinite(v)) throw new Error(`The TEIQue-DISC data file has no ${l} percentile.`); sc[DIM[l].key] = T.clamp(v, 0, 100); });
+      ORDER.forEach(l => { sc[DIM[l].key] = Math.round(RP.num((data.disc || {})[DIM[l].key], `The ${l} percentile (disc.${DIM[l].key})`)); });
+      // the TEIQue facet scores, when given, must be real percentiles (a missing one shows its "Text needed" marker)
+      Object.keys(data.teique || {}).forEach(f => { if (data.teique[f] != null) RP.num(data.teique[f], `The TEIQue score teique.${f}`); });
       const has = l => code.includes(l);
       const head = t => k.head(brandHtml(t), true);
       const sub = (t, html) => `<h4 class="sub">${html ? t : brandHtml(t)}</h4>`;
@@ -221,9 +223,11 @@
       // LPL's own cover picture (disc/cover.jpg: a clean export of the design system's DISC cover, Petros 2026-12-17)
       // with the top line, the name box and the copyright set on it, where the design system's cover has them; the name
       // shrinks to fit the box. DISC has no generated cover.
-      const nm = String(data.subject.name || ''), nfs = Math.min(16, 16 * 34 / Math.max(34, nm.length));
+      // a long name shrinks to 10pt, then wraps to two lines, instead of shrinking until it cannot be read
+      const nm = String(data.subject.name || ''), len = [...nm].length, one = 16 * 34 / Math.max(34, len);
+      const nst = one >= 10 ? `font-size:${n(one)}pt` : `font-size:${n(Math.max(7.5, Math.min(10, 16 * 68 / len)))}pt;white-space:normal;line-height:1.15;height:26pt;top:41pt`;
       k.cover(L.cover_html, 'TEIQue DISC Report', `<div class="dc-cover"><div class="top">${esc(L.cover_top)}</div>` +
-        `<div class="box"><div class="t">${L.cover_html}</div><div class="n" style="font-size:${n(nfs)}pt">${esc(nm)}</div></div>` +
+        `<div class="box"><div class="t">${L.cover_html}</div><div class="n" style="${nst}">${esc(nm)}</div></div>` +
         `<div class="c">${esc(fmt(L.footer.copyright, { year: k.year }))}</div></div>`);
       k.sections.push({ id: 'toc', kind: 'contents', title: L.contents.title, color: T.BLUE, headHtml: k.head(esc(L.contents.title), true) });
 

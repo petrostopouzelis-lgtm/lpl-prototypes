@@ -1,11 +1,24 @@
 // Builds a TEIQue 360 report PDF from a data file.
 //
-//   node tools/build-pdf.js [data.json] [out.pdf] [--fill=none|typical|long] [--watermark] [--no-extras] [--scales=pair] [--no-marks] [--png=<dir>]
+//   node tools/build-pdf.js <data.json> [out.pdf] [--fill=none|typical|long] [--watermark] [--no-extras] [--scales=pair]
+//                           [--marks] [--strict] [--png=<dir>]
 //
 // No npm packages. It serves this folder on a local port, opens report.html in a
 // headless Chrome or Edge already installed on the machine, waits for the page to
 // finish laying itself out, and prints it to PDF. Needs Node 22 or newer.
 // Set CHROME_PATH to choose the browser.
+//
+// The defaults make a finished report: no grey filler where wording is still missing (--fill=typical or long
+// adds it, for judging layouts) and no "+ Added" review tags (--marks shows them; --no-marks is still accepted
+// and changes nothing). The page viewer and the hub keep their own on-screen defaults.
+// --strict: the PDF is still written, but any "Text needed" or "Cover needed" marker left in it gives exit code 3.
+//
+// Exit codes, for a server or job queue:
+//   0   PDF written, nothing to report
+//   1   failed, no PDF: bad data (each problem printed), file missing or not valid JSON, browser crash, timeout
+//   2   PDF written, with layout warnings (for example a block taller than a page)
+//   3   PDF written, with --strict, and markers left in it (wins over 2)
+//   64  usage error: no data file, an unknown option or a bad option value
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const { spawn } = require('child_process');
 
@@ -16,9 +29,31 @@ const { spawn } = require('child_process');
 const root = path.resolve(process.env.REPORT_ROOT || path.join(__dirname, '..', '..'));
 const reportPage = process.env.REPORT_PAGE || 'teique-360/report.html';
 const args = process.argv.slice(2), flags = args.filter(a => a.startsWith('--')), files = args.filter(a => !a.startsWith('--'));
-const dataFile = path.resolve(files[0] || process.env.REPORT_SAMPLE || path.join(__dirname, '..', 'data', 'sample-360.json'));
+const flag = name => { const f = flags.find(x => x === '--' + name || x.startsWith('--' + name + '=')); return f ? (f.includes('=') ? f.slice(f.indexOf('=') + 1) : true) : null; };
+
+// Usage errors stop before anything starts (exit 64), so a typo such as --strcit is never silently ignored.
+// A data file is required, except where a wrapper names a default one (teique-ff/tools/build-pdf.js sets REPORT_SAMPLE).
+const USAGE = `usage: node ${path.relative(process.cwd(), process.argv[1]) || 'build-pdf.js'} <data.json> [out.pdf] [--fill=none|typical|long] [--watermark] [--no-extras] [--scales=pair] [--marks] [--strict] [--png=<dir>] [--version=<name>]`;
+const OPTIONS = { fill: ['none', 'typical', 'long'], watermark: null, 'no-extras': null, scales: ['pair', 'single'], marks: null, 'no-marks': null, strict: null, png: 'any', version: 'value' };
+if (flags.includes('--help')) { console.log(USAGE); process.exit(0); }
+const usageError = msg => { console.error(msg + '\n' + USAGE); process.exit(64); };
+flags.forEach(f => {
+  const name = f.slice(2).split('=')[0], val = f.includes('=') ? f.slice(f.indexOf('=') + 1) : null;
+  if (!(name in OPTIONS)) usageError(`Unknown option: ${f}`);
+  const allowed = OPTIONS[name];
+  if (allowed === null && val !== null) usageError(`Option --${name} takes no value: ${f}`);
+  if (allowed === 'value' && !val) usageError(`Option --${name} needs a value: --${name}=<value>`);
+  if (Array.isArray(allowed) && !allowed.includes(val)) usageError(`Option --${name} must be one of ${allowed.join(', ')}: ${f}`);
+});
+if (files.length > 2) usageError(`Too many file names: ${files.slice(2).join(' ')}`);
+if (!files[0] && !process.env.REPORT_SAMPLE) usageError('No data file given.');
+const dataFile = path.resolve(files[0] || process.env.REPORT_SAMPLE);
 const outFile = path.resolve(files[1] || path.join(path.dirname(path.join(root, reportPage)), 'out', path.basename(dataFile, '.json') + '.pdf'));
-const flag = name => { const f = flags.find(x => x === '--' + name || x.startsWith('--' + name + '=')); return f ? (f.includes('=') ? f.split('=')[1] : true) : null; };
+
+// A missing or broken data file is a one-line message and exit 1, before the browser starts.
+if (!fs.existsSync(dataFile) || !fs.statSync(dataFile).isFile()) { console.error('Data file not found: ' + dataFile); process.exit(1); }
+try { JSON.parse(fs.readFileSync(dataFile, 'utf8')); }
+catch (e) { console.error(`Not valid JSON: ${dataFile}: ${e.message}`); process.exit(1); }
 
 function findBrowser() {
   const c = [process.env.CHROME_PATH,
@@ -63,8 +98,6 @@ function connect(wsUrl) {
 }
 
 (async () => {
-  if (!fs.existsSync(dataFile)) throw new Error('Data file not found: ' + dataFile);
-  JSON.parse(fs.readFileSync(dataFile, 'utf8')); // fail early on invalid JSON
   const server = await serve(), port = server.address().port;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'teique360-'));
   const browser = spawn(findBrowser(), ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -81,27 +114,37 @@ function connect(wsUrl) {
     const call = (method, params) => cdp.send(method, params, sessionId);
     const evaluate = async expression => (await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
 
-    const query = new URLSearchParams({ data: '/__data.json', fill: flag('fill') || 'typical' });
+    // production defaults: no filler, no review tags (see the top of this file)
+    const query = new URLSearchParams({ data: '/__data.json', fill: flag('fill') || 'none' });
     if (flag('watermark')) query.set('watermark', '1');
     if (flag('no-extras')) query.set('extras', '0');
     if (flag('scales')) query.set('scales', flag('scales'));
-    if (flag('no-marks')) query.set('marks', '0');
+    if (!flag('marks')) query.set('marks', '0');
     if (flag('version')) query.set('version', flag('version'));   // TEIQue Full Form: the report version
     await call('Page.enable');
     await call('Page.navigate', { url: `http://127.0.0.1:${port}/${reportPage.split(path.sep).join('/')}?${query}` });
     const started = Date.now();
     while (!(await evaluate("document.documentElement.dataset.ready === '1'"))) {
-      if (Date.now() - started > 120000) throw new Error('The report page did not finish within 60 seconds');
+      if (Date.now() - started > 120000) throw new Error('The report page did not finish within 120 seconds');
       await new Promise(r => setTimeout(r, 150));
     }
     const result = await evaluate('window.__REPORT');
+    // a data file the page refused (TEIQue 360: T.checkData in src/model.js): its problems, one per line, no PDF
+    if (result && result.problems) throw new Error(`The data file ${path.basename(dataFile)} has ${result.problems.length} problem${result.problems.length > 1 ? 's' : ''}:\n` + result.problems.map(t => '  - ' + t).join('\n'));
     if (!result || result.error) throw new Error('The report page failed: ' + (result && result.error));
+    // what is left to write: the yellow "Text needed" and "Cover needed" markers (class "needed" in every report type)
+    const markers = await evaluate("[...document.querySelectorAll('.needed')].map(n => n.textContent.replace(/\\s+/g, ' ').trim())");
 
     const pdf = await call('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, Buffer.from(pdf.data, 'base64'));
     console.log(`${path.basename(outFile)}: ${result.pages} pages (${result.numbered} numbered), ${(fs.statSync(outFile).size / 1024).toFixed(0)} KB`);
     result.warnings.forEach(w => console.log('  warning: ' + w));
+    (result.dataWarnings || []).forEach(w => console.log('  data note: ' + w));
+    if (flag('strict') && markers.length) {
+      console.log(`  strict: ${markers.length} marker${markers.length > 1 ? 's' : ''} left in the report:`);
+      markers.forEach(m => console.log('    ' + m));
+    }
 
     // optional: one PNG per page, for checking layouts
     const pngDir = flag('png');
@@ -119,6 +162,7 @@ function connect(wsUrl) {
     }
     cdp.close();
     if (result.warnings.length) process.exitCode = 2;
+    if (flag('strict') && markers.length) process.exitCode = 3;
   } finally {
     browser.kill();
     server.close();

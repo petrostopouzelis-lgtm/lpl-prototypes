@@ -52,9 +52,12 @@
   RP.register('team', {
     name: 'TraitEI Team',
     cover: data => RP.groupCover(data, 'Team Report'),
+    coverWhy: () => RP.GROUP_COVER_WHY,
     build(data, lib, k) {
       const { P, esc, add, head } = k, I = lib.indices, Ct = lib.contents, ix = data.indices || {};
-      I.order.forEach(id => { if (!isFinite(+ix[id])) throw new Error(`The Team Report data file has no "${id}" index.`); });
+      I.order.forEach(id => RP.num(ix[id], `The "${id}" index (indices.${id})`));
+      RP.uniqueNames(data.members, 'Member');
+      (data.members || []).forEach(m => Object.keys(m.facets || {}).forEach(f => RP.num(m.facets[f], `${m.name}'s "${f}" score`)));
       k.cover(lib.cover_html, 'TEIQue Team Report');
       k.sections.push({ id: 'toc', kind: 'contents', title: Ct.title, color: BLUE, headHtml: head(Ct.title) });
 

@@ -22,6 +22,7 @@ One JSON file per report. `sample-360.json` is a made-up example. Nothing here i
 
 ## Rules
 
+- **Files that break these rules are refused** (`T.checkData` in `src/model.js`): the report pages, the hub and `tools/build-pdf.js` list each problem, with the field and the value found, instead of making a report. Required: `subject.name` (text), `report.date` (a real date, `YYYY-MM-DD`), all 20 scores in `self` and `others.scores`, `others.responded` (at least 1), and for each group an `id`, a `label`, `responded` (0 or more) and, when anyone in it responded, its 20 scores.
 - **Scores are percentiles, 1 to 99**, already worked out by the scoring system. The report never averages or converts scores. Averaging percentiles is not statistically sound, so every aggregate (others' average, each group's score, factor and Global scores) must arrive in the file.
 - **Score keys are fixed ids**, never display names:
   - `global`

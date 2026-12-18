@@ -41,6 +41,9 @@
   let data = window.TEIQ_SAMPLE;
   try { if (q.get('data')) data = await (await fetch(q.get('data'))).json(); }
   catch (e) { main.innerHTML = '<section class="sec"><h1 class="title">The report could not be loaded</h1><p>' + esc(String(e)) + '</p></section>'; return; }
+  // refuse a broken data file before anything is drawn (T.checkData in src/model.js), listing what is wrong
+  const problems = T.checkData(data).errors;
+  if (problems.length) { main.innerHTML = '<section class="sec"><h1 class="title">The report could not be loaded</h1><p>The report data has ' + problems.length + ' problem' + (problems.length > 1 ? 's' : '') + ':</p><ul>' + problems.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></section>'; document.documentElement.dataset.ready = '1'; return; }
 
   const hidden = new Set();          // rater groups the reader has switched off
   const SKIP = ['plan'];             // print-only sections

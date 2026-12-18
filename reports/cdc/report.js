@@ -179,8 +179,7 @@
     name: 'Career Development Compass',
     build(data, lib, k) {
       const { P, add, card } = k, X = lib.texts;
-      const total = +data.global;
-      if (!isFinite(total)) throw new Error('The CDC data file has no Global trait EI score ("global").');
+      const total = RP.num(data.global, 'The Global trait EI score (global)');
       if (!data.subject || !data.subject.birth_date) throw new Error('The CDC data file has no birth date (subject.birth_date).');
       // the calculation, as of the report's issue date
       const r = T.cdc.derive(data.subject.birth_date, { asOf: (data.report || {}).date });
