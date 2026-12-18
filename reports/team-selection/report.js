@@ -30,6 +30,7 @@
 
   RP.register('team-selection', {
     name: 'TraitEI Team Selection',
+    cover: data => RP.groupCover(data, 'Team Selection Report'),
     build(data, lib, k) {
       const { P, esc, fmt, add, head } = k, C = lib.contents, Tm = lib.teams, it = lib.intro;
       const members = data.members || [], teams = (data.teams || []).slice();

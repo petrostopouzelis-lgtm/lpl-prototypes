@@ -21,6 +21,7 @@
     'adaptability', 'self_motivation'];
   const TIERS = ['very', 'moderate', 'unimportant'], SUPPLY = ['under', 'desired', 'over'];
   const LEVEL = { low: 0, average: 1, high: 2 };
+  const MID = { low: 15, average: 50, high: 85 };   // a desired level's place on the cover: the middle of its band
 
   // text with {placeholders} filled by values shown in blue (the samples' "Compatibility: 76%")
   const hot = (t, vars, esc) => String(t).split(/(\{\w+\}%?)/).map(p => {
@@ -40,6 +41,15 @@
 
   RP.register('rolesync', {
     name: 'TraitEI RoleSync',
+    // the cover: the candidates' average shape with the job profile's ideal shape over it as a white outline (each
+    // desired level at the middle of its band: low 15, average 50, high 85); the results outside it whitened
+    cover(data) {
+      const pf = (data.profile || {}).facets || {}, ms = (data.members || []).filter(m => m.scores);
+      if (!ms.length || !FACETS.every(f => pf[f] && pf[f].desired in MID)) return null;
+      const scores = {}, ideal = {};
+      FACETS.forEach(f => { scores[f] = ms.reduce((a, m) => a + (+m.scores[f] || 0), 0) / ms.length; ideal[f] = MID[pf[f].desired]; });
+      return { reportTitle: 'RoleSync Report', subtitle: '', theory: 'teique', name: data.group || data.subject.name, scores, ideal };
+    },
     build(data, lib, k) {
       const { P, esc, fmt, add, head } = k, C = lib.contents, R = lib.ranking, A = lib.analysis, sc = lib.scoring;
       const prof = data.profile || {}, pf = prof.facets || {};

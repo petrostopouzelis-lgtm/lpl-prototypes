@@ -4,6 +4,8 @@
 
 **2026-12-17:** compatibility (two-person) covers: `type: 'pair'` overlays both people's contour shapes on one scale (README, Decisions). Viewer Version 39 has a Compatibility type button and an Overlay slider; the Compatibility report uses it.
 
+**2026-12-18:** RoleSync covers: `data.ideal` (the job profile's desired levels) is drawn as a white outline over the shape, and the shape is whitened outside it (`opts.outside`). Viewer Version 41 has a RoleSync type with a Low / Avg / High switch per facet and an "Outside the role" slider. The team reports (Group Sort, Team Selection, Team) use the group cover; RoleSync uses the ideal outline.
+
 **Files**
 
 - `src/theories.js`: factors, facets, domains, colours (TSIQue proposed; Scan-In domain colours from Figma frame 648:1440)

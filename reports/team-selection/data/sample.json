@@ -1,19 +1,194 @@
 {
- "report": { "product": "team-selection", "date": "2025-11-27", "form": "TraitEI Team Selection", "size": 3 },
- "subject": { "name": "Admin Test" },
+ "report": {
+  "product": "team-selection",
+  "date": "2025-11-27",
+  "form": "TraitEI Team Selection",
+  "size": 3
+ },
+ "subject": {
+  "name": "Admin Test"
+ },
  "members": [
-  { "name": "George Tsingkas", "score": 96 },
-  { "name": "Joe Smith", "score": 9 },
-  { "name": "Jimmy Jhonson", "score": 17 },
-  { "name": "Maria Green", "score": 8 },
-  { "name": "Greg Roll", "score": 6 },
-  { "name": "Wei Bo", "score": 5 }
+  {
+   "name": "George Tsingkas",
+   "score": 96,
+   "facets": {
+    "happiness": 78,
+    "optimism": 90,
+    "self_esteem": 87,
+    "emotion_regulation": 98,
+    "impulse_control": 99,
+    "stress_management": 99,
+    "empathy": 77,
+    "emotion_perception": 86,
+    "emotion_expression": 85,
+    "relationships": 98,
+    "emotion_management": 94,
+    "assertiveness": 99,
+    "social_awareness": 99,
+    "adaptability": 99,
+    "self_motivation": 99
+   }
+  },
+  {
+   "name": "Joe Smith",
+   "score": 9,
+   "facets": {
+    "happiness": 2,
+    "optimism": 1,
+    "self_esteem": 4,
+    "emotion_regulation": 34,
+    "impulse_control": 25,
+    "stress_management": 17,
+    "empathy": 1,
+    "emotion_perception": 6,
+    "emotion_expression": 7,
+    "relationships": 1,
+    "emotion_management": 4,
+    "assertiveness": 9,
+    "social_awareness": 1,
+    "adaptability": 20,
+    "self_motivation": 23
+   }
+  },
+  {
+   "name": "Jimmy Jhonson",
+   "score": 17,
+   "facets": {
+    "happiness": 15,
+    "optimism": 12,
+    "self_esteem": 20,
+    "emotion_regulation": 10,
+    "impulse_control": 13,
+    "stress_management": 13,
+    "empathy": 17,
+    "emotion_perception": 15,
+    "emotion_expression": 21,
+    "relationships": 30,
+    "emotion_management": 27,
+    "assertiveness": 19,
+    "social_awareness": 22,
+    "adaptability": 4,
+    "self_motivation": 16
+   }
+  },
+  {
+   "name": "Maria Green",
+   "score": 8,
+   "facets": {
+    "happiness": 4,
+    "optimism": 10,
+    "self_esteem": 10,
+    "emotion_regulation": 1,
+    "impulse_control": 11,
+    "stress_management": 1,
+    "empathy": 1,
+    "emotion_perception": 1,
+    "emotion_expression": 4,
+    "relationships": 14,
+    "emotion_management": 16,
+    "assertiveness": 19,
+    "social_awareness": 10,
+    "adaptability": 16,
+    "self_motivation": 19
+   }
+  },
+  {
+   "name": "Greg Roll",
+   "score": 6,
+   "facets": {
+    "happiness": 4,
+    "optimism": 15,
+    "self_esteem": 13,
+    "emotion_regulation": 8,
+    "impulse_control": 4,
+    "stress_management": 13,
+    "empathy": 1,
+    "emotion_perception": 1,
+    "emotion_expression": 1,
+    "relationships": 2,
+    "emotion_management": 1,
+    "assertiveness": 2,
+    "social_awareness": 16,
+    "adaptability": 24,
+    "self_motivation": 5
+   }
+  },
+  {
+   "name": "Wei Bo",
+   "score": 5,
+   "facets": {
+    "happiness": 8,
+    "optimism": 4,
+    "self_esteem": 1,
+    "emotion_regulation": 1,
+    "impulse_control": 10,
+    "stress_management": 5,
+    "empathy": 1,
+    "emotion_perception": 13,
+    "emotion_expression": 1,
+    "relationships": 9,
+    "emotion_management": 4,
+    "assertiveness": 12,
+    "social_awareness": 3,
+    "adaptability": 25,
+    "self_motivation": 9
+   }
+  }
  ],
  "teams": [
-  { "indices": { "conflict": 94, "elevation": 6, "top5": 86, "heterogeneity": 98 }, "members": ["George Tsingkas", "Joe Smith", "Jimmy Jhonson"] },
-  { "indices": { "conflict": 96, "elevation": 1, "top5": 86, "heterogeneity": 1 }, "members": ["Joe Smith", "Maria Green", "Greg Roll"] },
-  { "indices": { "conflict": 96, "elevation": 1, "top5": 86, "heterogeneity": 3 }, "members": ["Wei Bo", "Maria Green", "Greg Roll"] },
-  { "indices": { "conflict": 96, "elevation": 1, "top5": 86, "heterogeneity": 10 }, "members": ["Joe Smith", "Jimmy Jhonson", "Maria Green"] }
+  {
+   "indices": {
+    "conflict": 94,
+    "elevation": 6,
+    "top5": 86,
+    "heterogeneity": 98
+   },
+   "members": [
+    "George Tsingkas",
+    "Joe Smith",
+    "Jimmy Jhonson"
+   ]
+  },
+  {
+   "indices": {
+    "conflict": 96,
+    "elevation": 1,
+    "top5": 86,
+    "heterogeneity": 1
+   },
+   "members": [
+    "Joe Smith",
+    "Maria Green",
+    "Greg Roll"
+   ]
+  },
+  {
+   "indices": {
+    "conflict": 96,
+    "elevation": 1,
+    "top5": 86,
+    "heterogeneity": 3
+   },
+   "members": [
+    "Wei Bo",
+    "Maria Green",
+    "Greg Roll"
+   ]
+  },
+  {
+   "indices": {
+    "conflict": 96,
+    "elevation": 1,
+    "top5": 86,
+    "heterogeneity": 10
+   },
+   "members": [
+    "Joe Smith",
+    "Jimmy Jhonson",
+    "Maria Green"
+   ]
+  }
  ],
- "source": "the 2025 sample report's account holder, candidates, scores and teams (pages 4 to 7); members: the candidates the sample shows (the pool may have held more); score: each candidate's Global TraitEI Score in per cent; teams: each team's four index values (teique_dev works them out from LPL's norms tables) and members"
+ "source": "the 2025 sample report's account holder, candidates, scores and teams (pages 4 to 7); members: the candidates the sample shows (the pool may have held more); score: each candidate's Global TraitEI Score in per cent; teams: each team's four index values (teique_dev works them out from LPL's norms tables) and members Facet scores per member (made up for the sample, in line with each Global score) feed the group cover only."
 }

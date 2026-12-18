@@ -92,8 +92,25 @@
     "adaptability": "desired",
     "self_motivation": "desired"
    },
-   "compatibility": 100
+   "compatibility": 100,
+   "scores": {
+    "happiness": 37,
+    "optimism": 57,
+    "self_esteem": 59,
+    "emotion_regulation": 57,
+    "impulse_control": 39,
+    "stress_management": 56,
+    "empathy": 61,
+    "emotion_perception": 49,
+    "emotion_expression": 45,
+    "relationships": 54,
+    "emotion_management": 38,
+    "assertiveness": 65,
+    "social_awareness": 35,
+    "adaptability": 64,
+    "self_motivation": 44
+   }
   }
  ],
- "source": "test case: one candidate with a very long name, 100% (every facet at the desired level)"
+ "source": "test case: one candidate with a very long name, 100% (every facet at the desired level) Facet scores per candidate (made up for the sample, each in the band its tick shows) feed the cover only; the report reads the ticks."
 }

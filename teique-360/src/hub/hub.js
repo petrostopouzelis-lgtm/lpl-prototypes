@@ -257,7 +257,9 @@
     const def = isMore() && T.reports.products[state.product];
     if (!isMore() || (def && def.cover)) {
       setStatus('Drawing the cover…');
-      try { coverImage = await T.coverArt.render(data, isMore() ? def.cover(data, window.TEIQ_REPORT_TEXT[state.product]) : isFF() ? T.ff.coverTitles(data, window.TEIQ_FF_TEXT, state.ffVersion) : { reportTitle: '360° Report', subtitle: 'Full Form' }); }
+      // a product's cover() gives null when its data cannot make one (no scores): the "Cover needed" page instead
+      try { const co = isMore() ? def.cover(data, window.TEIQ_REPORT_TEXT[state.product]) : isFF() ? T.ff.coverTitles(data, window.TEIQ_FF_TEXT, state.ffVersion) : { reportTitle: '360° Report', subtitle: 'Full Form' };
+        if (co) coverImage = await T.coverArt.render(data, co); }
       catch (e) { console.warn('Cover generator unavailable:', e); }
     }
     if (ticket !== building) return;

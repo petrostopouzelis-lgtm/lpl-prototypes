@@ -1,6 +1,79 @@
 {
- "report": { "product": "team", "date": "2026-12-14", "form": "TraitEI Team" },
- "subject": { "name": "Jo Li" },
- "indices": { "elevation": 1, "top5": 1, "heterogeneity": 1, "conflict": 1 },
- "source": "test: the lowest values teique_dev gives (1%), a short name"
+ "report": {
+  "product": "team",
+  "date": "2026-12-14",
+  "form": "TraitEI Team"
+ },
+ "subject": {
+  "name": "Jo Li"
+ },
+ "indices": {
+  "elevation": 1,
+  "top5": 1,
+  "heterogeneity": 1,
+  "conflict": 1
+ },
+ "source": "test: the lowest values teique_dev gives (1%), a short name The members and their facet scores are made up for the sample (the sample report does not name them); they feed the group cover only, as the report has no members page.",
+ "members": [
+  {
+   "name": "Jo Li",
+   "facets": {
+    "happiness": 1,
+    "optimism": 1,
+    "self_esteem": 1,
+    "emotion_regulation": 2,
+    "impulse_control": 11,
+    "stress_management": 3,
+    "empathy": 13,
+    "emotion_perception": 15,
+    "emotion_expression": 10,
+    "relationships": 5,
+    "emotion_management": 1,
+    "assertiveness": 1,
+    "social_awareness": 1,
+    "adaptability": 11,
+    "self_motivation": 27
+   }
+  },
+  {
+   "name": "Mia Moreau",
+   "facets": {
+    "happiness": 33,
+    "optimism": 10,
+    "self_esteem": 25,
+    "emotion_regulation": 1,
+    "impulse_control": 1,
+    "stress_management": 1,
+    "empathy": 1,
+    "emotion_perception": 1,
+    "emotion_expression": 1,
+    "relationships": 1,
+    "emotion_management": 29,
+    "assertiveness": 19,
+    "social_awareness": 16,
+    "adaptability": 13,
+    "self_motivation": 29
+   }
+  },
+  {
+   "name": "Leo Kim",
+   "facets": {
+    "happiness": 6,
+    "optimism": 1,
+    "self_esteem": 1,
+    "emotion_regulation": 29,
+    "impulse_control": 20,
+    "stress_management": 20,
+    "empathy": 1,
+    "emotion_perception": 6,
+    "emotion_expression": 1,
+    "relationships": 1,
+    "emotion_management": 30,
+    "assertiveness": 15,
+    "social_awareness": 29,
+    "adaptability": 35,
+    "self_motivation": 25
+   }
+  }
+ ]
 }

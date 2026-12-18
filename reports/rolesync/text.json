@@ -167,6 +167,10 @@
   {
    "where": "whole report (style)",
    "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
+  },
+  {
+   "where": "cover",
+   "what": "The sample's cover is the same picture as the Team report's (a hand holding a TEIQue wheel), with the title in a white box. The report uses a cover from the cover generator made for RoleSync (Petros, 2026-12-18): the candidates' average shape, the job profile's ideal shape over it as a white outline (each desired level at the middle of its band: low 15, average 50, high 85), and the parts of the shape outside the outline whitened. The sample's candidates have only ticks, so the sample data's facet scores are made up inside the band each tick shows; the report itself still reads the ticks."
   }
  ]
 }

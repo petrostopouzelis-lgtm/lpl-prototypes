@@ -91,6 +91,23 @@
     "social_awareness": "under",
     "adaptability": "under",
     "self_motivation": "under"
+   },
+   "scores": {
+    "happiness": 50,
+    "optimism": 20,
+    "self_esteem": 53,
+    "emotion_regulation": 79,
+    "impulse_control": 11,
+    "stress_management": 15,
+    "empathy": 78,
+    "emotion_perception": 23,
+    "emotion_expression": 47,
+    "relationships": 78,
+    "emotion_management": 13,
+    "assertiveness": 96,
+    "social_awareness": 18,
+    "adaptability": 14,
+    "self_motivation": 9
    }
   },
   {
@@ -111,6 +128,23 @@
     "social_awareness": "over",
     "adaptability": "over",
     "self_motivation": "under"
+   },
+   "scores": {
+    "happiness": 36,
+    "optimism": 36,
+    "self_esteem": 20,
+    "emotion_regulation": 6,
+    "impulse_control": 16,
+    "stress_management": 76,
+    "empathy": 60,
+    "emotion_perception": 15,
+    "emotion_expression": 89,
+    "relationships": 21,
+    "emotion_management": 20,
+    "assertiveness": 74,
+    "social_awareness": 74,
+    "adaptability": 94,
+    "self_motivation": 16
    }
   },
   {
@@ -131,6 +165,23 @@
     "social_awareness": "under",
     "adaptability": "over",
     "self_motivation": "desired"
+   },
+   "scores": {
+    "happiness": 90,
+    "optimism": 83,
+    "self_esteem": 59,
+    "emotion_regulation": 21,
+    "impulse_control": 14,
+    "stress_management": 14,
+    "empathy": 92,
+    "emotion_perception": 23,
+    "emotion_expression": 42,
+    "relationships": 41,
+    "emotion_management": 5,
+    "assertiveness": 80,
+    "social_awareness": 8,
+    "adaptability": 81,
+    "self_motivation": 35
    }
   },
   {
@@ -151,6 +202,23 @@
     "social_awareness": "under",
     "adaptability": "over",
     "self_motivation": "under"
+   },
+   "scores": {
+    "happiness": 87,
+    "optimism": 86,
+    "self_esteem": 25,
+    "emotion_regulation": 12,
+    "impulse_control": 89,
+    "stress_management": 89,
+    "empathy": 78,
+    "emotion_perception": 23,
+    "emotion_expression": 37,
+    "relationships": 14,
+    "emotion_management": 81,
+    "assertiveness": 93,
+    "social_awareness": 17,
+    "adaptability": 78,
+    "self_motivation": 16
    }
   },
   {
@@ -171,6 +239,23 @@
     "social_awareness": "under",
     "adaptability": "under",
     "self_motivation": "over"
+   },
+   "scores": {
+    "happiness": 86,
+    "optimism": 11,
+    "self_esteem": 65,
+    "emotion_regulation": 75,
+    "impulse_control": 87,
+    "stress_management": 36,
+    "empathy": 64,
+    "emotion_perception": 41,
+    "emotion_expression": 95,
+    "relationships": 51,
+    "emotion_management": 62,
+    "assertiveness": 55,
+    "social_awareness": 19,
+    "adaptability": 6,
+    "self_motivation": 85
    }
   },
   {
@@ -191,6 +276,23 @@
     "social_awareness": "under",
     "adaptability": "over",
     "self_motivation": "desired"
+   },
+   "scores": {
+    "happiness": 15,
+    "optimism": 12,
+    "self_esteem": 90,
+    "emotion_regulation": 50,
+    "impulse_control": 82,
+    "stress_management": 61,
+    "empathy": 62,
+    "emotion_perception": 93,
+    "emotion_expression": 57,
+    "relationships": 39,
+    "emotion_management": 86,
+    "assertiveness": 5,
+    "social_awareness": 7,
+    "adaptability": 88,
+    "self_motivation": 60
    }
   },
   {
@@ -211,6 +313,23 @@
     "social_awareness": "over",
     "adaptability": "desired",
     "self_motivation": "over"
+   },
+   "scores": {
+    "happiness": 16,
+    "optimism": 44,
+    "self_esteem": 13,
+    "emotion_regulation": 58,
+    "impulse_control": 66,
+    "stress_management": 15,
+    "empathy": 85,
+    "emotion_perception": 23,
+    "emotion_expression": 96,
+    "relationships": 75,
+    "emotion_management": 50,
+    "assertiveness": 65,
+    "social_awareness": 89,
+    "adaptability": 55,
+    "self_motivation": 77
    }
   },
   {
@@ -231,6 +350,23 @@
     "social_awareness": "over",
     "adaptability": "desired",
     "self_motivation": "over"
+   },
+   "scores": {
+    "happiness": 65,
+    "optimism": 77,
+    "self_esteem": 61,
+    "emotion_regulation": 26,
+    "impulse_control": 7,
+    "stress_management": 56,
+    "empathy": 57,
+    "emotion_perception": 76,
+    "emotion_expression": 85,
+    "relationships": 23,
+    "emotion_management": 8,
+    "assertiveness": 82,
+    "social_awareness": 78,
+    "adaptability": 58,
+    "self_motivation": 90
    }
   },
   {
@@ -251,6 +387,23 @@
     "social_awareness": "over",
     "adaptability": "under",
     "self_motivation": "desired"
+   },
+   "scores": {
+    "happiness": 91,
+    "optimism": 75,
+    "self_esteem": 50,
+    "emotion_regulation": 54,
+    "impulse_control": 80,
+    "stress_management": 39,
+    "empathy": 75,
+    "emotion_perception": 51,
+    "emotion_expression": 6,
+    "relationships": 50,
+    "emotion_management": 65,
+    "assertiveness": 9,
+    "social_awareness": 83,
+    "adaptability": 11,
+    "self_motivation": 64
    }
   },
   {
@@ -271,6 +424,23 @@
     "social_awareness": "desired",
     "adaptability": "over",
     "self_motivation": "desired"
+   },
+   "scores": {
+    "happiness": 22,
+    "optimism": 22,
+    "self_esteem": 51,
+    "emotion_regulation": 22,
+    "impulse_control": 77,
+    "stress_management": 9,
+    "empathy": 58,
+    "emotion_perception": 55,
+    "emotion_expression": 65,
+    "relationships": 15,
+    "emotion_management": 12,
+    "assertiveness": 45,
+    "social_awareness": 41,
+    "adaptability": 74,
+    "self_motivation": 57
    }
   },
   {
@@ -291,6 +461,23 @@
     "social_awareness": "under",
     "adaptability": "under",
     "self_motivation": "under"
+   },
+   "scores": {
+    "happiness": 8,
+    "optimism": 56,
+    "self_esteem": 93,
+    "emotion_regulation": 53,
+    "impulse_control": 88,
+    "stress_management": 59,
+    "empathy": 51,
+    "emotion_perception": 87,
+    "emotion_expression": 59,
+    "relationships": 18,
+    "emotion_management": 25,
+    "assertiveness": 24,
+    "social_awareness": 8,
+    "adaptability": 9,
+    "self_motivation": 19
    }
   },
   {
@@ -311,6 +498,23 @@
     "social_awareness": "desired",
     "adaptability": "over",
     "self_motivation": "over"
+   },
+   "scores": {
+    "happiness": 87,
+    "optimism": 22,
+    "self_esteem": 22,
+    "emotion_regulation": 55,
+    "impulse_control": 80,
+    "stress_management": 15,
+    "empathy": 56,
+    "emotion_perception": 35,
+    "emotion_expression": 24,
+    "relationships": 11,
+    "emotion_management": 34,
+    "assertiveness": 76,
+    "social_awareness": 56,
+    "adaptability": 75,
+    "self_motivation": 93
    }
   },
   {
@@ -331,6 +535,23 @@
     "social_awareness": "desired",
     "adaptability": "desired",
     "self_motivation": "desired"
+   },
+   "scores": {
+    "happiness": 46,
+    "optimism": 20,
+    "self_esteem": 93,
+    "emotion_regulation": 86,
+    "impulse_control": 79,
+    "stress_management": 74,
+    "empathy": 79,
+    "emotion_perception": 94,
+    "emotion_expression": 14,
+    "relationships": 66,
+    "emotion_management": 84,
+    "assertiveness": 89,
+    "social_awareness": 59,
+    "adaptability": 44,
+    "self_motivation": 48
    }
   },
   {
@@ -351,6 +572,23 @@
     "social_awareness": "desired",
     "adaptability": "over",
     "self_motivation": "under"
+   },
+   "scores": {
+    "happiness": 57,
+    "optimism": 17,
+    "self_esteem": 35,
+    "emotion_regulation": 81,
+    "impulse_control": 44,
+    "stress_management": 24,
+    "empathy": 5,
+    "emotion_perception": 13,
+    "emotion_expression": 14,
+    "relationships": 64,
+    "emotion_management": 10,
+    "assertiveness": 20,
+    "social_awareness": 53,
+    "adaptability": 88,
+    "self_motivation": 13
    }
   },
   {
@@ -371,6 +609,23 @@
     "social_awareness": "desired",
     "adaptability": "under",
     "self_motivation": "over"
+   },
+   "scores": {
+    "happiness": 16,
+    "optimism": 17,
+    "self_esteem": 75,
+    "emotion_regulation": 20,
+    "impulse_control": 81,
+    "stress_management": 25,
+    "empathy": 60,
+    "emotion_perception": 80,
+    "emotion_expression": 21,
+    "relationships": 13,
+    "emotion_management": 7,
+    "assertiveness": 92,
+    "social_awareness": 50,
+    "adaptability": 7,
+    "self_motivation": 87
    }
   },
   {
@@ -391,6 +646,23 @@
     "social_awareness": "under",
     "adaptability": "under",
     "self_motivation": "under"
+   },
+   "scores": {
+    "happiness": 44,
+    "optimism": 53,
+    "self_esteem": 76,
+    "emotion_regulation": 59,
+    "impulse_control": 61,
+    "stress_management": 16,
+    "empathy": 18,
+    "emotion_perception": 42,
+    "emotion_expression": 61,
+    "relationships": 37,
+    "emotion_management": 52,
+    "assertiveness": 63,
+    "social_awareness": 26,
+    "adaptability": 6,
+    "self_motivation": 8
    }
   },
   {
@@ -411,6 +683,23 @@
     "social_awareness": "under",
     "adaptability": "over",
     "self_motivation": "over"
+   },
+   "scores": {
+    "happiness": 84,
+    "optimism": 64,
+    "self_esteem": 80,
+    "emotion_regulation": 51,
+    "impulse_control": 59,
+    "stress_management": 88,
+    "empathy": 9,
+    "emotion_perception": 89,
+    "emotion_expression": 14,
+    "relationships": 7,
+    "emotion_management": 92,
+    "assertiveness": 37,
+    "social_awareness": 14,
+    "adaptability": 85,
+    "self_motivation": 75
    }
   },
   {
@@ -431,6 +720,23 @@
     "social_awareness": "over",
     "adaptability": "over",
     "self_motivation": "over"
+   },
+   "scores": {
+    "happiness": 21,
+    "optimism": 96,
+    "self_esteem": 51,
+    "emotion_regulation": 85,
+    "impulse_control": 19,
+    "stress_management": 93,
+    "empathy": 63,
+    "emotion_perception": 80,
+    "emotion_expression": 43,
+    "relationships": 8,
+    "emotion_management": 48,
+    "assertiveness": 5,
+    "social_awareness": 74,
+    "adaptability": 74,
+    "self_motivation": 93
    }
   },
   {
@@ -451,8 +757,25 @@
     "social_awareness": "desired",
     "adaptability": "over",
     "self_motivation": "under"
+   },
+   "scores": {
+    "happiness": 57,
+    "optimism": 89,
+    "self_esteem": 16,
+    "emotion_regulation": 83,
+    "impulse_control": 16,
+    "stress_management": 7,
+    "empathy": 56,
+    "emotion_perception": 92,
+    "emotion_expression": 24,
+    "relationships": 16,
+    "emotion_management": 96,
+    "assertiveness": 65,
+    "social_awareness": 51,
+    "adaptability": 86,
+    "self_motivation": 10
    }
   }
  ],
- "source": "test case: 19 candidates (teique_dev lists at most 19), supply given, compatibility worked out, a long group name"
+ "source": "test case: 19 candidates (teique_dev lists at most 19), supply given, compatibility worked out, a long group name Facet scores per candidate (made up for the sample, each in the band its tick shows) feed the cover only; the report reads the ticks."
 }

@@ -28,10 +28,20 @@
     const n = type === 'group' ? Math.max(2, members || 6) : type === 'pair' ? 2 : 1;
     const people = Array.from({ length: n }, () => person(T, r, opts));
     const day = 1 + Math.floor(r() * 28), mon = 1 + Math.floor(r() * 12);
-    return {
+    const d = {
       theory, type, people,
-      name: type === 'group' ? 'Sample team ' + (1 + Math.floor(r() * 90)) : type === 'pair' ? people[0].name + ' & ' + people[1].name : people[0].name,
+      name: type === 'group' ? 'Sample team ' + (1 + Math.floor(r() * 90)) : type === 'pair' ? people[0].name + ' & ' + people[1].name
+        : type === 'rolesync' ? 'Sample candidates ' + (1 + Math.floor(r() * 90)) : people[0].name,
       date: `${String(day).padStart(2, '0')}/${String(mon).padStart(2, '0')}/2026`,
     };
+    // RoleSync: a made-up job profile, each facet's desired level at the middle of its band (low 15, average 50,
+    // high 85); mostly average, as most profiles are
+    if (type === 'rolesync') {
+      d.ideal = {};
+      T.factors.flatMap(f => f.facets).concat(T.independent ? T.independent.facets : []).forEach(n => {
+        const u = r(); d.ideal[n] = u < 0.55 ? 50 : u < 0.8 ? 85 : 15;
+      });
+    }
+    return d;
   };
 })(typeof window !== 'undefined' ? window : globalThis);

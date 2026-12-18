@@ -9,6 +9,8 @@
 //   opts.detail  0..1, how closely the outline follows individual scores
 // A group report overlays one outline per member around a shared centre. A compatibility report (type 'pair')
 // draws both people's own shapes at one shared scale, both see-through, multiplied over each other.
+// A RoleSync report (data.ideal: the job profile's desired level on each facet) draws the role's ideal shape as a
+// white outline over the results shape, and whitens the parts of the results shape that reach outside it.
 (function (root) {
   const NS = root.LPLCovers = root.LPLCovers || {};
   const TAU = Math.PI * 2, M = 360; // samples around the outline
@@ -163,6 +165,8 @@
     const lobed = vals => depth ? vals.flatMap((v, j) => [v, Math.min(v, vals[(j + 1) % vals.length]) * (1 - depth)]) : vals;
     const shapeFn = vals => radiusFn(lobed(vals), detail, depth ? vals.length : 0); // lobed: enough harmonics for every lobe
     const inner = shapeFn(innerVals), outer = shapeFn(outerVals);
+    // RoleSync: the role's ideal shape (opts._ideal, facet values 0..1 in spoke order), drawn like the outer outline
+    const idealFn = opts._ideal ? shapeFn(opts._ideal) : null;
     const g = avg('global');
     const swirl = 0.25 + 1.1 * g; // inner lines turn; the outermost line sits exactly on the spokes
     const split = 0.5, innerScale = T.id === 'scanin' ? 0.7 : 0.8;
@@ -196,6 +200,7 @@
       const take = pts => pts.forEach(p => { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; reach = Math.max(reach, Math.hypot(p[0] - cx, p[1] - cy)); });
       for (let i = 1; i <= 60; i++) { const t = i / 60, [fn, R0] = shapeAt(t); take(ring(fn, R0 * Math.min(1, t * 4), Rmax * span, rotAt(t), cx, cy)); }
       memberRings.forEach(fn => take(ring(fn, Rmax * core, Rmax * span, rot0, cx, cy))); // a group's rings fit too
+      if (idealFn) take(ring(idealFn, Rmax * core, Rmax * span, rot0, cx, cy));             // and the ideal outline
       // a compatibility cover measures both people first (opts._measure), then draws each at the shared fit (opts._fixed)
       if (opts._measure) { opts._measure.push({ x0, y0, x1, y1, reach, cx, cy, Rmax }); return; }
       const { W: PW, H: PH } = I();
@@ -361,6 +366,19 @@
           }
         });
       }
+    }
+    // RoleSync: whiten the results shape where it reaches outside the ideal outline, then draw the outline in white
+    // (a soft shadow keeps it visible where it runs over the white page)
+    if (idealFn) {
+      const ipts = ring(idealFn, Rmax * core, Rmax * span, rot0, cx, cy), W2 = x.canvas.width, H2 = x.canvas.height;
+      const trace = () => ipts.forEach((p, i) => i ? x.lineTo(p[0] * s, p[1] * s) : x.moveTo(p[0] * s, p[1] * s));
+      x.save(); x.beginPath(); x.rect(0, 0, W2, H2); trace(); x.closePath(); x.clip('evenodd');
+      x.globalCompositeOperation = 'source-atop';
+      x.fillStyle = `rgba(255,255,255,${(opts.outside != null ? opts.outside : 0.6).toFixed(3)})`; x.fillRect(0, 0, W2, H2);
+      x.restore();
+      x.save(); x.shadowColor = 'rgba(25,35,70,0.35)'; x.shadowBlur = 4 * s; x.shadowOffsetY = 1 * s;
+      x.beginPath(); trace(); x.closePath(); x.lineWidth = 1.8 * s; x.lineJoin = 'round'; x.strokeStyle = '#fff'; x.stroke();
+      x.restore();
     }
     if (group && opts.contourStyle === 'lines') memberRings.forEach(fn => {
       const pts = ring(fn, Rmax * core, Rmax * span, rot0, cx, cy);
@@ -619,7 +637,11 @@
         fitted.pairSpokes = [a, b];
       }
     }
-    else if (shape === 'contours') { paintContours(x, T, people, group, opts, s, { cx, cy, Rmax, P, mixColor, css, mix, mean, fitted }); }
+    else if (shape === 'contours') {
+      // RoleSync: the job profile's desired levels as facet values, in the same order as a person's
+      const ideal = data.ideal && !group ? X.normalise({ theory: data.theory, people: [{ facets: data.ideal }] }).people[0].facets : null;
+      paintContours(x, T, people, group, ideal ? Object.assign({}, opts, { _ideal: ideal }) : opts, s, { cx, cy, Rmax, P, mixColor, css, mix, mean, fitted });
+    }
     else if (shape === 'petals') {
       // One lobe per factor, pointing at that factor's facets, reaching out by its score.
       const list = group ? people : [people[0]];

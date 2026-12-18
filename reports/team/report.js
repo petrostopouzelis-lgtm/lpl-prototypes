@@ -51,6 +51,7 @@
 
   RP.register('team', {
     name: 'TraitEI Team',
+    cover: data => RP.groupCover(data, 'Team Report'),
     build(data, lib, k) {
       const { P, esc, add, head } = k, I = lib.indices, Ct = lib.contents, ix = data.indices || {};
       I.order.forEach(id => { if (!isFinite(+ix[id])) throw new Error(`The Team Report data file has no "${id}" index.`); });

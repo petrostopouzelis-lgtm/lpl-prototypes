@@ -17,6 +17,11 @@
 //     people    for a two-person cover (the Compatibility report): [{ name, scores }, { name, scores }] in the
 //               report's scale ids; the generator overlays the two people's shapes on one shared scale, and the
 //               name line reads "First & Second"
+//     type      'group' with people (two or more): a team cover, every member's ring around the team's shape
+//               (Group Sort, Team Selection, Team)
+//     name      the name on the cover (the group's name); data.subject.name by default
+//     ideal     RoleSync: { id: 0-100 } the job profile's desired level on each facet; the generator draws that
+//               ideal shape as a white outline over the results shape and whitens the results outside it
 // The covers' look (contours with facet spokes and spheres, the saved finish) is the generator's own default.
 (function (root) {
   const T = root.TEIQ, CA = (T.coverArt = T.coverArt || {});
@@ -68,12 +73,21 @@
     const scores = opt.scores || data.self || {};
     const theory = opt.theory || 'teique';   // tsique: the cover generator's TSIQue structure
     const one = (name, sc) => ({ name, facets: facetsOf(sc, theory), factors: factorsOf(sc) });
-    const pair = Array.isArray(opt.people) && opt.people.length === 2;
-    const d = pair
+    // opt.type 'group' (the team reports): every member's shape around the team's (opt.people, two or more; the cover
+    // names opt.name, the group). Two people without a type: a compatibility pair. opt.ideal (RoleSync): the job
+    // profile's desired level on each facet, 0-100 by facet id, drawn as a white outline over the results shape.
+    const many = Array.isArray(opt.people) && opt.people.length >= 2;
+    const group = many && opt.type === 'group', pair = many && !group && opt.people.length === 2;
+    const who = opt.name || data.subject.name;
+    const d = group
+      ? { theory, type: 'group', name: who, date: dmy(data.report.date),
+        reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: opt.people.map(p => one(p.name, p.scores || {})) }
+      : pair
       ? { theory, type: 'pair', name: opt.people.map(p => p.name).join(' & '), date: dmy(data.report.date),
         reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: opt.people.map(p => one(p.name, p.scores || {})) }
-      : { theory, type: 'individual', name: data.subject.name, date: dmy(data.report.date),
-        reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [opt.person ? Object.assign({ name: data.subject.name }, opt.person) : one(data.subject.name, scores)] };
+      : { theory, type: 'individual', name: who, date: dmy(data.report.date),
+        reportTitle: opt.reportTitle, subtitle: opt.subtitle, people: [opt.person ? Object.assign({ name: who }, opt.person) : one(who, scores)] };
+    if (opt.ideal) d.ideal = facetsOf(opt.ideal, theory);
     const o = { shape: 'contours', guide: true, layout: opt.layout || 'pill', scale: opt.scale || 300 / 72 };
     const key = JSON.stringify([d, o]);
     if (cache.has(key)) return cache.get(key);

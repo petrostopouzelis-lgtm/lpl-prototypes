@@ -11,67 +11,339 @@
  "members": [
   {
    "name": "Lucas Rossi",
-   "score": 1
+   "score": 1,
+   "facets": {
+    "happiness": 2,
+    "optimism": 4,
+    "self_esteem": 1,
+    "emotion_regulation": 1,
+    "impulse_control": 1,
+    "stress_management": 1,
+    "empathy": 4,
+    "emotion_perception": 9,
+    "emotion_expression": 1,
+    "relationships": 1,
+    "emotion_management": 10,
+    "assertiveness": 1,
+    "social_awareness": 6,
+    "adaptability": 3,
+    "self_motivation": 17
+   }
   },
   {
    "name": "Noah O'Brien",
-   "score": 100
+   "score": 100,
+   "facets": {
+    "happiness": 99,
+    "optimism": 99,
+    "self_esteem": 99,
+    "emotion_regulation": 96,
+    "impulse_control": 99,
+    "stress_management": 86,
+    "empathy": 99,
+    "emotion_perception": 99,
+    "emotion_expression": 99,
+    "relationships": 99,
+    "emotion_management": 99,
+    "assertiveness": 96,
+    "social_awareness": 88,
+    "adaptability": 99,
+    "self_motivation": 85
+   }
   },
   {
    "name": "Luca Novak",
-   "score": 30
+   "score": 30,
+   "facets": {
+    "happiness": 22,
+    "optimism": 16,
+    "self_esteem": 8,
+    "emotion_regulation": 50,
+    "impulse_control": 41,
+    "stress_management": 49,
+    "empathy": 27,
+    "emotion_perception": 43,
+    "emotion_expression": 49,
+    "relationships": 42,
+    "emotion_management": 19,
+    "assertiveness": 31,
+    "social_awareness": 14,
+    "adaptability": 25,
+    "self_motivation": 15
+   }
   },
   {
    "name": "Alexandra Konstantinopoulou-Whitfield",
-   "score": 99
+   "score": 99,
+   "facets": {
+    "happiness": 99,
+    "optimism": 97,
+    "self_esteem": 99,
+    "emotion_regulation": 90,
+    "impulse_control": 90,
+    "stress_management": 93,
+    "empathy": 99,
+    "emotion_perception": 99,
+    "emotion_expression": 94,
+    "relationships": 99,
+    "emotion_management": 98,
+    "assertiveness": 87,
+    "social_awareness": 99,
+    "adaptability": 99,
+    "self_motivation": 99
+   }
   },
   {
    "name": "Olivia O'Brien",
-   "score": 30
+   "score": 30,
+   "facets": {
+    "happiness": 37,
+    "optimism": 45,
+    "self_esteem": 38,
+    "emotion_regulation": 41,
+    "impulse_control": 30,
+    "stress_management": 46,
+    "empathy": 29,
+    "emotion_perception": 11,
+    "emotion_expression": 20,
+    "relationships": 31,
+    "emotion_management": 15,
+    "assertiveness": 26,
+    "social_awareness": 10,
+    "adaptability": 40,
+    "self_motivation": 31
+   }
   },
   {
    "name": "Asher Rossi",
-   "score": 71
+   "score": 71,
+   "facets": {
+    "happiness": 69,
+    "optimism": 61,
+    "self_esteem": 74,
+    "emotion_regulation": 56,
+    "impulse_control": 64,
+    "stress_management": 68,
+    "empathy": 85,
+    "emotion_perception": 89,
+    "emotion_expression": 78,
+    "relationships": 70,
+    "emotion_management": 72,
+    "assertiveness": 73,
+    "social_awareness": 65,
+    "adaptability": 69,
+    "self_motivation": 72
+   }
   },
   {
    "name": "Liam Lindqvist",
-   "score": 99
+   "score": 99,
+   "facets": {
+    "happiness": 99,
+    "optimism": 99,
+    "self_esteem": 99,
+    "emotion_regulation": 79,
+    "impulse_control": 92,
+    "stress_management": 96,
+    "empathy": 92,
+    "emotion_perception": 99,
+    "emotion_expression": 97,
+    "relationships": 92,
+    "emotion_management": 99,
+    "assertiveness": 99,
+    "social_awareness": 99,
+    "adaptability": 90,
+    "self_motivation": 78
+   }
   },
   {
    "name": "Aria Costa",
-   "score": 30
+   "score": 30,
+   "facets": {
+    "happiness": 23,
+    "optimism": 25,
+    "self_esteem": 21,
+    "emotion_regulation": 36,
+    "impulse_control": 42,
+    "stress_management": 35,
+    "empathy": 28,
+    "emotion_perception": 28,
+    "emotion_expression": 22,
+    "relationships": 34,
+    "emotion_management": 40,
+    "assertiveness": 33,
+    "social_awareness": 23,
+    "adaptability": 37,
+    "self_motivation": 24
+   }
   },
   {
    "name": "Levi Moreau",
-   "score": 100
+   "score": 100,
+   "facets": {
+    "happiness": 99,
+    "optimism": 90,
+    "self_esteem": 95,
+    "emotion_regulation": 99,
+    "impulse_control": 99,
+    "stress_management": 99,
+    "empathy": 99,
+    "emotion_perception": 92,
+    "emotion_expression": 99,
+    "relationships": 84,
+    "emotion_management": 99,
+    "assertiveness": 99,
+    "social_awareness": 87,
+    "adaptability": 93,
+    "self_motivation": 86
+   }
   },
   {
    "name": "Elijah Fernández",
-   "score": 70
+   "score": 70,
+   "facets": {
+    "happiness": 78,
+    "optimism": 87,
+    "self_esteem": 78,
+    "emotion_regulation": 64,
+    "impulse_control": 84,
+    "stress_management": 71,
+    "empathy": 65,
+    "emotion_perception": 68,
+    "emotion_expression": 65,
+    "relationships": 70,
+    "emotion_management": 55,
+    "assertiveness": 52,
+    "social_awareness": 48,
+    "adaptability": 81,
+    "self_motivation": 84
+   }
   },
   {
    "name": "Mia Kowalski",
-   "score": 15
+   "score": 15,
+   "facets": {
+    "happiness": 5,
+    "optimism": 5,
+    "self_esteem": 20,
+    "emotion_regulation": 6,
+    "impulse_control": 5,
+    "stress_management": 23,
+    "empathy": 8,
+    "emotion_perception": 24,
+    "emotion_expression": 10,
+    "relationships": 20,
+    "emotion_management": 22,
+    "assertiveness": 18,
+    "social_awareness": 23,
+    "adaptability": 14,
+    "self_motivation": 22
+   }
   },
   {
    "name": "Olivia Moreau",
-   "score": 50
+   "score": 50,
+   "facets": {
+    "happiness": 70,
+    "optimism": 65,
+    "self_esteem": 52,
+    "emotion_regulation": 31,
+    "impulse_control": 38,
+    "stress_management": 53,
+    "empathy": 51,
+    "emotion_perception": 71,
+    "emotion_expression": 49,
+    "relationships": 70,
+    "emotion_management": 41,
+    "assertiveness": 25,
+    "social_awareness": 41,
+    "adaptability": 38,
+    "self_motivation": 55
+   }
   },
   {
    "name": "Elijah Rossi",
-   "score": 50
+   "score": 50,
+   "facets": {
+    "happiness": 61,
+    "optimism": 52,
+    "self_esteem": 69,
+    "emotion_regulation": 58,
+    "impulse_control": 52,
+    "stress_management": 67,
+    "empathy": 50,
+    "emotion_perception": 42,
+    "emotion_expression": 42,
+    "relationships": 32,
+    "emotion_management": 44,
+    "assertiveness": 37,
+    "social_awareness": 28,
+    "adaptability": 58,
+    "self_motivation": 57
+   }
   },
   {
    "name": "Mateo Tanaka",
-   "score": 71
+   "score": 71,
+   "facets": {
+    "happiness": 76,
+    "optimism": 79,
+    "self_esteem": 76,
+    "emotion_regulation": 56,
+    "impulse_control": 61,
+    "stress_management": 61,
+    "empathy": 82,
+    "emotion_perception": 76,
+    "emotion_expression": 82,
+    "relationships": 75,
+    "emotion_management": 71,
+    "assertiveness": 65,
+    "social_awareness": 57,
+    "adaptability": 64,
+    "self_motivation": 83
+   }
   },
   {
    "name": "Emma Schmidt",
-   "score": 30
+   "score": 30,
+   "facets": {
+    "happiness": 28,
+    "optimism": 32,
+    "self_esteem": 38,
+    "emotion_regulation": 31,
+    "impulse_control": 39,
+    "stress_management": 40,
+    "empathy": 34,
+    "emotion_perception": 22,
+    "emotion_expression": 26,
+    "relationships": 29,
+    "emotion_management": 11,
+    "assertiveness": 18,
+    "social_awareness": 10,
+    "adaptability": 39,
+    "self_motivation": 50
+   }
   },
   {
    "name": "Kai O'Brien",
-   "score": 50
+   "score": 50,
+   "facets": {
+    "happiness": 48,
+    "optimism": 42,
+    "self_esteem": 56,
+    "emotion_regulation": 44,
+    "impulse_control": 51,
+    "stress_management": 43,
+    "empathy": 62,
+    "emotion_perception": 40,
+    "emotion_expression": 51,
+    "relationships": 58,
+    "emotion_management": 54,
+    "assertiveness": 55,
+    "social_awareness": 40,
+    "adaptability": 50,
+    "self_motivation": 55
+   }
   }
  ],
  "teams": [
@@ -142,5 +414,5 @@
    ]
   }
  ],
- "source": "test: many candidates (16), teams of 12, a long name, scores at the bars' ends and marks (1, 30, 70, 99, 100), index values beyond 1 to 99 (shown kept between 1% and 99%), the teams given out of order (the report puts the lowest conflict first), only two alternatives"
+ "source": "test: many candidates (16), teams of 12, a long name, scores at the bars' ends and marks (1, 30, 70, 99, 100), index values beyond 1 to 99 (shown kept between 1% and 99%), the teams given out of order (the report puts the lowest conflict first), only two alternatives Facet scores per member (made up for the sample, in line with each Global score) feed the group cover only."
 }

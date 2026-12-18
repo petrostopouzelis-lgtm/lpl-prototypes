@@ -72,6 +72,17 @@
   // a person's initials in a blue gradient circle (the platforms' avatars), for people without a photo
   RP.avatar = (nm, cls) => `<span class="rp-av${cls ? ' ' + cls : ''}">${esc(initials(nm))}</span>`;
 
+  // The team reports' cover (Group Sort, Team Selection, Team): the cover generator's group cover, every member's
+  // ring around the team's shape, from the members' facet scores (members: [{ name, facets: { id: 0-100 } }]).
+  // The name on the cover is the platform group's (report.group), else the person who ordered the report. No
+  // cover (the "Cover needed" page) when fewer than two members have facet scores.
+  RP.groupCover = (data, title) => {
+    const ms = (data.members || []).filter(m => m.facets && Object.keys(m.facets).length);
+    if (ms.length < 2) return null;
+    return { reportTitle: title, subtitle: '', theory: 'teique', type: 'group', name: (data.report || {}).group || data.subject.name,
+      people: ms.map(m => ({ name: m.name, scores: m.facets })) };
+  };
+
   RP.kit = (data, lib, opt = {}) => {
     const ASSETS = opt.assets || '../teique-360/assets/', fill = opt.fill || 'typical', st = data.settings || {};
     const year = String((data.report || {}).date || '').slice(0, 4) || new Date().getFullYear();

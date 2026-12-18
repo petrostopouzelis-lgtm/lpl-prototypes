@@ -1,6 +1,99 @@
 {
- "report": { "product": "team", "date": "2026-12-14", "form": "TraitEI Team" },
- "subject": { "name": "Maria Green" },
- "indices": { "elevation": 30, "top5": 50, "heterogeneity": 70, "conflict": 71 },
- "source": "test: values on and next to the bars' 30% and 70% marks"
+ "report": {
+  "product": "team",
+  "date": "2026-12-14",
+  "form": "TraitEI Team"
+ },
+ "subject": {
+  "name": "Maria Green"
+ },
+ "indices": {
+  "elevation": 30,
+  "top5": 50,
+  "heterogeneity": 70,
+  "conflict": 71
+ },
+ "source": "test: values on and next to the bars' 30% and 70% marks The members and their facet scores are made up for the sample (the sample report does not name them); they feed the group cover only, as the report has no members page.",
+ "members": [
+  {
+   "name": "Maria Green",
+   "facets": {
+    "happiness": 31,
+    "optimism": 37,
+    "self_esteem": 37,
+    "emotion_regulation": 27,
+    "impulse_control": 38,
+    "stress_management": 25,
+    "empathy": 21,
+    "emotion_perception": 22,
+    "emotion_expression": 31,
+    "relationships": 41,
+    "emotion_management": 43,
+    "assertiveness": 46,
+    "social_awareness": 37,
+    "adaptability": 43,
+    "self_motivation": 46
+   }
+  },
+  {
+   "name": "Sophia Kowalski",
+   "facets": {
+    "happiness": 56,
+    "optimism": 55,
+    "self_esteem": 44,
+    "emotion_regulation": 50,
+    "impulse_control": 45,
+    "stress_management": 46,
+    "empathy": 61,
+    "emotion_perception": 60,
+    "emotion_expression": 49,
+    "relationships": 47,
+    "emotion_management": 56,
+    "assertiveness": 46,
+    "social_awareness": 46,
+    "adaptability": 60,
+    "self_motivation": 59
+   }
+  },
+  {
+   "name": "Ezra Silva",
+   "facets": {
+    "happiness": 71,
+    "optimism": 65,
+    "self_esteem": 62,
+    "emotion_regulation": 60,
+    "impulse_control": 63,
+    "stress_management": 69,
+    "empathy": 73,
+    "emotion_perception": 65,
+    "emotion_expression": 51,
+    "relationships": 62,
+    "emotion_management": 72,
+    "assertiveness": 77,
+    "social_awareness": 76,
+    "adaptability": 77,
+    "self_motivation": 77
+   }
+  },
+  {
+   "name": "Harper O’Brien",
+   "facets": {
+    "happiness": 66,
+    "optimism": 63,
+    "self_esteem": 56,
+    "emotion_regulation": 27,
+    "impulse_control": 46,
+    "stress_management": 29,
+    "empathy": 42,
+    "emotion_perception": 53,
+    "emotion_expression": 56,
+    "relationships": 32,
+    "emotion_management": 53,
+    "assertiveness": 41,
+    "social_awareness": 49,
+    "adaptability": 43,
+    "self_motivation": 50
+   }
+  }
+ ]
 }

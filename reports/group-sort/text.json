@@ -135,6 +135,10 @@
   {
    "where": "whole report (style)",
    "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
+  },
+  {
+   "where": "cover",
+   "what": "The sample's cover is a picture of a hand holding a printed report page, with the title in a white box. The report uses the cover generator's group cover instead (Petros, 2026-12-18): the team's shape with one ring per member, drawn from the members' facet scores, the title 'TEIQue Group Sort Report' and the group's name. The sample prints only each candidate's Global score, so the sample data's facet scores are made up in line with those; LPL's platform has every member's facet scores."
   }
  ]
 }

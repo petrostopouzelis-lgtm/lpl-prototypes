@@ -29,6 +29,7 @@
 
   RP.register('group-sort', {
     name: 'TraitEI Group Sort',
+    cover: data => RP.groupCover(data, 'Group Sort Report'),
     build(data, lib, k) {
       const { P, esc, fmt, add, head } = k, C = lib.contents, it = lib.intro, D = lib.dataset, St = lib.stats, O = lib.optimal, Tm = lib.teams;
       const members = data.members || [], groups = data.groups || [], rep = data.report || {};
