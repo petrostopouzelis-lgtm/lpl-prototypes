@@ -17,3 +17,16 @@
 /* Manrope titles and chart labels would set "fl", "fi" as ligatures: the PDF text then reads "Conict" for
    "Conflict", which breaks copying and the wording check. Plain letters everywhere. */
 h1.title, .chart svg text { font-variant-ligatures: none; }
+
+/* a platform group (RP.groupCard): the coach account's group card, in points */
+.grp-card { border: 2.2pt solid var(--gc); border-radius: 12pt; background: #fff; overflow: hidden; break-inside: avoid; }
+.grp-head { display: flex; align-items: center; gap: 7pt; padding: 9pt 13pt; background: linear-gradient(180deg, var(--gc) 0%, var(--gl) 100%); }
+.grp-head .dot { width: 8pt; height: 8pt; border-radius: 50%; background: #fff; flex: none; }
+.grp-head .nm { font: 700 12.5pt/15pt Manrope, sans-serif; color: #fff; overflow-wrap: anywhere; min-width: 0; }
+.grp-head .ct { margin-left: auto; padding-left: 10pt; font: 400 10pt/13pt Inter, sans-serif; color: rgba(255, 255, 255, .9); white-space: nowrap; }
+.grp-body { padding: 13pt 14pt 15pt; }
+.grp-avs { display: flex; align-items: center; }
+.grp-avs .av { width: 28pt; height: 28pt; border-radius: 50%; margin-left: -5pt; border: 1.5pt solid #fff; box-sizing: border-box; flex: none;
+  background: linear-gradient(180deg, #259DD5 0%, #66BAE2 100%); color: #fff; font: 700 9.5pt/1 Manrope, sans-serif; letter-spacing: -.02em; display: flex; align-items: center; justify-content: center; }
+.grp-avs .av:first-child { margin-left: 0; }
+.grp-avs .av.more { background: #EDEFF2; color: #6B7380; }

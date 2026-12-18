@@ -127,6 +127,10 @@
   {
    "where": "back cover",
    "what": "The sample's back cover is the TEIQue back cover; the report uses the engine's back cover, as every product does."
+  },
+  {
+   "where": "group card",
+   "what": "The sample shows the candidates' group as a grey folder with the group's name. The report shows it as the platforms show a group (the coach account's group card: the group's colour, its name and the number of candidates in the head, the candidates' initials below), since group reports are made from platform groups (Petros, 2026-12-18). The data can give the group's platform colour (group_color); without it the card is the brand blue, and grey when the candidates are in no group, as the platform's 'No group'."
   }
  ]
 }

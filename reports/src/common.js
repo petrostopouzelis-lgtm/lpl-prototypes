@@ -22,6 +22,25 @@
   // "TEIQue": orange "ue")
   RP.brand = t => esc(t).replace(/T([ES])IQue/g, 'T$1IQ<i>ue</i>');
 
+  // A group as the platforms show it (coach account, Groups: a card in the group's colour, a gradient head with a
+  // white dot, the group's name and the member count, the members' initials below). Group reports are made from
+  // platform groups, so their overview shows the group the same way.
+  //   o: { name, count, names: [person names], body: html above the initials, color: '#hex' (the group's colour in
+  //   the platform; the brand blue when not given), none: true for "without group" (the platform's grey) }
+  const mixHex = (a, b, t) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - t) + parseInt(b.slice(1 + i, 3 + i), 16) * t).toString(16).padStart(2, '0')).join('');
+  const initials = nm => {
+    const w = String(nm || '').split(/\s+/).filter(x => x && !/^(dr|mr|mrs|ms|miss|prof)\.?$/i.test(x));
+    return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+  };
+  RP.groupCard = (o, max = 10) => {
+    const c = /^#[0-9a-f]{6}$/i.test(o.color || '') ? o.color : o.none ? '#A1A9BC' : '#259DD5';
+    const light = o.color ? mixHex(c, '#FFFFFF', 0.4) : o.none ? '#CDD2DC' : '#66BAE2';
+    const names = o.names || [], shown = names.length > max ? names.slice(0, max - 1) : names;
+    const av = shown.map(nm => `<span class="av">${esc(initials(nm))}</span>`).join('') + (names.length > shown.length ? `<span class="av more">+${names.length - shown.length}</span>` : '');
+    return `<div class="grp-card" style="--gc:${c};--gl:${light}"><div class="grp-head"><span class="dot"></span><span class="nm">${esc(o.name)}</span><span class="ct">${esc(o.count)}</span></div>` +
+      `<div class="grp-body">${o.body || ''}${names.length ? `<div class="grp-avs">${av}</div>` : ''}</div></div>`;
+  };
+
   RP.kit = (data, lib, opt = {}) => {
     const ASSETS = opt.assets || '../teique-360/assets/', fill = opt.fill || 'typical', st = data.settings || {};
     const year = String((data.report || {}).date || '').slice(0, 4) || new Date().getFullYear();

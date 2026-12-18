@@ -10,13 +10,8 @@ h1.title, .chart svg text { font-variant-ligatures: none; }
 ul.gs-areas { margin: 0; padding-left: 16pt; font: 300 12pt/15pt Inter, sans-serif; }
 .gs-signoff p + p { margin-top: 2pt; }
 
-/* dataset overview: the candidate count beside the group's folder */
-.card.gs-dataset { display: flex; justify-content: space-between; align-items: flex-start; gap: 20pt; padding: 18pt 20pt 26pt; }
-.gs-dataset h4 { font: 300 16pt/20pt Inter, sans-serif; margin: 0 0 10pt; }
-.gs-dataset p { font-size: 13.5pt; line-height: 17pt; }
-.gs-dataset .folder { width: 122pt; flex: none; border-radius: 6pt; box-shadow: 0 0 10pt rgba(0, 0, 0, .10); padding: 14pt 10pt 10pt; text-align: center; }
-.gs-dataset .folder .ic { width: 56pt; margin: 0 auto 6pt; }
-.gs-dataset .folder .nm { font: 300 11pt/14pt Inter, sans-serif; color: #2B9CD6; text-decoration: underline; overflow-wrap: anywhere; }
+/* dataset overview: the candidates' group as the platforms show it (RP.groupCard), the box's title inside */
+.gs-dtitle { font: 300 15pt/19pt Inter, sans-serif; color: #000; margin: 0 0 11pt; }
 h1.title.gs-second { margin-top: 6pt; }
 
 /* summary statistics table */

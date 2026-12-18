@@ -8,7 +8,8 @@
 //         members: [{ name, score }],                      the candidates; score: Global TraitEI Score, %
 //         groups: [{ conflict, members: [name, ...] }],    as teique_dev stores them (the index comes from LPL's
 //         unsorted: [name, ...] }                           norms tables, so the data gives it)
-//   report.group: the candidates' group (folder) name; report.size: the number of participants per group
+//   report.group: the candidates' group in the platform (its name); report.group_color: that group's colour,
+//   optional ('#hex'; the brand blue otherwise); report.size: the number of participants per group
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports;
   const BLUE = '#2B9CD6', OR = '#F08A34';
@@ -60,10 +61,6 @@
     const rim = [[0, '#E2E4E8'], [0.7, '#EFF0F2'], [1.4, '#FFFFFF']].map(([d, c]) => S.el('rect', { x: d, y: d, width: n(W - 2 * d), height: n(h - 2 * d), rx: n(5 - d / 2), fill: c })).join('');
     return S.root(W, h, rim + S.el('rect', { x: 0, y: 0, width: n(Math.max(h, W * v / 100)), height: h, rx: 5, fill: OR }), `${v}%`);
   }
-  // the dataset box's folder (teique_dev's folder_view: grey folder, red tab)
-  const folder = () => S.root(60, 46, S.vGrad('gs-tab', '#EC6767', '#E24C4C') +
-    S.el('rect', { x: 22, y: 0, width: 26, height: 30, rx: 2.5, fill: 'url(#gs-tab)' }) + S.el('rect', { x: 0, y: 0, width: 26, height: 30, rx: 2.5, fill: '#C4C4C4' }) +
-    S.el('rect', { x: 0, y: 6, width: 56, height: 36, rx: 2.5, fill: '#C4C4C4' }), 'Folder');
   function list(names, members, L, esc) {
     const rows = names.map(nm => {
       const m = members.find(x => x.name === nm);
@@ -96,8 +93,8 @@
       const stat = [[St.rows.candidates, members.length], [St.rows.groups, groups.length], [St.rows.size, rep.size != null ? rep.size : (groups[0].members || []).length],
         [St.rows.average, Math.round(avg)], [St.rows.sd, sd.toFixed(2)], [St.rows.min, num(Math.min(...ix))], [St.rows.max, num(Math.max(...ix))]];
       add('dataset', D.title, BLUE, [head(D.title),
-        `<div class="card gs-dataset"><div class="l"><h4>${esc(D.box_title)}</h4>${P(fmt(D.candidates, { n: members.length }))}</div>
-          <div class="folder"><div class="ic">${folder()}</div><div class="nm">${esc(rep.group || D.no_group)}</div></div></div>`,
+        RP.groupCard({ name: rep.group || D.no_group, none: !rep.group, color: rep.group_color, count: fmt(D.candidates, { n: members.length }),
+          body: `<h4 class="gs-dtitle">${esc(D.box_title)}</h4>`, names: members.map(m => m.name) }),
         `<h1 class="title gs-second">${esc(St.title)}</h1>`, P(St.paragraph),
         `<div class="card gs-stats"><table><thead><tr><th>${esc(St.statistic)}</th><th>${esc(St.value)}</th></tr></thead><tbody>${stat.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>`],
         { tocTitle: C.dataset });

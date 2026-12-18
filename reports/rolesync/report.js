@@ -6,7 +6,8 @@
 //
 // Data: { report: { product: 'rolesync', date }, subject: { name },            the person who ordered the report
 //         profile: { name, facets: { <facet>: { desired: 'low'|'average'|'high', importance: 'very'|'moderate'|'unimportant' } } },
-//         group: 'the group (folder) name',                                     optional
+//         group: 'the group in the platform (its name)',                        optional
+//         group_color: '#hex', the group's colour in the platform,              optional (brand blue)
 //         members: [{ name, scores: { <facet>: 0-100 } | supply: { <facet>: 'under'|'desired'|'over' }, compatibility }] }
 //   supply: as read off a report; otherwise worked out from scores and the profile's desired levels.
 //   compatibility: as LPL's system printed it (optional); otherwise worked out from supply and importance.
@@ -36,8 +37,6 @@
   const avatar = () => S.root(60, 60, S.el('circle', { cx: 30, cy: 30, r: 30, fill: '#CFCFCF' }) +
     S.el('circle', { cx: 30, cy: 23, r: 8.5, fill: 'none', stroke: '#fff', 'stroke-width': 2.6 }) +
     S.el('path', { d: 'M15.5,45.5 C16.5,37 22.5,33 30,33 C37.5,33 43.5,37 44.5,45.5 Z', fill: 'none', stroke: '#fff', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }), '');
-  // the group's folder (view.php's folder_view): a grey folder shape
-  const folder = () => S.root(68, 50, S.el('path', { d: 'M2,4 Q2,1 5,1 L28,1 Q31,1 31,4 L31,7 L63,7 Q66,7 66,10 L66,46 Q66,49 63,49 L5,49 Q2,49 2,46 Z', fill: '#C4C4C4' }), '');
 
   RP.register('rolesync', {
     name: 'TraitEI RoleSync',
@@ -82,8 +81,8 @@
       const rows = people.map((p, r) => `<tr><td class="rk${r === 0 ? ' first' : ''}">${r + 1}</td><td class="nm">${esc(p.name)}</td>` +
         `<td class="cp"><div class="in"><span>${esc(fmt(R.value, { pct: p.pct }))}</span><div class="track"><i style="width:${Math.max(0, Math.min(100, p.pct))}%"></i></div></div></td></tr>`).join('');
       add('ranking', R.title, T.BLUE, [head(R.title),
-        `<div class="card rs-over${people.length > 10 ? ' dense' : ''}"><div class="txt"><h2>${esc(fmt(R.overview, { profile }))}</h2>${P(fmt(R.candidates, { n: people.length }))}</div>` +
-          `<div class="folder">${folder()}<p>${esc(data.group || R.no_group)}</p></div></div>`,
+        RP.groupCard({ name: data.group || R.no_group, none: !data.group, color: data.group_color, count: fmt(R.candidates, { n: people.length }),
+          body: `<h2 class="rs-otitle">${esc(fmt(R.overview, { profile }))}</h2>`, names: people.map(p => p.name) }),
         `<div class="card rs-rank${people.length > 10 ? ' dense' : ''}"><h2>${esc(R.table_title)}</h2><table><thead><tr>${R.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`],
         { tocTitle: C.ranking, tocSubs: [{ title: fmt(C.overview, { profile }) }] });
 

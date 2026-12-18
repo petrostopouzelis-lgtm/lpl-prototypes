@@ -121,3 +121,7 @@ split across pages.
 ### "TEIQue" colours (Petros, 2026-12-17)
 
 The orange "ue" belongs to the blue wordmark only. Wherever "TEIQue" is set in any other colour (a trait or DISC colour, orange, dark text), the whole word is one colour: "ue" is not recoloured. Fixed in the Compatibility Signature Match Score title, the Big Five "Linking ... to Your TEIQue® Profile" titles, the DISC tip headings and the hub's report cards. A scan of every report in the hub finds no other case.
+
+### Group cards (Petros, 2026-12-18)
+
+Group reports are made from groups in the platforms, so where a report shows the candidates' group (Group Sort's Dataset Overview, RoleSync's Candidate Ranking) it is drawn like the coach account's group card: a card in the group's colour with a gradient head (white dot, group name, number of candidates) and the candidates' initials below (up to 10, then "+N"). It replaces the old grey folder. Shared: `RP.groupCard` in `src/common.js`, styles `.grp-*` in `src/reports.css`. The data may give the group's platform colour (`group_color`); otherwise brand blue, or the platform's grey for "Without group".

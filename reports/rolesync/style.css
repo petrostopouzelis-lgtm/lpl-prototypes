@@ -8,13 +8,8 @@
 .rs-over h2, .rs-rank h2, .rs-ind h2, .rs-cand h2 { font: 300 16pt/20pt Inter, sans-serif; color: #000; margin: 0; }
 .rs-over, .rs-rank, .rs-ind, .rs-cand { padding: 16pt 18pt 18pt; }
 
-/* ranking page: the job profile and the number of candidates, the group's folder on the right */
-.rs-over { display: flex; justify-content: space-between; align-items: flex-start; gap: 16pt; min-height: 150pt; }
-.rs-over .txt { max-width: 230pt; }
-.rs-over .txt p { font: 300 14pt/18pt Inter, sans-serif; color: #000; text-align: left; margin-top: 10pt; }
-.rs-over .folder { width: 96pt; flex: none; border-radius: 7pt; box-shadow: 0 0 14pt rgba(0, 0, 0, .08); padding: 16pt 12pt 14pt; text-align: center; }
-.rs-over .folder svg { width: 68pt; height: auto; display: block; margin: 0 auto 6pt; }
-.rs-over .folder p { font: 300 12pt/15pt Inter, sans-serif; color: #000; text-align: center; hyphens: none; overflow-wrap: anywhere; margin: 0; }
+/* ranking page: the candidates' group as the platforms show it (RP.groupCard), the job profile inside */
+.rs-otitle { font: 300 15pt/19pt Inter, sans-serif; color: #000; margin: 0 0 11pt; }
 
 /* ranking table: rank, candidate, compatibility with its bar */
 .rs-rank table { width: 100%; border-collapse: collapse; margin-top: 10pt; font: 300 11pt/14pt Inter, sans-serif; color: #000; }
@@ -27,7 +22,6 @@
 .rs-rank td.rk.first { color: #48ACE8; }
 .rs-rank td.nm { overflow-wrap: anywhere; }
 /* many candidates: tighter rows, so the ranking stays on one page */
-.rs-over.dense { min-height: 0; }
 .rs-rank.dense table { font-size: 10pt; line-height: 12pt; }
 .rs-rank.dense td { padding-top: 2pt; padding-bottom: 2pt; }
 .rs-rank.dense .track { height: 9pt; }
