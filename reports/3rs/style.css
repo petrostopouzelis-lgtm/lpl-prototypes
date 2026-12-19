@@ -1,10 +1,12 @@
-/* 3Rs: the cover's text on the sample's cover picture, where the sample prints it (measured from the sample's PDF:
-   title Inter Regular 20.8pt, baseline 476.5pt from the top; name Inter Thin 12.8pt, baseline 493.9pt; copyright
-   Inter Light 8pt, baseline 833.3pt; all centred, letter-spaced as the sample). Units are points. Top = baseline - 0.864em (Inter, line-height 1). */
-/* the picture as the sample places it: 12pt above the page's top edge, 596 x 842.3pt (its foot is page white) */
-.page.full img.bg.own { top: -12pt; left: 0; width: 596pt; height: 842.3pt; object-fit: fill; }
+/* 3Rs cover. Units are points. The text is the platform's (iq/views/default/report.php: "3RS Report", the name,
+   the copyright line); the picture and the card are the design. */
+/* LPL's clean 3Rs illustration (Petros, 2026-12-19), the whole page. It has no title card of its own, so the
+   cover draws one below the monogram, in the current card style (white, rounded, our shadow), as the DISC cover does. */
+.page.full img.bg.own { top: 0; left: 0; width: 595.3pt; height: 841.9pt; object-fit: cover; }
 .rr-cover { position: absolute; inset: 0; }
 .rr-cover > div { position: absolute; left: 0; right: 0; text-align: center; line-height: 1; white-space: nowrap; }
-.rr-cover .t { top: 458.5pt; font: 400 20.8pt/1 Inter, sans-serif; color: #000; font-variant-ligatures: none; letter-spacing: .06em; padding-left: .06em; }
-.rr-cover .n { top: 482.8pt; font: 100 12.8pt/1 Inter, sans-serif; color: #000; letter-spacing: .07em; padding-left: .07em; }
+.rr-cover .box { top: 452pt; left: 126pt; right: auto; width: 343pt; height: 75pt; background: #fff; border-radius: 14pt; box-shadow: 0 0 10pt rgba(0,0,0,.15); }
+.rr-cover .box > div { position: absolute; left: 8pt; right: 8pt; text-align: center; white-space: nowrap; line-height: 1; }
+.rr-cover .t { top: 13pt; font: 400 22.3pt/1 Inter, sans-serif; color: #000; font-variant-ligatures: none; letter-spacing: .04em; }
+.rr-cover .n { top: 45pt; font: 300 16pt/1 Inter, sans-serif; color: #000; overflow: hidden; }
 .rr-cover .c { top: 826.4pt; font: 300 8pt/1 Inter, sans-serif; color: #B7B6B7; letter-spacing: .1em; padding-left: .1em; }

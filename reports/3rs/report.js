@@ -63,13 +63,13 @@
       const { P, esc, fmt, add, head, card } = k, sc = lib.scoring;
       // the score on the IQ scale (mean 100, SD 15); 0 to 200 covers every score the test can give
       const score = Math.round(RP.num(data.score, 'The 3Rs score (score)', 0, 200));
-      // the sample's own cover (3rs/cover.jpg: its picture, without the sample watermark) with the title, the name and
-      // the copyright set where the sample prints them; the 3Rs has no generated cover (Petros, 2026-12-14)
-      // a long name shrinks, then wraps to two lines, to stay inside the white card (about 34 characters fit as printed)
-      const nm = data.subject.name, len = [...nm].length, one = 12.8 * 34 / Math.max(34, len);
-      const nst = one >= 9.5 ? `font-size:${S.n(one)}pt` : `font-size:${S.n(Math.max(7, Math.min(9.5, 12.8 * 68 / len)))}pt;white-space:normal;line-height:1.2;left:172pt;right:172pt;top:479pt`;
-      k.cover(lib.cover_html, '3RS Report', `<div class="rr-cover"><div class="t">${lib.cover_title_html}</div>` +
-        `<div class="n" style="${nst}">${esc(nm)}</div><div class="c">${esc(fmt(lib.footer.copyright, { year: k.year }))}</div></div>`);
+      // LPL's clean 3Rs illustration (3rs/cover.jpg, Petros 2026-12-19) with the platform's cover text (title, name,
+      // copyright) in a white card below the monogram; the 3Rs has no generated cover (Petros, 2026-12-14).
+      // A long name shrinks, then wraps to two lines, to stay inside the card (about 36 characters fit at 16pt).
+      const nm = data.subject.name, len = [...nm].length, one = 16 * 36 / Math.max(36, len);
+      const nst = one >= 10 ? `font-size:${S.n(one)}pt` : `font-size:${S.n(Math.max(7, Math.min(10, 16 * 72 / len)))}pt;white-space:normal;line-height:1.15;top:39pt`;
+      k.cover(lib.cover_html, '3RS Report', `<div class="rr-cover"><div class="box"><div class="t">${lib.cover_title_html}</div>` +
+        `<div class="n" style="${nst}">${esc(nm)}</div></div><div class="c">${esc(fmt(lib.footer.copyright, { year: k.year }))}</div></div>`);
       // the title's three Rs in orange, as in the sample
       const title = t => head(esc(t).replace(/\bR/g, `<span style="color:${OR}">R</span>`), true);
 
