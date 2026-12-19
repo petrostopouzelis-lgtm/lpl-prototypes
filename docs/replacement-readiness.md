@@ -5,6 +5,20 @@ what teique_dev makes today, before it replaces teique_dev's report pages and PD
 what each product covers next to teique_dev, whether the numbers match teique_dev's formulas, and a stress test
 (271 builds with good, extreme, long, broken and missing data).
 
+## Update, 2026-12-19 (later): ready for Oscar
+
+Petros's rulings applied: text only from the server (designs for layout only), every language from the server,
+co-branding, 3Rs clean cover; TEIQue 360 (WIP), Mini and Global left out.
+
+- Every product's wording was matched word for word to teique_dev main, typos included. The score-dependent text
+  the server sends is printed first everywhere (TEIQue all versions incl. Developmental and Recruitment, Scan-In, DISC).
+- Languages: translated rc text, plus the dictionary's translations of the fixed wording (`reports/strings.json`).
+- Partner logo in every page header.
+- The PDF builder runs on Node 16+.
+- The runtime is copied into teique_dev (`tools/export-runtime.js`).
+- Faults and typos for Oscar: `docs/for-oscar.md` (also in PR 678).
+- PRs 678 and 679 are updated, still drafts.
+
 ## Update, 2026-12-19: the bridge exists
 
 The bridge (blocks 1 to 3 below) is now built in teique_dev, as two draft pull requests that must not be merged until
