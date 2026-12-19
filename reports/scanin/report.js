@@ -11,6 +11,8 @@
 //   belief, importance: the domain's scores, 0 to 500; *Pct: its percentiles in LPL's norms (1 to 99)
 //   classification: LPL's result class, as its number (1 to 21) or our code ('N-L-L', 'AX-R'...); worked out
 //   from the scores when absent. name: the cover generator's domain name (report-covers/src/theories.js scanin).
+//   texts (optional, from the platform bridge): { items: [{ param: 'fin' ... 'mean', parts: [{ left, paragraphs }] }] },
+//   the live report's result texts; used for a result class the library has no text for.
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports;
   // The domains' colours, from LPL's Figma (LPL - Reports, Scan In, "results graph"): each is a light and a full shade.
@@ -202,10 +204,21 @@
         `<div class="si-notes">${PL.notes.map(t => P(t)).join('')}</div>`], { noToc: true });
 
       // a result page: the class's text, the plane and the donut
+      // the live platform's result text for this person (data.texts, sent by the bridge in teique_dev: LPL's rc
+      // wording for the result's class, printed as the live report prints it), used where the library has no text
+      // for the class; the "LEFT" texts the live report prints beside every result are not result texts
+      const live = {};
+      ((data.texts && data.texts.items) || []).forEach(it => {
+        if (!it || !it.param) return;
+        const paras = Array.isArray(it.parts) ? it.parts.filter(x => x && !x.left).reduce((a, x) => a.concat(x.paragraphs || []), []) : it.paragraphs || [];
+        const list = paras.filter(x => typeof x === 'string' && x.trim());
+        if (list.length) live[it.param === 'mean' ? 'total' : it.param] = list;
+      });
       const resultPage = (id, key, q, title, d, texts, name, what) => {
         const c = classOf(d, lib), label = lib.labels.classes[c.code], tx = texts[c.code], color = COL[key];
         const vars = { domain: name, share: d.axisShare != null && d.axisShare !== '' ? pct(d.axisShare) : lib.domains.share_default };
         const body = tx ? tx.map((t, i) => P(fmt(t, vars), c.code.startsWith('AX') && i === 0 ? 'si-axis' : '')).join('')
+          : live[key] && !c.estimated ? live[key].map((t, i) => P(t, c.code.startsWith('AX') && i === 0 ? 'si-axis' : '')).join('')
           : k.needed(`the ${what} text for the ${label} result (${c.code}); the sample does not show this result`, 2);
         // under the plane, the quadrant the result falls in, in the domain's colour (Figma: "Motivation Quarter")
         const quarter = `<p class="si-quarter" style="color:${color}">${esc(fmt(PL.quarter, { name: PL.quadrant_names[q] }))}</p>`;
