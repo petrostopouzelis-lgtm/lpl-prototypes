@@ -77,6 +77,17 @@ report with a message naming the field (the PDF builder prints it and exits 1); 
 - Platform data (`src/platform.js`): an empty column (null, "") is missing, not 0; scores outside 0 to 100 are refused
   (0 and 100 still print as 1 and 99); `subject.name` and `date` are checked the same way.
 
+**Platform data with the live wording** (2026-12-19). The bridge in teique_dev (`common/models/reportv3`, behind the
+off-by-default setting `report.generatorV3`) sends a report as `teique-platform/1` (format at the top of
+`src/platform.js`), and `node reports/tools/build-pdf.js <file> out.pdf --strict` makes it with this generator. Besides
+the stored scores it sends `texts`: the live report's score-dependent wording for this person, read from teique_dev's
+report builder exactly as the live report page reads it (the `rc_*` tables, or `report_pages.param_value` for products
+built by the second builder: same range rule, same translation, same `XXX` → score). Where `texts` has wording for a
+scale, that wording fills the scale's interpretation card instead of the library's, so the bands the samples never
+showed (open item 1) are filled from the live system without anyone writing new copy. The Developmental and Recruitment
+versions lay their wording out in parts the live wording does not mark, so they keep the library's (and show "Text
+needed" where it has none; with `--strict` such a report is held back and the platform makes it the old way).
+
 ## The pages (28, as in the sample)
 
 Cover (drawn from the scores by the cover generator) · Contents · Introduction · Structure of the TEIQue (15-4-1 tree, "Scores" card with three example wheels) ·
@@ -109,8 +120,9 @@ sample's 28 pages.
 
 ## Open items
 
-1. **Missing wording (needs LPL):** each sample shows one band per scale, so in every version 40 of 60 interpretation
-   texts are missing. Filled: Personal, Low for 19 scales and Average for Impulse Control; Corporate, Low for 15 and
+1. **Missing wording (needs LPL, or the live wording):** each sample shows one band per scale, so in every version 40 of
+   60 interpretation texts are missing from the library. Reports made through the platform bridge take them from the live
+   wording (see "Platform data with the live wording"); the library still lacks them. Filled: Personal, Low for 19 scales and Average for Impulse Control; Corporate, Low for 15 and
    Average for 5; Leadership, High for 17 and Average for 3. The report shows the "Text needed" marker for the rest.
 2. Band thresholds (1–30, 31–70, 71–99) are the 360's. The Corporate sample states "1-30% = Low, 31-70% = Average,
    71-100% = High", which agrees. Confirm.

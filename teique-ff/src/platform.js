@@ -16,7 +16,19 @@
 //     "subject": { "name": "Maria Green" },
 //     "scores": { "hap": 8, "opt": 9, ..., "tot_tei": 8 },   user_reports columns, percentiles
 //     "central_responding": false,       the live report's "error" element: central responding was detected
-//     "watermark": false }
+//     "validity": 0,                     optional: UserReports::geter() code (0 fine, 1 inconsistent, 2 central
+//                                        responding, 3 and 4 possibly faking good); kept for the record
+//     "watermark": false,
+//     "texts": { "source": "rc", "id": 2, optional: the live report's score-dependent wording, read from the
+//                "items": [ { "param": "hap",   platform's report builder for this person's scores by the bridge
+//                             "block": "Happiness", (teique_dev common/models/reportv3): each item is one wording
+//                             "paragraphs": ["..."] } ] }   element, in the live report's order
+//   }
+//
+// Wording: where "texts" holds wording for a scale, that wording is printed in the scale's interpretation card
+// instead of the library's (the live wording is LPL's current wording; the library is the copy taken from LPL's
+// documents). The Developmental and Recruitment versions lay their wording out in parts (pointers, sections,
+// lines) that the live wording does not mark, so they keep the library's; their "texts" are kept in the data.
 //
 //   T.ff.fromPlatform(json)  -> { data, version }   or throws with a readable reason
 //   T.ff.PLATFORM_PRODUCTS   the platform products this generator builds, and with which version
@@ -51,6 +63,20 @@
   // a problem with the platform data: shown in these words, without a stack trace, by the page (report.html),
   // so the PDF builder stops with it
   const fail = message => Object.assign(new Error(message), { dataError: true });
+  // The live wording ("texts") per scale id: every item's paragraphs for that scale, in the live report's order,
+  // a paragraph printed only once. Items for columns this report has no scale for are left out. null: none.
+  F.platformTexts = (texts, keys) => {
+    if (!texts || typeof texts !== 'object' || !Array.isArray(texts.items)) return null;
+    const out = {};
+    texts.items.forEach(it => {
+      const id = it && keys[it.param];
+      if (!id || !Array.isArray(it.paragraphs)) return;
+      const list = (out[id] = out[id] || []);
+      it.paragraphs.forEach(q => { if (typeof q === 'string' && q.trim() && !list.includes(q.trim())) list.push(q.trim()); });
+    });
+    Object.keys(out).forEach(id => { if (!out[id].length) delete out[id]; });
+    return Object.keys(out).length ? { texts: out, source: `${texts.source || 'platform'}${texts.id ? ' ' + texts.id : ''}` } : null;
+  };
   F.fromPlatform = (p, lib) => {
     if (!p || typeof p !== 'object') throw fail('No platform data');
     if (p.schema && p.schema !== 'teique-platform/1') throw fail(`Unknown platform data "${p.schema}"`);
@@ -83,6 +109,9 @@
       settings: { watermark: !!p.watermark, central_responding: !!p.central_responding },
       self,
     };
+    if (Number.isInteger(p.validity)) data.settings.validity = p.validity;
+    const db = F.platformTexts(p.texts, tsique ? F.PLATFORM_TSIQUE_KEYS : F.PLATFORM_KEYS);
+    if (db) { data.db_texts = db.texts; data.report.wording = db.source; }
     return { data, version };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

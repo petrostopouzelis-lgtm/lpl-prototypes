@@ -58,6 +58,8 @@ node tools/build-pdf.js <data.json> [out.pdf] [--strict] [--watermark] [--scales
 
 The same tool builds the TEIQue Full Form (`../teique-ff/tools/build-pdf.js`, which also takes `--version=`) and the other report products (`../reports/tools/build-pdf.js`), with the same defaults, `--strict` and exit codes (except that the Full Form's builder, given no data file, builds its sample). The data check above is the 360's; the other reports have their own.
 
+**From LPL's platform (teique_dev).** The bridge in teique_dev (`common/models/reportv3/ReportV3.php`, 2026-12-19) runs one command for every kind of report it makes: `node <checkout>/reports/tools/build-pdf.js data.json out.pdf --strict`, with `CHROME_PATH` set to the platform's own print browser (`pdf.chromiumBinary`). That command picks the report from the file: `report.product` for the products in `reports/`, and `"schema": "teique-platform/1"` for TEIQue Full Form, Short Form and TSIQue reports, which go to the Full Form generator. Exit 0 or 2 and a file starting `%PDF`: the platform stores it like its own. Anything else, including 3 (a "Text needed" marker left): the platform logs the reason and makes that report the old way.
+
 
 **Server or browser?** The generator is built for a server or a job queue. Making the PDF in the user's browser would need either the print dialog (already wired to the Download button as a fallback) or a different library, and would not guarantee identical output. If the dashboard already runs Playwright or Puppeteer, replace the small protocol client in `build-pdf.js` with it; the page it loads stays the same.
 

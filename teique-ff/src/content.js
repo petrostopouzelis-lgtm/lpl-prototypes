@@ -152,7 +152,11 @@
       for (let i = 0; i < count; i++) out += `<p class="filler">${esc(FILLER + (i % 2 ? '' : ' ' + FILLER))}</p>`;
       return out;
     };
+    // the live platform's wording for this person's score, when the data brings it (platform.js, "texts"),
+    // else the library's wording for the score's band
     const interpretation = id => {
+      const live = data.db_texts && data.db_texts[id];
+      if (Array.isArray(live) && live.length) return cardParas(live.join('\n\n'), heads);
       const band = T.bandOf(data.self[id]), t = (SC[id].interpretation || {})[band.id];
       return t ? cardParas(t, heads) : needed(`interpretation for ${T.nameOf(id)} in the ${band.label} band`, 2);
     };

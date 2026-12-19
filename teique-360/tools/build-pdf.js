@@ -52,7 +52,8 @@ const outFile = path.resolve(files[1] || path.join(path.dirname(path.join(root, 
 
 // A missing or broken data file is a one-line message and exit 1, before the browser starts.
 if (!fs.existsSync(dataFile) || !fs.statSync(dataFile).isFile()) { console.error('Data file not found: ' + dataFile); process.exit(1); }
-try { JSON.parse(fs.readFileSync(dataFile, 'utf8')); }
+let dataJson;
+try { dataJson = JSON.parse(fs.readFileSync(dataFile, 'utf8')); }
 catch (e) { console.error(`Not valid JSON: ${dataFile}: ${e.message}`); process.exit(1); }
 
 function findBrowser() {
@@ -115,7 +116,8 @@ function connect(wsUrl) {
     const evaluate = async expression => (await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
 
     // production defaults: no filler, no review tags (see the top of this file)
-    const query = new URLSearchParams({ data: '/__data.json', fill: flag('fill') || 'none' });
+    // the live platform's TEIQue data (teique-platform/1) goes in as `platform`: the page converts it (teique-ff/src/platform.js)
+    const query = new URLSearchParams({ [dataJson && dataJson.schema === 'teique-platform/1' ? 'platform' : 'data']: '/__data.json', fill: flag('fill') || 'none' });
     if (flag('watermark')) query.set('watermark', '1');
     if (flag('no-extras')) query.set('extras', '0');
     if (flag('scales')) query.set('scales', flag('scales'));
