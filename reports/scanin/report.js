@@ -12,7 +12,7 @@
 //   classification: LPL's result class, as its number (1 to 21) or our code ('N-L-L', 'AX-R'...); worked out
 //   from the scores when absent. name: the cover generator's domain name (report-covers/src/theories.js scanin).
 //   texts (optional, from the platform bridge): { items: [{ param: 'fin' ... 'mean', parts: [{ left, paragraphs }] }] },
-//   the live report's result texts; used for a result class the library has no text for.
+//   the live report's result texts; always used before the library text when sent.
 (function (root) {
   const T = root.TEIQ, S = T.svg, RP = T.reports;
   // The domains' colours, from LPL's Figma (LPL - Reports, Scan In, "results graph"): each is a light and a full shade.
@@ -140,14 +140,14 @@
   }
   const k_fmt = (t, vars) => String(t).replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
 
-  // The normed scores (page 3): belief percentile bars growing towards the domain names, importance bars away from
-  // them; each bar runs light to full, top to bottom, in a white track with a soft inner shadow.
+  // The normed scores (page 3), in the Figma order: importance percentile bars on the left, belief on the right,
+  // both growing out from the domain names; each bar runs light to full, top to bottom, in a white track with a soft inner shadow.
   function bars(rows, lib) {
     const t = lib.normed.table;
     const bar = (v, id, side) => `<span class="trk ${side}"><i style="width:${Math.max(0, Math.min(100, +v))}%;background:linear-gradient(180deg, ${PAL[id][0]}, ${PAL[id][1]})"></i></span>`;
-    return `<div class="si-bars"><div class="h"><span>${S.esc(t.belief)}</span><span>${S.esc(t.domain)}</span><span>${S.esc(t.importance)}</span></div>` +
-      rows.map(r => `<div class="r${r.id === 'total' ? ' tot' : ''}">${bar(r.d.beliefPct, r.id, 'l')}<span class="pc">${pct(r.d.beliefPct)}</span>` +
-        `<span class="nm">${S.esc(r.label)}</span><span class="pc">${pct(r.d.importancePct)}</span>${bar(r.d.importancePct, r.id, 'r')}</div>`).join('') + '</div>';
+    return `<div class="si-bars"><div class="h"><span>${S.esc(t.importance)}</span><span>${S.esc(t.domain)}</span><span>${S.esc(t.belief)}</span></div>` +
+      rows.map(r => `<div class="r${r.id === 'total' ? ' tot' : ''}">${bar(r.d.importancePct, r.id, 'l')}<span class="pc">${pct(r.d.importancePct)}</span>` +
+        `<span class="nm">${S.esc(r.label)}</span><span class="pc">${pct(r.d.beliefPct)}</span>${bar(r.d.beliefPct, r.id, 'r')}</div>`).join('') + '</div>';
   }
 
   RP.register('scanin', {
@@ -205,8 +205,8 @@
 
       // a result page: the class's text, the plane and the donut
       // the live platform's result text for this person (data.texts, sent by the bridge in teique_dev: LPL's rc
-      // wording for the result's class, printed as the live report prints it), used where the library has no text
-      // for the class; the "LEFT" texts the live report prints beside every result are not result texts
+      // wording for the result's class, printed as the live report prints it), used before the library text
+      // whenever it is there; the "LEFT" texts the live report prints beside every result are not result texts
       const live = {};
       ((data.texts && data.texts.items) || []).forEach(it => {
         if (!it || !it.param) return;
@@ -217,8 +217,10 @@
       const resultPage = (id, key, q, title, d, texts, name, what) => {
         const c = classOf(d, lib), label = lib.labels.classes[c.code], tx = texts[c.code], color = COL[key];
         const vars = { domain: name, share: d.axisShare != null && d.axisShare !== '' ? pct(d.axisShare) : lib.domains.share_default };
-        const body = tx ? tx.map((t, i) => P(fmt(t, vars), c.code.startsWith('AX') && i === 0 ? 'si-axis' : '')).join('')
-          : live[key] && !c.estimated ? live[key].map((t, i) => P(t, c.code.startsWith('AX') && i === 0 ? 'si-axis' : '')).join('')
+        // the server's text always comes first; the library text (copied from the old sample) only stands in
+        // where no server text was sent, as in the sample files
+        const body = live[key] ? live[key].map((t, i) => P(t, c.code.startsWith('AX') && i === 0 ? 'si-axis' : '')).join('')
+          : tx ? tx.map((t, i) => P(fmt(t, vars), c.code.startsWith('AX') && i === 0 ? 'si-axis' : '')).join('')
           : k.needed(`the ${what} text for the ${label} result (${c.code}); the sample does not show this result`, 2);
         // under the plane, the quadrant the result falls in, in the domain's colour (Figma: "Motivation Quarter")
         const quarter = `<p class="si-quarter" style="color:${color}">${esc(fmt(PL.quarter, { name: PL.quadrant_names[q] }))}</p>`;
