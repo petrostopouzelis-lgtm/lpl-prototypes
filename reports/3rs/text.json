@@ -1,7 +1,7 @@
 {
  "product": "3rs",
  "name": "3Rs",
- "source": "2025 sample '3Rs Report[SAMPLE].pdf' (Sample Reports 28-11-2025): running text from its text layer; the card titles and cards are pictures, read by OCR and checked against teique_dev common/modules/iq/views/default/report.php, which prints the same words",
+ "source": "Wording: LPL's live platform (teique_dev main @ 3b7ecb40), common/modules/iq/views/default/report.php with _header.php and _footer.php, word for word (typos included). The 2025 sample '3Rs Report[SAMPLE].pdf' gave the first draft and still gives the cover picture and the chart's lettering (the chart is a picture on the server too: /iq/graph3.jpg).",
  "header_html": "<span style=\"color:#F08A34\">3</span><span style=\"color:#2B9CD6\">RS</span> Report",
  "cover_html": "<span style=\"color:#F08A34\">3</span><span style=\"color:#2B9CD6\">RS</span> Report",
  "footer": {
@@ -21,7 +21,7 @@
  },
  "results": {
   "title": "Overview of Your Results",
-  "sentence": "Your score is {score} points. This performance places you in the {percentile} percentile of your age group, indicating that your reasoning ability is {level}.",
+  "sentence": "Your score is {score} points. This performance places you in the {percentile} percentile, indicating that your reasoning ability is {level}.",
   "levels": {
    "below_average": "below average",
    "average": "average",
@@ -31,7 +31,7 @@
    "title": "Score Distribution",
    "axis": "Percentage of Population",
    "your_score": "Your score: {score}",
-   "source": "the sample's chart picture (page 3); in teique_dev the picture is /iq/graph3.jpg with the score, range and dots laid over it"
+   "source": "'Score Distribution' and 'Percentage of Population' are lettering inside the chart picture (teique_dev /iq/graph3.jpg, the sample's page 3): no server text. 'Your score: {score}' is teique_dev report.php line 109."
   }
  },
  "notes": {
@@ -108,13 +108,12 @@
   "source": "revised, see flags: the score is on the IQ scale (mean 100, SD 15: the sample's distribution chart); the percentile is where the score falls on that curve and the level follows the chart's middle 68% (85 to 115)"
  },
  "proofreading": [
-  "OCR read '1oo', '9o', '10o' for 100, 90, 100 and '（' for '(': the sample prints the digits and brackets",
-  "OCR ran words together at line ends ('intervalbetweenadministrations', 'all- roundedpersonalgrowth') and misread 'that following a' as 'tha fol at lowing'; the card pictures and teique_dev's report.php have the words as above"
+  "The wording was compared string by string with teique_dev main (3b7ecb40) report.php; the only difference from the sample was the results sentence (the sample adds 'of your age group'; the server does not), now the server's."
  ],
  "flags": [
   {
    "where": "results sentence",
-   "what": "Percentile: teique_dev prints round(score × 100 / 145), which gives 69 for a score of 100, and always adds 'th' (so '21th'). The sample prints '50th percentile of your age group'. The report works the percentile out from the IQ curve the sample's chart shows (mean 100, SD 15: 100 gives 50th) and writes 1st, 2nd, 3rd... correctly. To confirm with LPL."
+   "what": "Percentile: teique_dev prints round(score × 100 / 145), which gives 69 for a score of 100, and always adds 'th' (so '21th', '1th'). The report works the percentile out from the IQ curve the chart shows (mean 100, SD 15: 100 gives 50th) and writes 1st, 2nd, 3rd... The wording around it is the server's ('places you in the ...th percentile, indicating that ...'; the 2025 sample added 'of your age group'). To confirm with LPL."
   },
   {
    "where": "results sentence",
@@ -130,11 +129,11 @@
   },
   {
    "where": "Reference card",
-   "what": "The sample prints the DOI with a space: 'Doi.org/10.1016/j. paid.2019.109784' (the paper's DOI is 10.1016/j.paid.2019.109784). Copied as printed."
+   "what": "The server (report.php line 212-213) breaks the DOI over two lines, so it prints 'Doi.org/10.1016/j. paid.2019.109784' with a space (the paper's DOI is 10.1016/j.paid.2019.109784). Copied as printed; for LPL to fix on the server."
   },
   {
    "where": "introduction",
-   "what": "The sample calls the test '3RsTest' in the text and '3RS' in the header and cover. Copied as printed."
+   "what": "The server calls the test '3RsTest' in the text and '3RS' in the header and cover. Copied as printed."
   },
   {
    "where": "cover",

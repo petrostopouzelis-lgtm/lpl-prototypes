@@ -298,11 +298,13 @@
         <div class="dc-tr"><div>${pill(code)}</div><div><p><span class="lab">${esc(Lk.high)}</span> ${esc(hi.join(', '))}</p><p><span class="lab">${esc(Lk.low)}</span> ${esc(lo.join(', '))}</p></div></div></div></div>`], { tocTitle: CT.linking });
       const linkTitle = fmt(esc(Lk.linking_title), { style: letters(code, '') });
       st.facets.forEach((f, i) => {
+        // the server's text for the facet (data.texts.facets, the "<Facet> left" blocks the old page prints) first
+        const live = ((data.texts || {}).facets || {})[f.id], liveParas = Array.isArray(live) ? live.filter(t => typeof t === 'string' && t.trim()) : [];
         const fd = L.facets[f.id], score = (data.teique || {})[f.id];
         const wheel = score == null || !isFinite(+score) ? k.needed(`the person's TEIQue ${f.name} score`)
           : C.gauge({ self: { [f.id]: Math.round(+score) }, others: { [f.id]: Math.round(+score) } }, f.id, { single: true });
         add('facet-' + (i + 1), f.name, T.BLUE, [
-          `<div class="row dc-frow"><div class="txt">${sub(fmt(Lk.facet_title, { facet: f.name }))}<div class="card">${fd ? P(fd.definition) : k.needed('the TEIQue text for ' + f.name)}</div></div><div class="gauge chart">${wheel}</div></div>`,
+          `<div class="row dc-frow"><div class="txt">${sub(fmt(Lk.facet_title, { facet: f.name }))}<div class="card">${liveParas.length ? liveParas.map(t => P(t)).join('') : fd ? P(fd.definition) : k.needed('the TEIQue text for ' + f.name)}</div></div><div class="gauge chart">${wheel}</div></div>`,
           hcard(linkTitle, paras(st.linking[i]), true)], { noToc: true });
       });
 
@@ -322,7 +324,7 @@
           : given != null && isFinite(+given) ? Math.round(+given) : T.clamp(v >= R.example_cut ? v - R.example_other : v + R.example_other, 1, 99);
       });
       const exScore = sc[DIM[ex].key], exTarget = target[DIM[ex].key];
-      add('coach-3', Co.title, T.BLUE, [hcard(Co.example_title, P(fmt(Co.example, { factor: Co.example_factors[ex], score: exScore, target: exTarget }))),
+      add('coach-3', Co.title, T.BLUE, [hcard(Co.example_title, P(fmt(Co.example, { factor: Co.example_factors[ex], score: exScore, target: exTarget, influence: sc[DIM.I.key] }))),
         `<div class="card dc-graph mid chart">${graph(sc, L, { target })}</div>`], { noToc: true });
       add('coach-4', Co.title, T.BLUE, [`<h4 class="sub dc-center">${esc(Co.watermarked_title)}</h4>`, `<div class="card dc-graph wide chart">${graph(sc, L, { faded: true })}</div>`,
         hcard(Co.step3_title, paras(Co.step3))], { noToc: true });

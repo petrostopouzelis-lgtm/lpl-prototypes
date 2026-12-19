@@ -5,7 +5,7 @@
 //
 // No npm packages. It serves this folder on a local port, opens report.html in a
 // headless Chrome or Edge already installed on the machine, waits for the page to
-// finish laying itself out, and prints it to PDF. Needs Node 22 or newer.
+// finish laying itself out, and prints it to PDF. Node 16 or newer (Node 22+ talks to the browser over WebSocket, older Node over a pipe).
 // Set CHROME_PATH to choose the browser.
 //
 // The defaults make a finished report: no grey filler where wording is still missing (--fill=typical or long
@@ -73,6 +73,8 @@ function serve() {
       const url = decodeURIComponent(req.url.split('?')[0]);
       // the data file is served from a fixed address, wherever it lives on disk
       const file = url === '/__data.json' ? dataFile : path.join(root, url);
+      // REPORT_TRACE=<file>: every file the page asks for is added to that list (tools/export-runtime.js checks with it)
+      if (process.env.REPORT_TRACE && url !== '/__data.json') fs.appendFileSync(process.env.REPORT_TRACE, url + '\n');
       if (url !== '/__data.json' && !file.startsWith(root)) { res.writeHead(403); return res.end(); }
       fs.readFile(file, (err, buf) => {
         if (err) { res.writeHead(404); return res.end('not found'); }
@@ -98,18 +100,52 @@ function connect(wsUrl) {
   });
 }
 
+// The same client over a pipe (Chrome's --remote-debugging-pipe: commands in on fd 3, replies out on fd 4, each
+// message ending in a NUL byte), for Node before 22, which has no built-in WebSocket. REPORT_CDP=pipe forces it.
+function connectPipe(browser) {
+  const pending = new Map(), toBrowser = browser.stdio[3], fromBrowser = browser.stdio[4];
+  let id = 0, buf = Buffer.alloc(0);
+  fromBrowser.on('data', chunk => {
+    buf = Buffer.concat([buf, chunk]);
+    let end;
+    while ((end = buf.indexOf(0)) >= 0) {
+      const msg = JSON.parse(buf.slice(0, end).toString('utf8'));
+      buf = buf.slice(end + 1);
+      const p = pending.get(msg.id);
+      if (p) { pending.delete(msg.id); msg.error ? p.rej(new Error(msg.error.message)) : p.res(msg.result); }
+    }
+  });
+  browser.on('exit', code => { pending.forEach(p => p.rej(new Error('The browser exited with code ' + code))); pending.clear(); });
+  return {
+    send: (method, params = {}, sessionId) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); toBrowser.write(JSON.stringify({ id: i, method, params, sessionId }) + '\0'); }),
+    close: () => { try { toBrowser.end(); } catch (e) { /* the browser is gone */ } }
+  };
+}
+
 (async () => {
   const server = await serve(), port = server.address().port;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'teique360-'));
-  const browser = spawn(findBrowser(), ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const usePipe = typeof WebSocket === 'undefined' || process.env.REPORT_CDP === 'pipe';
+  const common = ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--user-data-dir=' + profile];
+  // the browser's own sandbox needs privileges a service account often lacks; REPORT_NO_SANDBOX=1 turns it off
+  if (process.env.REPORT_NO_SANDBOX === '1') common.push('--no-sandbox');
+  const browser = usePipe
+    ? spawn(findBrowser(), common.concat(['--remote-debugging-pipe', 'about:blank']), { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] })
+    : spawn(findBrowser(), common.concat(['--remote-debugging-port=0', 'about:blank']), { stdio: ['ignore', 'ignore', 'pipe'] });
   try {
-    const wsUrl = await new Promise((resolve, reject) => {
-      let buf = '';
-      const timer = setTimeout(() => reject(new Error('The browser did not start within 20 seconds')), 20000);
-      browser.stderr.on('data', chunk => { buf += chunk; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(timer); resolve(m[1]); } });
-      browser.on('exit', code => reject(new Error('The browser exited early with code ' + code)));
-    });
-    const cdp = await connect(wsUrl);
+    let cdp;
+    if (usePipe) {
+      browser.stderr.resume();
+      cdp = connectPipe(browser);
+    } else {
+      const wsUrl = await new Promise((resolve, reject) => {
+        let buf = '';
+        const timer = setTimeout(() => reject(new Error('The browser did not start within 20 seconds')), 20000);
+        browser.stderr.on('data', chunk => { buf += chunk; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(timer); resolve(m[1]); } });
+        browser.on('exit', code => reject(new Error('The browser exited early with code ' + code)));
+      });
+      cdp = await connect(wsUrl);
+    }
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
     const call = (method, params) => cdp.send(method, params, sessionId);

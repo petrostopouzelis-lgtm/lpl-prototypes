@@ -8,7 +8,7 @@
 // 3 strict markers, 64 usage.
 //
 // Uses the 360 report's PDF builder (teique-360/tools/build-pdf.js): it serves the repository folder, opens
-// reports/report.html in a headless Chrome or Edge and prints it. Needs Node 22 or newer; CHROME_PATH picks the browser.
+// reports/report.html in a headless Chrome or Edge and prints it. Node 16 or newer; CHROME_PATH picks the browser, REPORT_NO_SANDBOX=1 runs it without its sandbox.
 const path = require('path'), fs = require('fs');
 const args = process.argv.slice(2), files = args.filter(a => !a.startsWith('--'));
 const fail = (msg, code) => { console.error(msg); process.exit(code); };

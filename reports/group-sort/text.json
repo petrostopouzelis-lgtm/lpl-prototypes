@@ -1,7 +1,7 @@
 {
  "product": "group-sort",
  "name": "TraitEI Group Sort",
- "source": "2025 sample 'TraitEI - Group Sort Report[SAMPLE].pdf' (Sample Reports 28-11-2025): the introduction, the page titles and the two section paragraphs from its text layer; the contents list, the dataset box, the summary statistics table, the group table's headings, the circles' labels and the candidate lists are pictures, read by OCR and checked against the page pictures and teique_dev common/modules/team_grouping_report/views/default/index.php, which prints the same words. The 'Unsorted' page is not in the sample: its wording is teique_dev's (same file)",
+ "source": "LPL's live platform: teique_dev main (commit 3b7ecb40) common/modules/team_grouping_report/views/default/index.php (with _header.php and _footer.php). Every printed word is the server's, as it prints it (typos included; listed under flags 'server text'). The server's introduction has a newer third paragraph than the 2025 sample 'TraitEI - Group Sort Report[SAMPLE].pdf' (how the groups are searched for, and the Unsorted participants): the server's is used. Layout and style follow the design system, not the server's page.",
  "header_html": "<span class=\"gs-hdr\"><span style=\"color:#2B9CD6\">Team</span> <span style=\"color:#F08A34\">Trait</span><span style=\"color:#2B9CD6\">EI</span><br><span style=\"color:#F08A34\">Group Sort</span> <span style=\"color:#1F1F1F;font-weight:400\">Report</span></span>",
  "cover_html": "<span style=\"color:#2B9CD6\">Team</span> <span style=\"color:#F08A34\">Trait</span><span style=\"color:#2B9CD6\">EI</span><br><span style=\"color:#F08A34\">Group Sort</span> Report",
  "footer": {
@@ -19,7 +19,7 @@
   "paragraphs": [
    "Thank you for choosing an LPL Ltd. product. This Group-Sort report is designed optimally to allocate a large pool of participants into smaller groups. If your goal is to select the single best subgroup from a larger pool of participants, we recommend the TEIQue Team-Selection report.",
    "The Group-Sort report utilizes the “Potential for Emotional Conflict” index from our standard Team Trait EI reports. This index is expressed as a percentage ranging from 1% to 100%, with higher percentages indicating an increased likelihood of emotional conflicts.",
-   "For this application, we calculate the index across all possible team combinations (“n choose k”) based on your specifications. Our process minimizes the sum of the index values, ensuring the best possible combination of group compositions for overall emotional harmony.",
+   "For this application, we allocate every participant into groups of the size you specify, and search for the allocation whose average index is lowest. The number of possible allocations is far beyond enumeration — for 100 participants in groups of 5 it exceeds 10<sup>98</sup> — so we begin from a balanced allocation and improve it by exchanging participants between groups for as long as the average continues to fall. Where the pool does not divide evenly into groups of the chosen size, the participants left over are listed as Unsorted.",
    "Example areas of application for this TEIQue report include:"
   ],
   "areas": [
@@ -76,25 +76,24 @@
  "unsorted": {
   "title": "Unsorted",
   "paragraph": "These participants are not part of any group. The pool does not divide evenly into groups of {size}, and the allocation above leaves them over. Which participants remain here is itself decided by the search: they are the ones whose exclusion gives the lowest average index, not simply the lowest scorers.",
-  "source": "teique_dev team_grouping_report index.php (the sample has no unsorted participants)"
+  "source": "index.php lines 628 to 644"
  },
  "proofreading": [
-  "OCR of the contents picture ran the page numbers into the titles ('Introduction3', 'Team1overview6') and read 'optimal', 'overview'; the picture prints 'Optimal Group Compositions', 'Team 1 Overview'... as teique_dev's index.php",
-  "OCR of the statistics table read 'datasetI7' (the column line read as I), 'AverageIndex（%）' with wide brackets; the picture prints 'Number of candidates in the dataset', 'Average Index (%)' and so on",
-  "OCR read 'Global TraitEl Score' and 'Report_groupin'; the pictures print 'Global TraitEI Score', and the group's name cut off after 'Report groupin'"
+  "The wording was first read off the 2025 sample's pictures by OCR (reference/), then compared word for word with what teique_dev main prints; where they differed the server's text is used (the third introduction paragraph). reference/ and audit.json still hold the sample's words, so tools/audit.py reports that difference from the sample.",
+  "The third introduction paragraph holds '10<sup>98</sup>' (ten to the 98th) as the server writes it; the report prints the <sup> as a superscript and escapes everything else."
  ],
  "flags": [
   {
    "where": "team pages",
-   "what": "The sample's circles say 'Potentional for Emotional Conflict' (a misspelling of 'Potential'; teique_dev prints the same). Copied as printed."
+   "what": "Server text: teique_dev's circles say 'Potentional for Emotional Conflict' (index.php line 511; a misspelling of 'Potential'). Printed as the server prints it."
   },
   {
    "where": "Optimal Group Compositions",
-   "what": "The paragraph ends without a full stop ('...along with their respective index values'). Copied as printed."
+   "what": "Server text: the paragraph ends without a full stop ('...along with their respective index values', index.php lines 420 to 422). Printed as the server prints it."
   },
   {
    "where": "Optimal Group Compositions",
-   "what": "With a single group the sentence reads 'into 1 groups' (LPL's wording has no singular form; the same happens in teique_dev). Left as it is: the text needed for one group is not in the sample or LPL's code."
+   "what": "Server text: with a single group the sentence reads 'into 1 groups' (index.php line 420 has no singular form). Kept as the server prints it (Petros, 2026-12-19: ignore the plural, keep the server's text)."
   },
   {
    "where": "sample groups",
@@ -134,11 +133,19 @@
   },
   {
    "where": "whole report (style)",
-   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words are the server's (teique_dev main)."
   },
   {
    "where": "cover",
    "what": "The sample's cover is a picture of a hand holding a printed report page, with the title in a white box. The report uses the cover generator's group cover instead (Petros, 2026-12-18): the team's shape with one ring per member, drawn from the members' facet scores, the title 'TEIQue Group Sort Report' and the group's name. The sample prints only each candidate's Global score, so the sample data's facet scores are made up in line with those; LPL's platform has every member's facet scores."
+  },
+  {
+   "where": "Optimal Group Compositions",
+   "what": "teique_dev's table has a '0%' and a '100%' mark over the index column (index.php lines 446 and 447). The report's score bars have no such marks (it would need a new layout element), so these two labels are not printed."
+  },
+  {
+   "where": "cover title (picture)",
+   "what": "The cover is a picture made by the cover generator; its title ('Group Sort Report') is drawn into the picture by the generator and is not text from the server. The server's cover prints 'Team TraitEI Group Sort Report'. The running header uses the server's wording."
   }
  ]
 }

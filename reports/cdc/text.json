@@ -1,8 +1,8 @@
 {
  "product": "cdc",
  "name": "Career Development Compass",
- "source": "No sample report exists for CDC. All wording is teique_dev's: the page wording from common/modules/cdc_report/views/default/index.php (with _header.php and _footer.php), and the result text from models/CDC.php, CDC::getCdcTextLines (1452 text items, one for every combination of Global trait EI level (3) x Development Pattern (11) x Development Focus (11) x Development Phase (4)), extracted with PHP, not by hand. reference/cards.json holds what that PHP code prints for data/sample.json.",
- "header_html": "<span style=\"color:#42A2DA\">CDC</span> Report",
+ "source": "Wording: LPL's live platform (teique_dev main @ 3b7ecb40), word for word (typos included). No sample report exists for CDC. The page wording from common/modules/cdc_report/views/default/index.php (with _header.php and _footer.php), and the result text from models/CDC.php, CDC::getCdcTextLines (1452 text items, one for every combination of Global trait EI level (3) x Development Pattern (11) x Development Focus (11) x Development Phase (4)), extracted with PHP, not by hand, and re-checked against main (identical). reference/cards.json holds what that PHP code prints for data/sample.json.",
+ "header_html": "<span style=\"color:#42A2DA;font-size:.8em\">Career Development Compass</span>",
  "cover_html": "Career Development Compass Report",
  "footer": {
   "copyright": "© K. V. Petrides {year}. All rights reserved."
@@ -56128,7 +56128,7 @@
   ]
  },
  "proofreading": [
-  "No OCR: every word is copied from teique_dev's PHP. The page wording was copied from views/default/index.php and checked by script against the page that code prints (every fixed text is one of its printed blocks, exactly); the result text was extracted from models/CDC.php by running it."
+  "No OCR: every word is copied from teique_dev's PHP. The page wording was compared string by string with teique_dev main (3b7ecb40) views/default/index.php and _header.php; the 1452 result items were extracted again from main's models/CDC.php with PHP and compared line by line: identical. The only change: the running header now reads the server's 'Career Development Compass' (it read 'CDC Report')."
  ],
  "flags": [
   {
@@ -56173,7 +56173,7 @@
   },
   {
    "where": "Cover, header and back page",
-   "what": "teique_dev's header bar ('Career Development Compass', 'TEIQue Personal Report • name', 'Page n') and its 'Contact Us' back page are replaced by the engine's header and back cover, as for every report; the header reads 'CDC Report' (the PHP page's own title is 'TEIQue CDC report'). The cover is LPL's Figma cover (CDC page 'Cover', 2026-12-14): its blue background picture with the logo, title, 'Insights on:', the glass box with the report name and the person's name, and the copyright set as live text. The wording is teique_dev's, which matches Figma's except that teique_dev's cover and header say 'TEIQue Personal Report' and Figma's say 'TEIQue Corporate Report'. LPL should say which is right (or whether it depends on the report the CDC is drawn from)."
+   "what": "teique_dev's header bar ('Career Development Compass', 'TEIQue Personal Report • name', 'Page n') and its 'Contact Us' back page are replaced by the engine's header and back cover, as for every report; the header's title is the server's 'Career Development Compass'; the engine's header has no place for the server's second line 'TEIQue Personal Report • name' (it prints the name and the date). The cover is LPL's Figma cover (CDC page 'Cover', 2026-12-14): its blue background picture with the logo, title, 'Insights on:', the glass box with the report name and the person's name, and the copyright set as live text. The wording is teique_dev's, which matches Figma's except that teique_dev's cover and header say 'TEIQue Personal Report' and Figma's say 'TEIQue Corporate Report'. LPL should say which is right (or whether it depends on the report the CDC is drawn from)."
   },
   {
    "where": "Profile Snapshot chart",

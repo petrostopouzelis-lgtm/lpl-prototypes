@@ -47,7 +47,7 @@ The **Report Hub** (`../teique-360/hub.html`) makes this report too: pick "TEIQu
 ## Running it
 
 - Open `report.html` by double-click, or serve the **repo folder** (the page loads `../teique-360/`): `py -m http.server 4360` in the repo root, then `http://localhost:4360/teique-ff/report.html`.
-- PDF: `node teique-ff/tools/build-pdf.js [data.json] [out.pdf] [--version=personal|corporate|leadership] [--fill=none|typical|long] [--watermark] [--png=<dir>]`. Needs Node 22+ and Chrome or Edge (`CHROME_PATH` to choose).
+- PDF: `node teique-ff/tools/build-pdf.js [data.json] [out.pdf] [--version=personal|corporate|leadership] [--fill=none|typical|long] [--watermark] [--png=<dir>]`. Needs Node 16+ and Chrome or Edge (`CHROME_PATH` to choose).
 - Wording check, per version: build its sample (`node teique-ff/tools/build-pdf.js teique-ff/data/sample-ff-corporate.json`), then `python teique-ff/tools/audit-text.py corporate`. It must print 0 missing and 0 pieces not in the sample.
 - After editing `tools/build-library.py`: run it. After adding or editing a data file: `node teique-ff/tools/wrap-json.js`.
 

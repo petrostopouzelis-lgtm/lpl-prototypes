@@ -1,7 +1,7 @@
 {
  "product": "compatibility",
  "name": "TraitEI Compatibility",
- "source": "2025 sample 'TraitEI - Compatibility report[SAMPLE].pdf' (Sample Reports 28-11-2025): running text from its text layer; the contents list, the titles, the candidate cards, the facet names and the index charts are pictures, read by OCR (reference/cards-ocr.json and page OCR) and checked against the pictures and teique_dev common/modules/compatibility/views/default/report.php, which prints the same words",
+ "source": "LPL's live platform: teique_dev main (commit 3b7ecb40) common/modules/compatibility/views/default/report.php (with _header.php and _footer.php). Every printed word is the server's, as it prints it (typos and inconsistencies included; listed under flags 'server text'). It is word for word what the 2025 sample 'TraitEI - Compatibility report[SAMPLE].pdf' prints. Layout and style follow the design system, not the server's page.",
  "header_html": "<span style=\"color:#2B9CD6;font-weight:600\">Compatibility</span> <span style=\"color:#1F1F1F;font-weight:400\">Report</span>",
  "cover_html": "<span style=\"color:#2B9CD6\">TEIQ</span><span style=\"color:#F08A34\">ue</span><span style=\"color:#2B9CD6\">® Compatibility</span> Report",
  "footer": {
@@ -15,7 +15,7 @@
   "scatter": "Scatter Compatibility",
   "shape": "Shape Compatibility",
   "signature": "TEIQue® Signature Match Score",
-  "source": "the sample's contents picture (page 2) and report.php"
+  "source": "report.php lines 239 to 282"
  },
  "intro": {
   "title": "Introduction to Your Trait Emotional Intelligence Compatibility Report",
@@ -60,7 +60,7 @@
     "independent"
    ]
   ],
-  "source": "the sample's pages 4 to 6 (pictures, the factor names also in the text layer) and report.php"
+  "source": "report.php lines 360 to 700 (the three Summary pages; factor and facet names are fixed texts in report.php's lists, lines 388 to 420, 517 and 648)"
  },
  "facets": {
   "happiness": "Happiness",
@@ -81,7 +81,7 @@
  },
  "graph": {
   "global": "Global Score",
-  "source": "the sample's page 7: each person's name and Global score in the middle of a wheel (the wheels themselves did not print in the sample; report.php draws each person's 15 facets with wheel.js)"
+  "source": "report.php lines 769 and 778: each person's Global score and 'Global Score' in the middle of their wheel, the name under it"
  },
  "indices": {
   "elevation": {
@@ -102,7 +102,7 @@
    "text": "This index is represented as a percentage, ranging from 1% to 100%. It aims to integrate information about profile elevation, variability, and shape into a single coherent index of overall profile similarity. Profile shape, as the most critical element in assessing profile similarity, contributes significantly to this index. However, shape alone is not always an adequate indicator of similarity. For instance, two profiles could have the same configuration, but differ significantly in their facet score levels. Combining the three profile elements of shape, elevation, and scatter offers simplicity – a key benefit of the TEIQue® Signature Match Score – but comes at the cost of reduced nuance. Thus, for a comprehensive understanding of profile similarity, it is advisable to consider all three elements with emphasis on shape compatibility. Bearing these caveats in mind, the question that the TEIQue® Signature Match Score seeks to address is: How similar are the two TEIQue profiles overall?"
   },
   "value": "{pct}%",
-  "source": "the sample's pages 8 and 9 (titles and percentages are pictures, the paragraphs are in the text layer) and report.php"
+  "source": "report.php lines 869 to 1052 (titles and paragraphs)"
  },
  "scoring": {
   "min": 1,
@@ -110,9 +110,7 @@
   "source": "report.php: each index is a percentile against LPL's table of 9,880 pairs of profiles (CompNorms), from the two people's 15 facet norm scores: elevation from the difference between their mean scores, scatter from the difference between their variances, shape from the correlation between the two profiles, the Signature Match Score from the double-entry intraclass correlation (Griffin & Gonzalez, 1995); each is kept between 1% and 99% and shown without decimals. The table is not in the code, so the data file gives the four indices (as team-selection gives its indices)"
  },
  "proofreading": [
-  "OCR read 'TElQue', 'TEQue@', 'TEiQue', 'El' and '@' for TEIQue, EI and ®: the pictures and report.php have the words as above",
-  "The sample's 'London Psychometric Laboratory Sample' watermark runs through the pictures, so OCR joined it to words ('Introduotiopsychometric', 'Candidaterl sample', 'Candidatet2ry sampleQ', 'GeorgerTsingkasm63%', 'London PSeattericcompatibility'); each was read off the page picture by eye: 'Introduction', 'Candidate 1', 'Candidate 2', 'George Tsingkas 63%', 'Scatter compatibility'",
-  "OCR read 'Emotionai' and 'IndependentFacets' for 'Emotional' and 'Independent Facets'"
+  "The wording was first read off the 2025 sample's pictures by OCR (reference/), then compared word for word with what teique_dev main prints: they are the same, so nothing changed."
  ],
  "flags": [
   {
@@ -129,7 +127,7 @@
   },
   {
    "where": "indices",
-   "what": "Each index text says the index ranges 'from 1% to 100%', but teique_dev keeps every index between 1% and 99%. Copied as printed; the report shows the values as teique_dev does (1% to 99%)."
+   "what": "Server text: each index text says the index ranges 'from 1% to 100%' (report.php lines 870, 918, 983, 1034), but teique_dev keeps every index between 1% and 99%. Printed as the server prints it; the report shows the values as teique_dev does (1% to 99%)."
   },
   {
    "where": "index charts",
@@ -137,7 +135,7 @@
   },
   {
    "where": "contents and index titles",
-   "what": "The contents list writes 'Scatter Compatibility' and 'Shape Compatibility'; the pages write 'Scatter compatibility' and 'Shape compatibility' (small c), but 'Elevation Compatibility' (capital C). Copied as printed."
+   "what": "Server text: the contents list writes 'Scatter Compatibility' and 'Shape Compatibility' (report.php lines 267, 274); the pages write 'Scatter compatibility' and 'Shape compatibility' (small c, lines 917, 982), but 'Elevation Compatibility' (capital C, line 869). Printed as the server prints it."
   },
   {
    "where": "summary",
@@ -149,7 +147,7 @@
   },
   {
    "where": "back page",
-   "what": "The sample's last page ('Get To Know Thyself', 'Register your interest at teique.com/register' and three short lines) is replaced by the shared LPL back cover, as in the other reports."
+   "what": "teique_dev's last page ('Get To Know Thyself', 'Register your interest at', 'teique.com/register' and the three lines 'Understand your personality and boost self-awareness', 'Consciously reboot your life experience', 'Create time by overcoming self-handicapping habits', report.php lines 1190 to 1202) is replaced by the shared LPL back cover (a picture), as in the other reports; its wording is not printed."
   },
   {
    "where": "index charts",
@@ -157,7 +155,15 @@
   },
   {
    "where": "whole report (style)",
-   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words are the server's (teique_dev main)."
+  },
+  {
+   "where": "introduction",
+   "what": "Server text: report.php breaks a line after 'mentor-' (lines 323 and 324), so the page prints 'mentor- mentee' with a space. Printed as the server prints it."
+  },
+  {
+   "where": "cover title (picture)",
+   "what": "The cover is a picture made by the cover generator; its title ('Compatibility Report') is drawn into the picture by the generator and is not text from the server. The server's cover prints 'TEIQue® Compatibility Report'. The running header uses the server's wording."
   }
  ]
 }

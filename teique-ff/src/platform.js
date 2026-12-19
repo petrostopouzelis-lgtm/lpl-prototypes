@@ -121,6 +121,8 @@
       self,
     };
     if (Number.isInteger(p.validity)) data.settings.validity = p.validity;
+    // co-branding: the partner's logo as a data: address (the bridge reads the file), shown beside LPL's in the header
+    if (typeof p.partner_logo === 'string' && /^data:image\//.test(p.partner_logo)) data.partner_logo = p.partner_logo;
     // the server's text for the fixed wording, in the report's language (content.js, F.serverText)
     if (p.strings && typeof p.strings === 'object' && !Array.isArray(p.strings)) data.strings = p.strings;
     const db = F.platformTexts(p.texts, tsique ? F.PLATFORM_TSIQUE_KEYS : F.PLATFORM_KEYS);

@@ -10,6 +10,12 @@
     const d = String(meta.date || '').split('-'), dateText = d.length === 3 ? `${d[2]} / ${d[1]} / ${d[0]}` : meta.date || '';
     const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
+    // the centre of the header: the LPL logo, and beside it, after a thin rule, the partner's logo when the report is
+    // co-branded (meta.partnerLogo: an image as a data: address; the old pages' "two logos" header)
+    const partner = typeof meta.partnerLogo === 'string' && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(meta.partnerLogo) ? meta.partnerLogo : '';
+    const logos = partner
+      ? `<div class="logos"><img class="logo" src="${meta.logo || 'assets/logo-monogram.png'}" alt=""><i></i><img class="partner" src="${partner}" alt=""></div>`
+      : `<img class="logo" src="${meta.logo || 'assets/logo-monogram.png'}" alt="">`;
     function newPage(section, opts = {}) {
       const page = document.createElement('div');
       page.className = 'page' + (opts.cls ? ' ' + opts.cls : '');
@@ -17,7 +23,7 @@
       page.dataset.section = section.id;
       if (!opts.bare) {
         const wm = meta.watermark ? `<div class="wm">${`<span>${meta.watermarkText}</span>`.repeat(18)}</div>` : '';
-        page.innerHTML = `${wm}<header class="hdr"><div class="prod">${meta.product}</div><img class="logo" src="${meta.logo || 'assets/logo-monogram.png'}" alt="">
+        page.innerHTML = `${wm}<header class="hdr"><div class="prod">${meta.product}</div>${logos}
           <div class="who"><div>${dateText}</div><div>${T.svg.esc(meta.name)}</div></div></header>
           <div class="body"></div><footer class="ftr"><div class="pg"></div><div class="cr">${T.svg.esc(meta.copyright)}</div></footer>`;
       }

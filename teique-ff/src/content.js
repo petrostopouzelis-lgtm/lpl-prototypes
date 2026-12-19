@@ -261,7 +261,7 @@
       sections,
       version: ver,
       meta: { product: `${brand(V.brand || 'TEIQue')} ${esc(V.header)}`, name: data.subject.name, date: rep.date, copyright: fmt(lib.footer.copyright, { year }),
-        logo: ASSETS + 'logo-monogram.png', tocSubNumbers: false,
+        logo: ASSETS + 'logo-monogram.png', partnerLogo: data.partner_logo || '', tocSubNumbers: false,
         watermark: !!st.watermark || opt.watermark, watermarkText: 'London Psychometric Laboratory Sample' }
       };
     }

@@ -1,7 +1,7 @@
 {
  "product": "coaching-aid",
  "name": "Coaching Aid",
- "source": "No sample report exists for the Coaching Aid. All wording is teique_dev's: common/modules/aid_report/views/default/index.php (cover, introduction, response style indices with showIndex()'s four warnings, prototypicality, the formations' introduction), _complex2facets.php and _complex3facets.php with facets2.json and facets.json (the rare facet formations), _questions.php (the responses table's title and column heads), _header.php and _footer.php. reference/cards.json holds what that PHP code prints for data/sample.json.",
+ "source": "Wording: LPL's live platform (teique_dev main @ 3b7ecb40), word for word (typos included). No sample report exists for the Coaching Aid. common/modules/aid_report/views/default/index.php (cover, introduction, response style indices with showIndex()'s four warnings, prototypicality, the formations' introduction), _complex2facets.php and _complex3facets.php with facets2.json and facets.json (the rare facet formations), _questions.php (the responses table's title and column heads), _header.php and _footer.php. reference/cards.json holds what that PHP code prints for data/sample.json.",
  "header_html": "TEIQ<i>ue</i>® Coaching Aid",
  "cover_html": "TEIQ<i>ue</i>® Coaching Aid <em>Report</em>",
  "footer": {
@@ -581,5 +581,7 @@
   "Cover: teique_dev's cover photograph (uploads/cover/aid.jpg) is replaced by the cover generator's TEIQue cover drawn from the facet percentiles; its last page by the engine's back cover. The running header prints the report date (teique_dev prints the day the page is opened).",
   "A facet score missing or outside 1-7 stops the report with a plain message, as teique_dev's calculation refuses it."
  ],
- "proofreading": []
+ "proofreading": [
+  "Compared string by string with teique_dev main (3b7ecb40): the page wording with index.php, _questions.php and the partials, and all 91 two-facet and 7992 three-facet formations with facets2.json and facets.json (identical, entry by entry). Nothing needed changing. 'indices.rule', 'formations.levels' and 'prototypicality.scoring.note' describe the logic and are not printed."
+ ]
 }

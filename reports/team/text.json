@@ -1,7 +1,7 @@
 {
  "product": "team",
  "name": "TraitEI Team",
- "source": "2025 sample 'TraitEI - Team Report[SAMPLE].pdf' (Sample Reports 28-11-2025): the introduction and the overview bars' labels from its text layer; the contents list, the overview circles' labels and the four index explanations are pictures, read by OCR and checked against the page pictures and teique_dev common/modules/team_report/views/default/index.php, which prints the same words",
+ "source": "LPL's live platform: teique_dev main (commit 3b7ecb40) common/modules/team_report/views/default/index.php (with _front.php, _header.php and _footer.php; the texts go through Translations::t('site2', ...), whose English argument is printed). Every printed word is the server's, as it prints it (typos and inconsistencies included; listed under flags 'server text'). It is word for word what the 2025 sample 'TraitEI - Team Report[SAMPLE].pdf' prints. Layout and style follow the design system, not the server's page.",
  "header_html": "<span style=\"color:#2B9CD6\">Trait</span><span style=\"color:#F08A34\">EI</span> <span style=\"color:#2B9CD6\">Team</span> <span style=\"color:#1F1F1F;font-weight:400\">Report™</span>",
  "cover_html": "<span style=\"color:#2B9CD6\">TEIQ</span><span style=\"color:#F08A34\">ue</span> <span style=\"color:#2B9CD6\">Team</span> Report™",
  "footer": {
@@ -59,16 +59,15 @@
   "low": "Low",
   "average": "Average",
   "high": "High",
-  "source": "the index pages' ring chart (sample pages 5 to 8): 0% at the top, rising clockwise through Low (top right), Average (bottom) and High (top left); grey marks at 30% and 70%, as teique_dev's leg_lines and its 30/40/30 bars"
+  "source": "index.php lines 509 to 511 (and the same on each index page: 566 to 568, 625 to 627, 680 to 682): the ring's Low / Average / High labels; 0% at the top, rising clockwise; grey marks at 30% and 70%, as teique_dev's leg_lines and its 30/40/30 bars"
  },
  "proofreading": [
-  "OCR of the contents picture read 'Group overview', 'Summarygraphs' and run the page numbers into the titles ('Introduction3'); the picture prints 'Group Overview' and 'Summary graphs', as teique_dev's index.php",
-  "OCR of the index pages read 'percentage,rangingcfromel%to' and similar where the sample watermark crosses the text, 'trait El' for 'trait EI', and 'Team Emotionai'/'Potentiai' in the titles; the pictures and teique_dev's index.php have the words as above"
+  "The wording was first read off the 2025 sample's pictures by OCR (reference/), then compared word for word with what teique_dev main prints: they are the same, so nothing changed."
  ],
  "flags": [
   {
    "where": "cover and header",
-   "what": "The sample's cover calls the report 'TEIQue Team Report™'; its page header calls it 'TraitEI Team Report™'. Copied as printed (cover title and header)."
+   "what": "Server text: teique_dev's cover calls the report 'TEIQue Team Report™' (_front.php line 12) and its page header 'TraitEI Team Report™' (_header.php line 3). The header uses the server's wording; the cover is a picture from the cover generator (see 'cover title (picture)')."
   },
   {
    "where": "contents",
@@ -80,7 +79,7 @@
   },
   {
    "where": "index values",
-   "what": "The sample shows 0% and 100%, though every index text says the index ranges from 1% to 100%. teique_dev today keeps every index between 1% and 99% when it makes the report. The report prints the numbers it is given; the sample's own values are kept in the sample data. To confirm with LPL which range is right."
+   "what": "Server text: every index text says the index ranges from 1% to 100% (index.php lines 532, 587, 609, 664), but teique_dev keeps every index between 1% and 99% when it makes the report; the sample shows 0% and 100%. The report prints the numbers it is given; the sample's own values are kept in the sample data. To confirm with LPL which range is meant."
   },
   {
    "where": "index values",
@@ -100,11 +99,15 @@
   },
   {
    "where": "whole report (style)",
-   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words are the server's (teique_dev main)."
   },
   {
    "where": "cover",
    "what": "The sample's cover is a picture of a hand holding a TEIQue wheel, with the title in a white box. The report uses the cover generator's group cover instead (Petros, 2026-12-18): the team's shape with one ring per member, drawn from the members' facet scores, the title 'TEIQue Team Report' and the account holder's name (the data has no team name). The sample does not name the team's members, so the sample data's members and facet scores are made up; they feed the cover only."
+  },
+  {
+   "where": "cover title (picture)",
+   "what": "The cover is a picture made by the cover generator; its title ('Team Report') is drawn into the picture by the generator and is not text from the server. The server's cover prints 'TEIQue Team Report™'. The running header uses the server's wording."
   }
  ]
 }

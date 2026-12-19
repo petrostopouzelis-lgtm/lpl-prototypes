@@ -28,7 +28,7 @@ No samples exist for Big Five, Coaching Aid and CDC; their wording and logic are
 - Open `report.html` (from disk, or any static server at the repo root). The bar switches the report, the data
   file, the filler for missing text and the watermark.
 - PDF: `node reports/tools/build-pdf.js reports/<id>/data/sample.json` writes `reports/out/<id>-sample.pdf`
-  (`--png=<dir>` also saves each page as a picture; `CHROME_PATH` picks the browser; Node 22 or newer).
+  (`--png=<dir>` also saves each page as a picture; `CHROME_PATH` picks the browser; Node 16 or newer).
 - Wording check: `python3 reports/tools/audit.py <id>` (needs pypdf). Must print 0 missing and 0 pieces.
 - After changing any `text.json` or data file: `node reports/tools/wrap.js` (writes the `.js` copies the pages load
   and `src/products.js`).

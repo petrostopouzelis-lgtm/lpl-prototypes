@@ -45,7 +45,12 @@
       k.cover(lib.cover_html, 'Team TraitEI Team Selection Report');
       k.sections.push({ id: 'toc', kind: 'contents', title: C.title, color: BLUE, headHtml: head(C.title) });
 
-      add('intro', it.title, BLUE, [head(it.title_html, true), `<div>${it.paragraphs.map(t => P(t)).join('')}</div>`,
+      // teique_dev's note on a small pool (TeamIdealReports::rosterIsThin): fewer candidates than
+      // teams × (team size + rotation), the rotation being a fifth of the team rounded up, at least one
+      const size = +(data.report || {}).size || (teams[0].members || []).length, R = it.thin_pool_rule;
+      const wanted = R.teams * (size + Math.max(1, Math.ceil(size * R.rotation_share)));
+      const thin = members.length < wanted ? P(fmt(it.thin_pool, { pool: members.length, size, wanted })) : '';
+      add('intro', it.title, BLUE, [head(it.title_html, true), `<div>${it.paragraphs.map((t, j) => P(t) + (j === 2 ? thin : '')).join('')}</div>`,
         `<ul class="ts-areas">${it.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`, P(it.closing),
         `<div class="signoff ts-signoff">${it.signoff.map(t => P(t)).join('')}</div>`], { tocTitle: C.intro });
 

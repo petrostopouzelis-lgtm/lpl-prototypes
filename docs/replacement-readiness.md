@@ -23,7 +23,7 @@ where the old system takes it:
 - **Plumbing:** the old queue, storage, notice and e-mail stay; only the "draw the PDF" call changes per kind, behind a
   setting that is empty by default. Any failure makes that report the old way, so switching a kind on can never leave
   a customer without a report. Rollback: take the kind off the list.
-- **Still needed from LPL:** agree the design, say where the generator lives on the server (Node 22), run the
+- **Still needed from LPL:** agree the design, say where the generator lives on the server (Node 16 or newer), run the
   read-only wording export once on production, confirm the RoleSync preset values, decide on the DISC scoring points
   (design document, 6.4 and 6.6). GitHub did not run the automated checks on the pull request because of a billing
   problem on LPL's GitHub account; the full suite passes locally (5988 tests).

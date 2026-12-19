@@ -36,7 +36,7 @@ The whole site's design system is in `../design-system/`.
 
 ## How to run it
 
-- Needs Node 22 or newer and Chrome or Edge. Python is only used for the local preview server.
+- Needs Node 16 or newer (22+ over WebSocket, older over a pipe) and Chrome or Edge. Python is only used for the local preview server.
 - Open `report.html` by double-click, or serve this folder: `py -m http.server 4360` inside it, then open `http://localhost:4360/report.html`.
 - In the Claude desktop app, the first session had this preview config in `Design/web/.claude/launch.json`:
   `{ "name": "teique-360", "runtimeExecutable": "py", "runtimeArgs": ["-m", "http.server", "4360", "--bind", "127.0.0.1", "--directory", "<path to teique-360>"], "port": 4360 }`

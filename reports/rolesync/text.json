@@ -1,7 +1,7 @@
 {
  "product": "rolesync",
  "name": "TraitEI RoleSync",
- "source": "2025 sample 'TraitEI - RoleSync Report [SAMPLE].pdf' (Sample Reports 28-11-2025): the introduction from its text layer; the contents list, the ranking page and the candidate pages are pictures, read by OCR (reference/cards-ocr.json and page OCR) and checked against the pictures and teique_dev common/modules/rolesync/views/default/view.php, which prints the same words",
+ "source": "LPL's live platform: teique_dev main (commit 3b7ecb40) common/modules/rolesync/views/default/view.php (with _header.php and _footer.php). Every printed word is the server's, as it prints it (typos included; they are listed for LPL under flags 'server text'). The facet names are not in the code: view.php reads them from the server's database (table params, Config::getParams2()); they are kept as the server printed them in the 2025 sample 'TraitEI - RoleSync Report [SAMPLE].pdf'. Layout and style follow the design system, not the server's page.",
  "header_html": "<span style=\"color:#2B9CD6\">Trait</span><span style=\"color:#F08A34\">EI</span> <span style=\"color:#1F1F1F;font-weight:400\">RoleSync™</span>",
  "cover_html": "<span style=\"color:#2B9CD6\">Trait</span><span style=\"color:#F08A34\">EI</span> RoleSync™",
  "footer": {
@@ -10,10 +10,10 @@
  "contents": {
   "title": "CONTENTS",
   "intro": "Introduction to the TraitEI RoleSync™",
-  "overview": "Overview - {profile}",
+  "overview": "Overview - Logistic Position Group",
   "ranking": "Relative Ranking",
   "analysis": "Individual Analysis",
-  "source": "the sample's contents picture (page 2) and view.php; the sample prints 'Overview - Logistic Position Group' (fixed text in view.php): the report fills in the job profile's name, see flags"
+  "source": "view.php line 197 ('Overview - Logistic Position Group' is a fixed text there, not the job profile's name; printed as the server prints it, see flags) and lines 188 to 211"
  },
  "intro": {
   "title": "Introduction to the TraitEI RoleSync™",
@@ -43,7 +43,7 @@
    "Compatibility"
   ],
   "value": "{pct}%",
-  "source": "the sample's page 4 picture and view.php ('Without group' is view.php's folder label when the candidates are in no group; the sample does not show it)"
+  "source": "view.php lines 313 to 339 ('Without group' is the folder label when the candidates are in no group, line 326)"
  },
  "analysis": {
   "title": "Individual Analysis",
@@ -66,7 +66,7 @@
    "moderate": "Moderately important",
    "unimportant": "Unimportant"
   },
-  "source": "the sample's pages 5 to 11 and view.php"
+  "source": "view.php lines 408 to 446 and 476 to 504 (tier names)"
  },
  "facets": {
   "happiness": "Happiness",
@@ -107,9 +107,7 @@
   "source": "teique_dev rolesync view.php: a candidate's facet score is low under 30, average from 30 to 69, high from 70; compared with the job profile's desired level (low, average or high) it is undersupply, the desired level or oversupply. Each facet earns its importance weight times 1 (desired level), 0.6 (oversupply) or 0.4 (undersupply); compatibility = (100 × earned ÷ the sum of the weights) × 1.65 − 65, shown rounded (1% when every facet is undersupplied, 34% when every facet is oversupplied, 100% when every facet is at the desired level). Weights: teique_dev names importance 1 Unimportant and 4 Moderately important and any other value Very Important; 9 for Very Important is assumed, see flags"
  },
  "proofreading": [
-  "OCR read 'TraitEl', 'RoleSyncTM' and 'Introdugtionpto therTraitEl RoleSync mM' for TraitEI, RoleSync™ and 'Introduction to the TraitEI RoleSync™': the pictures and view.php have the words as above",
-  "The sample's 'London Psychometric Laboratory Sample' watermark runs through the pictures, so OCR joined it to words ('Compatibityy sample', 'Candidatetory sample', 'Oversupplyndon Psycho', 'LaboratorAssertiveness', 'Lcndon PsympuseConitrol'); each word was read off the page picture by eye",
-  "OCR ran words together ('JimmyJhonson', 'EmotionManagement', 'EmotionPerception') and dropped letters at the edge of the turned importance labels ('nimportant', 'portant'): the pictures print 'Jimmy Jhonson', 'Emotion Management', 'Emotion Perception', 'Unimportant', 'Moderately important'"
+  "The wording was first read off the 2025 sample's pictures by OCR (reference/), then compared word for word with what teique_dev main prints; where they differed the server's text is used. reference/ and audit.json still hold the sample's words, so tools/audit.py reports the differences from the sample (contents: 'Overview - Logistic Position Group')."
  ],
  "flags": [
   {
@@ -130,23 +128,23 @@
   },
   {
    "where": "contents",
-   "what": "The sample's contents list prints 'Overview - Logistic Position Group', a fixed text in teique_dev that is not the job profile of the report ('Other'). The report prints the job profile's name there ('Overview - Other')."
+   "what": "Server text: teique_dev prints 'Overview - Logistic Position Group' in the contents list of every RoleSync report (view.php line 197, a fixed text): it is not the report's job profile (the ranking page prints the profile's name, line 318). Printed as the server prints it (Petros: the text always from the server). For LPL (Oscar): print the job profile's name ($preset->name) there."
   },
   {
    "where": "contents",
-   "what": "The sample's contents list has a 'Relative Ranking' column with each candidate's rank. The report uses the shared contents page of all LPL reports, which lists the candidates in rank order with their page numbers but has no separate rank column."
+   "what": "teique_dev's contents list (and the sample's) has a 'Relative Ranking' column heading beside 'Individual Analysis' (view.php line 211) with each candidate's rank. The report uses the shared contents page of all LPL reports, which lists the candidates in rank order with their page numbers but has no separate rank column, so that heading is not printed (it needs a new layout element)."
   },
   {
    "where": "ranking page",
-   "what": "The sample prints 'Compatibity Overview' (missing 'il'). Copied as printed."
+   "what": "Server text: teique_dev prints 'Compatibity Overview: <profile>' (view.php line 318; missing 'il', 'Compatibility'). Printed as the server prints it; for LPL (Oscar) to correct on the server."
   },
   {
    "where": "candidate pages",
-   "what": "The sample writes 'Moderately important' with a small 'i' and 'Very Important' with a capital 'I'; the introduction writes 'Moderately Important'. The column is headed 'Desired Level' while the introduction calls it 'Benchmark Level'. Copied as printed."
+   "what": "Server text: teique_dev writes 'Moderately important' with a small 'i' (view.php line 504) and 'Very Important' with a capital 'I'; its introduction writes 'Moderately Important' (line 278). The supply column is headed 'Desired Level' (line 445) while the introduction calls it 'Benchmark Level' (line 278). Printed as the server prints it."
   },
   {
    "where": "ranking page",
-   "what": "The candidate count is printed as '{n} Candidates' as in the sample, so a group of one reads '1 Candidates'."
+   "what": "Server text: the candidate count is '{n} Candidates' (view.php line 319), so a group of one reads '1 Candidates'. Printed as the server prints it."
   },
   {
    "where": "ranking page",
@@ -154,7 +152,7 @@
   },
   {
    "where": "introduction",
-   "what": "The sample signs off 'Sincerely' without a comma (the other LPL reports write 'Sincerely,'). Copied as printed."
+   "what": "Server text: teique_dev signs off 'Sincerely' without a comma (view.php line 286; the other LPL reports write 'Sincerely,'). Printed as the server prints it."
   },
   {
    "where": "candidate pages",
@@ -166,7 +164,7 @@
   },
   {
    "where": "whole report (style)",
-   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words, numbers and order are the sample's."
+   "what": "The sample is in LPL's older report style (plain grid tables, three-colour bars, flat circles, grey person pictures). The report uses the current design-system style instead (Petros, 2026-12-18: \"pls dont follow the old designs for styling\"): tables as white cards with rounded corners and our drop shadow, headings in Manrope and text in Inter, score bars with a gradient fill on a light track, the same score wheel as the TEIQue reports for every circle, and initials in a coloured circle for each person. Only the look changes: the words are the server's (teique_dev main), the numbers and order are worked out as teique_dev does."
   },
   {
    "where": "cover",
@@ -179,6 +177,10 @@
   {
    "where": "compatibility",
    "what": "Percentages are rounded as teique_dev rounds them (halves go up: 30.5 becomes 31). Scores in the data must be whole numbers: teique_dev cuts decimals off (30.9 counts as 30), the report would round them, so a decimal score could change a result by one point."
+  },
+  {
+   "where": "cover title (picture)",
+   "what": "The cover is a picture made by the cover generator; its title ('RoleSync Report') is drawn into the picture by the generator and is not text from the server. The server's cover prints 'TraitEI RoleSync™'. The running header uses the server's wording."
   }
  ]
 }

@@ -21,6 +21,12 @@ body { font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #000; -webkit-p
 .hdr .prod { font: 500 18pt Inter, sans-serif; color: #42A2DA; }
 .hdr .prod i { font-style: normal; color: #E47C2D; }
 .hdr .logo { position: absolute; left: 50%; top: 10pt; height: 42pt; transform: translateX(-50%); }
+/* co-branded: the LPL logo, a thin rule, the partner's logo, together in the centre */
+/* in the header's flow (not pinned to the page centre) so a long product name or person's name never runs into it */
+.hdr .logos { height: 42pt; display: flex; align-items: center; gap: 9pt; margin: 0 14pt; flex: none; }
+.hdr .logos .logo { position: static; transform: none; height: 42pt; }
+.hdr .logos i { width: .75pt; height: 30pt; background: #D9D9D9; }
+.hdr .logos .partner { max-height: 34pt; max-width: 104pt; object-fit: contain; }
 .hdr .who { font: 300 12pt/15pt Inter, sans-serif; text-align: right; max-width: 190pt; }
 .hdr .who div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ftr { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 30pt; text-align: center; font: 300 11pt/14.5pt Inter, sans-serif; }

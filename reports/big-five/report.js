@@ -156,16 +156,17 @@
         const ps = (...keys) => keys.map(q => tx[q]).filter(q => q && q.trim()).map(q => P(q.trim())).join('');
         const sub = (h, body) => (body ? `<div class="bf-sub"><h4 class="sub">${esc(h)}</h4>${body}</div>` : '');
         const card = (key, h, body) => `<div class="bf-card" style="${grad(t)}"><div class="ch">${icon(`${id}-${key}`, 'ci')}<h5>${esc(h)}</h5></div>${body}</div>`;
+        const pt = i => fmt(Pg.page_title, { name: t.name, numeral: Pg.numerals[i] });
         const sentence = fmt(t.score, { percentile: ordinal(sc[id]), score: sc[id], rest: 100 - sc[id], level: lv[id] });
-        add(id, t.name, col, [ihead(id, t.name),
+        add(id, pt(0), col, [ihead(id, pt(0)),
           sub(Pg.definition, P(t.definition[0], 'lead') + t.definition.slice(1).map(q => P(q)).join('')),
           `<div class="bf-sub"><h4 class="sub">${esc(Pg.score)}</h4><div class="bf-score"><div class="chart bf-ring">${ring(sc[id], t, lib)}</div>
             <div class="bf-card" style="${grad(t)}">${P(sentence)}</div></div></div>`,
           `<div class="bf-body">${ps('score1', 'score2')}</div>`], { tocTitle: CT[2 + ti] });
-        add(id + '-2', t.name, col, [ihead(id, t.name),
+        add(id + '-2', pt(1), col, [ihead(id, pt(1)),
           `<div class="bf-pair">${card('strength', Pg.strengths, ps('strength1', 'strength2'))}${card('weakness', Pg.weaknesses, ps('weak1', 'weak2'))}</div>`,
           sub(Pg.tips, ps('pers_tips1', 'pers_tips2'))], { noToc: true });
-        add(id + '-3', t.name, col, [ihead(id, t.name),
+        add(id + '-3', pt(2), col, [ihead(id, pt(2)),
           `<div class="bf-pair">${card('wstrength', Pg.wstrengths, ps('wstrength1', 'wstrength2'))}${card('wweakness', Pg.wweaknesses, ps('wweak1', 'wweak2'))}</div>`,
           sub(Pg.wtips, ps('wtips1', 'wtips2'))], { noToc: true });
         // the Linking page: its introduction, then each headed part that has text (up to four)

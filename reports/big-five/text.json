@@ -1,7 +1,7 @@
 {
  "product": "big-five",
  "name": "Big Five",
- "source": "No sample report exists for the Big Five. All wording is teique_dev's: common/modules/big_five_report/views/default/index.php (contents, introduction, the two summary pages and the result texts, $all_texts, extracted with PHP) and its partials _neur.php, _extra.php, _open.php, _agree.php, _cons.php (each trait's definition, score sentence, page headings and the introduction of its 'Linking ... to Your TEIQue® Profile' page). reference/cards.json holds what that PHP code prints for data/sample.json.",
+ "source": "Wording: LPL's live platform (teique_dev main @ 3b7ecb40), word for word (typos included). No sample report exists for the Big Five. common/modules/big_five_report/views/default/index.php (contents, introduction, the two summary pages and the result texts, $all_texts, extracted with PHP and re-checked against main: identical) and its partials _neur.php, _extra.php, _open.php, _agree.php, _cons.php (each trait's definition, score sentence, page titles and headings and the introduction of its 'Linking ... to Your TEIQue® Profile' page). reference/cards.json holds what that PHP code prints for data/sample.json.",
  "header_html": "TEIQ<i>ue</i>® Big Five <span style=\"color:#000;font-weight:200\">Report</span>",
  "cover_html": "TEIQ<i>ue</i>® Big Five Report",
  "footer": {
@@ -32,7 +32,7 @@
   ]
  },
  "summary1": {
-  "title": "Summary of Results",
+  "title": "Summary of Results I",
   "columns": [
    "Personality Factor",
    "Percentile",
@@ -45,7 +45,7 @@
   }
  },
  "summary2": {
-  "title": "Summary of Results",
+  "title": "Summary of Results II",
   "order": [
    "neur",
    "extra",
@@ -74,7 +74,13 @@
   "tips": "Personal Development Tips",
   "wstrengths": "Workplace-Specific Strengths",
   "wweaknesses": "Workplace-Specific Weaknesses",
-  "wtips": "Workplace-Specific Development Tips"
+  "wtips": "Workplace-Specific Development Tips",
+  "page_title": "{name} {numeral}",
+  "numerals": [
+   "I",
+   "II",
+   "III"
+  ]
  },
  "order": [
   "neur",
@@ -661,7 +667,7 @@
   }
  },
  "proofreading": [
-  "No OCR: every word is copied from teique_dev's PHP by script (the result texts by running it, the fixed wording from the view's source), and checked against the page that code prints for the sample data (every fixed text is one of its printed blocks, exactly)."
+  "No OCR: every word is copied from teique_dev's PHP by script (the result texts by running it, the fixed wording from the view's source), and checked string by string against teique_dev main (3b7ecb40). The only change from the earlier copy: the page titles keep the server's numbers (Summary of Results I and II; Neuroticism I, II, III and so on), which the Figma file drops."
  ],
  "flags": [
   {
@@ -706,7 +712,7 @@
   },
   {
    "where": "Page titles",
-   "what": "teique_dev numbers its pages 'Summary of Results I' and 'II' and 'Neuroticism I', 'II', 'III'; LPL's Figma file drops the numbers and puts the trait's icon before its name. The report follows Figma."
+   "what": "The page titles are the server's: 'Summary of Results I' and 'II', 'Neuroticism I', 'II', 'III' and so on (LPL's Figma file drops the numbers; the text follows the server, Petros 2026-12-19). The trait's icon before its name is Figma's."
   },
   {
    "where": "Summary of Results (cards)",

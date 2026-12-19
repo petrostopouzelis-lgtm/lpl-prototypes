@@ -33,7 +33,7 @@ report.html?data=/api/reports/123/360.json
 node tools/build-pdf.js <data.json> [out.pdf] [--strict] [--watermark] [--scales=pair] [--png=<dir>]
 ```
 
-- Needs Node 22 or newer and Chrome, Chromium or Edge on the machine. Set `CHROME_PATH` if the browser is somewhere unusual.
+- Needs Node 16 or newer (22+ uses its built-in WebSocket, older versions a pipe to the browser) and Chrome, Chromium or Edge on the machine. `REPORT_NO_SANDBOX=1` starts the browser without its sandbox where a service account cannot run it. Set `CHROME_PATH` if the browser is somewhere unusual.
 - It starts a local server on a free port, loads `report.html`, waits until the page reports it has finished laying out (at most 120 seconds), and prints with zero margins at A4.
 - **The defaults make a finished report:** no grey filler where wording is still missing, and no "+ Added" design-review tags. For layout reviews, `--fill=typical` (or `long`) adds the filler and `--marks` the tags. `--no-marks` is still accepted and changes nothing. The page viewer (`report.html` on screen) and the hub keep their own defaults (filler and tags on).
 - **`--strict`** is for production: the PDF is still written, but if any yellow "Text needed" or "Cover needed" marker is left in it the tool lists them and exits with code 3, so the job can hold the PDF back.

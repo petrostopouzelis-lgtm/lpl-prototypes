@@ -1,7 +1,7 @@
 {
  "product": "disc",
  "name": "TEIQue-DISC",
- "source": "2025 sample 'TEIQue-DISC®[SAMPLE].pdf' (Sample Reports 28-11-2025, 30 pages): running text from its text layer; its cards, headings, charts and diagrams are pictures, read by OCR and by eye and checked against teique_dev common/modules/disc/views/default/report.php, which prints the same words. The sample shows one style (D - I); the other 19 styles' texts, the other facets and the tips for the other scores are teique_dev's (each entry's 'source' says so).",
+ "source": "Wording: LPL's live platform (teique_dev main @ 3b7ecb40), common/modules/disc/views/default/report.php with _header.php and _footer.php, word for word (typos included): the fixed pages, the 20 styles' cards, texts, lists and facets, the communication strategies and the tips (all checked string by string by script against report.php). Three things have no server text and come from elsewhere: the facet texts (teique_dev reads them from LPL's database, RcBlocks '<facet> left'; ours are the TEIQue-FF Personal Counselling wording, which the 2025 sample also printed), and the lettering of the model diagram, the compatibility diagram and the cover picture, which are pictures on the server (disc.png, disc_1_3.jpg, disc_cover.jpg) and were read from the 2025 sample 'TEIQue-DISC®[SAMPLE].pdf'.",
  "header_html": "TEIQ<i>ue</i>-DISC<sup style=\"font-size:.55em\">®</sup> <span style=\"color:#1F1F1F;font-weight:300\">Report</span>",
  "cover_html": "<span style=\"color:#42A2DA;font-weight:500\">TEIQ<span style=\"color:#E47C2D\">ue</span> DISC<sup style=\"font-size:.55em\">®</sup></span> Report",
  "cover_top": "A product of London Psychometric Laboratory Ltd.",
@@ -486,7 +486,7 @@
    ]
   ],
   "example_title": "Example:",
-  "example": "If your {factor} score is {score}%, but your job calls for a score of {target}%, your Situational Profile would show an arrow pointing from {score}% to {target}% on the {factor} scale. This is a major 30-point difference presenting a central area for adaptation.",
+  "example": "If your {factor} score is {score}%, but your job calls for a score of {target}%, your Situational Profile would show an arrow pointing from {influence}% to {target}% on the Influence scale. This is a major 30-point difference presenting a central area for adaptation.",
   "example_factors": {
    "I": "Influence",
    "S": "Stediness",
@@ -3119,11 +3119,9 @@
   }
  },
  "proofreading": [
-  "The sample's running text (pages 3, 4, 9, 12, 15, 16, 20, the tips pages' openings) is its text layer, copied as it is; every card, card heading, chart, diagram and the header are pictures, read by OCR (reference/cards-ocr.json) and by eye, and checked word by word against teique_dev's report.php, which prints the same words for this style",
-  "OCR read 'DI' as 'Dl', 'I' as 'l', 'DISC' as 'DisC' or 'DiSC', '®' as '@' or '?', '10' as '1o', and dropped some last words ('styles', 'Constraint', 'style') or ran words together; the pictures and report.php have the words as in this file",
-  "The text layer shows a space in 'recognizing others’ , and' (page 12); the page picture and report.php have 'others’, and'",
-  "The three facet texts (pages 17 to 19) were read from the page pictures by OCR; they are word for word the TEIQue-FF Personal Counselling sample's (teique-ff/text/library.json)",
-  "The diagrams on pages 5 and 14 and the communication strategies table on page 12 were read by eye from the page pictures (OCR could not separate their columns)"
+  "Every string was compared with teique_dev main (3b7ecb40) report.php by script (each style's 18 texts, its card, its lists and its strategies; the tips; the fixed pages). All matched the server except the coach example sentence, now the server's (see flags).",
+  "The model diagram (page 5), the compatibility diagram (page 14) and the cover are pictures on the server; their lettering here was read from the 2025 sample's pictures by OCR and by eye (reference/cards-ocr.json).",
+  "The facet texts are in LPL's database, not in teique_dev's code, so they could not be checked against the server; they are the TEIQue-FF Personal Counselling wording, which the 2025 sample printed word for word for its three facets."
  ],
  "flags": [
   {
@@ -3132,11 +3130,11 @@
   },
   {
    "where": "Example (page 22)",
-   "what": "The sample prints 'If your Stediness score is 2%, ... would show an arrow pointing from 87% to 32% on the Influence scale': teique_dev always prints the Influence score and the word 'Influence' there, whichever dimension the example is about. The report prints the example dimension's own score and name ('from 2% to 32% on the Stediness scale'). To confirm with LPL."
+   "what": "As on the server: 'If your {factor} score is {score}%, but your job calls for a score of {target}%, your Situational Profile would show an arrow pointing from {Influence score}% to {target}% on the Influence scale.' teique_dev always prints the Influence score and the word 'Influence' in the second half, whichever dimension the example is about, so for anyone whose Influence is 70 or more the sentence contradicts itself (sample: 'If your Stediness score is 2% ... from 87% to 32% on the Influence scale'). Copied as printed; for LPL (Oscar) to fix on the server, report.php line 2587-2588 (probably 'from <?php echo $p_par;?>% ... on the <?php echo $p_text;?> scale')."
   },
   {
    "where": "Example (page 22)",
-   "what": "'Stediness' is misspelt in the sample (teique_dev's spelling). Copied as printed, including in the corrected scale name. LPL may want 'Steadiness'."
+   "what": "'Stediness' is misspelt on the server (report.php line 247, $p_text='Stediness'). Copied as printed; LPL may want 'Steadiness'."
   },
   {
    "where": "Example chart (page 22)",
@@ -3148,7 +3146,7 @@
   },
   {
    "where": "Communication strategies (page 12)",
-   "what": "teique_dev's list for the DIC style names CD twice ('D, DI, ID, CD, CD'). The box on page 11 prints it as teique_dev does; the strategies table shows CD once. LPL may have meant DC."
+   "what": "The server's list for the DIC style names CD twice ('D, DI, ID, CD, CD', report.php line 153), so its strategies table prints the CD strategies twice. The box on page 11 prints the list as the server does; the strategies table shows CD once. LPL may have meant DC."
   },
   {
    "where": "Communication strategies (page 12)",
@@ -3156,27 +3154,27 @@
   },
   {
    "where": "Style card (ISC, not in the sample)",
-   "what": "teique_dev prints 'Goal: Connections, Assurance, and Evidencev' for the ISC style. Copied as teique_dev prints it; it is surely 'Evidence'."
+   "what": "The server prints 'Goal: Connections, Assurance, and Evidencev' for the ISC style (report.php line 1560). Copied as printed; it is surely 'Evidence'."
   },
   {
    "where": "Style compatibility diagram (page 14)",
-   "what": "The sample's diagram prints 'D:  Firm, Skeptical, Analytica' (the last letter of 'Analytical' missing) and a few double spaces. Copied as printed."
+   "what": "The compatibility diagram is a picture on the server (/uploads/cover/new/disc_1_3.jpg, the same for every style), so it has no server text; its lettering is read from the sample's picture, which prints 'D:  Firm, Skeptical, Analytica' (the last letter of 'Analytical' missing) and a few double spaces. Copied as printed."
   },
   {
    "where": "Tips: HIGH Dominance",
-   "what": "The sample prints 'there are times when a accommodating or supportive style' and 'Task completion: ISet up a disciplined schedule'. Copied as printed."
+   "what": "The server prints 'there are times when a accommodating or supportive style' (report.php line 2777) and 'Task completion: ISet up a disciplined schedule' (line 2783). Copied as printed."
   },
   {
    "where": "D - I texts",
-   "what": "The sample prints 'It’d be to ensure that someone else is charged' (a word missing), 'The urge to concur goals' (conquer), 'freedom from strict rules methodologies' and 'the intensity of each style in your style'. Copied as printed."
+   "what": "The server prints 'It’d be to ensure that someone else is charged' (a word missing, report.php line 434), 'The urge to concur goals' / 'the drive to concur goals' (conquer, lines 431 and 459), 'freedom from strict rules methodologies' (line 430) and 'the intensity of each style in your style' (line 1200). Copied as printed."
   },
   {
    "where": "Contents",
-   "what": "The sample's contents names some sections differently from their page titles ('Introduction to TEIQue-DISC® Report' / 'Introduction to Your ...', 'model' / 'Model', 'Coach(optional)' / 'Coach', 'Tips For High And Low Scores' / 'Tips For Adjusting High And Low Scores'). Copied as printed. Its page numbers follow the engine's numbering, which starts after the contents page, so they are two lower than the sample's."
+   "what": "The server's contents page names some sections differently from their page titles ('Introduction to TEIQue-DISC® Report' / 'Introduction to Your ...', 'model' / 'Model', 'Coach(optional)' / 'Coach', 'Tips For High And Low Scores' / 'Tips For Adjusting High And Low Scores'). Copied as printed. Its page numbers are filled in from the real pages."
   },
   {
    "where": "Cover",
-   "what": "The sample's cover reads 'TEIQue DISC® Report' (no hyphen), the rest of the report 'TEIQue-DISC®'. The plain title page copies the cover as printed. The cover picture is LPL's clean export of the design system's DISC cover (Petros, 2026-12-17); the report sets the top line, the name box and the copyright on it where the design system's cover has them, with the sample's wording (the design system's cover reads 'TEIQue DISC Report' without '®', 'Laboratory Ltd' without the full stop and 'Copyright (c) K. V. Petrides/LPL 1998 – 2021'; the sample reads 'TEIQue DISC® Report', 'Laboratory Ltd.' and '© K. V. Petrides 2025'). A long name is set smaller so it stays on one line in the box."
+   "what": "The server's cover box reads 'TEIQue DISC® Report' (no hyphen), the rest of the report 'TEIQue-DISC®'. Copied as printed. The top line 'A product of London Psychometric Laboratory Ltd.' is not server text (on the server it is part of the cover picture disc_cover.jpg); it is the sample's. The cover picture is LPL's clean export of the design system's DISC cover (Petros, 2026-12-17); the report sets the top line, the name box and the copyright on it where the design system's cover has them. A long name is set smaller so it stays on one line in the box."
   },
   {
    "where": "Profile graph",
@@ -3188,7 +3186,7 @@
   },
   {
    "where": "TEIQue facets (pages 17 to 19)",
-   "what": "The three facets and whether each is high or low come from the style (teique_dev's table); the score in the wheel is the person's own TEIQue facet score from their TEIQue report (data file 'teique'). The facet names on other styles' pages are teique_dev's ('Self-esteem', 'Emotion expression', 'Impulse Control' and 'Impulse control'). The facet texts other than the sample's three are the TEIQue-FF Personal Counselling sample's, which is where teique_dev takes them from."
+   "what": "The three facets and whether each is high or low come from the style (teique_dev's table); the score in the wheel is the person's own TEIQue facet score from their TEIQue report (data file 'teique'). The facet names on other styles' pages are teique_dev's ('Self-esteem', 'Emotion expression', 'Impulse Control' and 'Impulse control'). The facet texts other than the sample's three are the TEIQue-FF Personal Counselling sample's, which is where teique_dev takes them from. The facet texts themselves are in LPL's database (RcBlocks), not in teique_dev's code, so they are the one wording here not checked against the server."
   },
   {
    "where": "Facet score wheels",

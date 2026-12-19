@@ -160,7 +160,7 @@
         sections.push({ id: 'back', kind: 'back', title: 'Back cover', html: `<img class="bg" src="${ASSETS}back-cover.jpg" alt="">` });
         return { sections, meta: Object.assign({
           product: lib.header_html, name: data.subject.name, date: (data.report || {}).date,
-          copyright: fmt(lib.footer.copyright, { year }), logo: ASSETS + 'logo-monogram.png', tocSubNumbers: false,
+          copyright: fmt(lib.footer.copyright, { year }), logo: ASSETS + 'logo-monogram.png', partnerLogo: data.partner_logo || '', tocSubNumbers: false,
           watermark: !!st.watermark || !!opt.watermark, watermarkText: 'London Psychometric Laboratory Sample' }, extra) };
       }
     };

@@ -42,7 +42,9 @@
       k.cover(lib.cover_html, 'Team TraitEI Group Sort Report');
       k.sections.push({ id: 'toc', kind: 'contents', title: C.title, color: BLUE, headHtml: head(C.title) });
 
-      add('intro', it.title, BLUE, [head(it.title_html, true), `<div>${it.paragraphs.map(t => P(t)).join('')}</div>`,
+      // the server's third paragraph writes 10<sup>98</sup>: everything is escaped, then <sup> and </sup> are let through
+      const Psup = t => P(t).replace(/&lt;sup&gt;/g, '<sup style="line-height:0">').replace(/&lt;\/sup&gt;/g, '</sup>');
+      add('intro', it.title, BLUE, [head(it.title_html, true), `<div>${it.paragraphs.map(t => Psup(t)).join('')}</div>`,
         `<ul class="gs-areas">${it.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`, P(it.closing),
         `<div class="signoff gs-signoff">${it.signoff.map(t => P(t)).join('')}</div>`], { tocTitle: C.intro });
 
