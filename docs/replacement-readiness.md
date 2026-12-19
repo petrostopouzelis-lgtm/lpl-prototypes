@@ -5,6 +5,29 @@ what teique_dev makes today, before it replaces teique_dev's report pages and PD
 what each product covers next to teique_dev, whether the numbers match teique_dev's formulas, and a stress test
 (271 builds with good, extreme, long, broken and missing data).
 
+## Update, 2026-12-19: the bridge exists
+
+The bridge (blocks 1 to 3 below) is now built in teique_dev, as two draft pull requests that must not be merged until
+LPL agrees: the code, https://github.com/London-Psychometric-Laboratory/teique_dev/pull/679 (off by default), and the
+design document update, https://github.com/London-Psychometric-Laboratory/teique_dev/pull/678. It takes everything from
+where the old system takes it:
+
+- **Wording:** from the same database tables (`rc_*`, `report_pages`), picked by the same rules and printed by the same
+  old code (`show_element()`), so it is LPL's current wording, translations and placeholders included. Our generator
+  uses it for the TEIQue interpretation cards and for Scan-In results its library lacks, which fills most of the
+  "Text needed" gaps in block 1 without anyone writing new copy (Developmental and Recruitment still need theirs).
+- **Scores:** from the same columns and the same model methods, including the norm tables in block 2 (read live, not
+  exported). Where the old code is faulty the bridge does it right and says so: hard-coded norm counts, random
+  member order and a random DISC example, queries with no order, validity worked out after the PDF, a language taken
+  from another kind's assignment.
+- **Plumbing:** the old queue, storage, notice and e-mail stay; only the "draw the PDF" call changes per kind, behind a
+  setting that is empty by default. Any failure makes that report the old way, so switching a kind on can never leave
+  a customer without a report. Rollback: take the kind off the list.
+- **Still needed from LPL:** agree the design, say where the generator lives on the server (Node 22), run the
+  read-only wording export once on production, confirm the RoleSync preset values, decide on the DISC scoring points
+  (design document, 6.4 and 6.6). GitHub did not run the automated checks on the pull request because of a billing
+  problem on LPL's GitHub account; the full suite passes locally (5988 tests).
+
 ## Short answer
 
 The generator itself is ready: every product builds, the numbers match teique_dev's formulas (or differ on
