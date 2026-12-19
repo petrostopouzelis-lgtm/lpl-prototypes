@@ -67,3 +67,10 @@ h1.title.second { margin-top: 6pt; }
 /* the platform's central responding warning */
 .card.notice { border-left: 4pt solid #EC1C24; }
 .card.notice h4.sub { color: #EC1C24; margin-bottom: 6pt; }
+/* the server's text in the Developmental and Recruitment layouts (content.js, serverBlocks): a heading inside a
+   factor's card, a list inside a facet's card, a heading line in a Recruitment card */
+.dev-list p.dev-h { font-weight: 600; margin-top: 10pt; }
+.card ul.dev-ul { margin: 6pt 0 0; padding-left: 14pt; }
+.card ul.dev-ul li { font: 300 11pt/14pt Inter, sans-serif; text-align: justify; }
+.rcard p.rline.rh2 { font-weight: 600; }
+.card p + h5.ch { margin-top: 12pt; }

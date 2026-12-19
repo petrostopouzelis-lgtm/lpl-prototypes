@@ -65,17 +65,28 @@
   const fail = message => Object.assign(new Error(message), { dataError: true });
   // The live wording ("texts") per scale id: every item's paragraphs for that scale, in the live report's order,
   // a paragraph printed only once. Items for columns this report has no scale for are left out. null: none.
+  // Each item may also bring "blocks": the same paragraphs marked { kind: 'p' | 'li' | 'h', text } (a list item, a
+  // heading), so the Developmental and Recruitment layouts can put the server's words in their places; kept per scale
+  // as "blocks", in order, a block printed only once.
   F.platformTexts = (texts, keys) => {
     if (!texts || typeof texts !== 'object' || !Array.isArray(texts.items)) return null;
-    const out = {};
+    const out = {}, blocks = {};
     texts.items.forEach(it => {
       const id = it && keys[it.param];
       if (!id || !Array.isArray(it.paragraphs)) return;
       const list = (out[id] = out[id] || []);
       it.paragraphs.forEach(q => { if (typeof q === 'string' && q.trim() && !list.includes(q.trim())) list.push(q.trim()); });
+      if (Array.isArray(it.blocks)) {
+        const bl = (blocks[id] = blocks[id] || []);
+        it.blocks.forEach(b => {
+          const kind = b && ['p', 'li', 'h'].includes(b.kind) ? b.kind : 'p', text = b && typeof b.text === 'string' ? b.text.trim() : '';
+          if (text && !bl.some(x => x.kind === kind && x.text === text)) bl.push({ kind, text });
+        });
+      }
     });
     Object.keys(out).forEach(id => { if (!out[id].length) delete out[id]; });
-    return Object.keys(out).length ? { texts: out, source: `${texts.source || 'platform'}${texts.id ? ' ' + texts.id : ''}` } : null;
+    Object.keys(blocks).forEach(id => { if (!blocks[id].length || !out[id]) delete blocks[id]; });
+    return Object.keys(out).length ? { texts: out, blocks, source: `${texts.source || 'platform'}${texts.id ? ' ' + texts.id : ''}` } : null;
   };
   F.fromPlatform = (p, lib) => {
     if (!p || typeof p !== 'object') throw fail('No platform data');
@@ -110,8 +121,10 @@
       self,
     };
     if (Number.isInteger(p.validity)) data.settings.validity = p.validity;
+    // the server's text for the fixed wording, in the report's language (content.js, F.serverText)
+    if (p.strings && typeof p.strings === 'object' && !Array.isArray(p.strings)) data.strings = p.strings;
     const db = F.platformTexts(p.texts, tsique ? F.PLATFORM_TSIQUE_KEYS : F.PLATFORM_KEYS);
-    if (db) { data.db_texts = db.texts; data.report.wording = db.source; }
+    if (db) { data.db_texts = db.texts; data.report.wording = db.source; if (Object.keys(db.blocks).length) data.db_blocks = db.blocks; }
     return { data, version };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

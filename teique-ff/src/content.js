@@ -130,10 +130,27 @@
   // to them); opt.fill and opt.watermark as in the 360
   // the cover generator's title line for a version: "TEIQue Personal Report • Full Form"
   // (it also sets the charts' structure, T.useModel, for the cover generator's facet names)
-  F.coverTitles = (data, lib, version) => { const V = lib.versions[F.versionOf(data, lib, version)]; T.useModel(V.model || 'teique');
+  // The server's text for the fixed wording (data.strings, sent by the bridge in teique_dev for a report in another
+  // language): { "<place in text/library.json>": "<text>" }, the places listed in reports/strings.json under
+  // "teique-ff". Each replaces the English at that place in a copy of the library; a place that is not a line of
+  // words is ignored. Without strings the library is used as it is. (The same rule as reports/src/common.js.)
+  F.serverText = (lib, strings) => {
+    if (!strings || typeof strings !== 'object' || Array.isArray(strings) || !Object.keys(strings).length) return lib;
+    const out = JSON.parse(JSON.stringify(lib));
+    Object.entries(strings).forEach(([place, text]) => {
+      if (typeof text !== 'string' || !text.trim()) return;
+      const at = place.split('.'), last = at.pop();
+      let node = out;
+      for (const k of at) { node = node && typeof node === 'object' ? node[k] : undefined; }
+      if (node && typeof node === 'object' && typeof node[last] === 'string') node[last] = text;
+    });
+    return out;
+  };
+  F.coverTitles = (data, lib, version) => { lib = F.serverText(lib, data.strings); const V = lib.versions[F.versionOf(data, lib, version)]; T.useModel(V.model || 'teique');
     // the generator sets the instrument's name itself ("TEIQue" / "TSIQue"), so a title that starts with it loses it
     return { reportTitle: V.cover.replace(/^T[ES]IQue\s+/, ''), subtitle: V.form || 'Full Form', theory: V.model || 'teique' }; };
   F.build = (data, lib, opt = {}) => {
+    lib = F.serverText(lib, data.strings);
     const ASSETS = opt.assets || '../teique-360/assets/';
     const ver = F.versionOf(data, lib, opt.version), V = lib.versions[ver], pg = V.pages, SC = V.scales, heads = lib.card_headings || [];
     F.check(data, lib, ver);   // stops here, with the problems by field, rather than print "undefined" or "high%"
@@ -154,7 +171,17 @@
     };
     // the live platform's wording for this person's score, when the data brings it (platform.js, "texts"),
     // else the library's wording for the score's band
+    // the server's text for a scale as marked blocks ({ kind: 'p' | 'li' | 'h', text }): the bridge's "blocks";
+    // when it sent paragraphs only, each is a 'p'. null when the server sent no text for the scale.
+    const serverBlocks = id => {
+      const b = data.db_blocks && data.db_blocks[id], t = data.db_texts && data.db_texts[id];
+      if (Array.isArray(b) && b.length) return b;
+      return Array.isArray(t) && t.length ? t.map(text => ({ kind: 'p', text })) : null;
+    };
     const interpretation = id => {
+      const blocks = data.db_blocks && data.db_blocks[id];
+      if (Array.isArray(blocks) && blocks.some(b => b.kind !== 'p')) return blocks.map(b => b.kind === 'h' ? `<h5 class="ch">${esc(b.text)}</h5>`
+        : b.kind === 'li' ? P('• ' + b.text) : P(b.text)).join('');
       const live = data.db_texts && data.db_texts[id];
       if (Array.isArray(live) && live.length) return cardParas(live.join('\n\n'), heads);
       const band = T.bandOf(data.self[id]), t = (SC[id].interpretation || {})[band.id];
@@ -247,6 +274,9 @@
       const isAvg = l => ['low_average', 'average', 'high_average'].includes(l.id);
       const line = t => `<p class="${t.startsWith('•') ? 'rline bul' : 'rline'}">${esc(t)}</p>`;
       const card = id => {
+        // the server's text, as the server wrote it (list items as bullet lines), in place of the library's
+        const live = serverBlocks(id);
+        if (live) return live.map(b => b.kind === 'li' ? `<p class="rline bul">• ${esc(b.text)}</p>` : b.kind === 'h' ? `<p class="rline rh2">${esc(b.text)}</p>` : line(b.text)).join('');
         const sc = SC[id], lv = levelOf(data.self[id]), own = sc.interpretation[lv.id] || [];
         const open = line(fmt(V.opening, { name: sc.card_name, level: lv.label }));
         if (own.length) return open + own.map(line).join('');
@@ -281,7 +311,27 @@
       const ct = pg.contents;
       const textFor = id => (SC[id].interpretation || {})[T.bandOf(data.self[id]).id];
       const gauge = id => `<div class="gauge chart">${C.gauge(v, id, { single: true })}</div>`;
+      // the server's text in the Figma layout: a factor's opening paragraphs beside the score wheel, its list items
+      // (and anything after them) in the card; a facet's opening paragraphs in a card, then a headed card per heading
+      const liveFactor = (id, live) => {
+        const first = live.findIndex(b => b.kind !== 'p'), lead = (first < 0 ? live.slice(0, 1) : live.slice(0, first)), rest = live.slice(lead.length);
+        const items = rest.filter(b => b.kind === 'li'), other = rest.filter(b => b.kind !== 'li');
+        const body = (items.length ? `<ul>${items.map(b => `<li>${esc(b.text)}</li>`).join('')}</ul>` : '') + other.map(b => P(b.text, b.kind === 'h' ? 'dev-h' : '')).join('');
+        return [head(SC[id].title), `<div class="row"><div class="txt">${lead.map(b => P(b.text)).join('')}</div>${gauge(id)}</div>`]
+          .concat(body ? [{ html: `<div><div class="card dev-list">${body}</div></div>`, split: items.length ? 'ul' : '.card' }] : []);
+      };
+      const liveFacet = (id, live, top) => {
+        const groups = [{ heading: '', items: [] }];
+        live.forEach(b => { if (b.kind === 'h') groups.push({ heading: b.text, items: [] }); else groups[groups.length - 1].items.push(b); });
+        const html = items => { const li = items.filter(b => b.kind === 'li');
+          return items.filter(b => b.kind === 'p').map(b => P(b.text)).join('') + (li.length ? `<ul class="dev-ul">${li.map(b => `<li>${esc(b.text)}</li>`).join('')}</ul>` : ''); };
+        return [top].concat(groups.filter(g => g.heading || g.items.length).map(g => g.heading
+          ? { html: `<div class="dev-sec"><h5 class="caps">${esc(g.heading)}</h5><div class="card">${html(g.items)}</div></div>`, split: '.card' }
+          : `<div class="card">${html(g.items)}</div>`));
+      };
       const factorPage = id => {
+        const live = serverBlocks(id);
+        if (live) return liveFactor(id, live);
         const t = textFor(id), band = T.bandOf(data.self[id]);
         if (!t) return [`<div class="dev-top factor"><h1 class="title">${brand(SC[id].title)}</h1>${gauge(id)}</div>`,
           { html: `<div><div class="card">${needed(`development pointers for ${T.nameOf(id)} in the ${band.label} band`, 2)}</div></div>`, split: '.card' }];
@@ -291,6 +341,8 @@
       const facetPage = id => {
         const t = textFor(id), band = T.bandOf(data.self[id]);
         const top = `<div class="dev-top"><h1 class="title">${brand(SC[id].title)}</h1>${gauge(id)}</div>`;
+        const live = serverBlocks(id);
+        if (live) return liveFacet(id, live, top);
         if (!t) return [top, { html: `<div><div class="card">${needed(`development suggestions for ${T.nameOf(id)} in the ${band.label} band`, 2)}</div></div>`, split: '.card' }];
         return [top, t.intro ? `<div class="card">${paras(t.intro)}</div>` : '']
           .concat(t.sections.map(x => ({ html: `<div class="dev-sec"><h5 class="caps">${esc(x.heading)}</h5><div class="card">${x.paragraphs.map(q => P(q)).join('')}</div></div>`, split: '.card' })));

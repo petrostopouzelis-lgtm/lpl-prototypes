@@ -167,11 +167,29 @@
     return k;
   };
 
+  // The server's text for the fixed wording (data.strings, sent by the bridge in teique_dev for a report in another
+  // language): { "<place in text.json>": "<text>" }, the places listed in reports/strings.json. Each replaces the
+  // English at that place in a copy of the wording; a place that is not a line of words in this wording is ignored,
+  // so a code or a list can never be overwritten. Without strings the wording is used as it is.
+  RP.serverText = (lib, strings) => {
+    if (!strings || typeof strings !== 'object' || Array.isArray(strings) || !Object.keys(strings).length) return lib;
+    const out = JSON.parse(JSON.stringify(lib));
+    Object.entries(strings).forEach(([place, text]) => {
+      if (typeof text !== 'string' || !text.trim()) return;
+      const at = place.split('.'), last = at.pop();
+      let node = out;
+      for (const k of at) { node = node && typeof node === 'object' ? node[k] : undefined; }
+      if (node && typeof node === 'object' && typeof node[last] === 'string') node[last] = text;
+    });
+    return out;
+  };
+
   RP.build = (data, opt = {}) => {
     const id = data && data.report && data.report.product, def = RP.products[id];
     if (!def) throw new Error(`No report module for product "${id}". Known: ${Object.keys(RP.products).join(', ')}`);
-    const lib = (root.TEIQ_REPORT_TEXT || {})[id];
-    if (!lib) throw new Error(`The wording for "${id}" is not loaded (reports/${id}/text.js).`);
+    const base = (root.TEIQ_REPORT_TEXT || {})[id];
+    if (!base) throw new Error(`The wording for "${id}" is not loaded (reports/${id}/text.js).`);
+    const lib = RP.serverText(base, data.strings);
     if (T.useModel) T.useModel('teique');
     RP.validate(data);
     const built = def.build(data, lib, RP.kit(data, lib, opt));
